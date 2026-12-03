@@ -20,7 +20,7 @@ Chaque affirmation : **[0,1]** pour le verdict, **[0,15]** pour une justificatio
 
 **b) Faux** (ch. 2). Une corrélation nulle dit seulement qu'il n'y a pas de tendance **linéaire**. Contre-exemple : $x$ réparti symétriquement autour de 0 (par exemple uniforme sur $[-1 ; 1]$) et $y = x^2$. $y$ dépend entièrement de $x$, et pourtant $r = 0$, car la parabole est symétrique. L'indépendance entraîne une corrélation nulle, pas l'inverse.
 
-**c) Vrai** (ch. 3). L'accuracy ne regarde que les décisions, de part et d'autre du seuil. Le score de Brier, $\frac{1}{n} \sum_i (\hat{p}_i - y_i)^2$, regarde les probabilités elles-mêmes. Rendre une probabilité plus juste sans la faire changer de côté du seuil baisse le Brier sans changer aucune décision : pour un cas positif annoncé à 0,6, passer à 0,9 fait tomber son terme de $(1 - 0{,}6)^2 = 0{,}16$ à $0{,}01$. C'est ce que fait une meilleure calibration (3.28).
+**c) Vrai** (ch. 3). L'accuracy ne regarde que les décisions, de part et d'autre du seuil. Le score de Brier, $\frac{1}{n} \sum_i (\hat p_i - y_i)^2$, regarde les probabilités elles-mêmes. Rendre une probabilité plus juste sans la faire changer de côté du seuil baisse le Brier sans changer aucune décision : pour un cas positif annoncé à 0,6, passer à 0,9 fait tomber son terme de $(1 - 0{,}6)^2 = 0{,}16$ à $0{,}01$. C'est ce que fait une meilleure calibration (3.28).
 
 **d) Vrai** (ch. 4). Le posterior est proportionnel au produit vraisemblance × prior. Avec un prior constant, le plus grand posterior est donc celui de la plus grande vraisemblance : le MAP coïncide avec le maximum de vraisemblance.
 
@@ -33,7 +33,7 @@ Chaque affirmation : **[0,1]** pour le verdict, **[0,15]** pour une justificatio
 
 ## CP1.2 — Norme, produit scalaire et log₂ ✏️ · 1 point
 
-a) $\|\mathbf{u}\| = \sqrt{1^2 + (-2)^2 + 2^2} = \sqrt{9} =$ **3**. **[0,2]**
+a) $\Vert\mathbf{u}\Vert = \sqrt{1^2 + (-2)^2 + 2^2} = \sqrt{9} =$ **3**. **[0,2]**
 b) $\mathbf{u} \cdot \mathbf{v} = 1 \times 2 + (-2) \times 3 + 2 \times 4 = 2 - 6 + 8 =$ **4**. **[0,2]**
 c) $\mathbf{u} \cdot \mathbf{w} = 1 \times 2 + (-2) \times 1 + 2 \times 0 = 0$ : **oui**, ils sont orthogonaux, puisque leur produit scalaire est nul. **[0,2]** (0,1 pour le verdict, 0,1 pour le calcul)
 d) $\frac{1}{32} = 2^{-5}$, donc $\log_2 \frac{1}{32} =$ **−5**. **[0,2]**
@@ -56,7 +56,7 @@ def standardize(X):
 
 `X.mean(axis=0)` a la forme `(4,)` : une moyenne par colonne. Le *broadcasting* la retire de chaque ligne de `X`, de forme `(333, 4)`. `np.std` utilise ddof = 0 par défaut. (0,3 pour `axis=0` dans la moyenne **et** dans l'écart-type ; 0,1 pour ddof = 0 et `X` non modifié.)
 
-c) **[0,3]** La masse du premier manchot vaut 3 750 g ; la colonne a pour moyenne 4 207,1 g et pour écart-type 804,0 g (ddof = 0). $z = \frac{3\,750 - 4\,207{,}1}{804{,}0} \approx$ **−0,57**.
+c) **[0,3]** La masse du premier manchot vaut 3 750 g ; la colonne a pour moyenne 4 207,1 g et pour écart-type 804,0 g (ddof = 0). $z = \frac{3\ 750 - 4 \times 207{,}1}{804{,}0} \approx$ **−0,57**.
 
 **Erreurs fréquentes** : `axis=1`, qui calcule la moyenne de chaque manchot (une ligne mélange encore les unités) ; `X -= X.mean(axis=0)`, qui modifie `X` ; le `.std()` de pandas, avec ddof = 1 par défaut (−0,5676 au lieu de −0,5685 : même valeur à 2 décimales, mais la vérification automatique, à 4 décimales, la refuse).
 **Remédiation** : 0A.51, 0A.56 ; 2.15 (`zscore` avec `axis`) ; 2.4 (ddof).
@@ -90,11 +90,11 @@ def bootstrap_ci_mean(x, confidence=0.95, n_boot=1000, seed=0):
     return float(low), float(high)
 ```
 
-Barème : le générateur créé dans la fonction avec la graine (0,15) ; $n$ indices tirés **avec remise** (0,25) ; la moyenne de chaque rééchantillon (0,1) ; les percentiles $50\,(1 - c)$ et $50\,(1 + c)$ (0,2) ; un tuple de deux nombres (0,1).
+Barème : le générateur créé dans la fonction avec la graine (0,15) ; $n$ indices tirés **avec remise** (0,25) ; la moyenne de chaque rééchantillon (0,1) ; les percentiles $50 \cdot (1 - c)$ et $50 \cdot (1 + c)$ (0,2) ; un tuple de deux nombres (0,1).
 
-b) **[0,2]** $[5\,008{,}0 ;\ 5\,185{,}1]$ g, autour d'une moyenne d'échantillon de 5 092,4 g.
+b) **[0,2]** $[5 \times 008{,}0 ;\ 5 \times 185{,}1]$ g, autour d'une moyenne d'échantillon de 5 092,4 g.
 
-c) **[0,2]** $[5\,023{,}7 ;\ 5\,166{,}2]$ g : **plus étroit**. On garde 90 % des moyennes bootstrap au lieu de 95 %, en coupant 5 % de chaque côté au lieu de 2,5 % : moins de confiance, intervalle plus court.
+c) **[0,2]** $[5 \times 023{,}7 ;\ 5 \times 166{,}2]$ g : **plus étroit**. On garde 90 % des moyennes bootstrap au lieu de 95 %, en coupant 5 % de chaque côté au lieu de 2,5 % : moins de confiance, intervalle plus court.
 
 d) **[0,3]** La phrase **(2)** est juste : c'est une propriété de la méthode, qui porte sur la **moyenne** (refaite sur beaucoup d'échantillons, elle donnerait un intervalle qui contient la vraie moyenne environ 95 fois sur 100). La phrase (1) est fausse : l'intervalle ne dit rien des individus. Les masses des Gentoo vont de 3 950 à 6 300 g, et 95 % d'entre elles tiennent à peu près entre 4 200 et 6 000 g, bien au-delà de cet intervalle de moins de 200 g.
 
@@ -106,14 +106,14 @@ d) **[0,3]** La phrase **(2)** est juste : c'est une propriété de la méthode,
 a) **[0,5]** (0,125 par case) Malades : 4 % × 25 000 = 1 000 ; sains : 24 000.
 **TP** = 0,90 × 1 000 = **900** ; **FN** = 1 000 − 900 = **100** ; **FP** = (1 − 0,92) × 24 000 = **1 920** ; **TN** = 24 000 − 1 920 = **22 080**.
 
-b) **[0,3]** precision $= \frac{900}{900 + 1\,920} = \frac{900}{2\,820} \approx$ **0,319**.
-c) **[0,2]** NPV $= \frac{22\,080}{22\,080 + 100} = \frac{22\,080}{22\,180} \approx$ **0,9955**.
-d) **[0,1]** accuracy $= \frac{900 + 22\,080}{25\,000} = \frac{22\,980}{25\,000} \approx$ **0,919**.
+b) **[0,3]** precision $= \frac{900}{900 + 1\ 920} = \frac{900}{2\ 820} \approx$ **0,319**.
+c) **[0,2]** NPV $= \frac{22\ 080}{22\ 080 + 100} = \frac{22\ 080}{22\ 180} \approx$ **0,9955**.
+d) **[0,1]** accuracy $= \frac{900 + 22\ 080}{25\ 000} = \frac{22\ 980}{25\ 000} \approx$ **0,919**.
 
-e) **[0,3]** $P(+) = P(+ \mid M)\,P(M) + P(+ \mid S)\,P(S) = 0{,}90 \times 0{,}04 + 0{,}08 \times 0{,}96 = 0{,}036 + 0{,}0768 = 0{,}1128$ (0,15). $P(M \mid +) = \frac{0{,}036}{0{,}1128} \approx 0{,}319$ : on retrouve la precision (0,15). La règle de Bayes et la matrice de confusion font le même calcul, l'une avec des probabilités, l'autre avec des effectifs.
+e) **[0,3]** $P(+) = P(+ \mid M) \cdot P(M) + P(+ \mid S) \cdot P(S) = 0{,}90 \times 0{,}04 + 0{,}08 \times 0{,}96 = 0{,}036 + 0{,}0768 = 0{,}1128$ (0,15). $P(M \mid +) = \frac{0{,}036}{0{,}1128} \approx 0{,}319$ : on retrouve la precision (0,15). La règle de Bayes et la matrice de confusion font le même calcul, l'une avec des probabilités, l'autre avec des effectifs.
 
 f) **[0,4]** Le posterior après le premier test devient le prior du second (0,2) :
-$P(M \mid ++) = \frac{0{,}90 \times 0{,}3191}{0{,}90 \times 0{,}3191 + 0{,}08 \times 0{,}6809} = \frac{0{,}2872}{0{,}3417} \approx 0{,}8406$, soit **0,841** (0,2). Garde la precision avec toutes ses décimales ($\frac{900}{2\,820} = 0{,}31915\ldots$) : avec 0,319 arrondi, on trouve 0,84051, à la limite de l'arrondi, et une division faite avec moins de chiffres donne vite 0,840.
+$P(M \mid ++) = \frac{0{,}90 \times 0{,}3191}{0{,}90 \times 0{,}3191 + 0{,}08 \times 0{,}6809} = \frac{0{,}2872}{0{,}3417} \approx 0{,}8406$, soit **0,841** (0,2). Garde la precision avec toutes ses décimales ($\frac{900}{2\ 820} = 0{,}31915\ldots$) : avec 0,319 arrondi, on trouve 0,84051, à la limite de l'arrondi, et une division faite avec moins de chiffres donne vite 0,840.
 Avec les cotes, plus rapide : cote de départ $\frac{0{,}04}{0{,}96} = \frac{1}{24}$ ; rapport de vraisemblance d'un positif $\frac{0{,}90}{0{,}08} = 11{,}25$ ; après deux positifs, $\frac{11{,}25^2}{24} \approx 5{,}27$, soit une probabilité $\frac{5{,}27}{6{,}27} \approx 0{,}841$.
 
 g) **[0,2]** La maladie est rare : il y a 24 fois plus de sains que de malades, si bien que 8 % de faux positifs chez les sains (1 920 personnes) dépassent de loin les 900 vrais positifs. La precision dépend de la prévalence (0,1). Sans changer le test (0,1) : le réserver à une population plus à risque (plus forte prévalence : symptômes, antécédents), ou confirmer chaque positif par un second test indépendant, comme en f). « Relever le seuil de décision » ne compte pas : c'est changer le test, puisque sa sensibilité et sa spécificité changent.
@@ -127,7 +127,7 @@ a) **[0,2]** La courbe ROC est faite de deux taux calculés **séparément** : l
 
 b) **[0,2]** Taux de faux positifs ≈ **0,05** au recall 0,8 (accepte de 0,04 à 0,06 ; les valeurs exactes des deux échantillons sont 0,046 et 0,050).
 
-c) **[0,4]** Fraudes : 1 % × 100 000 = 1 000, dont **800** détectées (0,1). Transactions normales : 99 000, dont 0,05 × 99 000 ≈ **4 950** fausses alertes (0,15 ; ta lecture de b) multipliée par 99 000 est juste ; multipliée par 100 000, elle perd 0,05 : les fausses alertes ne viennent que des 99 000 transactions normales). precision $\approx \frac{800}{800 + 4\,950} \approx$ **0,14** (0,15 ; accepte de 0,12 à 0,17).
+c) **[0,4]** Fraudes : 1 % × 100 000 = 1 000, dont **800** détectées (0,1). Transactions normales : 99 000, dont 0,05 × 99 000 ≈ **4 950** fausses alertes (0,15 ; ta lecture de b) multipliée par 99 000 est juste ; multipliée par 100 000, elle perd 0,05 : les fausses alertes ne viennent que des 99 000 transactions normales). precision $\approx \frac{800}{800 + 4\ 950} \approx$ **0,14** (0,15 ; accepte de 0,12 à 0,17).
 
 d) **[0,2]** Au recall 0,8 : ≈ **0,7** avec 10 % de fraudes (valeur exacte 0,66 ; accepte 0,6 ou 0,7) et ≈ **0,1** avec 1 % (valeur exacte 0,14 ; accepte 0,1 ou 0,2). C'est cohérent avec c) : environ 0,14.
 
@@ -175,13 +175,13 @@ f) **[0,3]** Depuis $(2 ; -2)$, $\frac{\partial f}{\partial y} = 0$ à chaque pa
 
 ## CP1.10 — Prédire l'effet du learning rate 🔮 · 1 point
 
-a) **[0,6]** (0,15 par lettre) **C, A, D, B** (« CADB »). Avec $f'(x) = 6x$ : $x_{t+1} = x_t - 6\eta\, x_t = (1 - 6\eta)\, x_t$.
+a) **[0,6]** (0,15 par lettre) **C, A, D, B** (« CADB »). Avec $f'(x) = 6x$ : $x_{t+1} = x_t - 6\eta \cdot x_t = (1 - 6\eta) \cdot x_t$.
 - $\eta = 0{,}3$ : facteur −0,8 : le signe change à chaque pas, mais $|-0{,}8| < 1$ : elle converge en oscillant (**C**).
 - $\eta = 0{,}02$ : facteur 0,88, positif et proche de 1 : la descente converge lentement, sans osciller (**A**).
 - $\eta = 0{,}4$ : facteur −1,4 : $|-1{,}4| > 1$ : elle diverge, et $x$ change de signe à chaque pas (**D**).
 - $\eta = 0{,}15$ : facteur 0,1 : elle converge très vite (**B**).
 
-b) **[0,2]** $x_{t+1} = (1 - 6\eta)\, x_t$ (0,1) ; la descente converge si et seulement si $|1 - 6\eta| < 1$, soit $0 < \eta <$ **1/3** ≈ 0,333 (0,1). ($\eta = 1/6$ atteint 0 en un seul pas.)
+b) **[0,2]** $x_{t+1} = (1 - 6\eta) \cdot x_t$ (0,1) ; la descente converge si et seulement si $|1 - 6\eta| < 1$, soit $0 < \eta <$ **1/3** ≈ 0,333 (0,1). ($\eta = 1/6$ atteint 0 en un seul pas.)
 
 c) **[0,2]** La loss vaut $3x^2$ : elle est multipliée par $(1 - 6\eta)^2$ à chaque pas. Cas (A) : par $0{,}88^2 \approx 0{,}77$ ; elle baisse régulièrement, sans rebond, mais lentement à côté du cas (B), où elle est multipliée par 0,01 à chaque pas (0,1). Cas (D) : par $1{,}4^2 = 1{,}96$ ; la loss monte de plus en plus vite, jusqu'à déborder (`inf`, puis `nan`) (0,1). Remarque : ici, $x$ change de signe à chaque pas, mais pas la loss $3x^2$, qui monte sans osciller. Sur un vrai réseau, la loss grimpe souvent en dents de scie avant d'exploser (fiche du ch. 5) ; ici, « elle oscille, puis explose » ne rapporte que 0,05 : l'explosion est juste, mais seule $x$ oscille.
 
@@ -200,9 +200,9 @@ d) **[0,2]** $H(p) = 1{,}846 \le 1{,}9 < H(p) + 1$, et 1,9 bit, c'est moins que 
 
 e) **[0,2]** $H(p, q) = -\sum_i p_i \log_2 0{,}25 = 2 \sum_i p_i =$ **2** bits : chaque lettre coûte 2 bits avec ce code.
 
-f) **[0,3]** $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p) = 2 - 1{,}846 \approx$ **0,154** bit : le surcoût du code fait pour une autre source.
+f) **[0,3]** $\mathrm{KL}(p \parallel q) = H(p, q) - H(p) = 2 - 1{,}846 \approx$ **0,154** bit : le surcoût du code fait pour une autre source.
 
-g) **[0,3]** $\mathrm{KL}(q \,\|\, p) = H(q, p) - H(q)$, avec $H(q, p) = 0{,}25 \times (1{,}3219 + 1{,}7370 + 2{,}3219 + 3{,}3219) = 0{,}25 \times 8{,}7027 \approx 2{,}176$ et $H(q) = 2$ : $\mathrm{KL}(q \,\|\, p) \approx$ **0,176** bit (ou directement $\sum_i 0{,}25 \log_2 \frac{0{,}25}{p_i} = 0{,}25 \times (-0{,}678 - 0{,}263 + 0{,}322 + 1{,}322)$) (0,2). Les deux KL sont positives mais **différentes** : la KL n'est pas symétrique, ce n'est pas une distance (0,1).
+g) **[0,3]** $\mathrm{KL}(q \parallel p) = H(q, p) - H(q)$, avec $H(q, p) = 0{,}25 \times (1{,}3219 + 1{,}7370 + 2{,}3219 + 3{,}3219) = 0{,}25 \times 8{,}7027 \approx 2{,}176$ et $H(q) = 2$ : $\mathrm{KL}(q \parallel p) \approx$ **0,176** bit (ou directement $\sum_i 0{,}25 \log_2 \frac{0{,}25}{p_i} = 0{,}25 \times (-0{,}678 - 0{,}263 + 0{,}322 + 1{,}322)$) (0,2). Les deux KL sont positives mais **différentes** : la KL n'est pas symétrique, ce n'est pas une distance (0,1).
 
 h) **[0,2]** **Faux**, elle n'est pas finie : $H(p, q') = +\infty$ : les consonnes rares arrivent (probabilité 0,1) et coûteraient $-\log_2 0 = +\infty$ bits (0,1). On l'évite en **lissant** $q'$ (lissage de Laplace : un pseudo-compte pour chaque groupe), pour qu'aucune issue possible n'ait une probabilité nulle (0,1).
 

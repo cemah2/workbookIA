@@ -112,7 +112,7 @@ Avec $k$ chiffres binaires, on écrit $2^k$ numéros différents. Cherche le plu
 </details>
 <details><summary>Indice 3</summary>
 
-1. 2 mots : $2^1 = 2 \ge 2$, donc 1 bit par mot (`0` et `1`). C'est le modèle. Pour 3, 1 000, 1 024 et 1 025 mots, cherche de même le plus petit $k$ tel que $2^k \ge N$ : situe chaque nombre entre deux puissances de 2 consécutives ($2^1, 2^2, \ldots, 2^{10} = 1\,024, 2^{11}$), et regarde de près le cas où $N$ est exactement une puissance de 2. 2. Traduis « le plus petit entier $k$ tel que $2^k \ge N$ » avec un logarithme ; pour l'arrondi, demande-toi si un mot de code peut avoir un nombre non entier de chiffres. 3. Compare le nombre de mots différents d'un livre à celui d'un dictionnaire, et ce que ce nombre change au nombre de bits par mot (calcule-le pour 1 000 mots et pour 200 000). 4. Pour retrouver le mot à partir de son numéro, que doit avoir le récepteur sous les yeux ? Ce qui est partagé **avant** le message, quel contexte est-ce (§6.2) ? 5. Lequel des deux nombres peut ne pas être entier ? Un nombre de chiffres binaires le peut-il ?
+1. 2 mots : $2^1 = 2 \ge 2$, donc 1 bit par mot (`0` et `1`). C'est le modèle. Pour 3, 1 000, 1 024 et 1 025 mots, cherche de même le plus petit $k$ tel que $2^k \ge N$ : situe chaque nombre entre deux puissances de 2 consécutives ($2^1, 2^2, \ldots, 2^{10} = 1\ 024, 2^{11}$), et regarde de près le cas où $N$ est exactement une puissance de 2. 2. Traduis « le plus petit entier $k$ tel que $2^k \ge N$ » avec un logarithme ; pour l'arrondi, demande-toi si un mot de code peut avoir un nombre non entier de chiffres. 3. Compare le nombre de mots différents d'un livre à celui d'un dictionnaire, et ce que ce nombre change au nombre de bits par mot (calcule-le pour 1 000 mots et pour 200 000). 4. Pour retrouver le mot à partir de son numéro, que doit avoir le récepteur sous les yeux ? Ce qui est partagé **avant** le message, quel contexte est-ce (§6.2) ? 5. Lequel des deux nombres peut ne pas être entier ? Un nombre de chiffres binaires le peut-il ?
 
 </details>
 
@@ -197,12 +197,12 @@ Relis le §6.9 de la fiche, son encadré ⚠️ « L'ordre des arguments » et l
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$. Chaque écart entre $p_i$ et $q_i$ est pondéré par la fréquence dans la **première** distribution. Une distance doit être symétrique.
+$\mathrm{KL}(p \parallel q) = H(p, q) - H(p)$. Chaque écart entre $p_i$ et $q_i$ est pondéré par la fréquence dans la **première** distribution. Une distance doit être symétrique.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$ : le surcoût, en bits par symbole, d'un code fait pour $q$ quand les données suivent $p$. C'est le modèle de réponse. 2. Relis ∂ 6.7, question 5 : ce qui y est démontré sur le signe de la KL, et le cas d'égalité, répondent aux deux questions. 3. Dans $\sum_i p_i \log_2 \frac{p_i}{q_i}$, chaque écart est pondéré par $p_i$. Suis un mot fréquent dans un livre A et rare dans un livre B : combien pèse-t-il quand on envoie A avec le code de B, et quand on envoie B avec le code de A ? Compare aussi les deux surcoûts des deux villes (le ✋ « dans quel sens coûte-t-il le plus ? » du §6.9 de la fiche). 4. Écris la propriété qu'on exige de toute distance, puis confronte-la à ta réponse à 3. 5. Écris cet envoi comme une cross-entropy $H(p, q)$, avec la convention de la fiche (« Lire les formules ») : $p$ décrit les données, $q$ le code. Quel livre prend la place de $p$ ? Garde le même ordre pour la KL, puis compare aux deux notations du texte. 6. Pour obtenir une divergence symétrique, on compare $p$ et $q$ à une même troisième distribution, construite à partir des deux : laquelle ? Cherche le nom de cette divergence au §6.9 de la fiche.
+1. $\mathrm{KL}(p \parallel q) = H(p, q) - H(p)$ : le surcoût, en bits par symbole, d'un code fait pour $q$ quand les données suivent $p$. C'est le modèle de réponse. 2. Relis ∂ 6.7, question 5 : ce qui y est démontré sur le signe de la KL, et le cas d'égalité, répondent aux deux questions. 3. Dans $\sum_i p_i \log_2 \frac{p_i}{q_i}$, chaque écart est pondéré par $p_i$. Suis un mot fréquent dans un livre A et rare dans un livre B : combien pèse-t-il quand on envoie A avec le code de B, et quand on envoie B avec le code de A ? Compare aussi les deux surcoûts des deux villes (le ✋ « dans quel sens coûte-t-il le plus ? » du §6.9 de la fiche). 4. Écris la propriété qu'on exige de toute distance, puis confronte-la à ta réponse à 3. 5. Écris cet envoi comme une cross-entropy $H(p, q)$, avec la convention de la fiche (« Lire les formules ») : $p$ décrit les données, $q$ le code. Quel livre prend la place de $p$ ? Garde le même ordre pour la KL, puis compare aux deux notations du texte. 6. Pour obtenir une divergence symétrique, on compare $p$ et $q$ à une même troisième distribution, construite à partir des deux : laquelle ? Cherche le nom de cette divergence au §6.9 de la fiche.
 
 </details>
 
@@ -232,7 +232,7 @@ Bits : $\log_2$ ; nats : $\ln$. Pour passer de $L$ nats à des bits, divise par 
 
 <details><summary>Indice 1</summary>
 
-La règle du ch. 5 : $w_{t+1} = w_t - \eta\,f'(w_t)$, appliquée trois fois. Le pas est $\eta\,f'(w_t)$ : il dépend de la pente, pas seulement de $\eta$.
+La règle du ch. 5 : $w_{t+1} = w_t - \eta \cdot f'(w_t)$, appliquée trois fois. Le pas est $\eta \cdot f'(w_t)$ : il dépend de la pente, pas seulement de $\eta$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -242,7 +242,7 @@ Dérive $(w - 3)^2$ avec la règle de la chaîne. Pour le facteur, écris $w_{t+
 </details>
 <details><summary>Indice 3</summary>
 
-1. $f'(w) = 2(w - 3)$, donc $f'(0) = 2 \times (0 - 3) = -6$ : c'est le modèle. 2. Applique $w_1 = w_0 - \eta\,f'(w_0)$ avec ces nombres, puis calcule $f(w_0)$ et $f(w_1)$. 3. Même règle, deux fois, avec la dérivée **recalculée** au nouveau point ; la taille de chaque pas est $\eta$ fois cette dérivée, qui diminue en approchant du minimum. Pour le facteur, écris $w_{t+1} - 3 = (w_t - 3) - 2\eta\,(w_t - 3)$ et mets $w_t - 3$ en facteur. 4. Quel $\eta$ annule ce facteur ? Vérifie en faisant le pas depuis $w_0 = 0$. 5. Pendant l'entraînement, quelle quantité cherche-t-on à rendre petite, et que modifie-t-on pour y arriver ?
+1. $f'(w) = 2(w - 3)$, donc $f'(0) = 2 \times (0 - 3) = -6$ : c'est le modèle. 2. Applique $w_1 = w_0 - \eta \cdot f'(w_0)$ avec ces nombres, puis calcule $f(w_0)$ et $f(w_1)$. 3. Même règle, deux fois, avec la dérivée **recalculée** au nouveau point ; la taille de chaque pas est $\eta$ fois cette dérivée, qui diminue en approchant du minimum. Pour le facteur, écris $w_{t+1} - 3 = (w_t - 3) - 2\eta \cdot (w_t - 3)$ et mets $w_t - 3$ en facteur. 4. Quel $\eta$ annule ce facteur ? Vérifie en faisant le pas depuis $w_0 = 0$. 5. Pendant l'entraînement, quelle quantité cherche-t-on à rendre petite, et que modifie-t-on pour y arriver ?
 
 </details>
 
@@ -260,7 +260,7 @@ Deux tirages avec remise : $\frac{1}{52} \times \frac{1}{52}$. Sans remise : $P(
 </details>
 <details><summary>Indice 3</summary>
 
-1. $A$ et $B$ sont indépendants si $P(A, B) = P(A)\,P(B)$ : savoir que $A$ s'est produit ne change pas la probabilité de $B$. C'est le modèle de réponse. 2. Pose $P = \frac{1}{52} \times \frac{1}{52}$, puis $I = -\log_2 P$ ; calcule à part $-\log_2 \frac{1}{52}$, et compare. 3. Pose $\frac{4}{52} \times \frac{3}{51}$. Pour l'indépendance, compare la probabilité d'un as au second tirage selon que le premier était un as ou non. 4. Pars de $I(A, B) = -\log_2\left(P(A)\,P(B)\right)$ et applique $\log(ab) = \log a + \log b$. 5. Cherche une lettre après laquelle la suivante est presque imposée en français : la probabilité de la lettre suivante dépend-elle alors de la précédente ?
+1. $A$ et $B$ sont indépendants si $P(A, B) = P(A) \cdot P(B)$ : savoir que $A$ s'est produit ne change pas la probabilité de $B$. C'est le modèle de réponse. 2. Pose $P = \frac{1}{52} \times \frac{1}{52}$, puis $I = -\log_2 P$ ; calcule à part $-\log_2 \frac{1}{52}$, et compare. 3. Pose $\frac{4}{52} \times \frac{3}{51}$. Pour l'indépendance, compare la probabilité d'un as au second tirage selon que le premier était un as ou non. 4. Pars de $I(A, B) = -\log_2\left(P(A) \cdot P(B)\right)$ et applique $\log(ab) = \log a + \log b$. 5. Cherche une lettre après laquelle la suivante est presque imposée en français : la probabilité de la lettre suivante dépend-elle alors de la précédente ?
 
 </details>
 
@@ -300,7 +300,7 @@ $-\log_2 2^{-k} = k$ : c) et d) se font de tête. Pour b), $\log_2 6 = \frac{\ln
 </details>
 <details><summary>Indice 3</summary>
 
-a) $-\log_2 \frac{1}{2} = \log_2 2 = 1$ bit : c'est le modèle. b) $-\log_2 \frac{1}{6} = \log_2 6 = \frac{\ln 6}{\ln 2}$, à arrondir à 3 décimales. c) et d) Écris $\frac{1}{8}$ et $\frac{1}{1\,024}$ comme des puissances de 2. e) Les deux tirages sont indépendants : additionne c) et d). f) La probabilité de **ce** résultat vaut $\left(\frac{1}{6}\right)^3$, quels que soient les numéros sortis : $-\log_2 \left(\frac{1}{6}\right)^3 = 3 \log_2 6$. g) Le calcul de b), avec $\ln$ au lieu de $\log_2$. h) Le plus petit $k$ tel que $2^k \ge 6$. i) Face a la probabilité 0,1 : $-\log_2 0{,}1 = \log_2 10$. j) Compare la nature des deux nombres : b) est un logarithme, h) un nombre de chiffres binaires. Lequel doit être entier, et pourquoi l'autre ne l'est-il pas ici ?
+a) $-\log_2 \frac{1}{2} = \log_2 2 = 1$ bit : c'est le modèle. b) $-\log_2 \frac{1}{6} = \log_2 6 = \frac{\ln 6}{\ln 2}$, à arrondir à 3 décimales. c) et d) Écris $\frac{1}{8}$ et $\frac{1}{1\ 024}$ comme des puissances de 2. e) Les deux tirages sont indépendants : additionne c) et d). f) La probabilité de **ce** résultat vaut $\left(\frac{1}{6}\right)^3$, quels que soient les numéros sortis : $-\log_2 \left(\frac{1}{6}\right)^3 = 3 \log_2 6$. g) Le calcul de b), avec $\ln$ au lieu de $\log_2$. h) Le plus petit $k$ tel que $2^k \ge 6$. i) Face a la probabilité 0,1 : $-\log_2 0{,}1 = \log_2 10$. j) Compare la nature des deux nombres : b) est un logarithme, h) un nombre de chiffres binaires. Lequel doit être entier, et pourquoi l'autre ne l'est-il pas ici ?
 
 </details>
 
@@ -362,7 +362,7 @@ a) SHERLOCK HOLMES compte 14 lettres sans l'espace : $14 \times 5 = 70$ symboles
 
 <details><summary>Indice 1</summary>
 
-Écris les trois formules : $H(p)$ ; $H(p, q) = -\sum_i p_i \log_2 q_i$ (les poids viennent de $p$, les logarithmes de $q$) ; $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$. Pour l'autre sens, échange les rôles de $p$ et $q$.
+Écris les trois formules : $H(p)$ ; $H(p, q) = -\sum_i p_i \log_2 q_i$ (les poids viennent de $p$, les logarithmes de $q$) ; $\mathrm{KL}(p \parallel q) = H(p, q) - H(p)$. Pour l'autre sens, échange les rôles de $p$ et $q$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -403,12 +403,12 @@ a) 5 états : $2^2 = 4 < 5 \le 8 = 2^3$, donc 3 bits par état avec un code fixe
 </details>
 <details><summary>Indice 2</summary>
 
-$\sum_{i \in S} p_i \log_2 \frac{p_i}{q_i} = \sum_{i \in S} p_i \log_2 p_i - \sum_{i \in S} p_i \log_2 q_i$. Pour la question 4, $H(p)$ ne dépend pas de $q$. Pour la question 5, écris $-\mathrm{KL}(p \,\|\, q) = \sum_{i \in S} p_i \log_2 \frac{q_i}{p_i}$, passe en $\ln$ (un facteur $\frac{1}{\ln 2} > 0$ ne change pas le signe), puis applique l'inégalité terme à terme.
+$\sum_{i \in S} p_i \log_2 \frac{p_i}{q_i} = \sum_{i \in S} p_i \log_2 p_i - \sum_{i \in S} p_i \log_2 q_i$. Pour la question 4, $H(p)$ ne dépend pas de $q$. Pour la question 5, écris $-\mathrm{KL}(p \parallel q) = \sum_{i \in S} p_i \log_2 \frac{q_i}{p_i}$, passe en $\ln$ (un facteur $\frac{1}{\ln 2} > 0$ ne change pas le signe), puis applique l'inégalité terme à terme.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $H(p) = -\sum_{i \in S} p_i \log_2 p_i$, $H(p, q) = -\sum_{i \in S} p_i \log_2 q_i$, et la KL de l'énoncé ; hors de $S$, $p_i = 0$ et les termes sont nuls par convention. C'est le modèle. 2. Dans la KL, écris $\log_2 \frac{p_i}{q_i} = \log_2 p_i - \log_2 q_i$, coupe la somme en deux, et reconnais chacune des deux sommes. 3. Avec $q = p$, que vaut chaque $\log_2 \frac{p_i}{p_i}$ ? Utilise ensuite 2. 4. $H(p)$ ne dépend pas de $q$ : vues comme des fonctions de $q$, $H(p, q)$ et $\mathrm{KL}(p \,\|\, q)$ diffèrent d'une constante. Qu'en déduis-tu sur leurs minimums ? Pour « rassurant », demande-toi laquelle des deux on sait estimer sur des exemples sans connaître $p$, et où se trouve le minimum (question 5). 5. $\ln 2 \times \left(-\mathrm{KL}(p \,\|\, q)\right) = \sum_{i \in S} p_i \ln \frac{q_i}{p_i} \le \sum_{i \in S} p_i \left(\frac{q_i}{p_i} - 1\right)$ : simplifie le membre de droite, puis majore-le avec $\sum_{i \in S} q_i \le 1$ et $\sum_{i \in S} p_i = 1$. Pour l'égalité, regarde quand chacune des deux inégalités devient une égalité. 6. Écris le terme $-p_i \log_2 q_i$ de cette issue, avec $p_i > 0$ et $q_i = 0$.
+1. $H(p) = -\sum_{i \in S} p_i \log_2 p_i$, $H(p, q) = -\sum_{i \in S} p_i \log_2 q_i$, et la KL de l'énoncé ; hors de $S$, $p_i = 0$ et les termes sont nuls par convention. C'est le modèle. 2. Dans la KL, écris $\log_2 \frac{p_i}{q_i} = \log_2 p_i - \log_2 q_i$, coupe la somme en deux, et reconnais chacune des deux sommes. 3. Avec $q = p$, que vaut chaque $\log_2 \frac{p_i}{p_i}$ ? Utilise ensuite 2. 4. $H(p)$ ne dépend pas de $q$ : vues comme des fonctions de $q$, $H(p, q)$ et $\mathrm{KL}(p \parallel q)$ diffèrent d'une constante. Qu'en déduis-tu sur leurs minimums ? Pour « rassurant », demande-toi laquelle des deux on sait estimer sur des exemples sans connaître $p$, et où se trouve le minimum (question 5). 5. $\ln 2 \times \left(-\mathrm{KL}(p \parallel q)\right) = \sum_{i \in S} p_i \ln \frac{q_i}{p_i} \le \sum_{i \in S} p_i \left(\frac{q_i}{p_i} - 1\right)$ : simplifie le membre de droite, puis majore-le avec $\sum_{i \in S} q_i \le 1$ et $\sum_{i \in S} p_i = 1$. Pour l'égalité, regarde quand chacune des deux inégalités devient une égalité. 6. Écris le terme $-p_i \log_2 q_i$ de cette issue, avec $p_i > 0$ et $q_i = 0$.
 
 </details>
 
@@ -466,7 +466,7 @@ Avance pas à pas : nombre de caractères × bits par caractère, pour chaque fa
 </details>
 <details><summary>Indice 3</summary>
 
-1. $560\,000 \times 8 \approx 4{,}5 \times 10^6$ bits, soit 560 000 octets, 560 ko : c'est le modèle. 2. Situe 90 entre deux puissances de 2 consécutives : l'exposant de la plus grande donne le nombre de bits par caractère ; multiplie-le ensuite par 560 000. 3. $560\,000 \times 4{,}5$. 4. $560\,000 \times 1$, puis divise le résultat de 1. par celui-ci. 5. $\frac{106\,000}{25}$ donne des minutes, à convertir en heures ; pour la connexion, divise le nombre de bits de 1. par $10^8$ bits par seconde. 6. Un code de caractères voit chaque caractère seul ; un lecteur voit les lettres et les mots qui précèdent, et connaît la langue : quel mot du §6.2 de la fiche nomme ce qui fait la différence ? Cherche ensuite, dans le notebook, les exercices qui descendent sous l'entropie des caractères pris un par un.
+1. $560\ 000 \times 8 \approx 4{,}5 \times 10^6$ bits, soit 560 000 octets, 560 ko : c'est le modèle. 2. Situe 90 entre deux puissances de 2 consécutives : l'exposant de la plus grande donne le nombre de bits par caractère ; multiplie-le ensuite par 560 000. 3. $560\ 000 \times 4{,}5$. 4. $560\ 000 \times 1$, puis divise le résultat de 1. par celui-ci. 5. $\frac{106\ 000}{25}$ donne des minutes, à convertir en heures ; pour la connexion, divise le nombre de bits de 1. par $10^8$ bits par seconde. 6. Un code de caractères voit chaque caractère seul ; un lecteur voit les lettres et les mots qui précèdent, et connaît la langue : quel mot du §6.2 de la fiche nomme ce qui fait la différence ? Cherche ensuite, dans le notebook, les exercices qui descendent sous l'entropie des caractères pris un par un.
 
 </details>
 
@@ -524,7 +524,7 @@ $H(p)$ dépend d'une distribution, $H(p, q)$ et la KL de deux. Écris la relatio
 </details>
 <details><summary>Indice 3</summary>
 
-$H(p, q) = H(p) + \mathrm{KL}(p \,\|\, q)$. Quand $p$ est fixée (les données), minimiser la cross-entropy revient à minimiser la KL (∂ 6.7, question 4) : c'est ce que fait l'entraînement.
+$H(p, q) = H(p) + \mathrm{KL}(p \parallel q)$. Quand $p$ est fixée (les données), minimiser la cross-entropy revient à minimiser la KL (∂ 6.7, question 4) : c'est ce que fait l'entraînement.
 
 </details>
 
@@ -555,12 +555,12 @@ Trois ou quatre usages (fiche, 🕰️ « la KL aujourd'hui »), puis, pour chac
 </details>
 <details><summary>Indice 2</summary>
 
-Maximum de vraisemblance : $\mathrm{KL}(\text{données} \,\|\, \text{modèle})$. VAE : la KL entre la distribution de l'encodeur et le prior. Distillation : les probabilités du grand modèle comme cibles. RLHF : une pénalité $\mathrm{KL}(\text{modèle} \,\|\, \text{référence})$ ; DPO : la même contrainte, intégrée à sa loss. Pour le sens : sur les échantillons de quelle distribution peut-on estimer chacune ?
+Maximum de vraisemblance : $\mathrm{KL}(\text{données} \parallel \text{modèle})$. VAE : la KL entre la distribution de l'encodeur et le prior. Distillation : les probabilités du grand modèle comme cibles. RLHF : une pénalité $\mathrm{KL}(\text{modèle} \parallel \text{référence})$ ; DPO : la même contrainte, intégrée à sa loss. Pour le sens : sur les échantillons de quelle distribution peut-on estimer chacune ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-$\mathrm{KL}(p \,\|\, q)$ est une moyenne sous $p$ : on l'estime avec des échantillons de $p$. Pour les données, on a des exemples, pas leurs probabilités : on minimise donc $-\log q$ sur ces exemples. Pour le RLHF, on a les textes générés par le modèle : la KL se prend sous le modèle. Le sens change aussi le comportement : $\mathrm{KL}(p \,\|\, q)$ punit $q$ quand il oublie ce que $p$ produit ; $\mathrm{KL}(q \,\|\, p)$ punit $q$ quand il produit ce que $p$ juge improbable.
+$\mathrm{KL}(p \parallel q)$ est une moyenne sous $p$ : on l'estime avec des échantillons de $p$. Pour les données, on a des exemples, pas leurs probabilités : on minimise donc $-\log q$ sur ces exemples. Pour le RLHF, on a les textes générés par le modèle : la KL se prend sous le modèle. Le sens change aussi le comportement : $\mathrm{KL}(p \parallel q)$ punit $q$ quand il oublie ce que $p$ produit ; $\mathrm{KL}(q \parallel p)$ punit $q$ quand il produit ce que $p$ juge improbable.
 
 </details>
 
@@ -920,12 +920,12 @@ Relis ∂ 6.7 : aucun code ne bat, en moyenne, celui qui est fait pour les vraie
 </details>
 <details><summary>Indice 2</summary>
 
-Le coût moyen d'un code idéal fait pour $q$, sur des données $p$, vaut $H(p) + \mathrm{KL}(p \,\|\, q)$, et le code de Huffman en est en pratique très proche. Pour b), compare ce coût au prix du code fixe. Pour c) et d), il te faut un ordre de grandeur de la KL entre l'anglais et le français, dans chaque sens.
+Le coût moyen d'un code idéal fait pour $q$, sur des données $p$, vaut $H(p) + \mathrm{KL}(p \parallel q)$, et le code de Huffman en est en pratique très proche. Pour b), compare ce coût au prix du code fixe. Pour c) et d), il te faut un ordre de grandeur de la KL entre l'anglais et le français, dans chaque sens.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Prévois avec ce que tu as déjà mesuré, sans rien exécuter de nouveau. a) Relis ∂ 6.7 : en moyenne, un code fait pour d'autres fréquences peut-il battre le code fait pour les vraies ? b) Le coût attendu est proche de $H(p_{\text{Verne}}) + \mathrm{KL}(\text{Verne} \,\|\, \text{Holmes})$ : additionne ta mesure de 🔮 6.14 e) et celle de 6.18 c), puis compare la somme à 5. c) Le surcoût d'un code idéal est la KL de 6.18 c) : laquelle des trois valeurs proposées en est la plus proche ? d) Compare 6.18 c) et 6.18 d), en vérifiant quel livre est envoyé avec le code de quel autre.
+Prévois avec ce que tu as déjà mesuré, sans rien exécuter de nouveau. a) Relis ∂ 6.7 : en moyenne, un code fait pour d'autres fréquences peut-il battre le code fait pour les vraies ? b) Le coût attendu est proche de $H(p_{\text{Verne}}) + \mathrm{KL}(\text{Verne} \parallel \text{Holmes})$ : additionne ta mesure de 🔮 6.14 e) et celle de 6.18 c), puis compare la somme à 5. c) Le surcoût d'un code idéal est la KL de 6.18 c) : laquelle des trois valeurs proposées en est la plus proche ? d) Compare 6.18 c) et 6.18 d), en vérifiant quel livre est envoyé avec le code de quel autre.
 
 </details>
 

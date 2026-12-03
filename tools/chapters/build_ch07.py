@@ -829,7 +829,7 @@ Dans tes notes : pour 10 000 points contre 10 000 points en dimension 784, combi
 
 Écris la classe `NearestCentroid` (lis ses docstrings). C'est ta première classe « à la scikit-learn » : `__init__` ne fait rien (pas d'hyperparamètre), `fit` apprend et renvoie `self`, et les attributs appris finissent par `_`.
 - `fit(X, y)` : `classes_` est le tableau **trié** des labels distincts (`np.unique`) ; `centroids_[k]` est la moyenne des lignes de `X` de la classe `classes_[k]`, dans le même ordre. Lève une `ValueError` s'il y a moins de deux classes, ou si `X` et `y` n'ont pas le même nombre de lignes ;
-- `decision_function(X)` : réutilise ta `pairwise_sq_distances` (7.13). Avec deux classes, un score par ligne, $d^2(\mathbf{x}, \boldsymbol{\mu}_0) - d^2(\mathbf{x}, \boldsymbol{\mu}_1)$, positif quand la classe `classes_[1]` est la plus proche ; avec $K > 2$ classes, une colonne par classe, $-d^2(\mathbf{x}, \boldsymbol{\mu}_k)$ ;
+- `decision_function(X)` : réutilise ta `pairwise_sq_distances` (7.13). Avec deux classes, un score par ligne, $d^2(\mathbf{x}, \boldsymbol\mu_0) - d^2(\mathbf{x}, \boldsymbol\mu_1)$, positif quand la classe `classes_[1]` est la plus proche ; avec $K > 2$ classes, une colonne par classe, $-d^2(\mathbf{x}, \boldsymbol\mu_k)$ ;
 - `predict(X)` : le label du centroïde le plus proche. En cas d'égalité de distances, **la première classe** de `classes_` gagne : c'est ce que fait `np.argmin`, qui garde le premier minimum ;
 - `score(X, y)` : l'accuracy de `predict(X)`, un `float` Python.
 
@@ -878,8 +878,8 @@ wb.record("7.14b", model_14.centroids_[list(model_14.classes_).index("mort")], d
 a) écris `posterior_15(X)`, qui renvoie $P(\text{fécondé} \mid \mathbf{x})$ pour chaque ligne de `X` par la règle de Bayes (fiche §7.2.1, rappel 7.R2) ; la vérification l'appelle sur les quatre œufs A, B, C, D de `POINTS_15` ;
 b) `t_star_15` : le seuil qui minimise le coût moyen (fiche, encadré 🧮), sous forme de calcul ou avec 3 décimales.
 
-Une cellule plus bas, après la vérification, dessine la carte de $P(\text{fécondé} \mid \mathbf{x})$, ses deux lignes de niveau (au seuil 0,5 et au seuil $t^*$) et les quatre œufs. **Lis la carte**, puis réponds :
-c) `changes_15` : l'ensemble des lettres des œufs dont la décision change quand on passe du seuil 0,5 au seuil $t^*$ (par exemple `{"X", "Y"}`) ;
+Une cellule plus bas, après la vérification, dessine la carte de $P(\text{fécondé} \mid \mathbf{x})$, ses deux lignes de niveau (au seuil 0,5 et au seuil $t^\ast$) et les quatre œufs. **Lis la carte**, puis réponds :
+c) `changes_15` : l'ensemble des lettres des œufs dont la décision change quand on passe du seuil 0,5 au seuil $t^\ast$ (par exemple `{"X", "Y"}`) ;
 d) `counts_15` : sur les 2 000 œufs simulés `eggs_15` (dont la vérité est `truth_15`), déclare « fécondé » quand $P \ge t$ ; donne `[[FN, FP] au seuil 0,5, [FN, FP] au seuil t*]` ;
 e) `costs_15` : le coût moyen par œuf à chacun des deux seuils, `[coût à 0,5, coût à t*]`, avec les coûts de l'énoncé.
 
@@ -942,10 +942,10 @@ wb.record("7.15d", counts_15, mistakes={"l'ordre est [FN, FP] pour chaque seuil"
 wb.record("7.15e", costs_15, decimals=4, mistakes={
     "un faux NÉGATIF (œuf fécondé vendu) coûte 6, un faux positif 1": [(fn * COST_FP_15 + fp * COST_FN_15) / len(truth_15) for fn, fp in counts_15],
     "c'est le coût total : divise par le nombre d'œufs (2 000)": [fn * COST_FN_15 + fp * COST_FP_15 for fn, fp in counts_15]})''')],
-       note="$t^* = \\frac{1}{1 + 6} \\approx 0{,}143$. Sur la carte, A est franchement « fécondé » ($P \\approx 0{,}92$), "
+       note="$t^\\ast = \\frac{1}{1 + 6} \\approx 0{,}143$. Sur la carte, A est franchement « fécondé » ($P \\approx 0{,}92$), "
             "D franchement non ($P \\approx 0{,}05$) ; B ($P \\approx 0{,}31$) et C ($P \\approx 0{,}25$) sont entre les "
-            "deux lignes de niveau : non fécondés au seuil 0,5, fécondés au seuil $t^*$. Sur les 2 000 œufs, passer de "
-            "0,5 à $t^*$ divise les faux négatifs par plus de cinq (66 → 12) et double presque les faux positifs "
+            "deux lignes de niveau : non fécondés au seuil 0,5, fécondés au seuil $t^\\ast$. Sur les 2 000 œufs, passer de "
+            "0,5 à $t^\\ast$ divise les faux négatifs par plus de cinq (66 → 12) et double presque les faux positifs "
             "(134 → 255) : le coût moyen par œuf passe de 0,265 à 0,1635. La frontière est courbe parce que les deux "
             "classes n'ont pas la même matrice de covariance : la règle de Bayes compare deux formes de cloches "
             "différentes, alors que le centroïde le plus proche ne regarde que deux moyennes. C'est aussi ce qui "
@@ -1973,8 +1973,8 @@ def compare_24(X_train, y_train, X_test, y_test):
             "« au milieu » : leur bec long les rapproche des Gentoo, leur bec épais et leur petite taille des Adélie, "
             "si bien que le centroïde de « tout sauf Chinstrap » tombe près du leur. MNIST : 1, 10 et 45 modèles ; "
             "les trois accuracies sont presque égales (0,83). L'un-contre-un entraîne 4,5 fois plus de modèles, "
-            "mais chacun ne voit que deux chiffres, environ 2 000 images : il voit en tout $(K - 1)\\,n$ lignes, "
-            "contre $K\\,n$ pour l'un-contre-tous, et ne coûte donc pas plus cher ici. Avec un algorithme dont le "
+            "mais chacun ne voit que deux chiffres, environ 2 000 images : il voit en tout $(K - 1) \\cdot n$ lignes, "
+            "contre $K \\cdot n$ pour l'un-contre-tous, et ne coûte donc pas plus cher ici. Avec un algorithme dont le "
             "coût croît plus vite que $n$ (un SVM à noyau, ch. 13), l'un-contre-un devient même le moins cher : "
             "c'est pourquoi `SVC` de scikit-learn l'utilise. À la prédiction, chaque modèle coûte : 45 duels "
             "coûtent plus que 10 scores, et bien plus qu'un seul modèle natif. Les durées varient d'une machine et "
@@ -2354,9 +2354,9 @@ def cluster_31(X):
 WIDGET_EGGS_MD = ("🎛️ **À manipuler : le seuil sur la carte des œufs** (fiche §7.2.1 ; cellules fournies, non notées). "
                   "Une autre ferme, la carte de la fiche : 2 000 œufs mirés, dont 400 dessinés (ronds orange : fécondés ; "
                   "carrés bleus : non fécondés), la probabilité d'être fécondé en fond, la frontière au seuil $t$ en trait plein et celle "
-                  "du seuil de moindre coût $t^* = \\frac{C_{FP}}{C_{FP} + C_{FN}}$ en pointillés ($C_{FP} = 1$). "
+                  "du seuil de moindre coût $t^\\ast = \\frac{C_{FP}}{C_{FP} + C_{FN}}$ en pointillés ($C_{FP} = 1$). "
                   "Dans l'ordre : (1) fais glisser $t$ de 0,05 à 0,95 et suis FN, FP et le coût moyen dans le titre : "
-                  "le coût est au plus bas quand le trait plein rejoint les pointillés (à l'échantillon près) ; (2) mets $C_{FN} = 1$ : $t^*$ "
+                  "le coût est au plus bas quand le trait plein rejoint les pointillés (à l'échantillon près) ; (2) mets $C_{FN} = 1$ : $t^\\ast$ "
                   "remonte à 0,5, le seul cas où 0,5 est le bon seuil. La seconde cellule montre les mêmes œufs sous "
                   "cinq angles (densités des scores, matrice, ROC, precision-recall, coût) : la brique "
                   "`threshold_explorer` du ch. 3, ici avec les probabilités de la carte comme scores. Sans curseurs "
@@ -2587,10 +2587,10 @@ def objectives_cell() -> list:
                "l'inertie et la silhouette ; savoir quand préférer DBSCAN ou HDBSCAN.\n"
                "- Mesurer ce que la dimension fait aux densités et aux distances.\n\n"
                "**Rappel express.** $N_{\\text{OvR}} = K$, $N_{\\text{OvO}} = \\frac{K(K-1)}{2}$ ; seuil de coût "
-               "minimal $t^* = \\frac{C_{FP}}{C_{FP} + C_{FN}}$ ; "
-               "$\\lVert \\mathbf{a} - \\mathbf{b} \\rVert^2 = \\lVert \\mathbf{a} \\rVert^2 - 2\\,\\mathbf{a} \\cdot "
-               "\\mathbf{b} + \\lVert \\mathbf{b} \\rVert^2$ ; inertie $J = \\sum_i \\lVert \\mathbf{x}_i - "
-               "\\boldsymbol{\\mu}_{c_i} \\rVert^2$ ; silhouette $s = \\frac{b - a}{\\max(a, b)}$ ; densité "
+               "minimal $t^\\ast = \\frac{C_{FP}}{C_{FP} + C_{FN}}$ ; "
+               "$\\lVert \\mathbf{a} - \\mathbf{b} \\rVert^2 = \\lVert \\mathbf{a} \\rVert^2 - 2 \\cdot \\mathbf{a} \\cdot "
+               "\\mathbf{b} + \\lVert \\mathbf{b} \\rVert^2$ ; inertie $J = \\sum_i \\lVert \\mathbf x_i - "
+               "\\boldsymbol\\mu_{c_i} \\rVert^2$ ; silhouette $s = \\frac{b - a}{\\max(a, b)}$ ; densité "
                "$\\rho = \\frac{n}{b^d}$ ; peau d'une boule $1 - (1 - \\varepsilon)^d$. En Python : "
                "`sklearn.cluster.KMeans`, `DBSCAN`, `HDBSCAN`, `sklearn.metrics.silhouette_score`, "
                "`sklearn.multiclass`, `rng.choice(n, p=w / w.sum())`.")]

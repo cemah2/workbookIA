@@ -143,7 +143,7 @@ Relis la fin du §22.7.1 de la fiche (oublier, se souvenir, sélectionner, puis 
 </details>
 <details><summary>Indice 2</summary>
 
-La porte d'entrée dose ce qu'on ajoute à la mémoire ; la porte de sortie dose ce qu'on en montre. Pour d), écris $c_t = f_t\,c_{t-1} + i_t\,g_t$ et cherche les valeurs qui donnent $c_t = c_{t-1}$.
+La porte d'entrée dose ce qu'on ajoute à la mémoire ; la porte de sortie dose ce qu'on en montre. Pour d), écris $c_t = f_t \cdot c_{t-1} + i_t \cdot g_t$ et cherche les valeurs qui donnent $c_t = c_{t-1}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -161,7 +161,7 @@ Relis le §22.7.2 de la fiche, paragraphes « Le GRU » et « LSTM ou GRU ? ».
 </details>
 <details><summary>Indice 2</summary>
 
-Compte les blocs $[\,r \mid z \mid n\,]$ du GRU, et compare la formule du nombre de paramètres (le facteur $k$) des deux cellules.
+Compte les blocs $[\thinspace r \mid z \mid n\thinspace]$ du GRU, et compare la formule du nombre de paramètres (le facteur $k$) des deux cellules.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -242,7 +242,7 @@ Sans padding, une convolution de noyau $k$ sur $n$ valeurs donne $n - k + 1$ sor
 </details>
 <details><summary>Indice 3</summary>
 
-a) 17 : $20 - 4 + 1$. Pour b), relis le partage des poids ; pour c), pars de 3 et ajoute 2 ; pour d), écris le champ récepteur de $n$ couches, $2n + 1$, et résous $2n + 1 \ge 1\,001$ ; pour e), compare la longueur des chemins entre deux positions éloignées, et ce que fait une dilatation au champ récepteur.
+a) 17 : $20 - 4 + 1$. Pour b), relis le partage des poids ; pour c), pars de 3 et ajoute 2 ; pour d), écris le champ récepteur de $n$ couches, $2n + 1$, et résous $2n + 1 \ge 1\ 001$ ; pour e), compare la longueur des chemins entre deux positions éloignées, et ce que fait une dilatation au champ récepteur.
 
 </details>
 
@@ -260,7 +260,7 @@ Le clipping par la norme multiplie tout le vecteur par `max_norm / norme` quand 
 </details>
 <details><summary>Indice 3</summary>
 
-a) 5 : $\sqrt{3^2 + 4^2}$. Pour b), divise la composante par la norme ; pour c), demande-toi si une multiplication par un nombre positif change la direction ; pour d), relis la définition de RMSprop ; pour e), écris le premier pas $\eta\,\hat m / (\sqrt{\hat v} + \varepsilon)$ avec $\hat m = g$ et $\hat v = g^2$.
+a) 5 : $\sqrt{3^2 + 4^2}$. Pour b), divise la composante par la norme ; pour c), demande-toi si une multiplication par un nombre positif change la direction ; pour d), relis la définition de RMSprop ; pour e), écris le premier pas $\eta \cdot \hat m / (\sqrt{\hat v} + \varepsilon)$ avec $\hat m = g$ et $\hat v = g^2$.
 
 </details>
 
@@ -300,7 +300,7 @@ Une fenêtre qui démarre en position $p$ utilise les positions $p$ à $p + w - 
 </details>
 <details><summary>Indice 3</summary>
 
-a) La cible doit exister : $p + 4 \le 23$, donc $p$ va de 0 à 19, soit 20 fenêtres. Pour b) à f), applique $N = \lfloor (T - w - h)/s \rfloor + 1$ avec le bon $T$ (en e), la série d'entraînement n'a que $T - 600$ mois) ; pour g), inverse la formule : $T \approx N\,s$.
+a) La cible doit exister : $p + 4 \le 23$, donc $p$ va de 0 à 19, soit 20 fenêtres. Pour b) à f), applique $N = \lfloor (T - w - h)/s \rfloor + 1$ avec le bon $T$ (en e), la série d'entraînement n'a que $T - 600$ mois) ; pour g), inverse la formule : $T \approx N \cdot s$.
 
 </details>
 
@@ -313,7 +313,7 @@ Relis le §22.4 de la fiche et son mini-exemple de cellule scalaire.
 </details>
 <details><summary>Indice 2</summary>
 
-Calcule les pas dans l'ordre : chaque $h_t$ a besoin de $h_{t-1}$. Garde les valeurs non arrondies d'un pas à l'autre. Pour f), sans la tanh, développe $h_3 = x_3 + w\,h_2$, puis remplace $h_2$, puis $h_1$.
+Calcule les pas dans l'ordre : chaque $h_t$ a besoin de $h_{t-1}$. Garde les valeurs non arrondies d'un pas à l'autre. Pour f), sans la tanh, développe $h_3 = x_3 + w \cdot h_2$, puis remplace $h_2$, puis $h_1$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -331,7 +331,7 @@ Relis le §22.4.1 de la fiche, paragraphe « Compter les paramètres », et le p
 </details>
 <details><summary>Indice 2</summary>
 
-Un neurone sans biais qui lit $n$ valeurs a $n$ poids ; une couche de $m$ tels neurones en a $n\,m$. PyTorch compte $k\,(D\,H + H^2 + 2H)$ avec $k = 1$ (RNN), 4 (LSTM) ou 3 (GRU).
+Un neurone sans biais qui lit $n$ valeurs a $n$ poids ; une couche de $m$ tels neurones en a $n \cdot m$. PyTorch compte $k \cdot (D \cdot H + H^2 + 2H)$ avec $k = 1$ (RNN), 4 (LSTM) ou 3 (GRU).
 
 </details>
 <details><summary>Indice 3</summary>
@@ -349,12 +349,12 @@ Relis les équations du LSTM au §22.7.2 de la fiche, et son mini-exemple.
 </details>
 <details><summary>Indice 2</summary>
 
-Calcule d'abord les quatre pré-activations $a_k = W_{ih,k}\,x_t + W_{hh,k}\,h_{t-1} + b_k$, dans l'ordre $i, f, g, o$. Puis sigmoïde pour $i$, $f$, $o$ et tanh pour $g$. Enfin $c_t = f\,c_{t-1} + i\,g$ et $h_t = o \tanh c_t$.
+Calcule d'abord les quatre pré-activations $a_k = W_{ih,k} \cdot x_t + W_{hh,k} \cdot h_{t-1} + b_k$, dans l'ordre $i, f, g, o$. Puis sigmoïde pour $i$, $f$, $o$ et tanh pour $g$. Enfin $c_t = f \cdot c_{t-1} + i \cdot g$ et $h_t = o \tanh c_t$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $a_i = -0{,}5 \times 1 + 1 \times 0{,}5 + 0 = 0$, donc $i_t = \sigma(0)$. Pour b) à d), fais de même avec les blocs 1, 2 et 3 (le biais 1 n'est que dans le bloc $f$) ; pour e) et f), applique les deux dernières équations ; pour g), recalcule $f$ et $i$ avec les biais modifiés (que valent $\sigma(21)$ et $\sigma(-20)$ ?) ; pour h), dérive $f_t\,c_{t-1}$ ; pour i), PyTorch empile les 4 blocs dans les lignes de `weight_ih_l0`.
+a) $a_i = -0{,}5 \times 1 + 1 \times 0{,}5 + 0 = 0$, donc $i_t = \sigma(0)$. Pour b) à d), fais de même avec les blocs 1, 2 et 3 (le biais 1 n'est que dans le bloc $f$) ; pour e) et f), applique les deux dernières équations ; pour g), recalcule $f$ et $i$ avec les biais modifiés (que valent $\sigma(21)$ et $\sigma(-20)$ ?) ; pour h), dérive $f_t \cdot c_{t-1}$ ; pour i), PyTorch empile les 4 blocs dans les lignes de `weight_ih_l0`.
 
 </details>
 
@@ -390,7 +390,7 @@ Relis le §22.6 de la fiche, paragraphe « Le gradient qui s'évanouit », et la
 </details>
 <details><summary>Indice 3</summary>
 
-1. $h_k = \tanh(a_k)$ et $\partial a_k/\partial h_{k-1} = w$, donc $\partial h_k/\partial h_{k-1} = (1 - h_k^2)\,w$. Pour 2., multiplie ces facteurs de $k = t + 1$ à $T$, puis ajoute $\partial h_t/\partial x_t = u\,(1 - h_t^2)$ ; pour 3., majore chaque $|1 - h_k^2|$ par 1 et calcule $0{,}9^{50}$ ; pour 4., calcule $1{,}5^{20}$ et demande-toi ce que fait la tanh à des pré-activations qui grandissent ; pour 5., majore la norme d'un produit par le produit des normes ; pour 6., écris la contribution du pas $k$ comme $\delta_k$ fois la dérivée de $h_k$ par rapport à $w$ « à $h_{k-1}$ fixé », puis relie $\delta_k$ à $\delta_T$ par la question 2 ; pour 7., la dérivée en 0 de la composition est le produit des $\tanh'(0)$.
+1. $h_k = \tanh(a_k)$ et $\partial a_k/\partial h_{k-1} = w$, donc $\partial h_k/\partial h_{k-1} = (1 - h_k^2) \cdot w$. Pour 2., multiplie ces facteurs de $k = t + 1$ à $T$, puis ajoute $\partial h_t/\partial x_t = u \cdot (1 - h_t^2)$ ; pour 3., majore chaque $|1 - h_k^2|$ par 1 et calcule $0{,}9^{50}$ ; pour 4., calcule $1{,}5^{20}$ et demande-toi ce que fait la tanh à des pré-activations qui grandissent ; pour 5., majore la norme d'un produit par le produit des normes ; pour 6., écris la contribution du pas $k$ comme $\delta_k$ fois la dérivée de $h_k$ par rapport à $w$ « à $h_{k-1}$ fixé », puis relie $\delta_k$ à $\delta_T$ par la question 2 ; pour 7., la dérivée en 0 de la composition est le produit des $\tanh'(0)$.
 
 </details>
 
@@ -408,7 +408,7 @@ Relis le §22.7.2 de la fiche, paragraphe « Le chemin additif », et l'encadré
 </details>
 <details><summary>Indice 3</summary>
 
-1. $c_{t,j} = f_{t,j}\,c_{t-1,j} + i_{t,j}\,g_{t,j}$, donc $\partial c_{t,j}/\partial c_{t-1,l} = f_{t,j}$ si $l = j$, 0 sinon. Pour 2., multiplie des matrices diagonales et calcule $0{,}99^{100}$ ; pour 3., compare $0{,}5^{20}$ et $0{,}731^{20}$ ; pour 4., suis $c_{t-1} \to \tanh \to h_{t-1} \to W_{hh} \to$ les portes $\to c_t$ ; pour 5., regarde quelle fonction s'applique à $c_t$ avant la sortie ; pour 6., dérive $z_t \odot h_{t-1}$.
+1. $c_{t,j} = f_{t,j} \cdot c_{t-1,j} + i_{t,j} \cdot g_{t,j}$, donc $\partial c_{t,j}/\partial c_{t-1,l} = f_{t,j}$ si $l = j$, 0 sinon. Pour 2., multiplie des matrices diagonales et calcule $0{,}99^{100}$ ; pour 3., compare $0{,}5^{20}$ et $0{,}731^{20}$ ; pour 4., suis $c_{t-1} \to \tanh \to h_{t-1} \to W_{hh} \to$ les portes $\to c_t$ ; pour 5., regarde quelle fonction s'applique à $c_t$ avant la sortie ; pour 6., dérive $z_t \odot h_{t-1}$.
 
 </details>
 
@@ -426,7 +426,7 @@ Taille de sortie : $\lfloor (128 + 2 \times 2 - 5)/2 \rfloor + 1$. Le LSTM reço
 </details>
 <details><summary>Indice 3</summary>
 
-a) $64 \times 64$ pixels sur 8 canaux. Pour b), $8 \times (5 \times 5 \times 1 + 1)$ ; pour c), $4\,(D H + H^2 + 2H)$ avec le $D$ de a) ; pour d), $128 \times 9 + 9$ ; pour e), additionne ; pour f), refais c) avec $H = 32$ ; pour g), $D \times 4 \times 128$ ; pour h), multiplie g) par le nombre d'images de l'epoch et prends la partie entière de $\log_{10}$.
+a) $64 \times 64$ pixels sur 8 canaux. Pour b), $8 \times (5 \times 5 \times 1 + 1)$ ; pour c), $4 \cdot (D H + H^2 + 2H)$ avec le $D$ de a) ; pour d), $128 \times 9 + 9$ ; pour e), additionne ; pour f), refais c) avec $H = 32$ ; pour g), $D \times 4 \times 128$ ; pour h), multiplie g) par le nombre d'images de l'epoch et prends la partie entière de $\log_{10}$.
 
 </details>
 
@@ -484,7 +484,7 @@ La version publiée a le DOI [10.1162/neco.1997.9.8.1735](https://doi.org/10.116
 </details>
 <details><summary>Indice 3</summary>
 
-Pour 3., écris le facteur d'un pas d'une unité reliée à elle-même : $f'(a)\,w$ ; le flux est constant si ce produit vaut 1 : avec une activation identité, $w = 1$ ; c'est le terme $c_{t-1}$ de $c_t = c_{t-1} + i_t\,g_t$, ta mémoire avec $f_t = 1$. Pour 4., compare avec les quatre blocs $i, f, g, o$ de PyTorch et relis l'historique de la fiche. Pour 6., compare avec `loss.backward()` sur une séquence déroulée.
+Pour 3., écris le facteur d'un pas d'une unité reliée à elle-même : $f'(a) \cdot w$ ; le flux est constant si ce produit vaut 1 : avec une activation identité, $w = 1$ ; c'est le terme $c_{t-1}$ de $c_t = c_{t-1} + i_t \cdot g_t$, ta mémoire avec $f_t = 1$. Pour 4., compare avec les quatre blocs $i, f, g, o$ de PyTorch et relis l'historique de la fiche. Pour 6., compare avec `loss.backward()` sur une séquence déroulée.
 
 </details>
 

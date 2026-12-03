@@ -6,13 +6,13 @@
 | **Chargement** | `wb.datasets.load_adult(source="auto")` |
 | **Source principale** | OpenML, `sklearn.datasets.fetch_openml(data_id=1590)` (téléchargé, puis mis en cache) ; la copie versionnée est utilisée si le téléchargement échoue (`source="csv"` pour la forcer) |
 | **Taille** | 48 842 lignes × 15 colonnes (14 features + la cible `class`) |
-| **Tâche type** | classification binaire : le revenu annuel dépasse-t-il 50 000 $ ? |
+| **Tâche type** | classification binaire : le revenu annuel dépasse-t-il 50 000 dollars ? |
 | **Licence** | Creative Commons Attribution 4.0 (CC BY 4.0), [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/2/adult) |
 | **Empreinte** | SHA-256 de `data/adult.csv.gz` : `ac09585bcc1e0d2832d5c8335d2270bf2b97f8a8e0b54d89b95952b874ced8a8` |
 | **Téléchargé le** | 2026-10-16 (la copie est identique, valeur par valeur, à ce que rend OpenML, vérifié par un test) |
 
 ## Provenance
-Extrait par Barry Becker de la « 1994 Census database » du US Census Bureau (le supplément annuel ASEC de la *Current Population Survey*, d'après Ding et coll., 2021 : la documentation de l'UCI ne nomme pas l'enquête), avec les conditions âge > 16, revenu > 100 $, poids d'échantillonnage > 1 et au moins une heure de travail par semaine ; publié en 1996 sur le dépôt de l'UCI. Référence : Becker, B. & Kohavi, R. (1996). *Adult* [Dataset]. UCI Machine Learning Repository. [https://doi.org/10.24432/C5XW20](https://doi.org/10.24432/C5XW20). OpenML 1590 réunit en une seule table les fichiers d'entraînement (32 561 lignes) et de test (16 281 lignes) d'origine.
+Extrait par Barry Becker de la « 1994 Census database » du US Census Bureau (le supplément annuel ASEC de la *Current Population Survey*, d'après Ding et coll., 2021 : la documentation de l'UCI ne nomme pas l'enquête), avec les conditions âge > 16, revenu > 100 dollars, poids d'échantillonnage > 1 et au moins une heure de travail par semaine ; publié en 1996 sur le dépôt de l'UCI. Référence : Becker, B. & Kohavi, R. (1996). *Adult* [Dataset]. UCI Machine Learning Repository. [https://doi.org/10.24432/C5XW20](https://doi.org/10.24432/C5XW20). OpenML 1590 réunit en une seule table les fichiers d'entraînement (32 561 lignes) et de test (16 281 lignes) d'origine.
 
 ## Variables
 | Colonne | Type | Description |
@@ -35,8 +35,8 @@ Extrait par Barry Becker de la « 1994 Census database » du US Census Bureau (l
 Les valeurs manquantes sont des « ? » dans les fichiers d'origine ; OpenML et `load_adult` les rendent en `NaN`. Le fichier contient 52 lignes en double.
 
 ## Biais et limites
-- **Une photographie de 1994** : 50 000 $ de 1994 valent environ le double en dollars d'aujourd'hui, et le marché du travail a changé. Le modèle n'apprend rien d'utilisable sur les revenus actuels : c'est un jeu d'entraînement, pas un outil de décision.
-- **Un seuil arbitraire et haut** : 50 000 $ était le 76ᵉ centile des revenus individuels de 1994, et les 88ᵉ et 89ᵉ pour les personnes noires et les femmes (Ding et coll., 2021) : la plupart d'entre elles sont sous le seuil, et une accuracy élevée sur ces groupes ne dit presque rien.
+- **Une photographie de 1994** : 50 000 dollars de 1994 valent environ le double en dollars d'aujourd'hui, et le marché du travail a changé. Le modèle n'apprend rien d'utilisable sur les revenus actuels : c'est un jeu d'entraînement, pas un outil de décision.
+- **Un seuil arbitraire et haut** : 50 000 dollars était le 76ᵉ centile des revenus individuels de 1994, et les 88ᵉ et 89ᵉ pour les personnes noires et les femmes (Ding et coll., 2021) : la plupart d'entre elles sont sous le seuil, et une accuracy élevée sur ces groupes ne dit presque rien.
 - **Des attributs sensibles** (`sex`, `race`, `native-country`, `marital-status`, `relationship`) et des **variables de substitution** (*proxy*) : `relationship` code « Husband » et « Wife », qui révèlent le sexe ; retirer `sex` ne suffit pas à rendre un modèle « aveugle » au sexe.
 - **Des catégories datées ou réductrices** (les cinq « races » du recensement de 1994, deux sexes), à présenter comme telles.
 - **Un benchmark fatigué** : utilisé dans des milliers d'articles d'équité algorithmique, Adult a été « mis à la retraite » par Ding, Hardt, Miller et Schmidt (2021), qui proposent des tâches plus récentes et plus grandes tirées de l'enquête ACS (paquet `folktables`, tâche `ACSIncome`).

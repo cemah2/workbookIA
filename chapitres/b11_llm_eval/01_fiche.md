@@ -110,7 +110,7 @@ Avant de comparer, on **normalise** : minuscules, ponctuation retirée, articles
 >
 > </details>
 
-$$\mathrm{F1} = \frac{2PR}{P + R}, \qquad P = \frac{c}{|\hat{y}|}, \quad R = \frac{c}{|y|}, \quad c = \sum_t \min\big(n_{\hat{y}}(t),\, n_y(t)\big)$$
+$$\mathrm{F1} = \frac{2PR}{P + R}, \qquad P = \frac{c}{|\hat{y}|}, \quad R = \frac{c}{|y|}, \quad c = \sum_t \min\big(n_{\hat{y}}(t),\thinspace n_y(t)\big)$$
 
 Le F1 est le F1-score du ch. 3, appliqué aux mots au lieu des exemples. Une réponse vide face à une référence vide vaut 1 (rien à dire, rien dit), une réponse vide face à une référence non vide vaut 0.
 
@@ -184,7 +184,7 @@ On ne croit un juge qu'après l'avoir comparé à des **notes humaines** sur un 
 >
 > </details>
 
-$$\kappa = \frac{p_o - p_e}{1 - p_e}, \qquad p_e = \sum_k p_a(k)\, p_b(k)$$
+$$\kappa = \frac{p_o - p_e}{1 - p_e}, \qquad p_e = \sum_k p_a(k) \cdot p_b(k)$$
 
 Le **kappa de Cohen** ramène l'accord observé à ce que le hasard donnerait avec les mêmes répartitions de notes ($p_a(k)$ : la part de la note $k$ chez le premier notateur) : 0 pour un accord de hasard, 1 pour un accord parfait. Dans l'exemple du ✋, avec 90 % d'accord observé, $\kappa = (0{,}90 - 0{,}82) / 0{,}18 \approx 0{,}44$. Repères courants (Landis et Koch, 1977) : 0,4 à 0,6 « modéré », 0,6 à 0,8 « substantiel ». Sur une échelle ordonnée (0, 1, 2), le **kappa quadratique** pèse les désaccords par le carré de leur écart : confondre 0 et 2 coûte quatre fois plus que confondre 1 et 2. La **corrélation de Spearman** compare les classements, utile quand le juge et l'humain n'ont pas la même échelle. Et un kappa sur 30 réponses a un intervalle large : le bootstrap de B9 s'applique ici comme à toute métrique.
 
@@ -213,7 +213,7 @@ Un modèle entraîné sur une partie d'Internet a peut-être lu les questions du
 >
 > </details>
 
-$$\text{chevauchement}_n(x) = \frac{\#\{n\text{-grammes de } x \text{ présents dans le corpus}\}}{\#\{n\text{-grammes de } x\}}$$
+$$\text{chevauchement}_ n(x) = \frac{\sharp\lbrace n\text{-grammes de } x \text{ présents dans le corpus}\rbrace}{\sharp\lbrace n\text{-grammes de } x\rbrace}$$
 
 Sans accès aux données d'entraînement (le cas des modèles fermés), on teste la **mémorisation** : le modèle complète-t-il mot pour mot le début d'une question ? Sa loss est-elle plus basse sur les textes qu'il a pu voir que sur des textes du même genre écrits après sa date de coupure ? Le notebook le mesure sur le mini-GPT de B3, dont on connaît exactement le corpus. La parade de fond : des questions **privées** ou **datées après** la coupure des données, renouvelées.
 

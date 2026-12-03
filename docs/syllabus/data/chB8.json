@@ -88,15 +88,15 @@
   "sim-to-real"
  ],
  "formulas": [
-  "$y = r + \\gamma\\,(1 - d)\\max_{a'} Q_{\\bar{\\theta}}(s', a')$ ; Double DQN : $y = r + \\gamma\\,(1 - d)\\,Q_{\\bar{\\theta}}\\left(s', \\arg\\max_{a'} Q_\\theta(s', a')\\right)$",
+  "$y = r + \\gamma \\cdot (1 - d)\\max_{a'} Q_{\\bar{\\theta}}(s', a')$ ; Double DQN : $y = r + \\gamma \\cdot (1 - d) \\cdot Q_{\\bar{\\theta}}\\left(s', \\arg\\max_{a'} Q_\\theta(s', a')\\right)$",
   "Huber : $\\ell_\\delta(x) = \\frac{1}{2}x^2$ si $|x| \\le \\delta$, $\\delta\\left(|x| - \\frac{\\delta}{2}\\right)$ sinon",
-  "$\\nabla_\\theta J(\\theta) = \\mathbb{E}_{\\pi_\\theta}\\left[\\sum_t \\nabla_\\theta \\log \\pi_\\theta(a_t \\mid s_t)\\,(G_t - b(s_t))\\right]$",
-  "$\\nabla_{\\mathbf{z}} \\log \\operatorname{softmax}(\\mathbf{z})_a = \\mathbf{e}_a - \\operatorname{softmax}(\\mathbf{z})$",
-  "$\\delta_t = r_t + \\gamma V(s_{t+1}) - V(s_t)$, $\\hat{A}_t = \\sum_{l \\ge 0} (\\gamma\\lambda)^l \\delta_{t+l}$",
-  "$L^{\\text{CLIP}} = \\mathbb{E}_t\\left[\\min\\left(\\rho_t \\hat{A}_t, \\operatorname{clip}(\\rho_t, 1 - \\varepsilon, 1 + \\varepsilon)\\hat{A}_t\\right)\\right]$, $\\rho_t = \\frac{\\pi_\\theta(a_t \\mid s_t)}{\\pi_{\\text{old}}(a_t \\mid s_t)}$",
+  "$\\nabla_\\theta J(\\theta) = \\mathbb E_{\\pi_\\theta}\\left[\\sum_t \\nabla_\\theta \\log \\pi_\\theta(a_t \\mid s_t) \\cdot (G_t - b(s_t))\\right]$",
+  "$\\nabla_{\\mathbf{z}} \\log \\operatorname{softmax}(\\mathbf{z})_ a = \\mathbf e_a - \\operatorname{softmax}(\\mathbf{z})$",
+  "$\\delta_t = r_t + \\gamma V(s_{t+1}) - V(s_t)$, $\\hat A_t = \\sum_{l \\ge 0} (\\gamma\\lambda)^l \\delta_{t+l}$",
+  "$L^{\\text{CLIP}} = \\mathbb E_t\\left[\\min\\left(\\rho_t \\hat A_t, \\operatorname{clip}(\\rho_t, 1 - \\varepsilon, 1 + \\varepsilon)\\hat A_t\\right)\\right]$, $\\rho_t = \\frac{\\pi_\\theta(a_t \\mid s_t)}{\\pi_{\\text{old}}(a_t \\mid s_t)}$",
   "$L_{\\text{RM}} = -\\log \\sigma(r_\\phi(y_w) - r_\\phi(y_l))$ (Bradley-Terry)",
   "$L_{\\text{DPO}} = -\\log \\sigma\\left(\\beta \\log \\frac{\\pi_\\theta(y_w \\mid x)}{\\pi_{\\text{ref}}(y_w \\mid x)} - \\beta \\log \\frac{\\pi_\\theta(y_l \\mid x)}{\\pi_{\\text{ref}}(y_l \\mid x)}\\right)$",
-  "$\\max_\\pi \\mathbb{E}[r_\\phi(x, y)] - \\beta\\,\\mathrm{KL}(\\pi \\,\\|\\, \\pi_{\\text{ref}})$ (objectif du RLHF)"
+  "$\\max_\\pi \\mathbb{E}[r_\\phi(x, y)] - \\beta\\ \\mathrm{KL}(\\pi \\parallel \\pi_{\\text{ref}})$ (objectif du RLHF)"
  ],
  "examples": [
   "CartPole-v1 : état continu de dimension 4, 2 actions, 500 pas au plus, seuil de 475 → Ex B8.12, B8.13, B8.20, B8.28",

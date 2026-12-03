@@ -84,15 +84,15 @@
   "prédiction de vitesse (v)"
  ],
  "formulas": [
-  "$q(\\mathbf{x}_t \\mid \\mathbf{x}_{t-1}) = \\mathcal{N}(\\sqrt{1 - \\beta_t}\\,\\mathbf{x}_{t-1}, \\beta_t \\mathbf{I})$",
-  "$\\alpha_t = 1 - \\beta_t$, $\\bar{\\alpha}_t = \\prod_{s \\le t} \\alpha_s$, $\\mathbf{x}_t = \\sqrt{\\bar{\\alpha}_t}\\,\\mathbf{x}_0 + \\sqrt{1 - \\bar{\\alpha}_t}\\,\\boldsymbol{\\varepsilon}$",
-  "$\\operatorname{SNR}(t) = \\frac{\\bar{\\alpha}_t}{1 - \\bar{\\alpha}_t}$",
-  "$L_{\\text{simple}} = \\mathbb{E}_{t, \\mathbf{x}_0, \\boldsymbol{\\varepsilon}}\\left[\\lVert \\boldsymbol{\\varepsilon} - \\boldsymbol{\\varepsilon}_\\theta(\\mathbf{x}_t, t) \\rVert^2\\right]$",
-  "$\\tilde{\\boldsymbol{\\mu}}_t = \\frac{\\sqrt{\\bar{\\alpha}_{t-1}}\\,\\beta_t}{1 - \\bar{\\alpha}_t}\\mathbf{x}_0 + \\frac{\\sqrt{\\alpha_t}(1 - \\bar{\\alpha}_{t-1})}{1 - \\bar{\\alpha}_t}\\mathbf{x}_t$, $\\tilde{\\beta}_t = \\frac{1 - \\bar{\\alpha}_{t-1}}{1 - \\bar{\\alpha}_t}\\beta_t$",
-  "$\\mathbf{x}_{t-1} = \\frac{1}{\\sqrt{\\alpha_t}}\\left(\\mathbf{x}_t - \\frac{\\beta_t}{\\sqrt{1 - \\bar{\\alpha}_t}}\\boldsymbol{\\varepsilon}_\\theta\\right) + \\sigma_t \\mathbf{z}$ (DDPM)",
-  "$\\mathbf{x}_{t'} = \\sqrt{\\bar{\\alpha}_{t'}}\\,\\hat{\\mathbf{x}}_0 + \\sqrt{1 - \\bar{\\alpha}_{t'}}\\,\\boldsymbol{\\varepsilon}_\\theta$ avec $\\hat{\\mathbf{x}}_0 = \\frac{\\mathbf{x}_t - \\sqrt{1 - \\bar{\\alpha}_t}\\,\\boldsymbol{\\varepsilon}_\\theta}{\\sqrt{\\bar{\\alpha}_t}}$ (DDIM, η = 0)",
-  "$\\tilde{\\boldsymbol{\\varepsilon}} = (1 + w)\\,\\boldsymbol{\\varepsilon}_\\theta(\\mathbf{x}_t, c) - w\\,\\boldsymbol{\\varepsilon}_\\theta(\\mathbf{x}_t, \\varnothing)$ (guidance sans classifieur)",
-  "flow matching : $\\mathbf{x}_s = (1 - s)\\,\\mathbf{x}_0 + s\\,\\boldsymbol{\\varepsilon}$, cible $\\mathbf{v} = \\boldsymbol{\\varepsilon} - \\mathbf{x}_0$"
+  "$q(\\mathbf x_t \\mid \\mathbf x_{t-1}) = \\mathcal{N}(\\sqrt{1 - \\beta_t} \\cdot \\mathbf x_{t-1}, \\beta_t \\mathbf{I})$",
+  "$\\alpha_t = 1 - \\beta_t$, $\\bar\\alpha_t = \\prod_{s \\le t} \\alpha_s$, $\\mathbf x_t = \\sqrt{\\bar\\alpha_t} \\cdot \\mathbf x_0 + \\sqrt{1 - \\bar\\alpha_t} \\cdot \\boldsymbol{\\varepsilon}$",
+  "$\\operatorname{SNR}(t) = \\frac{\\bar\\alpha_t}{1 - \\bar\\alpha_t}$",
+  "$L_{\\text{simple}} = \\mathbb E_{t, \\mathbf x_0, \\boldsymbol{\\varepsilon}}\\left[\\lVert \\boldsymbol{\\varepsilon} - \\boldsymbol\\varepsilon_\\theta(\\mathbf x_t, t) \\rVert^2\\right]$",
+  "$\\tilde{\\boldsymbol{\\mu}}_ t = \\frac{\\sqrt{\\bar\\alpha_{t-1}} \\cdot \\beta_t}{1 - \\bar\\alpha_t}\\mathbf x_0 + \\frac{\\sqrt{\\alpha_t}(1 - \\bar\\alpha_{t-1})}{1 - \\bar\\alpha_t}\\mathbf x_t$, $\\tilde\\beta_t = \\frac{1 - \\bar\\alpha_{t-1}}{1 - \\bar\\alpha_t}\\beta_t$",
+  "$\\mathbf x_{t-1} = \\frac{1}{\\sqrt{\\alpha_t}}\\left(\\mathbf x_t - \\frac{\\beta_t}{\\sqrt{1 - \\bar\\alpha_t}}\\boldsymbol\\varepsilon_\\theta\\right) + \\sigma_t \\mathbf{z}$ (DDPM)",
+  "$\\mathbf x_{t'} = \\sqrt{\\bar\\alpha_{t'}} \\cdot \\hat{\\mathbf{x}}_ 0 + \\sqrt{1 - \\bar\\alpha_{t'}} \\cdot \\boldsymbol\\varepsilon_\\theta$ avec $\\hat{\\mathbf{x}}_ 0 = \\frac{\\mathbf x_t - \\sqrt{1 - \\bar\\alpha_t} \\cdot \\boldsymbol\\varepsilon_\\theta}{\\sqrt{\\bar\\alpha_t}}$ (DDIM, η = 0)",
+  "$\\tilde{\\boldsymbol{\\varepsilon}} = (1 + w) \\cdot \\boldsymbol\\varepsilon_\\theta(\\mathbf x_t, c) - w \\cdot \\boldsymbol\\varepsilon_\\theta(\\mathbf x_t, \\varnothing)$ (guidance sans classifieur)",
+  "flow matching : $\\mathbf x_s = (1 - s) \\cdot \\mathbf x_0 + s \\cdot \\boldsymbol{\\varepsilon}$, cible $\\mathbf{v} = \\boldsymbol{\\varepsilon} - \\mathbf x_0$"
  ],
  "examples": [
   "T = 4 avec un planning linéaire, puis T = 1 000 (ᾱ_T ≈ 4·10⁻⁵) → Ex B5.2",

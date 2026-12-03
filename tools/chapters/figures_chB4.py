@@ -182,7 +182,7 @@ def figure_lora() -> None:
     ax.text(6.5, 4.0, "$\\mathbf{A}$ : $r \\times k$ (tirage aléatoire)", ha="center", va="bottom", fontsize=9)
     ax.text(3.8, 2.5, "+", fontsize=18, ha="center", va="center")
     ax.text(5.6, 2.3, "$\\times\\ \\frac{\\alpha}{r}$", fontsize=13, ha="left", va="center")
-    ax.text(4.0, 0.15, "$\\mathbf{W}' = \\mathbf{W} + \\frac{\\alpha}{r}\\,\\mathbf{B}\\mathbf{A}$ : "
+    ax.text(4.0, 0.15, "$\\mathbf{W}' = \\mathbf{W} + \\frac{\\alpha}{r} \\cdot \\mathbf{B}\\mathbf{A}$ : "
             "entraînés : $r(d + k)$ paramètres au lieu de $dk$", ha="center", fontsize=10.5)
     # the forward pass
     box(ax, 9.6, 0.9, 1.4, 0.5, "entrée $\\mathbf{x}$ ($k$)", fc="#ffffff", fontsize=9)

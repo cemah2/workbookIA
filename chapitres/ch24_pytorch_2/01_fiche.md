@@ -90,7 +90,7 @@ Le point de départ est le MLP du ch. 23 (784 neurones cachés, ≈ 88 % sur Fas
 
 ### 24.2.1 · Compter les hyperparamètres ⏩
 
-Un hyperparamètre est un réglage que l'on choisit, par opposition aux poids, que l'entraînement apprend (ch. 1). Garder une valeur par défaut est aussi un choix : en les comptant, un petit MLP de deux couches avec Adam en a déjà 27, dans l'architecture (couches, neurones, activation, dropout), la loss, l'optimiseur (`lr`, `betas`, `weight_decay`), la boucle (taille de batch, epochs, planning, graine) et les données (normalisation, augmentation). Deux difficultés. Le nombre : $k$ hyperparamètres à $v$ valeurs donnent $v^k$ combinaisons (5 hyperparamètres à 4 valeurs : déjà $4^5 = 1\,024$ entraînements). Et les **interactions** : le meilleur learning rate dépend de la taille de batch, le meilleur taux de dropout de la taille du réseau. Seule la compréhension de ce que fait chaque réglage permet de choisir où chercher.
+Un hyperparamètre est un réglage que l'on choisit, par opposition aux poids, que l'entraînement apprend (ch. 1). Garder une valeur par défaut est aussi un choix : en les comptant, un petit MLP de deux couches avec Adam en a déjà 27, dans l'architecture (couches, neurones, activation, dropout), la loss, l'optimiseur (`lr`, `betas`, `weight_decay`), la boucle (taille de batch, epochs, planning, graine) et les données (normalisation, augmentation). Deux difficultés. Le nombre : $k$ hyperparamètres à $v$ valeurs donnent $v^k$ combinaisons (5 hyperparamètres à 4 valeurs : déjà $4^5 = 1\ 024$ entraînements). Et les **interactions** : le meilleur learning rate dépend de la taille de batch, le meilleur taux de dropout de la taille du réseau. Seule la compréhension de ce que fait chaque réglage permet de choisir où chercher.
 
 ### 24.2.2 · Changer un seul hyperparamètre ⏩
 
@@ -103,7 +103,7 @@ Premier candidat : la **taille de batch**. Entraîne le même MLP avec des batch
 >
 > <details><summary>Réponse</summary>
 >
-> $\lceil 30\,000 / 64 \rceil = \lceil 468{,}75 \rceil = 469$ mises à jour (la dernière sur un batch incomplet). Le batch est multiplié par 16, l'écart-type du gradient divisé par $\sqrt{16} = 4$ ; mais il n'y a plus que 30 pas par epoch.
+> $\lceil 30\ 000 / 64 \rceil = \lceil 468{,}75 \rceil = 469$ mises à jour (la dernière sur un batch incomplet). Le batch est multiplié par 16, l'écart-type du gradient divisé par $\sqrt{16} = 4$ ; mais il n'y a plus que 30 pas par epoch.
 >
 > </details>
 
@@ -165,7 +165,7 @@ On ajoute alors du dropout (ch. 20) après chacune des deux couches de 32 neuron
 
 En PyTorch, `nn.Dropout(p)` se place **après** l'activation de la couche qu'il touche, et `p` est la fraction des valeurs mises à zéro. C'est le dropout **inversé** du ch. 20 : à l'entraînement, chaque valeur est gardée avec la probabilité $1 - p$ et divisée par $1 - p$ ; en évaluation (`model.eval()`), le module ne fait rien.
 
-$$\tilde{h}_i = \frac{m_i\, h_i}{1 - p}, \qquad m_i \sim \text{Bernoulli}(1 - p) \quad \text{(entraînement)} ; \qquad \tilde{h}_i = h_i \quad \text{(évaluation).}$$
+$$\tilde h_i = \frac{m_i \cdot h_i}{1 - p}, \qquad m_i \sim \text{Bernoulli}(1 - p) \quad \text{(entraînement)} ; \qquad \tilde h_i = h_i \quad \text{(évaluation).}$$
 
 > ⚠️ **Piège classique — quand le masque change-t-il ?** — On lit souvent que le dropout retire des neurones « avant chaque epoch », ou « après chaque batch ». Ni l'un ni l'autre : un **nouveau masque est tiré à chaque passe avant**, indépendamment pour chaque exemple du mini-batch et pour chaque valeur. Un même neurone peut être éteint pour un exemple et actif pour son voisin dans le même mini-batch. Et un neurone éteint n'est pas « retiré du réseau » : sa sortie vaut zéro pour cet exemple, et aucun gradient ne passe par lui pour cet exemple.
 
@@ -176,7 +176,7 @@ $$\tilde{h}_i = \frac{m_i\, h_i}{1 - p}, \qquad m_i \sim \text{Bernoulli}(1 - p)
 
 La **max-norm** limite la norme du vecteur des poids qui arrivent sur chaque neurone : après chaque mise à jour, si cette norme dépasse une constante $c$, on ramène le vecteur sur la sphère de rayon $c$, sans changer sa direction.
 
-$$\mathbf{w} \leftarrow \mathbf{w} \cdot \min\!\left(1, \frac{c}{\lVert \mathbf{w} \rVert_2}\right)$$
+$$\mathbf{w} \leftarrow \mathbf{w} \cdot \min\left(1, \frac{c}{\lVert \mathbf{w} \rVert_2}\right)$$
 
 ![Trois vecteurs de poids dans le plan et le cercle de rayon c : le vecteur à l'intérieur ne bouge pas, les deux vecteurs à l'extérieur sont ramenés sur le cercle le long de leur direction](figures/max_norm.png)
 
@@ -337,7 +337,7 @@ Les opérations utilitaires d'un réseau d'images sont des modules (et des fonct
 
 ### 24.4.2 · Préparer les données pour un CNN ⏩
 
-Un MLP voit chaque image comme une ligne de 784 nombres, et perd la notion de voisinage vertical entre pixels. Un CNN garde l'image en volume. En PyTorch, un mini-batch a la forme $(N, C, H, W)$ : 1 canal pour Fashion-MNIST, 3 pour une image en couleur, une dizaine pour une image satellite. Les 50 000 images de CIFAR-10 forment un tenseur $(50\,000, 3, 32, 32)$. Pour passer d'un tableau NHWC (le format de `wb.datasets.load_cifar10` et des images PIL) à NCHW, c'est `permute(0, 3, 1, 2)`, jamais un `reshape` : revois l'animation `reshape` contre `permute` du ch. 23 (§23.5.1, [`anim_reshape_permute.gif`](../ch23_pytorch_1/figures/anim_reshape_permute.gif)), c'est le piège du 🐛 24.19.
+Un MLP voit chaque image comme une ligne de 784 nombres, et perd la notion de voisinage vertical entre pixels. Un CNN garde l'image en volume. En PyTorch, un mini-batch a la forme $(N, C, H, W)$ : 1 canal pour Fashion-MNIST, 3 pour une image en couleur, une dizaine pour une image satellite. Les 50 000 images de CIFAR-10 forment un tenseur $(50\ 000, 3, 32, 32)$. Pour passer d'un tableau NHWC (le format de `wb.datasets.load_cifar10` et des images PIL) à NCHW, c'est `permute(0, 3, 1, 2)`, jamais un `reshape` : revois l'animation `reshape` contre `permute` du ch. 23 (§23.5.1, [`anim_reshape_permute.gif`](../ch23_pytorch_1/figures/anim_reshape_permute.gif)), c'est le piège du 🐛 24.19.
 
 On **standardise par canal**, avec la moyenne et l'écart-type de chaque canal calculés sur le train (CIFAR-10 : environ 0,49, 0,48 et 0,45 pour R, V et B, après division par 255). Avec `torchvision.transforms.v2`, la préparation d'une image est une suite de transformations, appliquée par le `Dataset` à chaque image :
 
@@ -373,15 +373,15 @@ nn.Conv2d(in_channels=3, out_channels=16, kernel_size=5, stride=1, padding="same
 >
 > <details><summary>Réponse</summary>
 >
-> Chaque filtre : $16 \times 3 \times 3 = 144$ poids, plus un biais, soit 145 ; 32 filtres : $32 \times 145 = 4\,640$ paramètres.
+> Chaque filtre : $16 \times 3 \times 3 = 144$ poids, plus un biais, soit 145 ; 32 filtres : $32 \times 145 = 4\ 640$ paramètres.
 >
 > </details>
 
 Chaque filtre a autant de canaux que l'entrée, et le nombre de canaux de sortie est le nombre de filtres. D'où le nombre de paramètres d'une convolution et le nombre de multiplications-additions (MAC) qu'elle fait pour une image :
 
-$$P_{\text{conv}} = C_{out}\,(C_{in}\, k_h\, k_w + 1), \qquad \text{MAC}_{\text{conv}} = H_{out}\, W_{out}\, C_{out}\, C_{in}\, k_h\, k_w .$$
+$$P_{\text{conv}} = C_{out} \cdot (C_{in} \cdot k_h \cdot k_w + 1), \qquad \text{MAC}_ {\text{conv}} = H_{out} \cdot W_{out} \cdot C_{out} \cdot C_{in} \cdot k_h \cdot k_w .$$
 
-Exemple : `nn.Conv2d(3, 8, 3, padding=1)` sur une image $32 \times 32$ a $8 \times (27 + 1) = 224$ paramètres et fait $32 \times 32 \times 8 \times 27 = 221\,184$ MAC par image. Une convolution est économe en paramètres (le filtre est partagé par toutes les positions) mais pas en calculs (il est appliqué à chaque position).
+Exemple : `nn.Conv2d(3, 8, 3, padding=1)` sur une image $32 \times 32$ a $8 \times (27 + 1) = 224$ paramètres et fait $32 \times 32 \times 8 \times 27 = 221\ 184$ MAC par image. Une convolution est économe en paramètres (le filtre est partagé par toutes les positions) mais pas en calculs (il est appliqué à chaque position).
 
 Trois points demandent de l'attention :
 - **Le padding.** `padding=0` (« valid ») ne pose le filtre que là où il tient entier ; `padding="same"` complète de zéros pour garder la taille, mais PyTorch ne l'accepte qu'avec un stride de 1 ; pour un noyau impair $k$ avec un stride de 2, on écrit `padding=k // 2`, ce qui donne $\lceil H/s \rceil$ (🔁 R2). La taille de sortie suit la formule du ch. 21 : $H_{out} = \lfloor (H + 2p - k)/s \rfloor + 1$.
@@ -505,7 +505,7 @@ Les données séquentielles ont un ordre : la consommation électrique heure par
 
 Une série d'exercice commode est une **somme de sinus** : chaque onde a une fréquence $f_k$, une amplitude $a_k$ et une phase $\varphi_k$, et le $n$-ième point, espacé du précédent d'un angle $\Delta\theta$, vaut
 
-$$s(n) = \sum_k a_k \sin\!\big(f_k\,(\varphi_k + n\,\Delta\theta)\big).$$
+$$s(n) = \sum_k a_k \sin\big(f_k \cdot (\varphi_k + n \cdot \Delta\theta)\big).$$
 
 Deux ondes donnent une série « calme », quatre une série « agitée » ; le test est un autre morceau de la même courbe, pris plus loin.
 
@@ -574,7 +574,7 @@ class TinyForecaster(nn.Module):
 
 Des batches de 16 ou 32 et un learning rate un peu plus grand donnent un résultat comparable à des batches d'un exemple, bien plus vite. Pour juger, on revient aux unités d'origine par `scaler.inverse_transform`, sur les prédictions **et** sur les cibles (passe au scaler des colonnes `reshape(-1, 1)`, ramène tout de suite le résultat à `(N,)` par `.ravel()`), puis on calcule la RMSE (ch. 9) dans les unités de la série :
 
-$$\text{RMSE} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (y_i - \hat{y}_i)^2}.$$
+$$\text{RMSE} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (y_i - \hat y_i)^2}.$$
 
 Ce qu'on observe sur ces séries : une fenêtre de 3 points suit bien la courbe calme, en ratant un peu les sommets et les creux ; une fenêtre d'un seul point apprend surtout « la valeur suivante ressemble à celle-ci », et le test se dégrade ; 5 points ne font pas mieux que 3. Quand la série devient « toujours montante » (chaque descente retournée, d'où des sauts brusques), le réseau de 3 valeurs d'état rate les pics et les creux : il ne suffit plus. Retiens la démarche : comparer les **RMSE de test** de plusieurs fenêtres, pas l'allure des courbes, et toujours contre la **persistance** du ch. 22 (prédire la dernière valeur connue), pour savoir si le réseau apprend vraiment quelque chose. Le 📦 24.25 refait ce parcours avec ta boucle du ch. 23 (c'est la même `fit()`, avec une MSE à la place de la cross-entropy).
 
@@ -692,7 +692,7 @@ Deux améliorations, que le 📦 24.30 met en œuvre :
 - **Entraîner sur toutes les positions.** Plutôt qu'un seul caractère prédit par fragment (*many-to-one*), on prédit le suivant **à chaque pas** (*many-to-many*) : l'entrée est `ids[i : i+T]` et la cible la même séquence décalée d'un cran, `ids[i+1 : i+T+1]` (`make_sequence_pairs` de ta librairie) ; une passe donne $T$ termes de loss au lieu d'un.
 - **Remplacer le one-hot par un embedding.** Avec 8 000 mots, un one-hot de 8 000 valeurs par mot gaspille mémoire et calcul ; `nn.Embedding` range un vecteur appris par mot, et le lit directement (encadré).
 
-> 🧮 **Rappel maths — un embedding est une lecture de table** — Soit $V$ mots et une matrice $\mathbf{E}$ de forme $(V, d)$. Le vecteur one-hot $\mathbf{o}_j$ du mot numéro $j$ a un 1 en position $j$ et des 0 ailleurs ; le produit $\mathbf{o}_j^\top \mathbf{E}$ vaut $\sum_i o_{j,i}\, \mathbf{E}_{i,:} = \mathbf{E}_{j,:}$ : c'est la **ligne** $j$ de $\mathbf{E}$. `nn.Embedding(V, d)` fait exactement cela, sans construire le one-hot : il reçoit des indices entiers $(N, T)$ et rend des vecteurs $(N, T, d)$. Exemple : avec $V = 4$ et $d = 2$, si la ligne 2 de $\mathbf{E}$ vaut $(0{,}5 ;\ -1)$, l'indice 2 donne $(0{,}5 ;\ -1)$ ; le gradient ne touche que les lignes des mots présents dans le batch.
+> 🧮 **Rappel maths — un embedding est une lecture de table** — Soit $V$ mots et une matrice $\mathbf{E}$ de forme $(V, d)$. Le vecteur one-hot $\mathbf o_j$ du mot numéro $j$ a un 1 en position $j$ et des 0 ailleurs ; le produit $\mathbf o_j^\top \mathbf{E}$ vaut $\sum_i o_{j,i} \cdot \mathbf E_{i,:} = \mathbf E_{j,:}$ : c'est la **ligne** $j$ de $\mathbf{E}$. `nn.Embedding(V, d)` fait exactement cela, sans construire le one-hot : il reçoit des indices entiers $(N, T)$ et rend des vecteurs $(N, T, d)$. Exemple : avec $V = 4$ et $d = 2$, si la ligne 2 de $\mathbf{E}$ vaut $(0{,}5 ;\ -1)$, l'indice 2 donne $(0{,}5 ;\ -1)$ ; le gradient ne touche que les lignes des mots présents dans le batch.
 
 <details>
 <summary>`WordLM` : embedding, LSTM, une `nn.Linear` à chaque pas</summary>
@@ -781,7 +781,7 @@ class ResidualBlock(nn.Module):
 
 ![À gauche, un bloc ordinaire : deux convolutions l'une après l'autre ; à droite, un bloc résiduel : les mêmes convolutions calculent F(x), et un raccourci ajoute x à leur sortie avant la ReLU](figures/bloc_residuel.png)
 
-*À regarder : le raccourci orange ne traverse aucune couche ; quand la forme change (stride 2, plus de canaux), il devient une convolution $1 \times 1$ pour que l'addition reste possible.*
+*À regarder : le raccourci orange ne traverse aucune couche ; quand la forme change (stride 2, plus de canaux), il devient une convolution* $1 \times 1$ *pour que l'addition reste possible.*
 
 Le raccourci permet d'entraîner des réseaux de dizaines, voire de centaines de couches. Le 📄 24.10 te fait lire ce que He et coll. ont observé sans raccourcis, le 📦 24.28 écrire des branches, une couche partagée, un bloc résiduel et un gel, et le défi 🏆 24.31 les assembler en un petit réseau frugal.
 

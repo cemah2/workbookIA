@@ -230,14 +230,14 @@
   "Keras 3 multi-backend (🕰️)"
  ],
  "formulas": [
-  "$\\#\\text{param}_{\\text{Dense}} = (n_{in} + 1)\\, n_{out}$ ; MLP du livre : $785 \\times 784 + 785 \\times 10 = 623\\,290$",
-  "$L = -\\ln \\operatorname{softmax}(\\mathbf{z})_y = -z_y + \\ln \\textstyle\\sum_j e^{z_j}$ (indice de classe $y$, logits $\\mathbf{z}$)",
+  "$\\sharp\\text{param}_ {\\text{Dense}} = (n_{in} + 1) \\cdot n_{out}$ ; MLP du livre : $785 \\times 784 + 785 \\times 10 = 623\\ 290$",
+  "$L = -\\ln \\operatorname{softmax}(\\mathbf{z})_ y = -z_y + \\ln \\textstyle\\sum_j e^{z_j}$ (indice de classe $y$, logits $\\mathbf{z}$)",
   "$x' = \\dfrac{x/255 - \\mu_{\\text{train}}}{\\sigma_{\\text{train}}}$",
   "$n_{\\text{batches}} = \\lceil N / B \\rceil$ (ou $\\lfloor N/B \\rfloor$ avec drop_last=True)",
-  "$\\text{indice plat}(i, j, k) = i\\,D_2 D_3 + j\\,D_3 + k$ pour un tableau $(D_1, D_2, D_3)$ en ordre C",
-  "$\\eta_e = \\eta_0 \\cdot \\lambda(e)$ (LambdaLR) ; planning du livre : $\\eta(e) = \\max(0{,}1;\\ 1 - 0{,}01\\,e)$",
+  "$\\text{indice plat}(i, j, k) = i \\cdot D_2 D_3 + j \\cdot D_3 + k$ pour un tableau $(D_1, D_2, D_3)$ en ordre C",
+  "$\\eta_e = \\eta_0 \\cdot \\lambda(e)$ (LambdaLR) ; planning du livre : $\\eta(e) = \\max(0{,}1;\\ 1 - 0{,}01 \\cdot e)$",
   "arrêt quand $\\text{val\\_loss}$ ne baisse plus d'au moins $\\delta$ depuis $P$ epochs (patience $P$, min_delta $\\delta$)",
-  "$\\text{FLOP}_{\\text{epoch}} \\approx 6 \\times P \\times N$ (passes avant et arrière)"
+  "$\\text{FLOP}_ {\\text{epoch}} \\approx 6 \\times P \\times N$ (passes avant et arrière)"
  ],
  "examples": [
   "12 éléments A à L remodelés en 3×4, 2×6, 2×3×2… (livre §23.5.1) → Ex 23.1",

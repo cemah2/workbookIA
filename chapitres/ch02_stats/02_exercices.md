@@ -290,15 +290,15 @@ i) Peut-on conclure qu'une heure de révision de plus fait gagner des points ? Q
 **Objectif :** démontrer comment covariance et corrélation réagissent à un changement d'unité, et pourquoi $r$ reste entre −1 et 1.
 **Prérequis :** Ex 2.7 · fiche §2.8 · 0B (Σ, 101.1.3 ; produit scalaire et cosinus, 101.3.3) · **Parcours :** M
 
-On a $n$ couples $(x_i, y_i)$ et deux changements d'unité : $u_i = a\,x_i + b$ et $v_i = c\,y_i + d$, avec $a$ et $c$ non nuls. Toutes les formules avec ddof = 0.
+On a $n$ couples $(x_i, y_i)$ et deux changements d'unité : $u_i = a \cdot x_i + b$ et $v_i = c \cdot y_i + d$, avec $a$ et $c$ non nuls. Toutes les formules avec ddof = 0.
 
-1. Montre que $\bar{u} = a\,\bar{x} + b$.
-2. Déduis-en que $u_i - \bar{u} = a\,(x_i - \bar{x})$, et de même que $v_i - \bar{v} = c\,(y_i - \bar{y})$.
-3. Montre que $\mathrm{Cov}(u, v) = a\,c\,\mathrm{Cov}(x, y)$.
-4. Montre que $\sigma_u = |a|\,\sigma_x$ (pars de $\mathrm{Var}(u) = \mathrm{Cov}(u, u)$).
+1. Montre que $\bar{u} = a \cdot \bar{x} + b$.
+2. Déduis-en que $u_i - \bar{u} = a \cdot (x_i - \bar{x})$, et de même que $v_i - \bar{v} = c \cdot (y_i - \bar{y})$.
+3. Montre que $\mathrm{Cov}(u, v) = a \cdot c\ \mathrm{Cov}(x, y)$.
+4. Montre que $\sigma_u = |a| \cdot \sigma_x$ (pars de $\mathrm{Var}(u) = \mathrm{Cov}(u, u)$).
 5. Déduis-en $r(u, v)$ en fonction de $r(x, y)$. Que se passe-t-il si $a$ et $c$ sont positifs ? Si $a$ est négatif et $c$ positif ?
 6. Application : on passe la masse des manchots des grammes aux kilogrammes, et leur nageoire des millimètres aux centimètres. Par quel nombre la covariance (masse, nageoire) est-elle multipliée ? Et la corrélation ? Sur une guitare, on mesure des longueurs en millimètres, des durées en secondes et des tensions en newtons : que permet la corrélation que la covariance ne permet pas ?
-7. Pour aller plus loin : on note $\mathbf{d}_x$ le vecteur des écarts $(x_1 - \bar{x}, \ldots, x_n - \bar{x})$ et $\mathbf{d}_y$ celui des $(y_i - \bar{y})$. Montre que $r = \frac{\mathbf{d}_x \cdot \mathbf{d}_y}{\lVert \mathbf{d}_x \rVert\,\lVert \mathbf{d}_y \rVert}$, le cosinus de l'angle entre ces deux vecteurs (0B). Pourquoi cela prouve-t-il que $-1 \le r \le 1$ ? (On admet l'inégalité de Cauchy-Schwarz : $|\mathbf{p} \cdot \mathbf{q}| \le \lVert \mathbf{p} \rVert\,\lVert \mathbf{q} \rVert$.)
+7. Pour aller plus loin : on note $\mathbf d_x$ le vecteur des écarts $(x_1 - \bar{x}, \ldots, x_n - \bar{x})$ et $\mathbf d_y$ celui des $(y_i - \bar{y})$. Montre que $r = \frac{\mathbf d_x \cdot \mathbf d_y}{\lVert \mathbf d_x \rVert\thinspace\lVert \mathbf d_y \rVert}$, le cosinus de l'angle entre ces deux vecteurs (0B). Pourquoi cela prouve-t-il que $-1 \le r \le 1$ ? (On admet l'inégalité de Cauchy-Schwarz : $|\mathbf{p} \cdot \mathbf{q}| \le \lVert \mathbf{p} \rVert\thinspace\lVert \mathbf{q} \rVert$.)
 
 <a id="reflexion"></a>
 
@@ -333,7 +333,7 @@ Trois situations :
 **Objectif :** estimer par des ordres de grandeur la taille de l'espace des images et la place qu'y occupe un dataset.
 **Prérequis :** fiche §2.7 · 0B (puissances et logarithmes) · **Fil rouge :** MNIST · **Parcours :** M
 
-Pas de calcul exact : des puissances de 10 et des hypothèses raisonnables. Rappel utile : $2^{10} = 1\,024 \approx 10^3$.
+Pas de calcul exact : des puissances de 10 et des hypothèses raisonnables. Rappel utile : $2^{10} = 1\ 024 \approx 10^3$.
 1. Combien de dimensions pour une image de MNIST ? Et pour une photo couleur de 12 mégapixels (4 000 × 3 000 pixels, trois couleurs par pixel) ?
 2. Combien d'images différentes de 28 × 28 pixels existe-t-il si chaque pixel est noir ou blanc ? Donne une puissance de 10.
 3. Même question avec 256 niveaux de gris par pixel ($256 = 2^8$).

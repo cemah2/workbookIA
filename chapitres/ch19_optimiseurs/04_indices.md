@@ -22,7 +22,7 @@ Sépare les deux étapes d'un pas d'entraînement : la passe arrière (ch. 18) p
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : la rétropropagation reste là, elle fournit les gradients que l'optimiseur reçoit. Pour b), demande-toi de quoi une règle comme $w \leftarrow w - \eta\,g$ a besoin ; pour c), si le gradient dépend de l'optimiseur ou seulement du réseau, des données et des poids ; pour d), lequel des quatre appels modifie les poids.
+a) Faux : la rétropropagation reste là, elle fournit les gradients que l'optimiseur reçoit. Pour b), demande-toi de quoi une règle comme $w \leftarrow w - \eta \cdot g$ a besoin ; pour c), si le gradient dépend de l'optimiseur ou seulement du réseau, des données et des poids ; pour d), lequel des quatre appels modifie les poids.
 
 </details>
 
@@ -40,7 +40,7 @@ Pour une fonction $ax^2 + by^2$, regarde les signes de $a$ et de $b$ : les deux 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $x^2 + 3y^2$ : deux coefficients positifs, ça monte dans toutes les directions : (A), un minimum. Pour b) et c), compare les signes des deux coefficients ; pour d), demande-toi ce que vaut le gradient sur tout le carré. Pour e), écris un pas $w \leftarrow w - \eta\,g$ avec $g = 0$.
+a) $x^2 + 3y^2$ : deux coefficients positifs, ça monte dans toutes les directions : (A), un minimum. Pour b) et c), compare les signes des deux coefficients ; pour d), demande-toi ce que vaut le gradient sur tout le carré. Pour e), écris un pas $w \leftarrow w - \eta \cdot g$ avec $g = 0$.
 
 </details>
 
@@ -89,7 +89,7 @@ Relis la fin du §19.3.1 de la fiche et l'encadré du ch. 18 sur la descente sur
 </details>
 <details><summary>Indice 2</summary>
 
-Pour $L(w) = 5w^2$, $L'(w) = 10w$, donc $w \leftarrow w - 10\eta\,w = (1 - 10\eta)\,w$. Classe chaque facteur : entre 0 et 1, entre −1 et 0, égal à −1, inférieur à −1.
+Pour $L(w) = 5w^2$, $L'(w) = 10w$, donc $w \leftarrow w - 10\eta \cdot w = (1 - 10\eta) \cdot w$. Classe chaque facteur : entre 0 et 1, entre −1 et 0, égal à −1, inférieur à −1.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -102,7 +102,7 @@ a) Le facteur vaut $1 - 10 \times 0{,}15 = -0{,}5$. b) Le signe de ce facteur di
 
 <details><summary>Indice 1</summary>
 
-Relis le §19.3.2 de la fiche : après $k$ multiplications, $\eta_k = \eta_0\,\gamma^k$.
+Relis le §19.3.2 de la fiche : après $k$ multiplications, $\eta_k = \eta_0 \cdot \gamma^k$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -112,7 +112,7 @@ Pour b), résous $\gamma^k < \frac12$ avec un logarithme ($k > \ln 0{,}5 / \ln \
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\eta_{50} = 0{,}1 \times 0{,}99^{50} \approx 0{,}0605$. b) Calcule $\ln 0{,}5 / \ln 0{,}99$ et prends l'entier juste au-dessus. c) Calcule $0{,}8^{10}$, puis son inverse. d) et e) $\sum_{k \ge 0} \eta_0\,\gamma^k = \eta_0 / (1 - \gamma)$ pour $0 \le \gamma < 1$ ; applique-le.
+a) $\eta_{50} = 0{,}1 \times 0{,}99^{50} \approx 0{,}0605$. b) Calcule $\ln 0{,}5 / \ln 0{,}99$ et prends l'entier juste au-dessus. c) Calcule $0{,}8^{10}$, puis son inverse. d) et e) $\sum_{k \ge 0} \eta_0 \cdot \gamma^k = \eta_0 / (1 - \gamma)$ pour $0 \le \gamma < 1$ ; applique-le.
 
 </details>
 
@@ -148,7 +148,7 @@ Une mise à jour par groupe d'exemples ; le dernier groupe incomplet compte comm
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le batch, c'est tout le dataset : une seule mise à jour par epoch. Pour b), compte les groupes d'un exemple ; pour c), calcule $\lceil 1\,200 / 64 \rceil$ ; pour d), multiplie par le nombre d'epochs. Pour e), lequel n'a pas besoin de garder les exemples ? Pour f), deux epochs coûtent-elles toujours la même chose ?
+a) Le batch, c'est tout le dataset : une seule mise à jour par epoch. Pour b), compte les groupes d'un exemple ; pour c), calcule $\lceil 1\ 200 / 64 \rceil$ ; pour d), multiplie par le nombre d'epochs. Pour e), lequel n'a pas besoin de garder les exemples ? Pour f), deux epochs coûtent-elles toujours la même chose ?
 
 </details>
 
@@ -161,12 +161,12 @@ Relis le §19.5.1 de la fiche et son exemple avec $\mu = 0{,}5$.
 </details>
 <details><summary>Indice 2</summary>
 
-Déroule $b_t = \mu\,b_{t-1} + 1$ sur quelques pas : $b_1 = 1$, $b_2 = 1 + \mu$, $b_3 = 1 + \mu + \mu^2$… C'est une série géométrique. Avec $\mu = 1$, que devient chaque terme ?
+Déroule $b_t = \mu \cdot b_{t-1} + 1$ sur quelques pas : $b_1 = 1$, $b_2 = 1 + \mu$, $b_3 = 1 + \mu + \mu^2$… C'est une série géométrique. Avec $\mu = 1$, que devient chaque terme ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Avec $\mu = 0$, $b_t = g_t$ et le pas vaut $\eta\,g_t$ : (A), la descente ordinaire. Pour b), la limite de $1 + \mu + \mu^2 + \dots$ vaut $1/(1 - \mu)$ ; calcule-la. Pour c), écris $b_t$ avec $\mu = 1$. Pour d), écris $b_t = b_{t-1} + 0$ : la vitesse diminue-t-elle ? Pour e), relis l'histoire de la bille sur le plateau.
+a) Avec $\mu = 0$, $b_t = g_t$ et le pas vaut $\eta \cdot g_t$ : (A), la descente ordinaire. Pour b), la limite de $1 + \mu + \mu^2 + \dots$ vaut $1/(1 - \mu)$ ; calcule-la. Pour c), écris $b_t$ avec $\mu = 1$. Pour d), écris $b_t = b_{t-1} + 0$ : la vitesse diminue-t-elle ? Pour e), relis l'histoire de la bille sur le plateau.
 
 </details>
 
@@ -184,7 +184,7 @@ Repère, dans la formule d'origine (§19.5.2), l'endroit où l'on évalue $\nabl
 </details>
 <details><summary>Indice 3</summary>
 
-a) (B) : le gradient est pris en $w_t + \gamma\,\Delta_{t-1}$, là où l'élan va mener. Pour b), compte les hyperparamètres de la formule ; pour c), relis la phrase sur le changement de variable ; pour d), si le point anticipé est de l'autre côté du fond, dans quel sens pointe son gradient ?
+a) (B) : le gradient est pris en $w_t + \gamma \cdot \Delta_{t-1}$, là où l'élan va mener. Pour b), compte les hyperparamètres de la formule ; pour c), relis la phrase sur le changement de variable ; pour d), si le point anticipé est de l'autre côté du fond, dans quel sens pointe son gradient ?
 
 </details>
 
@@ -237,12 +237,12 @@ Relis, au ch. 18, le delta de sortie (§18.6), la règle « ce qui entre fois le
 </details>
 <details><summary>Indice 2</summary>
 
-$\partial L / \partial w_{ij} = a_i\,\delta_j$, et la descente fait $w \leftarrow w - \eta\,\partial L / \partial w$. Pour c), la transposée change $(32, 64)$ en $(64, 32)$, puis le produit matriciel garde les dimensions extérieures.
+$\partial L / \partial w_{ij} = a_i \cdot \delta_j$, et la descente fait $w \leftarrow w - \eta \cdot \partial L / \partial w$. Pour c), la transposée change $(32, 64)$ en $(64, 32)$, puis le produit matriciel garde les dimensions extérieures.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $0{,}4 \times (-2{,}5) = -1$. Pour b), le changement vaut $-\eta$ fois ce gradient ; attention au signe. Pour c), écris les formes de $\mathbf{A}_{\text{prev}}^\top$ et de $\boldsymbol{\Delta}$ côte à côte. Pour d), dérive $\frac12(\hat y - y)^2$ par rapport à $\hat y$ : prédiction moins cible, ou l'inverse ?
+a) $0{,}4 \times (-2{,}5) = -1$. Pour b), le changement vaut $-\eta$ fois ce gradient ; attention au signe. Pour c), écris les formes de $\mathbf A_{\text{prev}}^\top$ et de $\boldsymbol{\Delta}$ côte à côte. Pour d), dérive $\frac12(\hat y - y)^2$ par rapport à $\hat y$ : prédiction moins cible, ou l'inverse ?
 
 </details>
 
@@ -278,7 +278,7 @@ La hessienne est diagonale : ses valeurs propres sont ses deux coefficients. Le 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\kappa = 10^6 / 0{,}25 = 4\,000\,000$. Pour b), calcule $2/10^6$ et exprime-le en millionièmes. Pour c), remplace les deux moyennes des carrés par leur valeur après standardisation. Pour d), que devient le pas d'une feature dont les gradients sont mille fois plus grands, une fois divisé par leur taille habituelle ?
+a) $\kappa = 10^6 / 0{,}25 = 4\ 000\ 000$. Pour b), calcule $2/10^6$ et exprime-le en millionièmes. Pour c), remplace les deux moyennes des carrés par leur valeur après standardisation. Pour d), que devient le pas d'une feature dont les gradients sont mille fois plus grands, une fois divisé par leur taille habituelle ?
 
 </details>
 
@@ -318,7 +318,7 @@ Relis le §19.5.1 de la fiche : les deux écritures du momentum, et la phrase su
 </details>
 <details><summary>Indice 3</summary>
 
-a) $g_1 = 2 \times 1 = 2$ et $b_1 = g_1 = 2$. b) $w_1 = 1 - 0{,}1 \times b_1$. Pour c) et d), $g_2 = 2\,w_1$, $b_2 = 0{,}9\,b_1 + g_2$, $w_2 = w_1 - 0{,}1\,b_2$ ; pour e), un pas de plus. Pour f), déroule $\Delta_1 = -\eta\,g_1$ et $\Delta_2 = 0{,}9\,\Delta_1 - \eta\,g_2$. Pour g), $w_2 = w_1 - 0{,}05\,b_2$ ; pour h), $\Delta_2 = 0{,}9\,\Delta_1 - 0{,}05\,g_2$, où $\Delta_1$ garde le $\eta$ du premier pas.
+a) $g_1 = 2 \times 1 = 2$ et $b_1 = g_1 = 2$. b) $w_1 = 1 - 0{,}1 \times b_1$. Pour c) et d), $g_2 = 2 \cdot w_1$, $b_2 = 0{,}9 \cdot b_1 + g_2$, $w_2 = w_1 - 0{,}1 \cdot b_2$ ; pour e), un pas de plus. Pour f), déroule $\Delta_1 = -\eta \cdot g_1$ et $\Delta_2 = 0{,}9 \cdot \Delta_1 - \eta \cdot g_2$. Pour g), $w_2 = w_1 - 0{,}05 \cdot b_2$ ; pour h), $\Delta_2 = 0{,}9 \cdot \Delta_1 - 0{,}05 \cdot g_2$, où $\Delta_1$ garde le $\eta$ du premier pas.
 
 </details>
 
@@ -331,12 +331,12 @@ Relis le §19.5.2 de la fiche, ses deux formules et la phrase sur le changement 
 </details>
 <details><summary>Indice 2</summary>
 
-Version d'origine : à chaque pas, calcule d'abord le point anticipé $w_{t-1} + \mu\,v_{t-1}$, puis le gradient en ce point, puis $v_t$, puis $w_t$. Au premier pas, $v_0 = 0$ : le point anticipé est $w_0$. Version de PyTorch : gradient au point courant $p_{t-1}$, puis $b_t$, puis le pas $\eta\,(g_t + \mu\,b_t)$.
+Version d'origine : à chaque pas, calcule d'abord le point anticipé $w_{t-1} + \mu \cdot v_{t-1}$, puis le gradient en ce point, puis $v_t$, puis $w_t$. Au premier pas, $v_0 = 0$ : le point anticipé est $w_0$. Version de PyTorch : gradient au point courant $p_{t-1}$, puis $b_t$, puis le pas $\eta \cdot (g_t + \mu \cdot b_t)$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Premier pas de la version d'origine : point anticipé 1, gradient 2, $v_1 = -0{,}2$, $w_1 = 0{,}8$. a) Le point anticipé suivant vaut $w_1 + 0{,}9\,v_1 = 0{,}8 - 0{,}18 = 0{,}62$ ; b) le gradient y vaut deux fois ce point ; c) $v_2 = 0{,}9\,v_1 - 0{,}1 \times$ ce gradient, puis $w_2 = w_1 + v_2$ ; d) un pas de plus. Pour e), $g_1 = 2$, $b_1 = 2$, et le pas vaut $0{,}1\,(g_1 + 0{,}9\,b_1)$ ; pour f), recommence avec $g_2 = 2\,p_1$. Pour g), compare $p_2$ aux nombres de la version d'origine.
+Premier pas de la version d'origine : point anticipé 1, gradient 2, $v_1 = -0{,}2$, $w_1 = 0{,}8$. a) Le point anticipé suivant vaut $w_1 + 0{,}9 \cdot v_1 = 0{,}8 - 0{,}18 = 0{,}62$ ; b) le gradient y vaut deux fois ce point ; c) $v_2 = 0{,}9 \cdot v_1 - 0{,}1 \times$ ce gradient, puis $w_2 = w_1 + v_2$ ; d) un pas de plus. Pour e), $g_1 = 2$, $b_1 = 2$, et le pas vaut $0{,}1 \cdot (g_1 + 0{,}9 \cdot b_1)$ ; pour f), recommence avec $g_2 = 2 \cdot p_1$. Pour g), compare $p_2$ aux nombres de la version d'origine.
 
 </details>
 
@@ -349,12 +349,12 @@ Relis les formules d'Adagrad (§19.5.3) et de RMSprop (§19.5.4) dans la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-Fais un tableau par algorithme : $t$, $g_t$, accumulateur, pas $-\eta\,g_t/\sqrt{\cdot}$, position. Les gradients ne dépendent pas de $w$ : tu peux calculer les accumulateurs d'abord. Pour h), compare les deux premiers dénominateurs ; pour i), écris ce que contient la somme $s$ au pas $k$ quand le gradient ne change pas.
+Fais un tableau par algorithme : $t$, $g_t$, accumulateur, pas $-\eta \cdot g_t/\sqrt{\cdot}$, position. Les gradients ne dépendent pas de $w$ : tu peux calculer les accumulateurs d'abord. Pour h), compare les deux premiers dénominateurs ; pour i), écris ce que contient la somme $s$ au pas $k$ quand le gradient ne change pas.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Adagrad : $s_1 = 9$, premier pas $-0{,}1 \times 3/3 = -0{,}1$, $w_1 = -0{,}1$ ; a) $s_2 = 9 + (-1)^2 = 10$. Pour b) et c), fais les pas avec $\sqrt{s_2}$, puis $s_3 = s_2 + g_3^2$. RMSprop : $v_t = 0{,}9\,v_{t-1} + 0{,}1\,g_t^2$ ; d) et e) au premier pas, f) et g) en continuant. Pour h), le rapport vaut $\sqrt{s_1}/\sqrt{v_1}$. Pour i), avec $g$ constant, $s_k = k\,g^2$ : écris le pas au pas $k$, puis le rapport demandé.
+Adagrad : $s_1 = 9$, premier pas $-0{,}1 \times 3/3 = -0{,}1$, $w_1 = -0{,}1$ ; a) $s_2 = 9 + (-1)^2 = 10$. Pour b) et c), fais les pas avec $\sqrt{s_2}$, puis $s_3 = s_2 + g_3^2$. RMSprop : $v_t = 0{,}9 \cdot v_{t-1} + 0{,}1 \cdot g_t^2$ ; d) et e) au premier pas, f) et g) en continuant. Pour h), le rapport vaut $\sqrt{s_1}/\sqrt{v_1}$. Pour i), avec $g$ constant, $s_k = k \cdot g^2$ : écris le pas au pas $k$, puis le rapport demandé.
 
 </details>
 
@@ -367,12 +367,12 @@ Relis la formule d'Adam (fiche §19.5.5) et l'encadré sur la moyenne mobile exp
 </details>
 <details><summary>Indice 2</summary>
 
-Au pas $t$, dans l'ordre : $m_t$, $v_t$, puis les corrections avec $1 - \beta_1^t$ et $1 - \beta_2^t$ (avec le $t$ du pas en cours, 1 au premier), puis le pas $\eta\,\hat m_t/\sqrt{\hat v_t}$. Pour e), garde $m_1$ et $v_1$ sans les corriger. Pour j), multiplie tous les $g$ par $c$ et regarde comment $m$, $v$ et leur rapport changent.
+Au pas $t$, dans l'ordre : $m_t$, $v_t$, puis les corrections avec $1 - \beta_1^t$ et $1 - \beta_2^t$ (avec le $t$ du pas en cours, 1 au premier), puis le pas $\eta \cdot \hat m_t/\sqrt{\hat v_t}$. Pour e), garde $m_1$ et $v_1$ sans les corriger. Pour j), multiplie tous les $g$ par $c$ et regarde comment $m$, $v$ et leur rapport changent.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $m_1 = 0{,}9 \times 0 + 0{,}1 \times 0{,}5 = 0{,}05$. Pour b), $v_1 = 0{,}001 \times 0{,}5^2$. Pour c) et d), divise $m_1$ par $1 - 0{,}9$ et $v_1$ par $1 - 0{,}999$, puis fais le pas. Pour e), calcule $0{,}01 \times m_1/\sqrt{v_1}$. Pour f) à h), recommence au deuxième pas avec $1 - 0{,}9^2$ et $1 - 0{,}999^2$. Pour i), regarde le signe de $\hat m_2$. Pour j), si $g$ devient $c\,g$, $m$ devient $c\,m$ et $\sqrt{v}$ devient $|c|\sqrt{v}$.
+a) $m_1 = 0{,}9 \times 0 + 0{,}1 \times 0{,}5 = 0{,}05$. Pour b), $v_1 = 0{,}001 \times 0{,}5^2$. Pour c) et d), divise $m_1$ par $1 - 0{,}9$ et $v_1$ par $1 - 0{,}999$, puis fais le pas. Pour e), calcule $0{,}01 \times m_1/\sqrt{v_1}$. Pour f) à h), recommence au deuxième pas avec $1 - 0{,}9^2$ et $1 - 0{,}999^2$. Pour i), regarde le signe de $\hat m_2$. Pour j), si $g$ devient $c \cdot g$, $m$ devient $c \cdot m$ et $\sqrt{v}$ devient $|c|\sqrt{v}$.
 
 </details>
 
@@ -390,7 +390,7 @@ Pour a) et b), dérive la pénalité : le terme ajouté au gradient est le `weig
 </details>
 <details><summary>Indice 3</summary>
 
-a) La dérivée de $\frac{\lambda}{2}\lVert\mathbf{w}\rVert^2$ est $\lambda\,\mathbf{w}$ : le `weight_decay` vaut $\lambda = 0{,}01$. Pour b), dérive $\lambda\,\lVert\mathbf{w}\rVert^2$. Pour c), $w \leftarrow w - 0{,}1 \times 0{,}01 \times w$. Pour d) et e), le facteur est $1 - \eta\cdot\text{wd}$, puis sa puissance 10 000. Pour f), quelle est la taille du premier pas d'Adam, quel que soit le gradient ? Pour g), $w\,(1 - \eta\cdot\text{wd})$, puis un pas d'Adam sur un gradient nul. Pour h), $\eta \cdot \text{wd} = \lambda$ avec $\eta = \alpha$. Pour i), $\text{wd} = \alpha / n_b$. Pour j), déroule deux pas de chaque version : que contient la vitesse $b_2$ dans la version couplée ?
+a) La dérivée de $\frac{\lambda}{2}\lVert\mathbf{w}\rVert^2$ est $\lambda \cdot \mathbf{w}$ : le `weight_decay` vaut $\lambda = 0{,}01$. Pour b), dérive $\lambda \cdot \lVert\mathbf{w}\rVert^2$. Pour c), $w \leftarrow w - 0{,}1 \times 0{,}01 \times w$. Pour d) et e), le facteur est $1 - \eta\cdot\text{wd}$, puis sa puissance 10 000. Pour f), quelle est la taille du premier pas d'Adam, quel que soit le gradient ? Pour g), $w \cdot (1 - \eta\cdot\text{wd})$, puis un pas d'Adam sur un gradient nul. Pour h), $\eta \cdot \text{wd} = \lambda$ avec $\eta = \alpha$. Pour i), $\text{wd} = \alpha / n_b$. Pour j), déroule deux pas de chaque version : que contient la vitesse $b_2$ dans la version couplée ?
 
 </details>
 
@@ -403,12 +403,12 @@ Relis l'encadré du ch. 18 sur la descente sur une parabole, puis celui du §19.
 </details>
 <details><summary>Indice 2</summary>
 
-1. Remplace $L'(w_t) = a\,(w_t - w^\star)$ et soustrais $w^\star$ des deux côtés ; classe le facteur selon $\eta a$. 2. Résous $|1 - \eta a|^t = 0{,}1$. 3. Le gradient a deux composantes indépendantes. 4. Trace $|1 - \eta a_1|$ et $|1 - \eta a_2|$ en fonction de $\eta$ : le maximum est le plus petit là où les deux courbes se croisent. 5. Change de variable $\mathbf{u} = \mathbf{Q}^\top(\mathbf{w} - \mathbf{w}^\star)$, où $\mathbf{Q}$ a pour colonnes les vecteurs propres. 6. Écris $\Delta_t = e_t - e_{t-1}$.
+1. Remplace $L'(w_t) = a \cdot (w_t - w^\star)$ et soustrais $w^\star$ des deux côtés ; classe le facteur selon $\eta a$. 2. Résous $|1 - \eta a|^t = 0{,}1$. 3. Le gradient a deux composantes indépendantes. 4. Trace $|1 - \eta a_1|$ et $|1 - \eta a_2|$ en fonction de $\eta$ : le maximum est le plus petit là où les deux courbes se croisent. 5. Change de variable $\mathbf{u} = \mathbf{Q}^\top(\mathbf{w} - \mathbf{w}^\star)$, où $\mathbf{Q}$ a pour colonnes les vecteurs propres. 6. Écris $\Delta_t = e_t - e_{t-1}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $w_{t+1} - w^\star = (w_t - w^\star) - \eta\,a\,(w_t - w^\star)$ ; donc $e_t = (1 - \eta a)^t e_0$ : converge si et seulement si $|1 - \eta a| < 1$. Classe ensuite $0 < \eta a < 1$, $\eta a = 1$, $1 < \eta a < 2$, $\eta a = 2$ et $\eta a > 2$. 2. $t = \ln 0{,}1 / \ln|1 - \eta a|$. 3. Chaque coordonnée suit la question 1 avec sa propre courbure ; la condition doit tenir pour les deux. 4. Au croisement, $\eta a_1 - 1 = 1 - \eta a_2$. 5. Dans la base propre, $\mathbf{H}$ est diagonale. 6. Remplace $\Delta_t$ et $\Delta_{t-1}$ par des différences d'écarts dans la formule de la convention classique, puis regroupe les termes en $e_t$ et $e_{t-1}$.
+1. $w_{t+1} - w^\star = (w_t - w^\star) - \eta \cdot a \cdot (w_t - w^\star)$ ; donc $e_t = (1 - \eta a)^t e_0$ : converge si et seulement si $|1 - \eta a| < 1$. Classe ensuite $0 < \eta a < 1$, $\eta a = 1$, $1 < \eta a < 2$, $\eta a = 2$ et $\eta a > 2$. 2. $t = \ln 0{,}1 / \ln|1 - \eta a|$. 3. Chaque coordonnée suit la question 1 avec sa propre courbure ; la condition doit tenir pour les deux. 4. Au croisement, $\eta a_1 - 1 = 1 - \eta a_2$. 5. Dans la base propre, $\mathbf{H}$ est diagonale. 6. Remplace $\Delta_t$ et $\Delta_{t-1}$ par des différences d'écarts dans la formule de la convention classique, puis regroupe les termes en $e_t$ et $e_{t-1}$.
 
 </details>
 
@@ -421,12 +421,12 @@ Relis l'encadré sur la moyenne mobile exponentielle (fiche §19.5.4) et la form
 </details>
 <details><summary>Indice 2</summary>
 
-1. Récurrence : suppose la formule vraie pour $t$, et injecte-la dans $m_{t+1} = \beta\,m_t + (1 - \beta)\,x_{t+1}$. 2. Série géométrique finie : $\sum_{k=0}^{t-1}\beta^k = (1 - \beta^t)/(1 - \beta)$. 3. Linéarité de l'espérance. 4. Dérive $\sum_k \beta^k = 1/(1 - \beta)$ par rapport à $\beta$. 5. Résous $\beta^h = \frac12$. 6. Calcule $m_1$, $v_1$, puis leurs versions corrigées. 7. Avec 2, $m_t$ et $v_t$ ont une forme simple quand tous les gradients sont égaux.
+1. Récurrence : suppose la formule vraie pour $t$, et injecte-la dans $m_{t+1} = \beta \cdot m_t + (1 - \beta) \cdot x_{t+1}$. 2. Série géométrique finie : $\sum_{k=0}^{t-1}\beta^k = (1 - \beta^t)/(1 - \beta)$. 3. Linéarité de l'espérance. 4. Dérive $\sum_k \beta^k = 1/(1 - \beta)$ par rapport à $\beta$. 5. Résous $\beta^h = \frac12$. 6. Calcule $m_1$, $v_1$, puis leurs versions corrigées. 7. Avec 2, $m_t$ et $v_t$ ont une forme simple quand tous les gradients sont égaux.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. Pour $t = 1$, $m_1 = (1 - \beta)\,x_1$ : c'est la formule. Hérédité : $\beta\,(1 - \beta)\sum_{k=0}^{t-1}\beta^k x_{t-k} + (1 - \beta)\,x_{t+1}$, puis décale l'indice. 2. Multiplie la série par $1 - \beta$. 3. $\mathbb{E}[\hat m_t] = \frac{1 - \beta}{1 - \beta^t}\sum_k \beta^k\,\mathbb{E}[x_{t-k}]$. 4. $\sum_k k\,\beta^{k-1} = 1/(1 - \beta)^2$. 5. $h = \ln 2 / (-\ln\beta)$ ; pour la seconde question, résous $1 - 0{,}999^t > \frac12$. 6. $\hat m_1 = g_1$ et $\hat v_1 = g_1^2$ ; sans correction, $m_1 = (1 - \beta_1)\,g_1$ et $\sqrt{v_1} = \sqrt{1 - \beta_2}\,|g_1|$. 7. $m_t = (1 - \beta_1^t)\,g$ et $v_t = (1 - \beta_2^t)\,g^2$.
+1. Pour $t = 1$, $m_1 = (1 - \beta) \cdot x_1$ : c'est la formule. Hérédité : $\beta \cdot (1 - \beta)\sum_{k=0}^{t-1}\beta^k x_{t-k} + (1 - \beta) \cdot x_{t+1}$, puis décale l'indice. 2. Multiplie la série par $1 - \beta$. 3. $\mathbb{E}[\hat m_t] = \frac{1 - \beta}{1 - \beta^t}\sum_k \beta^k \cdot \mathbb{E}[x_{t-k}]$. 4. $\sum_k k \cdot \beta^{k-1} = 1/(1 - \beta)^2$. 5. $h = \ln 2 / (-\ln\beta)$ ; pour la seconde question, résous $1 - 0{,}999^t > \frac12$. 6. $\hat m_1 = g_1$ et $\hat v_1 = g_1^2$ ; sans correction, $m_1 = (1 - \beta_1) \cdot g_1$ et $\sqrt{v_1} = \sqrt{1 - \beta_2}\thinspace|g_1|$. 7. $m_t = (1 - \beta_1^t) \cdot g$ et $v_t = (1 - \beta_2^t) \cdot g^2$.
 
 </details>
 
@@ -444,7 +444,7 @@ Additionne les paramètres des trois couches, puis compte les octets : 4 par nom
 </details>
 <details><summary>Indice 3</summary>
 
-a) Première couche : $3\,072 \times 512 + 512 = 1\,573\,376$ ; avec $512 \times 256 + 256$ et $256 \times 10 + 10$, $P = 1\,707\,274$. Pour b), $4P$ octets, divisés par $10^6$. Pour c), deux fois b). Pour d), paramètres, gradients et deux états : combien de fois b) ? Pour e), $2 + 2 + 4 + 4 + 4$ octets par paramètre ; pour f), retire un tampon de 4 octets. Pour g), divise e) par 80 et arrondis au-dessus.
+a) Première couche : $3\ 072 \times 512 + 512 = 1\ 573\ 376$ ; avec $512 \times 256 + 256$ et $256 \times 10 + 10$, $P = 1\ 707\ 274$. Pour b), $4P$ octets, divisés par $10^6$. Pour c), deux fois b). Pour d), paramètres, gradients et deux états : combien de fois b) ? Pour e), $2 + 2 + 4 + 4 + 4$ octets par paramètre ; pour f), retire un tampon de 4 octets. Pour g), divise e) par 80 et arrondis au-dessus.
 
 </details>
 
@@ -497,12 +497,12 @@ L'algorithme 1 est en page 2 ; le §2.1 juste après ; le §3 sur la correction 
 </details>
 <details><summary>Indice 2</summary>
 
-2. Regroupe les deux corrections en un seul facteur devant $m_t / \sqrt{v_t}$. 3. Le pas effectif est $\alpha\,\hat m_t/\sqrt{\hat v_t}$ ; les auteurs le bornent dans deux cas selon la comparaison de $1 - \beta_1$ et $\sqrt{1 - \beta_2}$. 4. Que vaut $\hat m_t$ quand les gradients changent de signe d'un pas à l'autre ? 8. Lis la ligne `amsgrad` du pseudo-code de `torch.optim.Adam`.
+2. Regroupe les deux corrections en un seul facteur devant $m_t / \sqrt{v_t}$. 3. Le pas effectif est $\alpha \cdot \hat m_t/\sqrt{\hat v_t}$ ; les auteurs le bornent dans deux cas selon la comparaison de $1 - \beta_1$ et $\sqrt{1 - \beta_2}$. 4. Que vaut $\hat m_t$ quand les gradients changent de signe d'un pas à l'autre ? 8. Lis la ligne `amsgrad` du pseudo-code de `torch.optim.Adam`.
 
 </details>
 <details><summary>Indice 3</summary>
 
-2. $\alpha_t = \alpha\,\sqrt{1 - \beta_2^t}/(1 - \beta_1^t)$, puis $\theta_t = \theta_{t-1} - \alpha_t\,m_t/(\sqrt{v_t} + \hat\epsilon)$ ; compare $\hat\epsilon$ et $\epsilon$. 3. Calcule $1 - \beta_1$ et $\sqrt{1 - \beta_2}$ pour les valeurs par défaut, puis choisis le cas. 4. Quand le signe est incertain, $\hat m$ est petit devant $\sqrt{\hat v}$. 5. Relie le facteur $1 - \beta_2^t$ de leur calcul à la somme des poids de ∂ 19.8. 7. AdaMax garde un maximum, pas une moyenne : est-il biaisé vers 0 au départ ?
+2. $\alpha_t = \alpha \cdot \sqrt{1 - \beta_2^t}/(1 - \beta_1^t)$, puis $\theta_t = \theta_{t-1} - \alpha_t \cdot m_t/(\sqrt{v_t} + \hat\epsilon)$ ; compare $\hat\epsilon$ et $\epsilon$. 3. Calcule $1 - \beta_1$ et $\sqrt{1 - \beta_2}$ pour les valeurs par défaut, puis choisis le cas. 4. Quand le signe est incertain, $\hat m$ est petit devant $\sqrt{\hat v}$. 5. Relie le facteur $1 - \beta_2^t$ de leur calcul à la somme des poids de ∂ 19.8. 7. AdaMax garde un maximum, pas une moyenne : est-il biaisé vers 0 au départ ?
 
 </details>
 
@@ -636,7 +636,7 @@ Calcule $a = L''(0)$ : développe $e^{-8w^2} \approx 1 - 8w^2$ près de 0, ou d�
 </details>
 <details><summary>Indice 3</summary>
 
-Pour a) : avec $a = L''(0)$, le facteur vaut $1 - a/8$ ; un facteur de valeur absolue proche de 1 rapproche à peine la bille du fond à chaque pas. Pour b) : le signe de $1 - 0{,}1\,a$ dit si la bille change de côté. Pour c) et d) : compare la taille d'un pas $\eta\,|L'(w)|$ à la largeur du creux (environ $|w| < 0{,}5$), et pense à ce qui se passe quand la bille arrive là où $L'(w) \approx 0$.
+Pour a) : avec $a = L''(0)$, le facteur vaut $1 - a/8$ ; un facteur de valeur absolue proche de 1 rapproche à peine la bille du fond à chaque pas. Pour b) : le signe de $1 - 0{,}1 \cdot a$ dit si la bille change de côté. Pour c) et d) : compare la taille d'un pas $\eta\thinspace|L'(w)|$ à la largeur du creux (environ $|w| < 0{,}5$), et pense à ce qui se passe quand la bille arrive là où $L'(w) \approx 0$.
 
 </details>
 
@@ -734,7 +734,7 @@ Deux moyennes mobiles par paramètre, $m$ et $v$, et une correction de biais qui
 </details>
 <details><summary>Indice 2</summary>
 
-Après `self.t += 1`, calcule `c1 = 1 - beta1 ** self.t` et `c2 = 1 - beta2 ** self.t`. Pour chaque paramètre : `m` et `v` créés à zéro au premier pas ; `m *= beta1; m += (1 - beta1) * g` ; `v *= beta2; v += (1 - beta2) * g * g` ; puis le pas $\eta\,(m/c_1)/(\sqrt{v/c_2} + \epsilon)$. Pour Adam, `g` contient le weight decay (couplé) ; pour AdamW, `g` est le gradient brut, et `p *= 1 - self.lr * self.weight_decay` vient **avant** le pas. Si tu pars de la forme « efficace » de l'article (§2 : $\eta_t = \eta\sqrt{1 - \beta_2^t}/(1 - \beta_1^t)$, puis $p \leftarrow p - \eta_t\,m/(\sqrt{v} + \hat\epsilon)$), elle ne donne les mêmes nombres que PyTorch qu'avec $\hat\epsilon = \epsilon\sqrt{1 - \beta_2^t}$ : la formule de la docstring est plus sûre.
+Après `self.t += 1`, calcule `c1 = 1 - beta1 ** self.t` et `c2 = 1 - beta2 ** self.t`. Pour chaque paramètre : `m` et `v` créés à zéro au premier pas ; `m *= beta1; m += (1 - beta1) * g` ; `v *= beta2; v += (1 - beta2) * g * g` ; puis le pas $\eta \cdot (m/c_1)/(\sqrt{v/c_2} + \epsilon)$. Pour Adam, `g` contient le weight decay (couplé) ; pour AdamW, `g` est le gradient brut, et `p *= 1 - self.lr * self.weight_decay` vient **avant** le pas. Si tu pars de la forme « efficace » de l'article (§2 : $\eta_t = \eta\sqrt{1 - \beta_2^t}/(1 - \beta_1^t)$, puis $p \leftarrow p - \eta_t \cdot m/(\sqrt{v} + \hat\epsilon)$), elle ne donne les mêmes nombres que PyTorch qu'avec $\hat\epsilon = \epsilon\sqrt{1 - \beta_2^t}$ : la formule de la docstring est plus sûre.
 
 </details>
 <details><summary>Indice 3</summary>

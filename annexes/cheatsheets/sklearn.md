@@ -23,7 +23,7 @@
 | Code | Effet |
 |---|---|
 | `from sklearn.model_selection import train_test_split` | le hold-out (ch. 8) |
-| `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)` | 20 % de test, $\lceil 0{,}2\,n \rceil$ exemples (arrondi vers le haut) ; `random_state` rend le découpage reproductible ; l'ordre de sortie est train, test pour chaque tableau |
+| `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)` | 20 % de test, $\lceil 0{,}2 \cdot n \rceil$ exemples (arrondi vers le haut) ; `random_state` rend le découpage reproductible ; l'ordre de sortie est train, test pour chaque tableau |
 | `train_test_split(X, y, test_size=0.2, stratify=y, random_state=0)` | découpage stratifié : chaque classe garde sa proportion (refusé avec `shuffle=False`) |
 | `train_test_split(X, y, test_size=0.2, shuffle=False)` | les **dernières** lignes en test, sans mélange : pour une série temporelle seulement (un fichier trié par classe donnerait un test d'une seule classe) |
 | `KFold(n_splits=5, shuffle=True, random_state=0)` | k-fold, mélangée une fois ; `for train_idx, val_idx in cv.split(X):` donne les indices de chaque tour ; sans `shuffle`, des folds consécutifs, les premiers ayant un exemple de plus |
@@ -85,7 +85,7 @@
 | `Perceptron(...).fit(X, y, coef_init=c0, intercept_init=b0)` | partir de poids donnés au lieu de zéro (10.17) |
 | `Perceptron()` sur trois classes ou plus | un-contre-tous automatique : `coef_` de forme `(n_classes, n_features)`, les mêmes scores qu'un `OneVsRestClassifier` de perceptrons (10.24) ; `Perceptron()` équivaut à `SGDClassifier(loss="perceptron", eta0=1, learning_rate="constant", penalty=None)` |
 | `KNeighborsClassifier(n_neighbors=5, weights="uniform", metric="euclidean", algorithm="brute")` | k plus proches voisins (ch. 13) : `fit` mémorise ; `kneighbors(X)` donne `(dist, ind)` triés ; `weights="distance"` vote en $1/d$ ; standardiser avant (`make_pipeline(StandardScaler(), KNeighborsClassifier())`) ; `kneighbors(X)` sur l'entraînement compte chaque point comme son propre voisin (`kneighbors()` sans argument l'exclut) |
-| `SVC(kernel="rbf", C=1.0, gamma="scale")` | SVM à noyau (ch. 13) : `support_vectors_`, `n_support_`, `decision_function` ; `gamma="scale"` vaut $1/(p\,\mathrm{Var}(\mathbf{X}))$ ; un contre un pour plusieurs classes ; `probability=True` calibre par une validation croisée interne (lent ; déprécié en 1.9 : `CalibratedClassifierCV(SVC(), ensemble=False)`) ; entraînement au moins quadratique en $n$ |
+| `SVC(kernel="rbf", C=1.0, gamma="scale")` | SVM à noyau (ch. 13) : `support_vectors_`, `n_support_`, `decision_function` ; `gamma="scale"` vaut $1/(p\ \mathrm{Var}(\mathbf{X}))$ ; un contre un pour plusieurs classes ; `probability=True` calibre par une validation croisée interne (lent ; déprécié en 1.9 : `CalibratedClassifierCV(SVC(), ensemble=False)`) ; entraînement au moins quadratique en $n$ |
 | `SVC(kernel="linear", C=...)`, `LinearSVC(C=...)` | SVM linéaire : `coef_` et `intercept_` ; `LinearSVC` (un contre tous, hinge loss au carré par défaut) passe à de grands $n$ |
 | `GridSearchCV(make_pipeline(StandardScaler(), SVC()), {"svc__C": np.logspace(-2, 3, 6), "svc__gamma": np.logspace(-3, 1, 5)}, cv=5)` | régler C et $\gamma$ ensemble sur une grille logarithmique (ch. 13, ch. 15) ; `best_params_`, `cv_results_` |
 | `DecisionTreeClassifier(criterion="gini", max_depth=None, min_samples_leaf=1, ccp_alpha=0.0, random_state=0)` | arbre CART (ch. 13) : `criterion="entropy"` ou son alias `"log_loss"` (entropie en bits) ; `get_depth()`, `get_n_leaves()`, `feature_importances_` (MDI, biaisée) ; `tree_.feature`, `tree_.threshold`, `tree_.impurity`, `tree_.children_left` ; features mélangées à chaque nœud : fixer `random_state` |
@@ -179,6 +179,6 @@
 |---|---|
 | `DecisionBoundaryDisplay.from_estimator(model, X, response_method="decision_function", plot_method="contourf")` | la frontière d'un modèle à deux features (`sklearn.inspection`, depuis 1.1) ; `disp.ax_` pour ajouter les points |
 | `TunedThresholdClassifierCV(model, scoring="f1")`, `FixedThresholdClassifier(model, threshold=0.3)` | choisir le seuil de décision par validation croisée (`best_threshold_`) ou en imposer un (depuis 1.5) |
-| `LogisticRegression(class_weight="balanced")` | poids $n/(K\,n_c)$ par classe, contre le déséquilibre ; mesurer alors recall, precision, `average_precision_score` |
+| `LogisticRegression(class_weight="balanced")` | poids $n/(K \cdot n_c)$ par classe, contre le déséquilibre ; mesurer alors recall, precision, `average_precision_score` |
 | `joblib.dump(pipe, "model.joblib")`, `joblib.load("model.joblib")` | sauvegarder et recharger le pipeline entier, **avec les mêmes versions** (sinon `InconsistentVersionWarning`) ; jamais un fichier d'une source inconnue |
 | `make_moons`, `make_circles`, `make_blobs`, `make_classification(n_informative=...)`, `fetch_openml(name=..., as_frame=True)` | datasets synthétiques réglables ; des milliers de datasets réels d'OpenML (`load_boston` n'existe plus depuis 1.2) |

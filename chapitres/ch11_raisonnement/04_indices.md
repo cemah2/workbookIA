@@ -232,17 +232,17 @@ a) Des entailles sur le cuir d'une chaussure peuvent-elles avoir une autre cause
 
 <details><summary>Indice 1</summary>
 
-Calcule $z = \mathbf{w}\cdot\mathbf{x} + b$, puis $y\,z$ : la règle ne corrige que si $y\,z \le 0$.
+Calcule $z = \mathbf{w}\cdot\mathbf{x} + b$, puis $y \cdot z$ : la règle ne corrige que si $y \cdot z \le 0$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Fais les deux exemples dans l'ordre : le second part des poids laissés par le premier. En cas d'erreur : $\mathbf{w} \leftarrow \mathbf{w} + \eta\,y\,\mathbf{x}$ et $b \leftarrow b + \eta\,y$. Pour d), XOR est-il linéairement séparable ?
+Fais les deux exemples dans l'ordre : le second part des poids laissés par le premier. En cas d'erreur : $\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y \cdot \mathbf{x}$ et $b \leftarrow b + \eta \cdot y$. Pour d), XOR est-il linéairement séparable ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $z = 1 \times 2 + (-1) \times 1 + 0 = 1$, donc $y\,z = 1 > 0$ : l'exemple est bien classé, et la règle ne touche à rien ; a) est donc faux. b) Même méthode avec $\mathbf{x} = (1, 2)$ et les poids laissés par a) : calcule $z$, puis $y\,z$ ; si $y\,z \le 0$, applique $\mathbf{w} \leftarrow \mathbf{w} + \eta\,y\,\mathbf{x}$. c) Au même pas, si l'exemple est corrigé : $b \leftarrow b + \eta\,y$. d) La règle cesse de corriger quand une droite sépare parfaitement les deux classes : place les quatre points de XOR sur un dessin et cherche une telle droite.
+a) $z = 1 \times 2 + (-1) \times 1 + 0 = 1$, donc $y \cdot z = 1 > 0$ : l'exemple est bien classé, et la règle ne touche à rien ; a) est donc faux. b) Même méthode avec $\mathbf{x} = (1, 2)$ et les poids laissés par a) : calcule $z$, puis $y \cdot z$ ; si $y \cdot z \le 0$, applique $\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y \cdot \mathbf{x}$. c) Au même pas, si l'exemple est corrigé : $b \leftarrow b + \eta \cdot y$. d) La règle cesse de corriger quand une droite sépare parfaitement les deux classes : place les quatre points de XOR sur un dessin et cherche une telle droite.
 
 </details>
 
@@ -313,12 +313,12 @@ Sépare la dernière récompense de la somme : $\sum_{i=1}^{n} R_i = R_n + \sum_
 </details>
 <details><summary>Indice 2</summary>
 
-$\sum_{i=1}^{n-1} R_i = (n-1)\,Q_n$. Pour 3), suppose la formule vraie au rang $n$, applique $Q_{n+2} = (1 - \alpha) Q_{n+1} + \alpha R_{n+1}$ et développe. Pour 4), la somme des $\alpha(1-\alpha)^{n-i}$ est une somme géométrique.
+$\sum_{i=1}^{n-1} R_i = (n-1) \cdot Q_n$. Pour 3), suppose la formule vraie au rang $n$, applique $Q_{n+2} = (1 - \alpha) Q_{n+1} + \alpha R_{n+1}$ et développe. Pour 4), la somme des $\alpha(1-\alpha)^{n-i}$ est une somme géométrique.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1) $Q_{n+1} = \frac{1}{n}\big(R_n + (n-1)\,Q_n\big) = Q_n + \frac{1}{n}(R_n - Q_n)$ ; pour $n = 1$, $Q_2 = Q_1 + (R_1 - Q_1) = R_1$. 2) Pour chaque méthode, compte les nombres à garder par bras et les opérations de chaque mise à jour. 3) Au rang suivant, $Q_{n+2} = (1-\alpha)\,Q_{n+1} + \alpha R_{n+1}$ : remplace $Q_{n+1}$ par la formule du rang $n$, puis range les termes. 4) $\sum_{i=1}^{n} \alpha(1-\alpha)^{n-i} = \alpha \sum_{k=0}^{n-1} (1-\alpha)^k$ : applique la somme géométrique $\sum_{k=0}^{n-1} q^k = \frac{1 - q^n}{1 - q}$ avec $q = 1 - \alpha$, puis ajoute $(1-\alpha)^n$. Pour le poids le plus fort, regarde comment $\alpha(1-\alpha)^{n-i}$ varie quand $i$ augmente. 5) Lis le coefficient de $Q_1$ dans la formule de 3) ; pour le pas $1/n$, relis la fin de 1).
+1) $Q_{n+1} = \frac{1}{n}\big(R_n + (n-1) \cdot Q_n\big) = Q_n + \frac{1}{n}(R_n - Q_n)$ ; pour $n = 1$, $Q_2 = Q_1 + (R_1 - Q_1) = R_1$. 2) Pour chaque méthode, compte les nombres à garder par bras et les opérations de chaque mise à jour. 3) Au rang suivant, $Q_{n+2} = (1-\alpha) \cdot Q_{n+1} + \alpha R_{n+1}$ : remplace $Q_{n+1}$ par la formule du rang $n$, puis range les termes. 4) $\sum_{i=1}^{n} \alpha(1-\alpha)^{n-i} = \alpha \sum_{k=0}^{n-1} (1-\alpha)^k$ : applique la somme géométrique $\sum_{k=0}^{n-1} q^k = \frac{1 - q^n}{1 - q}$ avec $q = 1 - \alpha$, puis ajoute $(1-\alpha)^n$. Pour le poids le plus fort, regarde comment $\alpha(1-\alpha)^{n-i}$ varie quand $i$ augmente. 5) Lis le coefficient de $Q_1$ dans la formule de 3) ; pour le pas $1/n$, relis la fin de 1).
 
 </details>
 
@@ -390,7 +390,7 @@ Sans remise, la seconde pomme est tirée parmi 1 999, dont 299 mûres. « Au moi
 </details>
 <details><summary>Indice 3</summary>
 
-a) 300 pommes mûres sur 2 000 : $300 / 2\,000 = 0{,}15$ ; on va de la population (l'épicerie) à une pomme tirée au hasard : c'est un syllogisme statistique. b) Sans remise : $P(\text{1re mûre}) \times P(\text{2e mûre} \mid \text{1re mûre})$, la seconde étant tirée parmi les pommes qui restent. c) Avec remise, les deux tirages sont identiques et indépendants : la probabilité de a), deux fois. d) Passe par le contraire : $1 - P(\text{aucune mûre})$, avec $P(\text{aucune mûre}) = (1 - p)^5$. e) La part de pommes mûres dans le panier. f) $\sqrt{\hat{p}(1 - \hat{p})/n}$, avec le $\hat{p}$ de e) et la taille du panier. g) Isole $n$ dans $\sqrt{p(1-p)/n} \le 0{,}01$ en élevant au carré, avec $p = 0{,}15$, puis arrondis à l'entier supérieur. h) $(h + 1)/(n + 2)$, avec $h$ les pommes mûres du panier et $n$ sa taille. i) Où sont les pommes mûres, et où le client se sert-il ? j) L'erreur type mesure le hasard du tirage : dit-elle quelque chose de la **façon** de tirer ?
+a) 300 pommes mûres sur 2 000 : $300 / 2\ 000 = 0{,}15$ ; on va de la population (l'épicerie) à une pomme tirée au hasard : c'est un syllogisme statistique. b) Sans remise : $P(\text{1re mûre}) \times P(\text{2e mûre} \mid \text{1re mûre})$, la seconde étant tirée parmi les pommes qui restent. c) Avec remise, les deux tirages sont identiques et indépendants : la probabilité de a), deux fois. d) Passe par le contraire : $1 - P(\text{aucune mûre})$, avec $P(\text{aucune mûre}) = (1 - p)^5$. e) La part de pommes mûres dans le panier. f) $\sqrt{\hat{p}(1 - \hat{p})/n}$, avec le $\hat{p}$ de e) et la taille du panier. g) Isole $n$ dans $\sqrt{p(1-p)/n} \le 0{,}01$ en élevant au carré, avec $p = 0{,}15$, puis arrondis à l'entier supérieur. h) $(h + 1)/(n + 2)$, avec $h$ les pommes mûres du panier et $n$ sa taille. i) Où sont les pommes mûres, et où le client se sert-il ? j) L'erreur type mesure le hasard du tirage : dit-elle quelque chose de la **façon** de tirer ?
 
 </details>
 
@@ -421,12 +421,12 @@ Fais le tableau de ta copie pas à pas : explore-t-il ($u_t < 0{,}2$) ? quel bra
 </details>
 <details><summary>Indice 2</summary>
 
-Compare chaque $u_t$ à ε pour savoir à quels pas l'agent explore. Quand il exploite, prends le bras de plus grande estimation, et applique la règle d'égalité de l'énoncé. Pseudo-regret : additionne $0{,}8 - q_*(A_t)$ sur les 8 pas. Pour h), le meilleur bras sort quand l'agent exploite, ou quand il explore et tombe dessus. Pour i), l'agent ne perd que quand il explore.
+Compare chaque $u_t$ à ε pour savoir à quels pas l'agent explore. Quand il exploite, prends le bras de plus grande estimation, et applique la règle d'égalité de l'énoncé. Pseudo-regret : additionne $0{,}8 - q_\ast(A_t)$ sur les 8 pas. Pour h), le meilleur bras sort quand l'agent exploite, ou quand il explore et tombe dessus. Pour i), l'agent ne perd que quand il explore.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $u_1 = 0{,}65 \ge 0{,}2$ : l'agent exploite ; les trois estimations valent 0, et l'égalité va au plus petit numéro : il joue le bras 0. Continue le tableau de la même façon, pas à pas : explore-t-il ($u_t < 0{,}2$) ? quel bras joue-t-il (celui du tableau s'il explore, sinon celui de plus grande estimation) ? quelle récompense ? quelle nouvelle moyenne pour ce bras (la somme de ses récompenses divisée par son nombre de tirages) ? b) à e) se lisent dans ce tableau. f) Additionne $0{,}8 - q_*(A_t)$ sur les 8 bras joués. g) $8 \times 0{,}8$ moins la somme des récompenses obtenues. h) Le meilleur bras sort quand l'agent exploite (probabilité $1 - \varepsilon$), ou quand il explore et tombe dessus ($\varepsilon / K$). i) L'agent ne perd qu'en explorant : $\varepsilon$ fois la moyenne des écarts $q_* - q_*(a)$ sur les trois bras. j) Avec $\varepsilon = 0$, l'agent ne fait qu'exploiter : l'estimation du bras 0 peut-elle devenir négative ? Celles des bras 1 et 2 bougent-elles s'il ne les joue jamais ?
+a) $u_1 = 0{,}65 \ge 0{,}2$ : l'agent exploite ; les trois estimations valent 0, et l'égalité va au plus petit numéro : il joue le bras 0. Continue le tableau de la même façon, pas à pas : explore-t-il ($u_t < 0{,}2$) ? quel bras joue-t-il (celui du tableau s'il explore, sinon celui de plus grande estimation) ? quelle récompense ? quelle nouvelle moyenne pour ce bras (la somme de ses récompenses divisée par son nombre de tirages) ? b) à e) se lisent dans ce tableau. f) Additionne $0{,}8 - q_\ast(A_t)$ sur les 8 bras joués. g) $8 \times 0{,}8$ moins la somme des récompenses obtenues. h) Le meilleur bras sort quand l'agent exploite (probabilité $1 - \varepsilon$), ou quand il explore et tombe dessus ($\varepsilon / K$). i) L'agent ne perd qu'en explorant : $\varepsilon$ fois la moyenne des écarts $q_\ast - q_\ast(a)$ sur les trois bras. j) Avec $\varepsilon = 0$, l'agent ne fait qu'exploiter : l'estimation du bras 0 peut-elle devenir négative ? Celles des bras 1 et 2 bougent-elles s'il ne les joue jamais ?
 
 </details>
 
@@ -667,7 +667,7 @@ Les deux premiers : le point violet dans la boîte, hors de l'ellipse des chats.
 </details>
 <details><summary>Indice 2</summary>
 
-`rng.integers(len(is_gentoo), size=(n_samples, n))` donne tous les indices d'un coup ; `is_gentoo[indices].mean(axis=1)`, les parts. Pour Biscoe, un masque `island == "Biscoe"`. Pour la capture proportionnelle à la masse, l'espérance vaut $\sum_i m_i \, P(m_i)$ avec $P(m_i) = m_i / \sum_j m_j$.
+`rng.integers(len(is_gentoo), size=(n_samples, n))` donne tous les indices d'un coup ; `is_gentoo[indices].mean(axis=1)`, les parts. Pour Biscoe, un masque `island == "Biscoe"`. Pour la capture proportionnelle à la masse, l'espérance vaut $\sum_i m_i \cdot P(m_i)$ avec $P(m_i) = m_i / \sum_j m_j$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -762,7 +762,7 @@ Avec le pas 0,1, que devient l'estimation d'un bras après son premier tirage, c
 </details>
 <details><summary>Indice 3</summary>
 
-Avec le pas constant, le premier tirage d'un bras fait passer son estimation de 5 à $5 + 0{,}1\,(R - 5)$, autour de 4,5 : sous la valeur 5 des bras jamais tirés. Combien de pas faut-il pour que chacun des 10 bras ait été tiré une fois ? Au pas suivant, quel bras l'agent choisit-il, et est-ce souvent le meilleur ? Pour a), compare où chaque agent dépense son exploration : l'agent réaliste y consacre 10 % de ses choix, à chaque pas, jusqu'au bout ; l'agent optimiste explore tant que ses estimations n'ont pas oublié la valeur 5 (le poids $(1 - \alpha)^n$ de ∂ 11.2). Pour c), avec la moyenne exacte, le premier tirage efface la valeur 5 (∂ 11.2, question 5) : l'agent essaie chaque bras une fois, puis joue en glouton sur des estimations tirées d'une seule récompense, d'écart-type 1. Rattrape-t-il un bon bras sous-estimé par une première récompense malchanceuse ? Compare-le au glouton de 📈 11.10 et à l'agent optimiste à pas constant.
+Avec le pas constant, le premier tirage d'un bras fait passer son estimation de 5 à $5 + 0{,}1 \cdot (R - 5)$, autour de 4,5 : sous la valeur 5 des bras jamais tirés. Combien de pas faut-il pour que chacun des 10 bras ait été tiré une fois ? Au pas suivant, quel bras l'agent choisit-il, et est-ce souvent le meilleur ? Pour a), compare où chaque agent dépense son exploration : l'agent réaliste y consacre 10 % de ses choix, à chaque pas, jusqu'au bout ; l'agent optimiste explore tant que ses estimations n'ont pas oublié la valeur 5 (le poids $(1 - \alpha)^n$ de ∂ 11.2). Pour c), avec la moyenne exacte, le premier tirage efface la valeur 5 (∂ 11.2, question 5) : l'agent essaie chaque bras une fois, puis joue en glouton sur des estimations tirées d'une seule récompense, d'écart-type 1. Rattrape-t-il un bon bras sous-estimé par une première récompense malchanceuse ? Compare-le au glouton de 📈 11.10 et à l'agent optimiste à pas constant.
 
 </details>
 

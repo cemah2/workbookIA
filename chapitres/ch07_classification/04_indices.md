@@ -76,7 +76,7 @@ La région « fécondé » est l'ensemble des points où $P \ge t$. Que devient 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Un œuf fécondé déclaré positif au seuil 0,5 a $P \ge 0{,}5$, donc aussi $P \ge 0{,}2$ : il reste déclaré positif. Les vrais positifs ne peuvent que rester ou s'ajouter, et le nombre d'œufs fécondés ne change pas : le recall ne peut pas baisser, **vrai**. Pour b), suis de la même façon un œuf **non** fécondé déjà déclaré positif. Pour c), compare les deux ensembles $\{P \ge 0{,}5\}$ et $\{P \ge 0{,}2\}$ : l'un contient-il l'autre ? Pour d), $t^* = \frac{C_{FP}}{C_{FP} + C_{FN}}$ avec $C_{FP} = 1$ et $C_{FN} = 7$. Pour e), relis la fin du §7.2.1 de la fiche : de quoi dépend la place de la frontière, et qui connaît ces coûts ?
+a) Un œuf fécondé déclaré positif au seuil 0,5 a $P \ge 0{,}5$, donc aussi $P \ge 0{,}2$ : il reste déclaré positif. Les vrais positifs ne peuvent que rester ou s'ajouter, et le nombre d'œufs fécondés ne change pas : le recall ne peut pas baisser, **vrai**. Pour b), suis de la même façon un œuf **non** fécondé déjà déclaré positif. Pour c), compare les deux ensembles $\lbrace P \ge 0{,}5\rbrace$ et $\lbrace P \ge 0{,}2\rbrace$ : l'un contient-il l'autre ? Pour d), $t^\ast = \frac{C_{FP}}{C_{FP} + C_{FN}}$ avec $C_{FP} = 1$ et $C_{FN} = 7$. Pour e), relis la fin du §7.2.1 de la fiche : de quoi dépend la place de la frontière, et qui connaît ces coûts ?
 
 </details>
 
@@ -277,12 +277,12 @@ Relis le §7.4.2 de la fiche : $N_{\text{OvR}} = K$ et $N_{\text{OvO}} = \frac{K
 </details>
 <details><summary>Indice 2</summary>
 
-Pour e), cherche $K$ tel que $K(K - 1) > 20\,000$ : $\sqrt{20\,000} \approx 141$, puis essaie les entiers autour. Pour g), combien d'images voit un duel ? Combien y a-t-il de duels ?
+Pour e), cherche $K$ tel que $K(K - 1) > 20\ 000$ : $\sqrt{20\ 000} \approx 141$, puis essaie les entiers autour. Pour g), combien d'images voit un duel ? Combien y a-t-il de duels ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $N_{\text{OvR}} = 3$ et $N_{\text{OvO}} = \frac{3 \times 2}{2} = 3$ : $[3, 3]$. b) à d) Même calcul avec $K = 10$, 26 et 100. e) Compare $141 \times 140$ et $142 \times 141$ à 20 000. f) $10 \times 50\,000$. g) Un duel voit $2 \times 5\,000$ images : multiplie par le nombre de duels de b) (autre lecture : chaque image participe aux $K - 1$ duels de sa classe). h) Un-contre-tous : $10 \times 50\,000^2$ ; un-contre-un : le nombre de duels $\times\, 10\,000^2$ ; fais le rapport.
+a) $N_{\text{OvR}} = 3$ et $N_{\text{OvO}} = \frac{3 \times 2}{2} = 3$ : $[3, 3]$. b) à d) Même calcul avec $K = 10$, 26 et 100. e) Compare $141 \times 140$ et $142 \times 141$ à 20 000. f) $10 \times 50\ 000$. g) Un duel voit $2 \times 5\ 000$ images : multiplie par le nombre de duels de b) (autre lecture : chaque image participe aux $K - 1$ duels de sa classe). h) Un-contre-tous : $10 \times 50\ 000^2$ ; un-contre-un : le nombre de duels $\times\thinspace 10\ 000^2$ ; fais le rapport.
 
 </details>
 
@@ -331,12 +331,12 @@ Relis la formule $\rho = \frac{n}{b^d}$ et l'encadré ⚠️ « Une densité n'e
 </details>
 <details><summary>Indice 2</summary>
 
-Pour b) à d), $n = \rho\, b^d$. Pour f), un œuf tombe hors d'un petit cube donné avec la probabilité $\frac{124}{125}$, et les 10 œufs sont indépendants. Pour g), additionne, sur les 125 cubes, la probabilité que chacun soit occupé.
+Pour b) à d), $n = \rho \cdot b^d$. Pour f), un œuf tombe hors d'un petit cube donné avec la probabilité $\frac{124}{125}$, et les 10 œufs sont indépendants. Pour g), additionne, sur les 125 cubes, la probabilité que chacun soit occupé.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) En dimension 1 : $\frac{360}{6} = 60$ œufs par case ; continue avec $6^2$, $6^3$ et $6^4$ cases. b) à d) $n = \rho\, b^d$, avec la densité, le nombre de cases par axe et la dimension de chaque question. e) Compare $6^7$ et $6^8$ à un million. f) $\left(\frac{124}{125}\right)^{10}$. g) $125 \times (1 - \text{f})$ : l'espérance d'une somme est la somme des espérances.
+a) En dimension 1 : $\frac{360}{6} = 60$ œufs par case ; continue avec $6^2$, $6^3$ et $6^4$ cases. b) à d) $n = \rho \cdot b^d$, avec la densité, le nombre de cases par axe et la dimension de chaque question. e) Compare $6^7$ et $6^8$ à un million. f) $\left(\frac{124}{125}\right)^{10}$. g) $125 \times (1 - \text{f})$ : l'espérance d'une somme est la somme des espérances.
 
 </details>
 
@@ -372,7 +372,7 @@ $V_3 = \frac{4\pi}{3}$, puis $V_4 = \frac{2\pi}{4} V_2$ et $V_5 = \frac{2\pi}{5}
 </details>
 <details><summary>Indice 3</summary>
 
-a) $V_4 = \frac{2\pi}{4} V_2 = \frac{2\pi}{4} \times \pi = \frac{\pi^2}{2} \approx 4{,}935$. b) Même méthode : $V_5 = \frac{2\pi}{5} V_3$, avec $V_3 = \frac{2\pi}{3} V_1$. c) $q_4 = \frac{V_4}{2^4}$. d) Monte de deux en deux jusqu'à $V_{10}$ ($V_6$, $V_8$, puis $V_{10}$), divise par $2^{10} = 1\,024$, puis multiplie par 100. e) Calcule aussi les dimensions impaires, $V_3$, $V_5$ et $V_7$, puis compare les huit valeurs. f) La peau est ce qui reste quand on retire la boule de rayon 0,95 : $1 - 0{,}95^{100}$. g) Écris $2^d = 4 \times 2^{d-2}$. h) $\frac{2\pi}{d} < 1$ dès que $d > 2\pi$ ; les facteurs suivants sont de plus en plus petits.
+a) $V_4 = \frac{2\pi}{4} V_2 = \frac{2\pi}{4} \times \pi = \frac{\pi^2}{2} \approx 4{,}935$. b) Même méthode : $V_5 = \frac{2\pi}{5} V_3$, avec $V_3 = \frac{2\pi}{3} V_1$. c) $q_4 = \frac{V_4}{2^4}$. d) Monte de deux en deux jusqu'à $V_{10}$ ($V_6$, $V_8$, puis $V_{10}$), divise par $2^{10} = 1\ 024$, puis multiplie par 100. e) Calcule aussi les dimensions impaires, $V_3$, $V_5$ et $V_7$, puis compare les huit valeurs. f) La peau est ce qui reste quand on retire la boule de rayon 0,95 : $1 - 0{,}95^{100}$. g) Écris $2^d = 4 \times 2^{d-2}$. h) $\frac{2\pi}{d} < 1$ dès que $d > 2\pi$ ; les facteurs suivants sont de plus en plus petits.
 
 </details>
 
@@ -385,12 +385,12 @@ Développe les deux membres avec l'identité de 7.R3 : les termes $\lVert \mathb
 </details>
 <details><summary>Indice 2</summary>
 
-Une équation $\mathbf{w} \cdot \mathbf{x} = c$ avec $\mathbf{w} \ne \mathbf{0}$ décrit une droite (un hyperplan) perpendiculaire à $\mathbf{w}$. Vérifie que le milieu $\frac{\boldsymbol{\mu}_0 + \boldsymbol{\mu}_1}{2}$ satisfait l'équation. Pour 4, un point équidistant de $\boldsymbol{\mu}_0$ et $\boldsymbol{\mu}_1$, et de $\boldsymbol{\mu}_1$ et $\boldsymbol{\mu}_2$, l'est aussi de…
+Une équation $\mathbf{w} \cdot \mathbf{x} = c$ avec $\mathbf{w} \ne \mathbf{0}$ décrit une droite (un hyperplan) perpendiculaire à $\mathbf{w}$. Vérifie que le milieu $\frac{\boldsymbol\mu_0 + \boldsymbol\mu_1}{2}$ satisfait l'équation. Pour 4, un point équidistant de $\boldsymbol\mu_0$ et $\boldsymbol\mu_1$, et de $\boldsymbol\mu_1$ et $\boldsymbol\mu_2$, l'est aussi de…
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\lVert \mathbf{x} - \boldsymbol{\mu}_0 \rVert^2 = \lVert \mathbf{x} \rVert^2 - 2\,\boldsymbol{\mu}_0 \cdot \mathbf{x} + \lVert \boldsymbol{\mu}_0 \rVert^2$ ; écris de même la distance à $\boldsymbol{\mu}_1$, égale les deux, et rassemble tout d'un même côté. 2. Lis $\mathbf{w}$ dans l'équation obtenue, puis vérifie le milieu comme le propose l'indice 2. 3. $2(4, 2) \cdot (x, y) + 5 - 41 = 0$, à simplifier ; pour $(4, 0)$, regarde de quel côté de la frontière il tombe, celui de $\boldsymbol{\mu}_0$ ou celui de $\boldsymbol{\mu}_1$, ou compare directement ses deux distances au carré. 4. Le point commun aux médiatrices est à la même distance des trois centroïdes : que peux-tu tracer, centré sur lui, qui passe par les trois ? 5. Fais la liste de ce que le classifieur retient des données d'entraînement : qu'est-ce qui distingue ici les deux classes, et qui manque à cette liste ? Où faudrait-il déplacer la frontière pour classer correctement plus de points de la classe étalée ?
+1. $\lVert \mathbf{x} - \boldsymbol\mu_0 \rVert^2 = \lVert \mathbf{x} \rVert^2 - 2 \cdot \boldsymbol\mu_0 \cdot \mathbf{x} + \lVert \boldsymbol\mu_0 \rVert^2$ ; écris de même la distance à $\boldsymbol\mu_1$, égale les deux, et rassemble tout d'un même côté. 2. Lis $\mathbf{w}$ dans l'équation obtenue, puis vérifie le milieu comme le propose l'indice 2. 3. $2(4, 2) \cdot (x, y) + 5 - 41 = 0$, à simplifier ; pour $(4, 0)$, regarde de quel côté de la frontière il tombe, celui de $\boldsymbol\mu_0$ ou celui de $\boldsymbol\mu_1$, ou compare directement ses deux distances au carré. 4. Le point commun aux médiatrices est à la même distance des trois centroïdes : que peux-tu tracer, centré sur lui, qui passe par les trois ? 5. Fais la liste de ce que le classifieur retient des données d'entraînement : qu'est-ce qui distingue ici les deux classes, et qui manque à cette liste ? Où faudrait-il déplacer la frontière pour classer correctement plus de points de la classe étalée ?
 
 </details>
 
@@ -443,12 +443,12 @@ Relis l'encadré 🧮 sur le seuil qui minimise le coût moyen (§7.2.1 de la fi
 </details>
 <details><summary>Indice 2</summary>
 
-$t^* = \frac{C_{FP}}{C_{FP} + C_{FN}}$. Qui est un faux positif ici : un œuf non fécondé déclaré fécondé, ou l'inverse ? Pour 2 à 4, liste les personnes concernées par chaque erreur.
+$t^\ast = \frac{C_{FP}}{C_{FP} + C_{FN}}$. Qui est un faux positif ici : un œuf non fécondé déclaré fécondé, ou l'inverse ? Pour 2 à 4, liste les personnes concernées par chaque erreur.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1, en modèle : un faux positif est un œuf non fécondé mis en incubation (0,30 €), un faux négatif un œuf fécondé vendu (50 €) ; $t^* = \frac{0{,}30}{0{,}30 + 50} \approx 0{,}006$, moins de 1 % : presque tout œuf un peu douteux part en incubation. Pour en juger, demande-toi ce que ce seuil suppose des probabilités proches de 0 (ch. 3). Pour 2 et 3, fais pour chaque erreur la liste de ceux qui la subissent (l'entreprise, le client, l'animal ; le patient, sa famille, l'hôpital) et de ceux qui ont l'information pour en chiffrer le coût : sont-ce les mêmes personnes ? Pour 4, un même seuil n'a le même effet sur deux groupes que si leurs probabilités veulent dire la même chose : quelles mesures, calculées groupe par groupe, le montreraient (ch. 3) ? Pour 5, demande-toi ce qu'un lecteur de la fiche modèle doit savoir pour ne pas mal utiliser ce seuil.
+1, en modèle : un faux positif est un œuf non fécondé mis en incubation (0,30 €), un faux négatif un œuf fécondé vendu (50 €) ; $t^\ast = \frac{0{,}30}{0{,}30 + 50} \approx 0{,}006$, moins de 1 % : presque tout œuf un peu douteux part en incubation. Pour en juger, demande-toi ce que ce seuil suppose des probabilités proches de 0 (ch. 3). Pour 2 et 3, fais pour chaque erreur la liste de ceux qui la subissent (l'entreprise, le client, l'animal ; le patient, sa famille, l'hôpital) et de ceux qui ont l'information pour en chiffrer le coût : sont-ce les mêmes personnes ? Pour 4, un même seuil n'a le même effet sur deux groupes que si leurs probabilités veulent dire la même chose : quelles mesures, calculées groupe par groupe, le montreraient (ch. 3) ? Pour 5, demande-toi ce qu'un lecteur de la fiche modèle doit savoir pour ne pas mal utiliser ce seuil.
 
 </details>
 
@@ -576,7 +576,7 @@ Deux centres, et chaque point rejoint le plus proche : quelle est la forme de l'
 </details>
 <details><summary>Indice 3</summary>
 
-Écris la condition « $\mathbf{x}$ est à égale distance des deux centres $\mathbf{c}_0$ et $\mathbf{c}_1$ », et développe-la comme en ∂ 7.7 : $2(\mathbf{c}_1 - \mathbf{c}_0) \cdot \mathbf{x} = \lVert \mathbf{c}_1 \rVert^2 - \lVert \mathbf{c}_0 \rVert^2$. Quelle forme décrit une équation de ce type, et peut-elle se plier pour suivre une lune ? Pour b), dessine deux lunes emboîtées, trace la meilleure frontière de cette forme, puis estime à l'œil la part de chaque lune qui tombe du mauvais côté.
+Écris la condition « $\mathbf{x}$ est à égale distance des deux centres $\mathbf c_0$ et $\mathbf c_1$ », et développe-la comme en ∂ 7.7 : $2(\mathbf c_1 - \mathbf c_0) \cdot \mathbf{x} = \lVert \mathbf c_1 \rVert^2 - \lVert \mathbf c_0 \rVert^2$. Quelle forme décrit une équation de ce type, et peut-elle se plier pour suivre une lune ? Pour b), dessine deux lunes emboîtées, trace la meilleure frontière de cette forme, puis estime à l'œil la part de chaque lune qui tombe du mauvais côté.
 
 </details>
 
@@ -642,12 +642,12 @@ def decision_function(self, X):
 
 <details><summary>Indice 1</summary>
 
-La règle de Bayes (rappel 7.R2) : $P(\text{fécondé} \mid \mathbf{x})$ est le produit « a priori × densité » des œufs fécondés, divisé par la somme des deux produits. Le seuil $t^*$ est dans l'encadré 🧮 du §7.2.1 de la fiche.
+La règle de Bayes (rappel 7.R2) : $P(\text{fécondé} \mid \mathbf{x})$ est le produit « a priori × densité » des œufs fécondés, divisé par la somme des deux produits. Le seuil $t^\ast$ est dans l'encadré 🧮 du §7.2.1 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
 
-`scipy.stats.multivariate_normal(MEAN_1_15, COV_1_15).pdf(X)` donne la densité des œufs fécondés en chaque ligne de `X` ; même chose pour les autres, avec l'a priori $1 - 0{,}35$. $t^* = \frac{C_{FP}}{C_{FP} + C_{FN}}$. Pour c), un œuf change de décision s'il est entre les deux lignes de niveau. Pour d), déclare « fécondé » quand `p >= t` : un faux négatif est un œuf fécondé déclaré non fécondé (il est vendu), un faux positif l'inverse.
+`scipy.stats.multivariate_normal(MEAN_1_15, COV_1_15).pdf(X)` donne la densité des œufs fécondés en chaque ligne de `X` ; même chose pour les autres, avec l'a priori $1 - 0{,}35$. $t^\ast = \frac{C_{FP}}{C_{FP} + C_{FN}}$. Pour c), un œuf change de décision s'il est entre les deux lignes de niveau. Pour d), déclare « fécondé » quand `p >= t` : un faux négatif est un œuf fécondé déclaré non fécondé (il est vendu), un faux positif l'inverse.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -660,7 +660,7 @@ def posterior_15(X):
     # Bayes: PRIOR_15 * f_1, divided by the sum of the two products (the prior of f_0 is 1 - PRIOR_15)
 ```
 
-b) La formule de l'encadré 🧮, avec les constantes `COST_FP_15` et `COST_FN_15`. c) Se lit sur la carte : un œuf change de décision s'il est **entre** les deux lignes de niveau. Pour d) et e), une boucle sur les deux seuils : `declared = posterior_15(eggs_15) >= threshold`, puis `np.sum(~declared & (truth_15 == 1))` (FN) et `np.sum(declared & (truth_15 == 0))` (FP) ; le coût moyen est $\frac{6\,FN + FP}{2\,000}$.
+b) La formule de l'encadré 🧮, avec les constantes `COST_FP_15` et `COST_FN_15`. c) Se lit sur la carte : un œuf change de décision s'il est **entre** les deux lignes de niveau. Pour d) et e), une boucle sur les deux seuils : `declared = posterior_15(eggs_15) >= threshold`, puis `np.sum(~declared & (truth_15 == 1))` (FN) et `np.sum(declared & (truth_15 == 0))` (FP) ; le coût moyen est $\frac{6 \cdot FN + FP}{2\ 000}$.
 
 </details>
 
@@ -746,7 +746,7 @@ En dimension $d$, le carré de la distance entre deux points uniformes est une s
 </details>
 <details><summary>Indice 3</summary>
 
-Raisonne sur deux dimensions extrêmes. En dimension 1, 500 points sur un segment de longueur 1 : deux points consécutifs sont à environ $\frac{1}{500}$ l'un de l'autre, le plus proche voisin à environ $\frac{1}{1\,000}$ (le plus proche des deux côtés), et deux points quelconques à $\frac{1}{3}$ en moyenne. En dimension 100, le carré de la distance entre deux points est une somme de 100 termes de moyenne $\frac{1}{6}$ : écris la distance moyenne. Pour le plus proche voisin, compte les cases ($2^{100}$, à 2 par axe) pour 500 points : chaque point a-t-il encore un voisin dans sa case ? Pour c), demande-toi si le plus proche des 499 autres points peut être beaucoup plus près qu'un point quelconque, quand chacune des 100 coordonnées ajoute sa part au carré de la distance.
+Raisonne sur deux dimensions extrêmes. En dimension 1, 500 points sur un segment de longueur 1 : deux points consécutifs sont à environ $\frac{1}{500}$ l'un de l'autre, le plus proche voisin à environ $\frac{1}{1\ 000}$ (le plus proche des deux côtés), et deux points quelconques à $\frac{1}{3}$ en moyenne. En dimension 100, le carré de la distance entre deux points est une somme de 100 termes de moyenne $\frac{1}{6}$ : écris la distance moyenne. Pour le plus proche voisin, compte les cases ($2^{100}$, à 2 par axe) pour 500 points : chaque point a-t-il encore un voisin dans sa case ? Pour c), demande-toi si le plus proche des 499 autres points peut être beaucoup plus près qu'un point quelconque, quand chacune des 100 coordonnées ajoute sa part au carré de la distance.
 
 </details>
 
@@ -759,7 +759,7 @@ Quatre calculs courts. a) Transforme chaque coordonnée en numéro de case, puis
 </details>
 <details><summary>Indice 2</summary>
 
-a) `np.minimum(np.floor(X * bins).astype(int), bins - 1)`, puis `len(np.unique(cells, axis=0))`. b) $m\,(1 - (1 - \frac{1}{m})^n)$ avec $m = 4^5$ cases et $n = 1\,000$. c) `D = np.sqrt(mylearn.cluster.pairwise_sq_distances(X, X))` puis `np.fill_diagonal(D, 0.0)` ; le masque `off = ~np.eye(len(X), dtype=bool)` écarte la diagonale : `np.where(off, D, np.inf).min(axis=1)` donne la distance de chaque point à son plus proche voisin, `D[off].mean()` la distance moyenne. d) Même chose avec le maximum, en mettant `-np.inf` sur la diagonale.
+a) `np.minimum(np.floor(X * bins).astype(int), bins - 1)`, puis `len(np.unique(cells, axis=0))`. b) $m \cdot (1 - (1 - \frac{1}{m})^n)$ avec $m = 4^5$ cases et $n = 1\ 000$. c) `D = np.sqrt(mylearn.cluster.pairwise_sq_distances(X, X))` puis `np.fill_diagonal(D, 0.0)` ; le masque `off = ~np.eye(len(X), dtype=bool)` écarte la diagonale : `np.where(off, D, np.inf).min(axis=1)` donne la distance de chaque point à son plus proche voisin, `D[off].mean()` la distance moyenne. d) Même chose avec le maximum, en mettant `-np.inf` sur la diagonale.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -778,7 +778,7 @@ def nn_and_mean_20(X):
     # mean distance: the mean of D[off]; return the two numbers as floats
 ```
 
-`contrast_20` repart des trois mêmes premières lignes : le minimum de chaque ligne comme ci-dessus, le maximum avec `-np.inf` sur la diagonale, puis la moyenne de $\frac{d_{\max} - d_{\min}}{d_{\min}}$. b) La formule de ✏️ 7.4 g), avec $m = 4^5$ cases et $n = 1\,000$ points.
+`contrast_20` repart des trois mêmes premières lignes : le minimum de chaque ligne comme ci-dessus, le maximum avec `-np.inf` sur la diagonale, puis la moyenne de $\frac{d_{\max} - d_{\min}}{d_{\min}}$. b) La formule de ✏️ 7.4 g), avec $m = 4^5$ cases et $n = 1\ 000$ points.
 
 </details>
 

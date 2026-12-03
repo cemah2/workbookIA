@@ -660,10 +660,10 @@ def objectives_cell() -> list:
                "**Rappel express.** Fertilité $= \\frac{\\text{tokens}}{\\text{mots}}$, compression $= "
                "\\frac{\\text{octets}}{\\text{tokens}}$. Fusion BPE : la paire voisine la plus fréquente "
                "(à égalité, la plus petite paire d'identifiants) devient un token ; on encode en appliquant les "
-               "fusions par rang. $\\mathbf{x}_{\\text{one-hot}}^\\top \\mathbf{E} = \\mathbf{E}[i, :]$. "
-               "$\\operatorname{PPMI}(w, c) = \\max\\big(0, \\log \\frac{p(w, c)}{p(w)\\,p(c)}\\big)$. Skip-gram : "
-               "$L = -\\log \\sigma(\\mathbf{u}_c^\\top \\mathbf{v}_w) - \\sum_k \\log \\sigma(-\\mathbf{u}_{n_k}^\\top "
-               "\\mathbf{v}_w)$. Mean pooling : $\\mathbf{s} = \\frac{\\sum_t m_t \\mathbf{h}_t}{\\sum_t m_t}$.")]
+               "fusions par rang. $\\mathbf x_{\\text{one-hot}}^\\top \\mathbf{E} = \\mathbf{E}[i, :]$. "
+               "$\\operatorname{PPMI}(w, c) = \\max\\big(0, \\log \\frac{p(w, c)}{p(w) \\cdot p(c)}\\big)$. Skip-gram : "
+               "$L = -\\log \\sigma(\\mathbf u_c^\\top \\mathbf v_w) - \\sum_k \\log \\sigma(-\\mathbf u_{n_k}^\\top "
+               "\\mathbf v_w)$. Mean pooling : $\\mathbf{s} = \\frac{\\sum_t m_t \\mathbf h_t}{\\sum_t m_t}$.")]
 
 
 def footer_cells(kind: str) -> list:

@@ -3,7 +3,7 @@
 > Écris tes réponses dans **ta copie** `mon_travail/b7_production/06_mes_reponses.md` (créée par `python tools/start_chapter.py B7`), jamais dans ce fichier : il est mis à jour par Claude.
 > Les réponses courtes des **quiz**, des **rappels** et des exercices ✏️ B7.1 à B7.4 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », l'estimation 🧮 B7.5, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`.
 > Formats de réponse : un nombre (`0.3` ou `"0,3"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), les lettres ensemble pour plusieurs choix, dans n'importe quel ordre (`"EF"`).
-> Conventions du chapitre (fiche, encadré 📐) : $n$ compte des graines en 207.4 ; 1 Mo $= 10^6$ octets et 1 Mio $= 2^{20} = 1\,048\,576$ octets ; $\ln$ est le logarithme naturel ; un percentile se calcule avec la méthode par défaut de `np.percentile` (`method="linear"`) : on trie les $n$ mesures $x_{(0)} \le \dots \le x_{(n-1)}$, le percentile $q$ est à la position $h = \frac{q}{100}(n - 1)$, et l'on interpole entre ses deux voisines, $x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor)\,\big(x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)}\big)$. Les références juridiques sont un repère de culture professionnelle, pas un conseil juridique.
+> Conventions du chapitre (fiche, encadré 📐) : $n$ compte des graines en 207.4 ; 1 Mo $= 10^6$ octets et 1 Mio $= 2^{20} = 1\ 048\ 576$ octets ; $\ln$ est le logarithme naturel ; un percentile se calcule avec la méthode par défaut de `np.percentile` (`method="linear"`) : on trie les $n$ mesures $x_{(0)} \le \dots \le x_{(n-1)}$, le percentile $q$ est à la position $h = \frac{q}{100}(n - 1)$, et l'on interpole entre ses deux voisines, $x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor) \cdot \big(x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)}\big)$. Les références juridiques sont un repère de culture professionnelle, pas un conseil juridique.
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ 🧮 Papier-crayon](#papier) · [🗣️ ⚖️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
 
@@ -169,7 +169,7 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 **Objectif :** chiffrer la taille des poids d'un modèle selon leur type, ce que rapporte une quantification partielle, et la mémoire qu'il faut pour le charger.
 **Prérequis :** ch. 20 (paramètres, buffers, device `meta`) · fiche §207.8 (rappel maths « précision réduite et taille d'un modèle », quantification dynamique) · **Parcours :** M
 
-ConvNeXt-Tiny (torchvision) a $N = 28\,589\,128$ paramètres et aucun buffer ; ses couches denses (`nn.Linear`) en portent $26\,646\,528$ dans leurs matrices de poids et $34\,120$ dans leurs biais. On néglige l'en-tête des fichiers et les échelles de la quantification.
+ConvNeXt-Tiny (torchvision) a $N = 28\ 589\ 128$ paramètres et aucun buffer ; ses couches denses (`nn.Linear`) en portent $26\ 646\ 528$ dans leurs matrices de poids et $34\ 120$ dans leurs biais. On néglige l'en-tête des fichiers et les échelles de la quantification.
 
 a) La taille de ses poids en float32, en Mo, à 1 décimale.
 b) La même taille en Mio, à 1 décimale.
@@ -191,7 +191,7 @@ Dans ta copie : pourquoi la quantification dynamique divise-t-elle par plus de 3
 **Objectif :** rapporter une accuracy avec son intervalle de Student sur cinq graines, puis comparer deux modèles graine par graine.
 **Prérequis :** ch. 2 (moyenne, écart-type corrigé, erreur type, bootstrap) · fiche §207.4 (« Rapporter un score : plusieurs graines et un intervalle », rappel maths sur l'intervalle de Student) · **Parcours :** M
 
-Ton classifieur A est entraîné cinq fois, avec les graines 0 à 4 et les mêmes réglages. Ses accuracies de validation, en % : 64,2 ; 65,0 ; 63,6 ; 64,8 ; 64,4. Un modèle B, entraîné avec les mêmes graines et évalué sur la même validation, donne, graine par graine : 64,9 ; 65,3 ; 64,5 ; 65,6 ; 64,7. L'intervalle à 95 % est $\bar a \pm t\,\frac{s}{\sqrt n}$, avec $s$ l'écart-type corrigé (divisé par $n - 1$) et $t = t_{0{,}975;\,4} = 2{,}776$, le quantile de la **loi de Student** à $n - 1 = 4$ degrés de liberté (table de 207.4).
+Ton classifieur A est entraîné cinq fois, avec les graines 0 à 4 et les mêmes réglages. Ses accuracies de validation, en % : 64,2 ; 65,0 ; 63,6 ; 64,8 ; 64,4. Un modèle B, entraîné avec les mêmes graines et évalué sur la même validation, donne, graine par graine : 64,9 ; 65,3 ; 64,5 ; 65,6 ; 64,7. L'intervalle à 95 % est $\bar a \pm t \cdot \frac{s}{\sqrt n}$, avec $s$ l'écart-type corrigé (divisé par $n - 1$) et $t = t_{0{,}975;\thinspace 4} = 2{,}776$, le quantile de la **loi de Student** à $n - 1 = 4$ degrés de liberté (table de 207.4).
 
 a) La moyenne de A, à 1 décimale.
 b) L'écart-type corrigé $s$ de A, à 3 décimales.
@@ -242,13 +242,13 @@ a) La contribution de $I_1$ au PSI de la semaine 1, à 4 décimales.
 b) Le PSI de la semaine 1, à 3 décimales.
 c) Le PSI de la semaine 2, à 3 décimales.
 d) Quel intervalle contribue le plus au PSI de la semaine 2 ? (A) $I_1$ ; (B) $I_2$ ; (C) $I_3$ ; (D) $I_4$.
-e) $D_{\text{KL}}(q\,\|\,p) = \sum_k q_k \ln\frac{q_k}{p_k}$ pour la semaine 2, à 3 décimales.
+e) $D_{\text{KL}}(q \parallel p) = \sum_k q_k \ln\frac{q_k}{p_k}$ pour la semaine 2, à 3 décimales.
 f) Selon les seuils usuels (0,1 et 0,25), les semaines 1 et 2 tombent dans : (A) « pas de changement notable » et « petit changement » ; (B) « pas de changement notable » et « changement important » ; (C) « petit changement » et « changement important ».
 g) Vrai ou faux : sans $\varepsilon$, NumPy rend un PSI infini pour la semaine 3.
 h) Le PSI de la semaine 3, avec $\varepsilon = 10^{-4}$, à 2 décimales.
 i) Le PSI de la semaine 3, avec $\varepsilon = 10^{-3}$, à 3 décimales.
 
-Dans ta copie : vérifie que le PSI de la semaine 2 vaut $D_{\text{KL}}(p\,\|\,q) + D_{\text{KL}}(q\,\|\,p)$. Pourquoi chaque terme est-il positif ou nul ? Que disent h) et i) de la façon de rapporter un PSI avec un intervalle vide ? Propose une autre façon de traiter cet intervalle. Que suggère l'évolution des trois semaines sur les images reçues, et que ferais-tu avant de réentraîner ?
+Dans ta copie : vérifie que le PSI de la semaine 2 vaut $D_{\text{KL}}(p \parallel q) + D_{\text{KL}}(q \parallel p)$. Pourquoi chaque terme est-il positif ou nul ? Que disent h) et i) de la façon de rapporter un PSI avec un intervalle vide ? Propose une autre façon de traiter cet intervalle. Que suggère l'évolution des trois semaines sur les images reçues, et que ferais-tu avant de réentraîner ?
 
 ### Ex B7.5 — Fermi : servir 100 requêtes par seconde — cœurs CPU, regroupement en batches, coût mensuel 🧮 ★★ ⏱️ 20 min
 **Objectif :** dimensionner à la louche un service de prédiction sur CPU : cœurs nécessaires, requêtes en cours, effet du regroupement en batches et coût mensuel.
@@ -256,7 +256,7 @@ Dans ta copie : vérifie que le PSI de la semaine 2 vaut $D_{\text{KL}}(p\,\|\,q
 
 Hypothèses (des ordres de grandeur, à prendre telles quelles) :
 - le trafic : 100 requêtes par seconde en moyenne, avec un pic de 300 requêtes par seconde deux heures par jour ; chaque requête porte une image ;
-- sur un cœur, le modèle traite une image seule en 4 ms et un batch de 16 en 24 ms ; entre les deux, un batch de $b$ images prend à peu près $2{,}7 + 1{,}33\,b$ ms ;
+- sur un cœur, le modèle traite une image seule en 4 ms et un batch de 16 en 24 ms ; entre les deux, un batch de $b$ images prend à peu près $2{,}7 + 1{,}33 \cdot b$ ms ;
 - chaque requête coûte en plus 3 ms de CPU que le regroupement ne partage pas (lire le JSON, valider, prétraiter, répondre) ;
 - l'objectif : un p95 sous 100 ms ; pour que les files d'attente restent courtes, on ne charge un cœur qu'à 60 % en moyenne ;
 - une machine virtuelle de 4 vCPU coûte de 0,15 à 0,25 € de l'heure (prix indicatif) ; un mois compte 730 heures ; on compte un vCPU comme un cœur ;
@@ -268,7 +268,7 @@ Réponds dans ta copie, avec des ordres de grandeur ; des fourchettes sont bienv
 2. **Les requêtes en cours.** Une requête reste en moyenne 30 ms dans le service hors pic et 60 ms au pic (calcul, attente et réseau). Combien de requêtes sont en cours dans chaque cas ? Qu'en déduis-tu sur le nombre de requêtes que le serveur doit accepter en même temps, comparé au nombre de cœurs ?
 3. **Le regroupement.** Le serveur attend au plus 10 ms pour remplir un batch, de 16 images au plus. Combien de requêtes arrivent en 10 ms, hors pic et au pic ? Au pic, quel temps de CPU par requête, et quel gain par rapport à 1 ? Quel prix en latence ? Pourquoi un batch de 16 est-il hors de portée, hors pic comme au pic ?
 4. **Le coût.** Combien de machines de 4 vCPU faut-il pour tenir le pic, sans et avec regroupement ? Avec une seconde machine pour la redondance, quel coût mensuel ?
-5. **Un modèle dix fois plus lourd.** Le modèle prend maintenant 40 ms pour une image et $27 + 13{,}3\,b$ ms pour un batch de $b$. Refais 1 et 3 au pic. Compare le coût mensuel de la flotte CPU, redondance comprise, à celui d'une machine GPU et de sa remplaçante : quand un GPU devient-il intéressant ?
+5. **Un modèle dix fois plus lourd.** Le modèle prend maintenant 40 ms pour une image et $27 + 13{,}3 \cdot b$ ms pour un batch de $b$. Refais 1 et 3 au pic. Compare le coût mensuel de la flotte CPU, redondance comprise, à celui d'une machine GPU et de sa remplaçante : quand un GPU devient-il intéressant ?
 6. En deux phrases : qu'est-ce qui pèse le plus dans le coût de ce service, et quel est le premier levier que tu essaierais ?
 
 <a id="reflexion"></a>

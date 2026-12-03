@@ -156,22 +156,22 @@ d) Vrai ou faux : continuer à mettre à jour la moyenne du scaler avec les mesu
 ### 12.R2 — Ch. 9 : pourquoi la pénalité ridge dépend de l'échelle des features 🔁 ★ ⏱️ 5 min
 *Ch. 9 (fiche §9.5, Ridge) · parcours R, M, C*
 
-Ridge minimise $\lVert \mathbf{y} - \mathbf{X}\mathbf{w} - b\,\mathbf{1} \rVert^2 + \alpha\,\lVert \mathbf{w} \rVert^2$. Une feature $x$, mesurée en mètres, reçoit le poids $w$. On l'exprime maintenant en centimètres : $x' = 100\,x$.
+Ridge minimise $\lVert \mathbf{y} - \mathbf{X}\mathbf{w} - b \cdot \mathbf{1} \rVert^2 + \alpha \cdot \lVert \mathbf{w} \rVert^2$. Une feature $x$, mesurée en mètres, reçoit le poids $w$. On l'exprime maintenant en centimètres : $x' = 100 \cdot x$.
 
-a) Sans pénalité ($\alpha = 0$), quel poids $w'$ donne exactement les mêmes prédictions ? (A) $w$ ; (B) $100\,w$ ; (C) $w / 100$ ; (D) $w / 10\,000$.
-b) Par combien le terme de pénalité de ce poids, $\alpha\,w'^2$, est-il divisé par rapport à $\alpha\,w^2$ ?
+a) Sans pénalité ($\alpha = 0$), quel poids $w'$ donne exactement les mêmes prédictions ? (A) $w$ ; (B) $100 \cdot w$ ; (C) $w / 100$ ; (D) $w / 10\ 000$.
+b) Par combien le terme de pénalité de ce poids, $\alpha \cdot w'^2$, est-il divisé par rapport à $\alpha \cdot w^2$ ?
 c) En centimètres, Ridge pénalise donc cette feature : (A) plus ; (B) moins ; (C) autant.
 d) Vrai ou faux : standardiser les features avant Ridge rend le résultat indépendant de l'unité choisie pour chacune.
 
 ### 12.R3 — Ch. 5 : descente de gradient dans une vallée très allongée 🔁 ★ ⏱️ 5 min
 *Ch. 5 (fiche, la descente de gradient et la vallée de Rosenbrock) · fil rouge Rosenbrock · parcours R, M, C*
 
-Au ch. 5, la vallée de Rosenbrock était longue et étroite, et la descente de gradient y avançait mal. On étudie ici une vallée plus simple, $f(x, y) = x^2 + 100\,y^2$, de minimum $(0, 0)$, avec la descente de gradient de learning rate $\eta$ : $(x, y) \leftarrow (x, y) - \eta\,\nabla f(x, y)$.
+Au ch. 5, la vallée de Rosenbrock était longue et étroite, et la descente de gradient y avançait mal. On étudie ici une vallée plus simple, $f(x, y) = x^2 + 100 \cdot y^2$, de minimum $(0, 0)$, avec la descente de gradient de learning rate $\eta$ : $(x, y) \leftarrow (x, y) - \eta \cdot \nabla f(x, y)$.
 
 a) Le gradient de $f$ en $(1, 1)$.
-b) Un pas multiplie $y$ par $1 - 200\,\eta$ (vérifie-le). Au-delà de quel learning rate la descente diverge-t-elle sur $y$ ? (La descente converge pour tout $\eta$ positif strictement inférieur à cette valeur.)
+b) Un pas multiplie $y$ par $1 - 200 \cdot \eta$ (vérifie-le). Au-delà de quel learning rate la descente diverge-t-elle sur $y$ ? (La descente converge pour tout $\eta$ positif strictement inférieur à cette valeur.)
 c) Avec $\eta = 0{,}009$, par quel facteur un pas multiplie-t-il $x$ ?
-d) On change d'échelle : $y' = 10\,y$, si bien que $f = x^2 + y'^2$. Au-delà de quel learning rate la descente diverge-t-elle maintenant ?
+d) On change d'échelle : $y' = 10 \cdot y$, si bien que $f = x^2 + y'^2$. Au-delà de quel learning rate la descente diverge-t-elle maintenant ?
 e) Vrai ou faux : mettre les features à la même échelle rend la vallée moins allongée et permet un learning rate plus grand.
 
 <a id="papier"></a>
@@ -290,8 +290,8 @@ Une feature prend les valeurs $x_1, \dots, x_n$ sur l'entraînement, de moyenne 
 1. Montre que la moyenne des $z_i$ vaut 0.
 2. Montre que leur variance (ddof = 0) vaut 1.
 3. On calcule $\sigma$ avec ddof = 1 (comme pandas), puis la variance des $z_i$ avec ddof = 0 (comme NumPy). Que trouve-t-on ? Que vaut ce résultat pour $n = 5$ ?
-4. Changement d'unité : on mesure $x'_i = a\,x_i + b$, avec $a > 0$. Montre que les z-scores ne changent pas. Que se passe-t-il si $a < 0$ ?
-5. Normalisation min-max : $x'_i = (x_i - m)/(M - m)$, où $m < M$ sont le minimum et le maximum. Montre que les $x'_i$ vont exactement de 0 à 1, que l'ordre des valeurs est conservé, et que le rapport $\frac{x'_i - x'_j}{x'_k - x'_l}$ de deux écarts est le même qu'avec les $x$ (pour $x_k \neq x_l$).
+4. Changement d'unité : on mesure $x'_ i = a \cdot x_i + b$, avec $a > 0$. Montre que les z-scores ne changent pas. Que se passe-t-il si $a < 0$ ?
+5. Normalisation min-max : $x'_ i = (x_i - m)/(M - m)$, où $m < M$ sont le minimum et le maximum. Montre que les $x'_ i$ vont exactement de 0 à 1, que l'ordre des valeurs est conservé, et que le rapport $\frac{x'_ i - x'_ j}{x'_ k - x'_ l}$ de deux écarts est le même qu'avec les $x$ (pour $x_k \neq x_l$).
 6. Une feature constante : que vaut $\sigma$, et pourquoi la formule échoue-t-elle ? Que donne la convention de scikit-learn (diviser par 1 au lieu de 0) pour la standardisation ? Et pour la normalisation min-max vers $[a, b]$ ?
 
 ### Ex 12.7 — PCA à la main en 2D : covariance, axe principal, projection ✏️ ★★★ ⏱️ 35 min
@@ -308,7 +308,7 @@ e) La variance totale (la somme des variances des deux features).
 f) La part de variance expliquée par la première composante principale, de direction $\mathbf{u} = (2, 1)/\sqrt{5}$ (3 décimales). (On admet que l'autre valeur propre est la variance totale moins celle de d.)
 g) Les coordonnées $t$ des cinq points sur $\mathbf{u}$, après centrage, de A à E (3 décimales).
 h) La variance (ddof = 1) de ces cinq coordonnées.
-i) La reconstruction de D à partir de sa seule coordonnée $t$ : le point $\boldsymbol{\mu} + t\,\mathbf{u}$.
+i) La reconstruction de D à partir de sa seule coordonnée $t$ : le point $\boldsymbol{\mu} + t \cdot \mathbf{u}$.
 j) La distance entre D et sa reconstruction (3 décimales).
 k) La coordonnée de D sur $\mathbf{u}$ après whitening (3 décimales).
 l) La variance (ddof = 1) des projections des cinq points sur $\mathbf{v} = (-1, 2)/\sqrt{5}$, direction orthogonale à $\mathbf{u}$.
@@ -317,17 +317,17 @@ m) Vrai ou faux : si l'on multiplie toutes les valeurs de la première feature p
 Dans ta copie : compare j) à la valeur absolue de la coordonnée de D sur $\mathbf{v}$. Pourquoi sont-elles égales ?
 
 ### Ex 12.8 — Variance d'une projection et axe de variance maximale ∂ ★★★ ⏱️ 30 min
-**Objectif :** démontrer que la variance des projections sur $\mathbf{u}$ vaut $\mathbf{u}^\top \boldsymbol{\Sigma}\,\mathbf{u}$, puis trouver l'axe de variance maximale, d'abord pour une covariance diagonale, puis après une rotation.
+**Objectif :** démontrer que la variance des projections sur $\mathbf{u}$ vaut $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u}$, puis trouver l'axe de variance maximale, d'abord pour une covariance diagonale, puis après une rotation.
 **Prérequis :** Ex 12.7 · 0B (produit scalaire, produit matriciel, transposée) · fiche §12.7.1 (encadrés 🧮) · **Parcours :** M
 
-Soit $\mathbf{X}_c$ des données centrées, de forme $(n, p)$, $\boldsymbol{\Sigma} = \frac{1}{n - 1}\,\mathbf{X}_c^\top \mathbf{X}_c$ leur matrice de covariance, et $\mathbf{u}$ un vecteur unitaire. On note $\mathbf{t} = \mathbf{X}_c\,\mathbf{u}$ les coordonnées des projections.
+Soit $\mathbf X_c$ des données centrées, de forme $(n, p)$, $\boldsymbol{\Sigma} = \frac{1}{n - 1} \cdot \mathbf X_c^\top \mathbf X_c$ leur matrice de covariance, et $\mathbf{u}$ un vecteur unitaire. On note $\mathbf{t} = \mathbf X_c\mathbf{u}$ les coordonnées des projections.
 
-1. Montre que la moyenne des $t_i$ est nulle, puis que leur variance (ddof = 1) vaut $\mathbf{u}^\top \boldsymbol{\Sigma}\,\mathbf{u}$. (Écris $\sum_i t_i^2 = \mathbf{t}^\top \mathbf{t}$.)
-2. En dimension 2, avec $\boldsymbol{\Sigma} = \begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$, $a > b > 0$, et $\mathbf{u} = (u_1, u_2)$, $u_1^2 + u_2^2 = 1$ : montre que $\mathbf{u}^\top \boldsymbol{\Sigma}\,\mathbf{u} = b + (a - b)\,u_1^2$. Déduis-en la plus grande et la plus petite variance des projections, et les directions qui les atteignent.
+1. Montre que la moyenne des $t_i$ est nulle, puis que leur variance (ddof = 1) vaut $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u}$. (Écris $\sum_i t_i^2 = \mathbf{t}^\top \mathbf{t}$.)
+2. En dimension 2, avec $\boldsymbol{\Sigma} = \begin{pmatrix} a & 0 \cr 0 & b \end{pmatrix}$, $a > b > 0$, et $\mathbf{u} = (u_1, u_2)$, $u_1^2 + u_2^2 = 1$ : montre que $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u} = b + (a - b) \cdot u_1^2$. Déduis-en la plus grande et la plus petite variance des projections, et les directions qui les atteignent.
 3. Que se passe-t-il si $a = b$ ? Pourquoi dit-on alors que les composantes principales ne sont pas uniques ?
 4. En dimension 3, avec $\boldsymbol{\Sigma} = \mathrm{diag}(a, b, c)$ et $a > b > c > 0$ : quelle est la première composante principale ? Parmi les directions unitaires orthogonales à la première, laquelle maximise la variance ? Justifie.
-5. Rotation : soit $\mathbf{R}$ une matrice $2 \times 2$ telle que $\mathbf{R}^\top \mathbf{R} = \mathbf{I}$ (une matrice orthogonale : une rotation, par exemple), et $\boldsymbol{\Sigma} = \mathbf{R}\,\mathrm{diag}(a, b)\,\mathbf{R}^\top$, avec $a > b > 0$. On pose $\mathbf{v} = \mathbf{R}^\top \mathbf{u}$. Montre que $\lVert \mathbf{v} \rVert = 1$ et que $\mathbf{u}^\top \boldsymbol{\Sigma}\,\mathbf{u} = \mathbf{v}^\top \mathrm{diag}(a, b)\,\mathbf{v}$. Déduis-en la direction $\mathbf{u}$ de variance maximale, et vérifie que c'est un vecteur propre de $\boldsymbol{\Sigma}$, de valeur propre $a$.
-6. En dimension 2, toute direction unitaire s'écrit $\mathbf{u} = (c, s)$ avec $c^2 + s^2 = 1$, et $\mathbf{w} = (-s, c)$ est une direction unitaire orthogonale. Montre que $\mathbf{u}^\top \boldsymbol{\Sigma}\,\mathbf{u} + \mathbf{w}^\top \boldsymbol{\Sigma}\,\mathbf{w} = \Sigma_{11} + \Sigma_{22}$ pour toute matrice de covariance $\boldsymbol{\Sigma}$. Interprète : que fait une PCA de la variance totale ?
+5. Rotation : soit $\mathbf{R}$ une matrice $2 \times 2$ telle que $\mathbf{R}^\top \mathbf{R} = \mathbf{I}$ (une matrice orthogonale : une rotation, par exemple), et $\boldsymbol{\Sigma} = \mathbf{R}\ \mathrm{diag}(a, b) \cdot \mathbf{R}^\top$, avec $a > b > 0$. On pose $\mathbf{v} = \mathbf{R}^\top \mathbf{u}$. Montre que $\lVert \mathbf{v} \rVert = 1$ et que $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u} = \mathbf{v}^\top \mathrm{diag}(a, b) \cdot \mathbf{v}$. Déduis-en la direction $\mathbf{u}$ de variance maximale, et vérifie que c'est un vecteur propre de $\boldsymbol{\Sigma}$, de valeur propre $a$.
+6. En dimension 2, toute direction unitaire s'écrit $\mathbf{u} = (c, s)$ avec $c^2 + s^2 = 1$, et $\mathbf{w} = (-s, c)$ est une direction unitaire orthogonale. Montre que $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u} + \mathbf{w}^\top \boldsymbol{\Sigma}\mathbf{w} = \Sigma_{11} + \Sigma_{22}$ pour toute matrice de covariance $\boldsymbol{\Sigma}$. Interprète : que fait une PCA de la variance totale ?
 
 <a id="reflexion"></a>
 

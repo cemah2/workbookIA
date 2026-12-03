@@ -74,7 +74,7 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés et les 
 2. L'agent cherche une **politique** (*policy*), une règle qui choisit l'action dans chaque état, qui maximise la somme des récompenses à venir, pas la récompense immédiate.
 3. Le **retour actualisé** $G_t = r_t + \gamma r_{t+1} + \gamma^2 r_{t+2} + \dots$ pondère les récompenses lointaines par $\gamma^k$ ; avec $\gamma = 1$, c'est le retour total ; l'horizon effectif est d'environ $1/(1-\gamma)$ pas.
 4. Une **table Q** donne, pour chaque état et chaque action, une estimation $Q(s, a)$ du retour qu'on peut espérer en jouant $a$ dans $s$, puis en jouant au mieux.
-5. Le **Q-learning** corrige $Q(s, a)$ après chaque pas : $Q(s, a) \leftarrow Q(s, a) + \alpha\,[r + \gamma \max_{a'} Q(s', a') - Q(s, a)]$, sans attendre la fin de l'épisode ; un état terminal ne vaut rien au-delà de sa récompense.
+5. Le **Q-learning** corrige $Q(s, a)$ après chaque pas : $Q(s, a) \leftarrow Q(s, a) + \alpha \cdot [r + \gamma \max_{a'} Q(s', a') - Q(s, a)]$, sans attendre la fin de l'épisode ; un état terminal ne vaut rien au-delà de sa récompense.
 6. **SARSA** fait la même chose avec $Q(s', a')$, la valeur de l'action **réellement** choisie ensuite, au lieu du maximum. Il apprend ainsi la valeur de sa politique exploratoire : il est **on-policy** (*sur politique*), là où le Q-learning, qui apprend celle de la politique optimale, est **off-policy** (*hors politique*).
 7. Il faut **explorer** (essayer des actions mal connues) autant qu'**exploiter** (jouer la meilleure connue) : ε-greedy choisit une action au hasard avec la probabilité $\varepsilon$, softmax tire chaque action selon $e^{Q/\tau}$.
 8. Le learning rate $\alpha$ règle la part du nouveau dans chaque mise à jour : proche de 1, la table oublie tout à chaque surprise ; petit ou décroissant, elle fait la moyenne du hasard.
@@ -166,11 +166,11 @@ Une récompense **immédiate** suit chaque action ; la récompense à **long ter
 
 Pour un épisode de $T$ pas, le **retour** (*return*) du pas $t$ est
 
-$$G_t = r_t + \gamma\, r_{t+1} + \gamma^2\, r_{t+2} + \dots + \gamma^{T-1-t}\, r_{T-1} = \sum_{k=0}^{T-1-t} \gamma^k\, r_{t+k}.$$
+$$G_t = r_t + \gamma \cdot r_{t+1} + \gamma^2 \cdot r_{t+2} + \dots + \gamma^{T-1-t} \cdot r_{T-1} = \sum_{k=0}^{T-1-t} \gamma^k \cdot r_{t+k}.$$
 
 Avec $\gamma = 1$, $G_t$ est la récompense totale qui reste à venir ; avec $\gamma = 0$, il ne reste que $r_t$. Le retour se calcule à rebours, en un seul passage : $G_{T-1} = r_{T-1}$, puis
 
-$$G_t = r_t + \gamma\, G_{t+1}.$$
+$$G_t = r_t + \gamma \cdot G_{t+1}.$$
 
 C'est le principe de toute la suite : la valeur d'un coup, c'est ce qu'il rapporte tout de suite, plus la valeur actualisée de ce qui vient après.
 
@@ -225,7 +225,7 @@ ce qu'on gagne tout de suite plus la valeur actualisée de la suite : connaître
 
 Puis on **mélange** la cible avec l'ancienne valeur, dans la proportion $\alpha$, le **learning rate** (le pas de la mise à jour) :
 
-$$Q(s, a) \leftarrow (1 - \alpha)\, Q(s, a) + \alpha\, y = Q(s, a) + \alpha\, \delta, \qquad \delta = y - Q(s, a).$$
+$$Q(s, a) \leftarrow (1 - \alpha) \cdot Q(s, a) + \alpha \cdot y = Q(s, a) + \alpha \cdot \delta, \qquad \delta = y - Q(s, a).$$
 
 $\delta$ est l'**erreur TD** (erreur de différence temporelle, *temporal-difference error*) : l'écart entre ce que la table prévoyait et ce qu'elle apprend en un pas. C'est exactement la mise à jour incrémentale du bandit (ch. 11), avec la cible $y$ au lieu d'un gain observé : `incremental_update(Q[s, a], y, alpha)`. Avec $\alpha = 0$, rien ne change ; avec $\alpha = 1$, on remplace, comme le L-learning.
 
@@ -233,7 +233,7 @@ Exemple, avec les nombres de la figure : $Q(s, a_1) = 0{,}4$, $r = 0{,}1$, $\gam
 
 ![Une mise à jour du Q-learning : dans la ligne de s, la case de l'action jouée a1 vaut 0,4 ; dans la ligne de s', le maximum 0,5 est en a2 ; la cible vaut 0,1 + 0,8 × 0,5 = 0,5 et la case devient 0,45](figures/mise_a_jour_q.png)
 
-*À regarder : les deux cases colorées ne sont pas dans la même colonne. Le max de $s'$ n'a rien à voir avec l'action qu'on vient de jouer : seule la case de $(s, a_1)$ change.*
+*À regarder : les deux cases colorées ne sont pas dans la même colonne. Le max de* $s'$ *n'a rien à voir avec l'action qu'on vient de jouer : seule la case de* $(s, a_1)$ *change.*
 
 > ✋ **Arrête-toi — coupé ou fini ?** — Un épisode de CartPole est coupé par la limite de 500 pas alors que le bâton tient encore. Dans la cible du dernier pas, garde-t-on le terme $\gamma \max_{a'} Q(s', a')$ ?
 > Écris ta réponse avant de lire la suite.
@@ -271,7 +271,7 @@ où la **température** $\tau > 0$ règle l'exploration : grande, presque unifor
 
 ![ε-greedy et softmax pour une même ligne de cinq actions : ε-greedy donne la même petite probabilité aux quatre actions non gloutonnes, softmax suit les valeurs, et devient presque gloutonne quand τ baisse](figures/politiques.png)
 
-*À regarder : sous ε-greedy, la pire action ($a_2$) est tirée aussi souvent que la deuxième meilleure ; sous softmax, elle ne l'est presque jamais.*
+*À regarder : sous ε-greedy, la pire action (*$a_2$*) est tirée aussi souvent que la deuxième meilleure ; sous softmax, elle ne l'est presque jamais.*
 
 > ⚠️ **Piège classique — ε-greedy et softmax** — Deux variantes circulent et ne sont pas les définitions standard. Une ε-greedy qui explore « parmi les **autres** actions que la meilleure » : la standard tire parmi **toutes** (✏️ 26.5 calcule l'écart), et $\varepsilon = 0{,}1$ est courant, pas « 0,01 ou moins ». Une « softmax » qui divise les valeurs par leur somme, $Q / \sum Q$ : ce n'est pas une softmax, et elle ne marche ni pour une ligne de zéros (le début de tout apprentissage), ni pour des valeurs négatives ; la vraie passe par l'exponentielle et une température. Enfin, « ε-soft » n'est pas une variante d'ε-greedy mais la famille des politiques qui donnent à chaque action au moins $\varepsilon / |\mathcal{A}|$, dont ε-greedy fait partie (Sutton et Barto, §5.4).
 
@@ -281,7 +281,7 @@ Un pas du Q-learning, dans l'ordre :
 1. dans l'état $s$, choisir une action $a$ avec la politique (ε-greedy ou softmax) ;
 2. la jouer, recevoir $r$ et $s'$ (et savoir si $s'$ est terminal) ;
 3. calculer la cible $y = r + \gamma \max_{a'} Q(s', a')$ (ou $y = r$ si $s'$ est terminal) ;
-4. mélanger : $Q(s, a) \leftarrow Q(s, a) + \alpha\,(y - Q(s, a))$ ;
+4. mélanger : $Q(s, a) \leftarrow Q(s, a) + \alpha \cdot (y - Q(s, a))$ ;
 5. passer à $s'$, et recommencer jusqu'à la fin de l'épisode.
 
 $\alpha$, $\gamma$ et $\varepsilon$ se règlent par l'expérience : ils dépendent de l'environnement et de la tâche.
@@ -305,9 +305,9 @@ Tout cela suppose que les valeurs de l'état suivant soient justes. D'où viendr
 
 Dans ce couloir, l'agent va droit au but et chaque pas est mis à jour dans l'ordre : la valeur remonte d'**un pas par épisode** (✏️ 26.6). Un agent qui explore remonte plus vite, s'il repasse dans un état dont le suivant vient de recevoir une valeur. Grâce à l'exploration, chaque case finit par être visitée assez souvent, et la table **converge** vers les bonnes valeurs ; les preuves (C. Watkins et P. Dayan, 1992) demandent que chaque case soit visitée une infinité de fois et un $\alpha$ qui décroît, et la convergence est asymptotique, pas monotone : avec un $\alpha$ constant et du hasard, les valeurs fluctuent autour des bonnes.
 
-> 🧮 **Rappel maths — l'équation de Bellman** — Les « bonnes valeurs » ont un nom : $Q^*(s, a)$, le meilleur retour moyen qu'on puisse espérer en jouant $a$ dans $s$. Elles vérifient l'**équation d'optimalité de Bellman** :
-> $$Q^*(s, a) = \sum_{s'} P(s' \mid s, a)\,\Big[r(s, a, s') + \gamma \max_{a'} Q^*(s', a')\Big],$$
-> où la somme est une **espérance** sur les états suivants possibles (0B, ch. 2), et où le terme $\max$ vaut 0 quand $s'$ est terminal. La cible du Q-learning est un échantillon de cette espérance : au lieu de connaître $P$, on observe une seule transition, et le taux $\alpha$ fait la moyenne de ces échantillons au fil des visites. Quand on **connaît** $P$, on peut résoudre l'équation directement, en répétant la mise à jour de Bellman sur toute la table jusqu'à ce qu'elle ne bouge plus : c'est l'**itération sur les valeurs** (*value iteration*, 🔨 26.26), la référence exacte des exercices. ∂ 26.8 montre que $Q^*$ est le point fixe de cette mise à jour.
+> 🧮 **Rappel maths — l'équation de Bellman** — Les « bonnes valeurs » ont un nom : $Q^\ast(s, a)$, le meilleur retour moyen qu'on puisse espérer en jouant $a$ dans $s$. Elles vérifient l'**équation d'optimalité de Bellman** :
+> $$Q^\ast(s, a) = \sum_{s'} P(s' \mid s, a) \cdot \Big[r(s, a, s') + \gamma \max_{a'} Q^\ast(s', a')\Big],$$
+> où la somme est une **espérance** sur les états suivants possibles (0B, ch. 2), et où le terme $\max$ vaut 0 quand $s'$ est terminal. La cible du Q-learning est un échantillon de cette espérance : au lieu de connaître $P$, on observe une seule transition, et le taux $\alpha$ fait la moyenne de ces échantillons au fil des visites. Quand on **connaît** $P$, on peut résoudre l'équation directement, en répétant la mise à jour de Bellman sur toute la table jusqu'à ce qu'elle ne bouge plus : c'est l'**itération sur les valeurs** (*value iteration*, 🔨 26.26), la référence exacte des exercices. ∂ 26.8 montre que $Q^\ast$ est le point fixe de cette mise à jour.
 
 Le Q-learning répond ainsi aux deux difficultés du §26.3.5 : l'attribution du crédit, par la remontée des valeurs, et l'exploration, par sa politique.
 
@@ -328,18 +328,18 @@ Le Q-learning met à jour $Q(s, a)$ comme si l'action suivante allait être la m
 >
 > </details>
 
-$$Q(s, a) \leftarrow Q(s, a) + \alpha\,\big[r + \gamma\, Q(s', a') - Q(s, a)\big].$$
+$$Q(s, a) \leftarrow Q(s, a) + \alpha \cdot \big[r + \gamma \cdot Q(s', a') - Q(s, a)\big].$$
 
 La seule différence avec le Q-learning est $Q(s', a')$ au lieu de $\max_{a'} Q(s', a')$. Quand $a'$ est l'action gloutonne, les deux mises à jour sont identiques.
 
-Ce ne sont pas deux versions, dont l'une corrigerait l'autre, mais deux objectifs. Le Q-learning est **off-policy** : il apprend $Q^*$, la valeur de la politique gloutonne optimale, quelle que soit la politique exploratoire qui produit les données. SARSA est **on-policy** : il apprend la valeur de la politique qu'il suit, exploration comprise. Les deux regardent un seul pas en avant. Quand l'exploration coûte cher, SARSA apprend un chemin plus prudent, qui tient compte de ses propres faux pas ; le Q-learning apprend le chemin optimal, qui n'est le meilleur qu'une fois l'exploration arrêtée (🔮 26.28 et 🔬 26.29, au bord d'une falaise).
+Ce ne sont pas deux versions, dont l'une corrigerait l'autre, mais deux objectifs. Le Q-learning est **off-policy** : il apprend $Q^\ast$, la valeur de la politique gloutonne optimale, quelle que soit la politique exploratoire qui produit les données. SARSA est **on-policy** : il apprend la valeur de la politique qu'il suit, exploration comprise. Les deux regardent un seul pas en avant. Quand l'exploration coûte cher, SARSA apprend un chemin plus prudent, qui tient compte de ses propres faux pas ; le Q-learning apprend le chemin optimal, qui n'est le meilleur qu'une fois l'exploration arrêtée (🔮 26.28 et 🔬 26.29, au bord d'une falaise).
 
 <details>
 <summary>À ouvrir après le 🔮 26.28 : la falaise en images</summary>
 
 ![CliffWalking, une grille de 4 sur 12 dont la rangée du bas est une falaise entre le départ et l'arrivée ; toutes les 50 parties, le chemin glouton de SARSA (bleu, trait plein) et celui du Q-learning (orange, tireté) : le Q-learning longe la falaise dès la partie 100, SARSA monte jusqu'à la rangée du haut ; en 500 parties, le Q-learning tombe 194 fois, SARSA 53](figures/anim_falaise.gif)
 
-*Compare les deux compteurs de chutes : le chemin du Q-learning est le plus court, mais c'est en le suivant avec $\varepsilon = 0{,}1$ qu'il tombe le plus souvent. — [version fixe](figures/anim_falaise.png) · [pas à pas](figures/anim_falaise_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
+*Compare les deux compteurs de chutes : le chemin du Q-learning est le plus court, mais c'est en le suivant avec* $\varepsilon = 0{,}1$ *qu'il tombe le plus souvent. — [version fixe](figures/anim_falaise.png) · [pas à pas](figures/anim_falaise_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 </details>
 

@@ -641,11 +641,11 @@ def objectives_cell() -> list:
                "\\operatorname{softmax}\\big(\\mathbf{Q}\\mathbf{K}^\\top / \\sqrt{d_k} + \\mathbf{M}\\big)\\mathbf{V}$, "
                "la softmax sur les clés, $M_{ij} = -\\infty$ là où le masque vaut `False`. Masque causal : la requête "
                "$i$ voit les clés $j \\le i + S - L$. Multi-têtes : $(N, T, d) \\to (N, H, T, d_h)$, $4d^2 + 4d$ "
-               "paramètres. Encodage sinusoïdal : $PE_{p, 2i} = \\sin(p\\,\\omega_i)$, $PE_{p, 2i+1} = "
-               "\\cos(p\\,\\omega_i)$, $\\omega_i = 10000^{-2i/d}$. RoPE : $\\langle R_{m\\theta} \\mathbf{q}, R_{n\\theta} \\mathbf{k} "
+               "paramètres. Encodage sinusoïdal : $PE_{p, 2i} = \\sin(p \\cdot \\omega_i)$, $PE_{p, 2i+1} = "
+               "\\cos(p \\cdot \\omega_i)$, $\\omega_i = 10000^{-2i/d}$. RoPE : $\\langle R_{m\\theta} \\mathbf{q}, R_{n\\theta} \\mathbf{k} "
                "\\rangle = \\langle \\mathbf{q}, R_{(n-m)\\theta} \\mathbf{k} \\rangle$. Bloc pré-LN : $\\mathbf{h} = \\mathbf{x} + "
-               "\\operatorname{MHA}(\\operatorname{LN}_1(\\mathbf{x}))$, $\\mathbf{y} = \\mathbf{h} + "
-               "\\operatorname{MLP}(\\operatorname{LN}_2(\\mathbf{h}))$, environ $12d^2$ paramètres. Entraînement : "
+               "\\operatorname{MHA}(\\operatorname{LN}_ 1(\\mathbf{x}))$, $\\mathbf{y} = \\mathbf{h} + "
+               "\\operatorname{MLP}(\\operatorname{LN}_ 2(\\mathbf{h}))$, environ $12d^2$ paramètres. Entraînement : "
                "environ $6ND$ FLOPs ; KV cache : $2 \\times L \\times T \\times d \\times$ octets par valeur.")]
 
 

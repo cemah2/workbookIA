@@ -192,7 +192,7 @@ Fais un tableau : pour chaque client 1 à 6, son nombre de commandes $n_A$ et so
 </details>
 <details><summary>Indice 3</summary>
 
-a) Commandes par client : 3 ; 1 ; 0 ; 2 ; 0 ; 0. La jointure interne en garde $3 + 1 + 2 = $ **6**. Pour b), remplace chaque 0 par 1 et additionne. Pour c), compte les clients à 0 commande. Pour d), la table de gauche est maintenant `commandes` : combien a-t-elle de lignes ? Pour e), additionne commandes × tickets, client par client. Pour f), le produit du client 4. Pour g), une jointure à gauche suivie d'un `WHERE` sur la droite : quelles lignes restent ?
+a) Commandes par client : 3 ; 1 ; 0 ; 2 ; 0 ; 0. La jointure interne en garde $3 + 1 + 2 =$ **6**. Pour b), remplace chaque 0 par 1 et additionne. Pour c), compte les clients à 0 commande. Pour d), la table de gauche est maintenant `commandes` : combien a-t-elle de lignes ? Pour e), additionne commandes × tickets, client par client. Pour f), le produit du client 4. Pour g), une jointure à gauche suivie d'un `WHERE` sur la droite : quelles lignes restent ?
 
 </details>
 
@@ -246,7 +246,7 @@ Lignes par page = taille de la page / taille d'une ligne ; pages de la table = l
 </details>
 <details><summary>Indice 3</summary>
 
-1. $4\,096 / 100 \approx 40$ lignes par page, donc $5 \times 10^7 / 40 \approx 1{,}25 \times 10^6$ pages, soit $1{,}25 \times 10^6 \times 4\,096 \approx 5$ Go. Pour 2, compare $250^3$ et $250^4$ à $5 \times 10^7$. Pour 3, additionne la profondeur et une page par commande du client. Pour 4, divise les octets par le débit continu pour le `SCAN`, les pages par le débit dispersé pour le `SEARCH`. Pour 5, combien de pages contiennent au moins une ligne cherchée quand 40 % des lignes le sont ?
+1. $4\ 096 / 100 \approx 40$ lignes par page, donc $5 \times 10^7 / 40 \approx 1{,}25 \times 10^6$ pages, soit $1{,}25 \times 10^6 \times 4\ 096 \approx 5$ Go. Pour 2, compare $250^3$ et $250^4$ à $5 \times 10^7$. Pour 3, additionne la profondeur et une page par commande du client. Pour 4, divise les octets par le débit continu pour le `SCAN`, les pages par le débit dispersé pour le `SEARCH`. Pour 5, combien de pages contiennent au moins une ligne cherchée quand 40 % des lignes le sont ?
 
 </details>
 

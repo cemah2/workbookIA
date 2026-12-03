@@ -1533,9 +1533,9 @@ Dans tes notes : comment évoluent la longueur moyenne et la plus longue partie 
 - on part de $V = 0$ et chaque balayage calcule le nouveau $V$ à partir de l'**ancien** (balayages synchrones) : `max_iter=k` rend exactement le $k$-ième itéré ; on s'arrête quand la plus grande variation de $V$ est **strictement** sous `theta` (> 0) ;
 - `Q` est calculé à partir du $V$ final (un balayage de plus) ; `greedy_policy(Q)` est une politique optimale.
 
-La première cellule de vérification essaie ta fonction sur une petite chaîne, calcule $V^*$ et la politique optimale du lac glissant, mesure sa réussite, et la compare à la table apprise en 26.22. La seconde lance les tests (`-k "test_value_iteration_"`).
+La première cellule de vérification essaie ta fonction sur une petite chaîne, calcule $V^\ast$ et la politique optimale du lac glissant, mesure sa réussite, et la compare à la table apprise en 26.22. La seconde lance les tests (`-k "test_value_iteration_"`).
 
-Dans tes notes : pourquoi la politique optimale va-t-elle parfois « contre le mur » ? Le Q-learning de 26.22 a-t-il trouvé la même politique, et ses valeurs sont-elles proches de $Q^*$ partout ? Pourquoi les écarts sont-ils les plus grands dans les états rarement visités ?""",
+Dans tes notes : pourquoi la politique optimale va-t-elle parfois « contre le mur » ? Le Q-learning de 26.22 a-t-il trouvé la même politique, et ses valeurs sont-elles proches de $Q^\ast$ partout ? Pourquoi les écarts sont-ils les plus grands dans les états rarement visités ?""",
        todo=TODO_26, check=RELOAD + CHECK_26, solution=TODO_26 + "\n\n" + CHECK_26,
        after=tests_after("26.26", "mylearn.rl.value_iteration({0: {0: [(1.0, 0, 0.0, True)]}}, 0.5)",
                          "test_value_iteration_")),
@@ -1544,7 +1544,7 @@ Dans tes notes : pourquoi la politique optimale va-t-elle parfois « contre le m
        "mesurer, sur plusieurs graines, l'effet de $\\alpha$ et de $\\gamma$ selon le niveau de hasard de "
        "l'environnement.",
        "Ex 26.25 · fiche §26.6.1 (encadré ⚠️ sur α), §26.3.7", thread="Flippers", tracks="C",
-       body=r"""La fiche le dit : un $\alpha$ proche de 1 remplace presque la valeur à chaque mise à jour, comme le L-learning. Mais à partir de quel niveau de hasard cela coûte-t-il ? Tu balayes $\alpha \in \{0{,}95 ; 0{,}3 ; 0{,}1\}$ avec le $\gamma = 0{,}2$ du §26.6.5, pour trois camions de plus en plus fréquents (0,1, 0,5 et 1 : à chaque coup qui ne gagne pas), puis $\gamma = 0{,}9$ avec $\alpha = 0{,}3$. Ici, la récompense est `reward="win"` (1 pour toute victoire) : avec $\gamma < 1$, elle préfère déjà les parties courtes, et elle ne dépend que de l'état atteint (la récompense $1/\sqrt{k}$ dépend aussi du nombre de coups déjà joués, que l'état ne contient pas ; 26.32 y revient).
+       body=r"""La fiche le dit : un $\alpha$ proche de 1 remplace presque la valeur à chaque mise à jour, comme le L-learning. Mais à partir de quel niveau de hasard cela coûte-t-il ? Tu balayes $\alpha \in \lbrace 0{,}95 ; 0{,}3 ; 0{,}1\rbrace$ avec le $\gamma = 0{,}2$ du §26.6.5, pour trois camions de plus en plus fréquents (0,1, 0,5 et 1 : à chaque coup qui ne gagne pas), puis $\gamma = 0{,}9$ avec $\alpha = 0{,}3$. Ici, la récompense est `reward="win"` (1 pour toute victoire) : avec $\gamma < 1$, elle préfère déjà les parties courtes, et elle ne dépend que de l'état atteint (la récompense $1/\sqrt{k}$ dépend aussi du nombre de coups déjà joués, que l'état ne contient pas ; 26.32 y revient).
 
 **Contrat** : `sweep_27(settings, n_games, seeds, epsilon=0.1)` : pour chaque réglage `(alpha, gamma, truck_prob)` et chaque graine, un Q-learning sur `Flippers(truck_prob=truck_prob, reward="win")` pendant `n_games` parties (`mylearn.rl.train_tabular`, `max_steps=100`, `rng=np.random.default_rng(seed)`), puis une partie sur chacun des 506 plateaux avec `evaluate_flippers(Q, truck_prob=truck_prob, seed=seed)` ; elle rend `{réglage: [longueur moyenne, une par graine]}`.
 
@@ -2721,10 +2721,10 @@ _BY_ID["26.38"].after.append(("code", GIF_38))
 ALPHA_MD = ("### 🎛️ Manipulation : remplacer ou faire la moyenne (fournie, non notée)\n\n"
             "Une seule case de la table, suivie sur 200 visites. À chaque visite, sa cible vaut 1 (une bonne partie), "
             "sauf quand le camion passe (probabilité `truck`, les traits orange en bas) : la partie s'allonge et la "
-            "cible ne vaut que 0,3. La case suit la mise à jour $Q \\leftarrow Q + \\alpha\\,(y - Q)$ ; les tirets "
+            "cible ne vaut que 0,3. La case suit la mise à jour $Q \\leftarrow Q + \\alpha \\cdot (y - Q)$ ; les tirets "
             "donnent la vraie valeur moyenne. Avec $\\alpha = 1$, c'est le L-learning : la case **remplace**.\n\n"
-            "*Regarde les dents de scie à $\\alpha = 1$ : chaque malchance efface la bonne valeur ; à $\\alpha = 0{,}1$, "
-            "la case fait la moyenne du hasard. Puis pousse `truck` à 0 : le grand $\\alpha$ ne coûte plus rien.*")
+            "*Regarde les dents de scie à* $\\alpha = 1$ *: chaque malchance efface la bonne valeur ; à* $\\alpha = 0{,}1$*, "
+            "la case fait la moyenne du hasard. Puis pousse `truck` à 0 : le grand* $\\alpha$ *ne coûte plus rien.*")
 
 ALPHA_CELL = '''# 🎛️ Manipulation (provided, not graded): one cell of the table, updated 200 times with a noisy target
 import matplotlib.ticker as mticker
@@ -2760,8 +2760,8 @@ POLICY_MD = ("### 🎛️ Manipulation : ε-greedy et softmax sur une même lign
              "Une ligne de la table, quatre actions de valeurs 0,6 ; 1,0 ; 0,2 ; 0,9. Les barres : la probabilité de "
              "chaque action selon la politique ; les losanges : la fréquence observée sur 1 000 tirages. Deux curseurs : "
              "$\\varepsilon$ pour ε-greedy, la température $\\tau$ pour softmax.\n\n"
-             "*Regarde l'action $a_2$, la pire : ε-greedy la tire aussi souvent que $a_3$, presque aussi bonne que la "
-             "meilleure ; softmax ne la tire presque jamais. Puis baisse $\\tau$ : softmax devient gloutonne.*")
+             "*Regarde l'action* $a_2$*, la pire : ε-greedy la tire aussi souvent que* $a_3$*, presque aussi bonne que la "
+             "meilleure ; softmax ne la tire presque jamais. Puis baisse* $\\tau$ *: softmax devient gloutonne.*")
 
 POLICY_CELL = '''# 🎛️ Manipulation (provided, not graded): the action probabilities of epsilon-greedy and softmax for one row
 import matplotlib.ticker as mticker
@@ -2801,8 +2801,8 @@ CLIFF_MD = ("### 🎛️ Manipulation : le chemin de SARSA quand ε baisse (four
             "Réponds d'abord, dans tes notes, à la question sur $\\varepsilon$ qui décroît. Les chemins gloutons de "
             "SARSA appris avec sept valeurs **constantes** de $\\varepsilon$ (3 000 épisodes chacun, $\\alpha = 0{,}2$ ; "
             "calculés à l'avance).\n\n"
-            "*Regarde la rangée où passe le chemin : plus l'agent explore, plus il s'écarte de la falaise ; à "
-            "$\\varepsilon = 0$, SARSA et le Q-learning ont la même cible et apprennent le même chemin.*")
+            "*Regarde la rangée où passe le chemin : plus l'agent explore, plus il s'écarte de la falaise ; à* "
+            "$\\varepsilon = 0$*, SARSA et le Q-learning ont la même cible et apprennent le même chemin.*")
 
 CLIFF_CELL = ('''# 🎛️ Manipulation (provided, not graded): SARSA's greedy path for seven constant epsilons (computed in advance)
 from wb import widgets as wbw
@@ -2916,8 +2916,8 @@ def objectives_cell() -> list:
                "SARSA, boucle d'entraînement, itération sur les valeurs, mémoire de rejeu) et le comparer sur "
                "Flippers, FrozenLake, CliffWalking, le morpion et CartPole.\n"
                "- Rapporter un résultat de RL sur plusieurs graines.\n\n"
-               "**Rappel express.** $G_t = r_t + \\gamma\\,G_{t+1}$. Q-learning : "
-               "$Q(s, a) \\leftarrow Q(s, a) + \\alpha\\,[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)]$, la cible "
+               "**Rappel express.** $G_t = r_t + \\gamma \\cdot G_{t+1}$. Q-learning : "
+               "$Q(s, a) \\leftarrow Q(s, a) + \\alpha \\cdot [r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)]$, la cible "
                "vaut $r$ si $s'$ est terminal. SARSA : $Q(s', a')$ de l'action réellement choisie au lieu du max. "
                "ε-greedy : l'action gloutonne avec la probabilité $1 - \\varepsilon + \\varepsilon/|\\mathcal{A}|$.")]
 

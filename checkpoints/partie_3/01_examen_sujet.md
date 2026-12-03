@@ -140,7 +140,7 @@ f) Pourquoi la standardisation change-t-elle la réponse ? Avec quelles statisti
 
 ### CP3.5 — Une itération d'AdaBoost et une de gradient boosting ✏️ ★★ ⏱️ 13 min · 2 points
 
-**AdaBoost**, avec les règles de la fiche du ch. 14 : erreur pondérée $\varepsilon = \frac{\sum_i w_i\,\mathbb{1}[\text{mal classé}]}{\sum_i w_i}$, poids du membre $\alpha = \eta\left(\ln\frac{1 - \varepsilon}{\varepsilon} + \ln(K - 1)\right)$, mise à jour $w_i \leftarrow w_i\,e^{\alpha\,\mathbb{1}[\text{mal classé}]}$, puis normalisation des poids. Dix exemples de poids $0{,}1$, deux classes, `learning_rate` $\eta = 1$ ; la première souche classe mal trois exemples.
+**AdaBoost**, avec les règles de la fiche du ch. 14 : erreur pondérée $\varepsilon = \frac{\sum_i w_i \cdot \mathbb{1}[\text{mal classé}]}{\sum_i w_i}$, poids du membre $\alpha = \eta\left(\ln\frac{1 - \varepsilon}{\varepsilon} + \ln(K - 1)\right)$, mise à jour $w_i \leftarrow w_i \cdot e^{\alpha \cdot \mathbb{1}[\text{mal classé}]}$, puis normalisation des poids. Dix exemples de poids $0{,}1$, deux classes, `learning_rate` $\eta = 1$ ; la première souche classe mal trois exemples.
 
 a) L'erreur pondérée $\varepsilon$. **[0,15]**
 b) Le poids $\alpha$ de la souche (3 décimales). **[0,2]**
@@ -235,7 +235,7 @@ f) Sur des données de 40 features, dont 2 seulement sont informatives, un kNN e
 
 Un ensemble fait la moyenne de $M$ modèles. En un point donné, leurs prédictions $h_1, \dots, h_M$ ont toutes la même variance $\sigma^2$ (d'un jeu d'entraînement à l'autre), et chaque paire a la même corrélation $\rho$.
 
-a) Montre que la variance de leur moyenne vaut $\rho\,\sigma^2 + \frac{1 - \rho}{M}\,\sigma^2$. Tu peux utiliser $\operatorname{Var}\big(\sum_m h_m\big) = \sum_m \sum_{m'} \operatorname{Cov}(h_m, h_{m'})$. **[0,5]**
+a) Montre que la variance de leur moyenne vaut $\rho \cdot \sigma^2 + \frac{1 - \rho}{M} \cdot \sigma^2$. Tu peux utiliser $\operatorname{Var}\big(\sum_m h_m\big) = \sum_m \sum_{m'} \operatorname{Cov}(h_m, h_{m'})$. **[0,5]**
 
 Un bagging d'arbres : $\sigma^2 = 4$, $\rho = 0{,}25$.
 

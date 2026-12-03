@@ -196,17 +196,17 @@ a) Avec $\lambda = 0$ : $w = 20 / (10 + 0) = 2$. b) Même formule, $w = 20 / (10
 
 <details><summary>Indice 1</summary>
 
-Développe $\lVert \mathbf{x} - \boldsymbol{\mu} \rVert^2 = \lVert \mathbf{x} \rVert^2 - 2\,\boldsymbol{\mu}\cdot\mathbf{x} + \lVert \boldsymbol{\mu} \rVert^2$ pour les deux centroïdes.
+Développe $\lVert \mathbf{x} - \boldsymbol{\mu} \rVert^2 = \lVert \mathbf{x} \rVert^2 - 2 \cdot \boldsymbol{\mu}\cdot\mathbf{x} + \lVert \boldsymbol{\mu} \rVert^2$ pour les deux centroïdes.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Le terme $\lVert \mathbf{x} \rVert^2$ disparaît des deux côtés. Il reste une inégalité entre $2\,(\boldsymbol{\mu}_+ - \boldsymbol{\mu}_-)\cdot\mathbf{x}$ et $\lVert \boldsymbol{\mu}_+ \rVert^2 - \lVert \boldsymbol{\mu}_- \rVert^2$ ; divise par 2.
+Le terme $\lVert \mathbf{x} \rVert^2$ disparaît des deux côtés. Il reste une inégalité entre $2 \cdot (\boldsymbol\mu_+ - \boldsymbol\mu_-)\cdot\mathbf{x}$ et $\lVert \boldsymbol\mu_+ \rVert^2 - \lVert \boldsymbol\mu_- \rVert^2$ ; divise par 2.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $w_1 = \mu_{+,1} - \mu_{-,1} = 2 - 0 = 2$. b) Même calcul sur la seconde coordonnée. c) $b = (\lVert \boldsymbol{\mu}_- \rVert^2 - \lVert \boldsymbol{\mu}_+ \rVert^2)/2$ : calcule les deux normes au carré, $0^2 + 1^2$ et $2^2 + 3^2$, puis leur demi-différence, **dans cet ordre**. d) Calcule $\mathbf{w}\cdot\mathbf{x} + b$ pour $\mathbf{x} = (3, 2)$ avec tes valeurs : son signe donne la classe (contrôle avec les deux distances au carré). e) Compare la règle obtenue, « $+1$ si $\mathbf{w}\cdot\mathbf{x} + b > 0$ », à celle d'un perceptron : est-ce la forme de la décision qui diffère, ou la façon d'obtenir $\mathbf{w}$ et $b$ ?
+a) $w_1 = \mu_{+,1} - \mu_{-,1} = 2 - 0 = 2$. b) Même calcul sur la seconde coordonnée. c) $b = (\lVert \boldsymbol\mu_- \rVert^2 - \lVert \boldsymbol\mu_+ \rVert^2)/2$ : calcule les deux normes au carré, $0^2 + 1^2$ et $2^2 + 3^2$, puis leur demi-différence, **dans cet ordre**. d) Calcule $\mathbf{w}\cdot\mathbf{x} + b$ pour $\mathbf{x} = (3, 2)$ avec tes valeurs : son signe donne la classe (contrôle avec les deux distances au carré). e) Compare la règle obtenue, « $+1$ si $\mathbf{w}\cdot\mathbf{x} + b > 0$ », à celle d'un perceptron : est-ce la forme de la décision qui diffère, ou la façon d'obtenir $\mathbf{w}$ et $b$ ?
 
 </details>
 
@@ -246,7 +246,7 @@ Multiplie terme à terme, additionne, puis applique la règle « $+1$ si $z > 0$
 </details>
 <details><summary>Indice 3</summary>
 
-a) $z^{(1)} = 0{,}5 \times 2 + (-1) \times 1 + 2 \times 0{,}5 + 0{,}25 \times (-4) = 1 - 1 + 1 - 1 = 0$. b) Applique la règle « $+1$ si $z > 0$, $-1$ sinon » à cette somme. c) Même calcul avec $\mathbf{x}^{(2)}$ : $0{,}5 \times 1 + (-1) \times 3 + 2 \times 1 + 0{,}25 \times 4$. d) Le seuil appliqué à c). e) et f) Ajoute $b = -0{,}75$ à la somme sans biais de chaque entrée avant de prendre le seuil (pour $\mathbf{x}^{(3)}$, calcule d'abord ses quatre produits). g) Compte les $+1$ parmi les trois sorties avec biais. h) La somme de a), avec la règle « 1 si $z > 0$, 0 sinon ». i) Pour chaque entrée, écris la condition « somme sans biais $+\,b > 0$ », garde la plus exigeante des trois, puis cherche le plus petit entier qui la vérifie.
+a) $z^{(1)} = 0{,}5 \times 2 + (-1) \times 1 + 2 \times 0{,}5 + 0{,}25 \times (-4) = 1 - 1 + 1 - 1 = 0$. b) Applique la règle « $+1$ si $z > 0$, $-1$ sinon » à cette somme. c) Même calcul avec $\mathbf{x}^{(2)}$ : $0{,}5 \times 1 + (-1) \times 3 + 2 \times 1 + 0{,}25 \times 4$. d) Le seuil appliqué à c). e) et f) Ajoute $b = -0{,}75$ à la somme sans biais de chaque entrée avant de prendre le seuil (pour $\mathbf{x}^{(3)}$, calcule d'abord ses quatre produits). g) Compte les $+1$ parmi les trois sorties avec biais. h) La somme de a), avec la règle « 1 si $z > 0$, 0 sinon ». i) Pour chaque entrée, écris la condition « somme sans biais $+\thinspace b > 0$ », garde la plus exigeante des trois, puis cherche le plus petit entier qui la vérifie.
 
 </details>
 
@@ -277,12 +277,12 @@ Pars de l'exemple AND de la fiche ($\mathbf{w} = (1, 1)$, $b = -1{,}5$) : la dro
 </details>
 <details><summary>Indice 2</summary>
 
-OR : la même direction $\mathbf{w} = (1, 1)$, mais une droite qui laisse trois coins du côté positif. NOT : un seul poids, négatif. NAND : que devient la sortie si l'on change le signe de $z$ ? Majorité : trois poids égaux, et un seuil entre 1 et 2. f) Que devient le signe de $c\,z$ si $c > 0$ ? si $c < 0$ ?
+OR : la même direction $\mathbf{w} = (1, 1)$, mais une droite qui laisse trois coins du côté positif. NOT : un seul poids, négatif. NAND : que devient la sortie si l'on change le signe de $z$ ? Majorité : trois poids égaux, et un seuil entre 1 et 2. f) Que devient le signe de $c \cdot z$ si $c > 0$ ? si $c < 0$ ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) OR : garde la direction $\mathbf{w} = (1, 1)$ d'AND et déplace la droite pour ne laisser que $(0, 0)$ du côté négatif ; $b = -0{,}5$ convient, avec les sommes $-0{,}5$ ; $0{,}5$ ; $0{,}5$ ; $1{,}5$. b) NOT : un seul poids, négatif ; choisis $b$ pour que la somme soit positive en $x = 0$ et ne le soit plus en $x = 1$. c) NAND : change le signe de $\mathbf{w}$ et de $b$ d'AND, et recalcule les quatre sommes. Pour le « pourquoi », regarde ce que devient une sortie quand sa somme change de signe, puis quand sa somme vaut 0 (son opposé vaut encore 0). d) NOR : la même astuce, appliquée à ton OR. e) Majorité : avec $\mathbf{w} = (1, 1, 1)$, la somme sans biais vaut 0, 1, 2 ou 3 selon le nombre d'entrées à 1 ; choisis $b$ pour que $1 + b \le 0$ et $2 + b > 0$. f) Compare le signe de $c\,z$ à celui de $z$, pour $c > 0$ puis pour $c < 0$, sans oublier le cas $z = 0$. g) Trace la droite $z = 0$ de ton OR et vérifie que seul $(0, 0)$ reste du côté négatif.
+a) OR : garde la direction $\mathbf{w} = (1, 1)$ d'AND et déplace la droite pour ne laisser que $(0, 0)$ du côté négatif ; $b = -0{,}5$ convient, avec les sommes $-0{,}5$ ; $0{,}5$ ; $0{,}5$ ; $1{,}5$. b) NOT : un seul poids, négatif ; choisis $b$ pour que la somme soit positive en $x = 0$ et ne le soit plus en $x = 1$. c) NAND : change le signe de $\mathbf{w}$ et de $b$ d'AND, et recalcule les quatre sommes. Pour le « pourquoi », regarde ce que devient une sortie quand sa somme change de signe, puis quand sa somme vaut 0 (son opposé vaut encore 0). d) NOR : la même astuce, appliquée à ton OR. e) Majorité : avec $\mathbf{w} = (1, 1, 1)$, la somme sans biais vaut 0, 1, 2 ou 3 selon le nombre d'entrées à 1 ; choisis $b$ pour que $1 + b \le 0$ et $2 + b > 0$. f) Compare le signe de $c \cdot z$ à celui de $z$, pour $c > 0$ puis pour $c < 0$, sans oublier le cas $z = 0$. g) Trace la droite $z = 0$ de ton OR et vérifie que seul $(0, 0)$ reste du côté négatif.
 
 </details>
 
@@ -331,12 +331,12 @@ Tiens le tableau proposé, une ligne par exemple. Pour chaque exemple : calcule 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour chaque exemple : $z$ avec les poids courants, puis $y z$ ; une correction ajoute $\eta\,y\,\mathbf{x}$ aux poids et $\eta\,y$ au biais. Attention au cas $y z = 0$, dès le premier exemple. g) et h) La règle de **prédiction** et la règle d'**apprentissage** ne traitent pas $z = 0$ de la même façon : compare-les sur $(0, 0)$.
+Pour chaque exemple : $z$ avec les poids courants, puis $y z$ ; une correction ajoute $\eta \cdot y \cdot \mathbf{x}$ aux poids et $\eta \cdot y$ au biais. Attention au cas $y z = 0$, dès le premier exemple. g) et h) La règle de **prédiction** et la règle d'**apprentissage** ne traitent pas $z = 0$ de la même façon : compare-les sur $(0, 0)$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Exemple 1, $(0, 0)$ avec $y = -1$ : $z = 0$, donc $y z = 0 \le 0$, c'est une erreur. $\mathbf{w}$ reste $(0, 0)$ (on lui ajoute $-1 \times (0, 0)$) et $b$ devient $0 + 1 \times (-1) = -1$. b) à e) Même méthode, exemple par exemple, avec les poids **courants** : $z = \mathbf{w}\cdot\mathbf{x} + b$, puis $y z$ ; si $y z \le 0$, $\mathbf{w} \leftarrow \mathbf{w} + y\,\mathbf{x}$, $b \leftarrow b + y$, et tu comptes une correction. Surveille l'exemple 3 : sa somme peut valoir exactement 0. f) Refais un parcours complet, en partant des poids de la fin de l'epoch 1. g) Avec les poids de la fin de l'epoch 2, calcule les quatre $z$ et applique la règle de **prédiction** (une somme nulle donne $-1$, qui code la sortie 0 de OR). h) Au début de l'epoch 3, que vaut $y z$ pour $(0, 0)$ ? Compare avec la condition d'erreur de la règle d'**apprentissage**.
+a) Exemple 1, $(0, 0)$ avec $y = -1$ : $z = 0$, donc $y z = 0 \le 0$, c'est une erreur. $\mathbf{w}$ reste $(0, 0)$ (on lui ajoute $-1 \times (0, 0)$) et $b$ devient $0 + 1 \times (-1) = -1$. b) à e) Même méthode, exemple par exemple, avec les poids **courants** : $z = \mathbf{w}\cdot\mathbf{x} + b$, puis $y z$ ; si $y z \le 0$, $\mathbf{w} \leftarrow \mathbf{w} + y \cdot \mathbf{x}$, $b \leftarrow b + y$, et tu comptes une correction. Surveille l'exemple 3 : sa somme peut valoir exactement 0. f) Refais un parcours complet, en partant des poids de la fin de l'epoch 1. g) Avec les poids de la fin de l'epoch 2, calcule les quatre $z$ et applique la règle de **prédiction** (une somme nulle donne $-1$, qui code la sortie 0 de OR). h) Au début de l'epoch 3, que vaut $y z$ pour $(0, 0)$ ? Compare avec la condition d'erreur de la règle d'**apprentissage**.
 
 </details>
 
@@ -349,12 +349,12 @@ Deux quantités évoluent à chaque correction : le produit scalaire $\mathbf{u}
 </details>
 <details><summary>Indice 2</summary>
 
-b) $\mathbf{u}\cdot\mathbf{w}_k = \mathbf{u}\cdot\mathbf{w}_{k-1} + y\,\mathbf{u}\cdot\mathbf{x}$, et $y\,\mathbf{u}\cdot\mathbf{x} \ge \gamma$. c) $\lVert \mathbf{w}_{k-1} + y\mathbf{x} \rVert^2 = \lVert \mathbf{w}_{k-1} \rVert^2 + 2y\,\mathbf{w}_{k-1}\cdot\mathbf{x} + \lVert \mathbf{x} \rVert^2$ ($y^2 = 1$), et le terme du milieu est $\le 0$ à une erreur. d) $\mathbf{u}\cdot\mathbf{w}_k \le \lVert \mathbf{u} \rVert\,\lVert \mathbf{w}_k \rVert$. e) Refais b) et c) en gardant $\eta$ dans chaque correction : que deviennent les deux inégalités ?
+b) $\mathbf{u}\cdot\mathbf w_k = \mathbf{u}\cdot\mathbf w_{k-1} + y \cdot \mathbf{u}\cdot\mathbf{x}$, et $y \cdot \mathbf{u}\cdot\mathbf{x} \ge \gamma$. c) $\lVert \mathbf w_{k-1} + y\mathbf{x} \rVert^2 = \lVert \mathbf w_{k-1} \rVert^2 + 2y \cdot \mathbf w_{k-1}\cdot\mathbf{x} + \lVert \mathbf{x} \rVert^2$ ($y^2 = 1$), et le terme du milieu est $\le 0$ à une erreur. d) $\mathbf{u}\cdot\mathbf w_k \le \lVert \mathbf{u} \rVert\thinspace\lVert \mathbf w_k \rVert$. e) Refais b) et c) en gardant $\eta$ dans chaque correction : que deviennent les deux inégalités ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Comme $\lVert \mathbf{u} \rVert = 1$, $y_i\,\mathbf{u}\cdot\mathbf{x}_i$ est la distance de $\mathbf{x}_i$ à l'hyperplan $\mathbf{u}\cdot\mathbf{x} = 0$, comptée positivement du bon côté. L'hypothèse dit donc que tous les exemples sont du bon côté, à une distance au moins $\gamma$ de l'hyperplan : une bande vide de demi-largeur $\gamma$ l'entoure, et tous les points tiennent dans la boule de rayon $R$. b) Pars de l'égalité de l'indice 2, minore son dernier terme grâce à l'hypothèse sur $\mathbf{u}$, puis fais une récurrence à partir de $\mathbf{w}_0 = \mathbf{0}$. c) Même schéma pour la norme : borne le terme du milieu grâce à l'erreur, le dernier grâce à $R$, puis récurrence. d) Encadre $\mathbf{u}\cdot\mathbf{w}_k$ : par b) en dessous, par Cauchy-Schwarz puis c) au-dessus. Il reste une inégalité entre $k\gamma$ et $\sqrt{k}\,R$, à résoudre en $k$. e) Refais b) et c) avec $\eta$ : par quelle puissance de $\eta$ chaque borne est-elle multipliée ? Reporte dans d). f) Écris $\lVert \tilde{\mathbf{x}}_i \rVert^2$ en fonction de $\lVert \mathbf{x}_i \rVert^2$. Pour la marge, ramène le séparateur augmenté $(b, \mathbf{u})$ à la norme 1 : sa norme est-elle plus grande ou plus petite que 1 quand $b \ne 0$, et qu'est-ce que cela fait à la marge ? g) Relis la borne : quelles quantités y figurent, et lesquelles n'y figurent pas ? h) Chaque pixel vaut au plus 1 : majore $\lVert \mathbf{x} \rVert^2$ par une somme de 400 termes, prends la racine, puis applique la borne avec $\gamma = 0{,}5$. i) Quelle hypothèse du théorème tombe, et quelle étape de la preuve ne tient plus ?
+a) Comme $\lVert \mathbf{u} \rVert = 1$, $y_i \cdot \mathbf{u}\cdot\mathbf x_i$ est la distance de $\mathbf x_i$ à l'hyperplan $\mathbf{u}\cdot\mathbf{x} = 0$, comptée positivement du bon côté. L'hypothèse dit donc que tous les exemples sont du bon côté, à une distance au moins $\gamma$ de l'hyperplan : une bande vide de demi-largeur $\gamma$ l'entoure, et tous les points tiennent dans la boule de rayon $R$. b) Pars de l'égalité de l'indice 2, minore son dernier terme grâce à l'hypothèse sur $\mathbf{u}$, puis fais une récurrence à partir de $\mathbf w_0 = \mathbf{0}$. c) Même schéma pour la norme : borne le terme du milieu grâce à l'erreur, le dernier grâce à $R$, puis récurrence. d) Encadre $\mathbf{u}\cdot\mathbf w_k$ : par b) en dessous, par Cauchy-Schwarz puis c) au-dessus. Il reste une inégalité entre $k\gamma$ et $\sqrt{k} \cdot R$, à résoudre en $k$. e) Refais b) et c) avec $\eta$ : par quelle puissance de $\eta$ chaque borne est-elle multipliée ? Reporte dans d). f) Écris $\lVert \tilde{\mathbf{x}}_ i \rVert^2$ en fonction de $\lVert \mathbf x_i \rVert^2$. Pour la marge, ramène le séparateur augmenté $(b, \mathbf{u})$ à la norme 1 : sa norme est-elle plus grande ou plus petite que 1 quand $b \ne 0$, et qu'est-ce que cela fait à la marge ? g) Relis la borne : quelles quantités y figurent, et lesquelles n'y figurent pas ? h) Chaque pixel vaut au plus 1 : majore $\lVert \mathbf{x} \rVert^2$ par une somme de 400 termes, prends la racine, puis applique la borne avec $\gamma = 0{,}5$. i) Quelle hypothèse du théorème tombe, et quelle étape de la preuve ne tient plus ?
 
 </details>
 
@@ -394,7 +394,7 @@ a) $10^{14} / (8{,}6 \times 10^{10})$ et $5 \times 10^{14} / (8{,}6 \times 10^{1
 </details>
 <details><summary>Indice 3</summary>
 
-a) Borne basse : $10^{14} / (8{,}6 \times 10^{10}) \approx 1\,200$ synapses par neurone ; calcule la borne haute de la même façon, avec $5 \times 10^{14}$. b) Même méthode : divise chacune des deux bornes du nombre de synapses par $10^{12}$. c) Calcule $10^{12} \times 2$ octets, convertis en Go (1 Go $= 10^9$ octets), divise par 80 Go, et arrondis au nombre entier de GPU supérieur. d) Multiplie ce nombre de GPU par 700 W, puis divise par 20 W ; ensuite, fais la liste de ce qui consomme dans un centre de données en plus des GPU. e) $20\ \text{W} \times 24\ \text{h}$ donne des wattheures : convertis en kWh. f) Calcule le rapport $3{,}2 \times 10^{10} / (1{,}6 \times 10^{10})$, puis demande-toi si un paramètre est l'équivalent d'un neurone ou plutôt d'une synapse, et quelle part de ses neurones le cerveau active à la fois. g) Pense à ce qu'est une synapse (dynamique, chimique) et à ce qu'est un paramètre (un nombre figé), au rôle de l'architecture, des données et de l'apprentissage, et à ce qu'on sait mesurer de « l'intelligence ».
+a) Borne basse : $10^{14} / (8{,}6 \times 10^{10}) \approx 1\ 200$ synapses par neurone ; calcule la borne haute de la même façon, avec $5 \times 10^{14}$. b) Même méthode : divise chacune des deux bornes du nombre de synapses par $10^{12}$. c) Calcule $10^{12} \times 2$ octets, convertis en Go (1 Go $= 10^9$ octets), divise par 80 Go, et arrondis au nombre entier de GPU supérieur. d) Multiplie ce nombre de GPU par 700 W, puis divise par 20 W ; ensuite, fais la liste de ce qui consomme dans un centre de données en plus des GPU. e) $20\ \text{W} \times 24\ \text{h}$ donne des wattheures : convertis en kWh. f) Calcule le rapport $3{,}2 \times 10^{10} / (1{,}6 \times 10^{10})$, puis demande-toi si un paramètre est l'équivalent d'un neurone ou plutôt d'une synapse, et quelle part de ses neurones le cerveau active à la fois. g) Pense à ce qu'est une synapse (dynamique, chimique) et à ce qu'est un paramètre (un nombre figé), au rôle de l'architecture, des données et de l'apprentissage, et à ce qu'on sait mesurer de « l'intelligence ».
 
 </details>
 
@@ -637,12 +637,12 @@ Pars de la règle d'apprentissage de la fiche (encadré 🧮) : dans une correct
 </details>
 <details><summary>Indice 2</summary>
 
-Partis de zéro, suppose que deux perceptrons, l'un avec $\eta$, l'autre avec $100\,\eta$, ont fait les mêmes corrections jusqu'ici : quelle relation lie leurs poids ? Et leurs sommes $z$ pour l'exemple suivant ? Avec un départ non nul, cette relation tient-elle encore ?
+Partis de zéro, suppose que deux perceptrons, l'un avec $\eta$, l'autre avec $100 \cdot \eta$, ont fait les mêmes corrections jusqu'ici : quelle relation lie leurs poids ? Et leurs sommes $z$ pour l'exemple suivant ? Avec un départ non nul, cette relation tient-elle encore ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-Partis de zéro, les poids après $k$ corrections valent $\mathbf{w}_k = \eta \sum_{j=1}^{k} y_j\,\mathbf{x}_j$, et le biais $b_k = \eta \sum_{j=1}^{k} y_j$, où $j$ parcourt les exemples corrigés. Suppose que deux perceptrons, de learning rates $\eta$ et $100\,\eta$, ont fait les mêmes corrections jusqu'ici : écris leurs poids avec cette formule, compare leurs sommes $z$ sur l'exemple suivant, puis le signe de $y z$. Décident-ils la même chose ? Conclus par récurrence pour a) et b). Pour c), refais le calcul avec un départ commun : $\mathbf{w}_k = \mathbf{w}_0 + \eta \sum_{j=1}^{k} y_j\,\mathbf{x}_j$. Le rapport des poids des deux perceptrons peut-il encore être le même pour toutes les composantes ?
+Partis de zéro, les poids après $k$ corrections valent $\mathbf w_k = \eta \sum_{j=1}^{k} y_j \cdot \mathbf x_j$, et le biais $b_k = \eta \sum_{j=1}^{k} y_j$, où $j$ parcourt les exemples corrigés. Suppose que deux perceptrons, de learning rates $\eta$ et $100 \cdot \eta$, ont fait les mêmes corrections jusqu'ici : écris leurs poids avec cette formule, compare leurs sommes $z$ sur l'exemple suivant, puis le signe de $y z$. Décident-ils la même chose ? Conclus par récurrence pour a) et b). Pour c), refais le calcul avec un départ commun : $\mathbf w_k = \mathbf w_0 + \eta \sum_{j=1}^{k} y_j \cdot \mathbf x_j$. Le rapport des poids des deux perceptrons peut-il encore être le même pour toutes les composantes ?
 
 </details>
 
@@ -775,7 +775,7 @@ Deux petites fonctions : la marge est un minimum de produits scalaires, le nombr
 </details>
 <details><summary>Indice 2</summary>
 
-`margin_23` : trois étapes, ramener `u` à la norme 1 (`np.linalg.norm`), coder les labels 0 et 1 en $-1$ et $+1$, puis prendre le minimum des produits $y_i\,\mathbf{u}\cdot\mathbf{x}_i$, tous calculés d'un coup par `X @ u`. `updates_23` : crée ton `Perceptron` avec les quatre réglages de l'énoncé, entraîne-le, puis additionne sa liste `errors_`.
+`margin_23` : trois étapes, ramener `u` à la norme 1 (`np.linalg.norm`), coder les labels 0 et 1 en $-1$ et $+1$, puis prendre le minimum des produits $y_i \cdot \mathbf{u}\cdot\mathbf x_i$, tous calculés d'un coup par `X @ u`. `updates_23` : crée ton `Perceptron` avec les quatre réglages de l'énoncé, entraîne-le, puis additionne sa liste `errors_`.
 
 </details>
 <details><summary>Indice 3</summary>

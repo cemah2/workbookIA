@@ -154,7 +154,7 @@ Pour un modèle linéaire, le coefficient $w_j$ dit de combien la prédiction bo
 
 L'importance par permutation (ch. 14) répond à : « que perd le modèle si cette feature ne contient plus d'information ? ». On mélange au hasard la colonne $j$ d'un jeu de **validation**, on recalcule le score, et l'on mesure la baisse :
 
-$$I_j = s(\text{modèle}, \mathbf{X}_{\text{val}}, \mathbf{y}) - \frac{1}{K}\sum_{k=1}^{K} s\big(\text{modèle}, \mathbf{X}_{\text{val}}^{(j \text{ mélangée}, k)}, \mathbf{y}\big).$$
+$$I_j = s(\text{modèle}, \mathbf X_{\text{val}}, \mathbf{y}) - \frac{1}{K}\sum_{k=1}^{K} s\big(\text{modèle}, \mathbf X_{\text{val}}^{(j \text{ mélangée}, k)}, \mathbf{y}\big).$$
 
 Le modèle n'est **pas réentraîné** : on mesure ce que ce modèle-ci tire de la feature.
 
@@ -173,15 +173,15 @@ Deux limites, qu'on retrouvera avec SHAP : des features très corrélées parais
 
 L'importance dit **combien** une feature compte, pas **comment**. La **dépendance partielle** (*partial dependence*, PDP ; J. Friedman, 2001) trace la prédiction moyenne quand on impose la valeur $v$ à la feature $j$ pour **tous** les exemples, les autres features gardant leurs valeurs :
 
-$$\operatorname{PD}_j(v) = \frac{1}{n}\sum_{i=1}^{n} f\big(v,\ \mathbf{x}_{i,\bar{j}}\big),$$
+$$\operatorname{PD}_ j(v) = \frac{1}{n}\sum_{i=1}^{n} f\big(v,\ \mathbf x_{i,\bar{j}}\big),$$
 
-où $\mathbf{x}_{i,\bar{j}}$ désigne les autres features de l'exemple $i$. Pour un modèle linéaire, c'est une droite de pente $w_j$.
+où $\mathbf x_{i,\bar{j}}$ désigne les autres features de l'exemple $i$. Pour un modèle linéaire, c'est une droite de pente $w_j$.
 
 ### Les courbes ICE
 
-La moyenne peut cacher l'essentiel. A. Goldstein et coll. (2015) tracent **une courbe par exemple**, $v \mapsto f(v, \mathbf{x}_{i,\bar{j}})$ : ce sont les courbes **ICE** (*individual conditional expectation*), dont la dépendance partielle est la moyenne. Si elles ont toutes la même forme, la moyenne les résume ; si elles se croisent, la feature **interagit** avec une autre, et la moyenne ment.
+La moyenne peut cacher l'essentiel. A. Goldstein et coll. (2015) tracent **une courbe par exemple**, $v \mapsto f(v, \mathbf x_{i,\bar{j}})$ : ce sont les courbes **ICE** (*individual conditional expectation*), dont la dépendance partielle est la moyenne. Si elles ont toutes la même forme, la moyenne les résume ; si elles se croisent, la feature **interagit** avec une autre, et la moyenne ment.
 
-Leur exemple : $y = 0{,}2\,x_1 - 5\,x_2 + 10\,x_2\,\mathbb{1}[x_3 \ge 0] + \text{bruit}$, trois features uniformes sur $[-1, 1]$. Quand $x_3 \ge 0$, la prédiction **monte** avec $x_2$ (pente $+5$), sinon elle **descend** : en moyenne, les deux s'annulent, et la dépendance partielle de $x_2$ paraît plate, alors que $x_2$ est l'une des deux features les plus importantes par permutation.
+Leur exemple : $y = 0{,}2 \cdot x_1 - 5 \cdot x_2 + 10 \cdot x_2 \cdot \mathbb{1}[x_3 \ge 0] + \text{bruit}$, trois features uniformes sur $[-1, 1]$. Quand $x_3 \ge 0$, la prédiction **monte** avec $x_2$ (pente $+5$), sinon elle **descend** : en moyenne, les deux s'annulent, et la dépendance partielle de $x_2$ paraît plate, alors que $x_2$ est l'une des deux features les plus importantes par permutation.
 
 ![Courbes ICE de x₂ : les bleues (x₃ ≥ 0) montent, les orange (x₃ < 0) descendent ; la dépendance partielle, en noir, reste presque plate](figures/pdp_ice.png)
 
@@ -213,7 +213,7 @@ Le R² de validation vaut 0,975 ; mélanger $x_2$ ou $x_3$ le fait baisser d'env
 
 </details>
 
-> ⚠️ **Piège classique — une dépendance partielle hors des données** — Imposer $v$ à tous les exemples suppose qu'on peut changer $x_j$ sans toucher aux autres. Avec des features corrélées, $\operatorname{PD}_j(v)$ fait la moyenne sur des combinaisons qui n'existent pas. Regarde la distribution de la feature (les traits sous l'axe), méfie-toi des bords, et préfère alors les courbes **ALE** (*accumulated local effects*, D. Apley et J. Zhu, 2016 ; absentes de scikit-learn 1.6), qui ne comparent que des exemples voisins.
+> ⚠️ **Piège classique — une dépendance partielle hors des données** — Imposer $v$ à tous les exemples suppose qu'on peut changer $x_j$ sans toucher aux autres. Avec des features corrélées, $\operatorname{PD}_ j(v)$ fait la moyenne sur des combinaisons qui n'existent pas. Regarde la distribution de la feature (les traits sous l'axe), méfie-toi des bords, et préfère alors les courbes **ALE** (*accumulated local effects*, D. Apley et J. Zhu, 2016 ; absentes de scikit-learn 1.6), qui ne comparent que des exemples voisins.
 
 Sur California, tu compares coefficients, permutation et dépendance partielle (📦 B6.12), puis tu prédis la forme de courbes ICE (🔮 B6.13).
 
@@ -223,9 +223,9 @@ Sur California, tu compares coefficients, permutation et dépendance partielle (
 
 ### Partager un gain entre joueurs
 
-L. Shapley (1953) : $M$ joueurs coopèrent et produisent un gain ; comment le partager **équitablement** ? Un **jeu coopératif** (*cooperative game*) se donne par une **fonction de valeur** (*value function*) $v$ qui associe à chaque **coalition** $S$ (un sous-ensemble de joueurs) ce qu'elle gagnerait seule ; $v(F)$ est le gain de tous, $F = \{1, \dots, M\}$.
+L. Shapley (1953) : $M$ joueurs coopèrent et produisent un gain ; comment le partager **équitablement** ? Un **jeu coopératif** (*cooperative game*) se donne par une **fonction de valeur** (*value function*) $v$ qui associe à chaque **coalition** $S$ (un sous-ensemble de joueurs) ce qu'elle gagnerait seule ; $v(F)$ est le gain de tous, $F = \lbrace 1, \dots, M\rbrace$.
 
-On fait entrer les joueurs **un par un** et l'on crédite chacun de sa **contribution marginale** $v(S \cup \{i\}) - v(S)$, $S$ le groupe déjà présent ; elle dépend de l'ordre d'arrivée.
+On fait entrer les joueurs **un par un** et l'on crédite chacun de sa **contribution marginale** $v(S \cup \lbrace i\rbrace) - v(S)$, $S$ le groupe déjà présent ; elle dépend de l'ordre d'arrivée.
 
 > ✋ **Arrête-toi — qui arrive en premier ?** — Trois features expliquent un score d'accord. « revenu » apporte +0,15 quand il arrive le premier, +0,27 quand il arrive le dernier (les deux autres ont déjà bougé le score). Quelle part lui donner, sans favoriser aucun ordre ?
 > Écris ta réponse avant de lire la suite.
@@ -242,14 +242,14 @@ On fait entrer les joueurs **un par un** et l'on crédite chacun de sa **contrib
 
 Shapley fait donc la **moyenne sur tous les ordres**. En regroupant les ordres selon le groupe $S$ présent à l'arrivée de $i$ :
 
-$$\phi_i = \sum_{S \subseteq F \setminus \{i\}} \frac{|S|!\,(M - |S| - 1)!}{M!}\left[v(S \cup \{i\}) - v(S)\right].$$
+$$\phi_i = \sum_{S \subseteq F \setminus \lbrace i\rbrace} \frac{|S|! \cdot (M - |S| - 1)!}{M!}\left[v(S \cup \lbrace i\rbrace) - v(S)\right].$$
 
 Le poids compte les ordres où $i$ arrive juste après les joueurs de $S$ : $|S|!$ ordres avant lui, $(M - |S| - 1)!$ après, sur $M!$. Dans l'animation, « revenu » arrive deux fois en premier (poids $\frac{2}{6}$), deux fois en dernier ($\frac{2}{6}$), une fois après chacun des autres ($\frac{1}{6}$ chacun).
 
 <details>
 <summary>🧮 Rappel maths — sous-ensembles, factorielles et poids de Shapley</summary>
 
-Un ensemble de $M$ éléments a $2^M$ sous-ensembles (chaque élément est dedans ou non). La **factorielle** $m! = 1 \times 2 \times \dots \times m$ (avec $0! = 1$) compte les façons d'ordonner $m$ objets, le **coefficient binomial** $\binom{m}{s} = \frac{m!}{s!\,(m-s)!}$ les sous-ensembles de taille $s$ parmi $m$. Le poids de Shapley vaut $\frac{1}{M}\cdot\frac{1}{\binom{M-1}{|S|}}$ : tirer une taille entre 0 et $M - 1$ (probabilité $1/M$), puis un sous-ensemble de cette taille parmi les $M - 1$ autres. Avec $M = 4$, les coalitions sans $i$ ont 0, 1, 2 ou 3 membres ; il y en a $1, 3, 3, 1$, de poids $\frac{0!\,3!}{4!} = \frac{1}{4}$, $\frac{1!\,2!}{4!} = \frac{1}{12}$, $\frac{1}{12}$ et $\frac{1}{4}$ ; la somme $\frac14 + 3 \times \frac{1}{12} + 3 \times \frac{1}{12} + \frac14 = 1$ : c'est une moyenne. Les coalitions extrêmes pèsent plus, chacune, parce qu'elles sont seules de leur taille.
+Un ensemble de $M$ éléments a $2^M$ sous-ensembles (chaque élément est dedans ou non). La **factorielle** $m! = 1 \times 2 \times \dots \times m$ (avec $0! = 1$) compte les façons d'ordonner $m$ objets, le **coefficient binomial** $\binom{m}{s} = \frac{m!}{s! \cdot (m-s)!}$ les sous-ensembles de taille $s$ parmi $m$. Le poids de Shapley vaut $\frac{1}{M}\cdot\frac{1}{\binom{M-1}{|S|}}$ : tirer une taille entre 0 et $M - 1$ (probabilité $1/M$), puis un sous-ensemble de cette taille parmi les $M - 1$ autres. Avec $M = 4$, les coalitions sans $i$ ont 0, 1, 2 ou 3 membres ; il y en a $1, 3, 3, 1$, de poids $\frac{0! \cdot 3!}{4!} = \frac{1}{4}$, $\frac{1! \cdot 2!}{4!} = \frac{1}{12}$, $\frac{1}{12}$ et $\frac{1}{4}$ ; la somme $\frac14 + 3 \times \frac{1}{12} + 3 \times \frac{1}{12} + \frac14 = 1$ : c'est une moyenne. Les coalitions extrêmes pèsent plus, chacune, parce qu'elles sont seules de leur taille.
 
 ![Les 16 coalitions de 4 features, rangées par taille de ∅ à {1, 2, 3, 4} ; les arêtes relient une coalition à celles qui ont un membre de plus ; huit arêtes orange, où la feature 1 entre, portent les poids 1/4 (depuis ∅ et vers {1, 2, 3, 4}) et 1/12 (les six autres)](figures/coalitions.png)
 
@@ -269,7 +269,7 @@ Shapley a montré que sa répartition est la **seule** qui vérifie ensemble qua
 
 Pour expliquer $f(\mathbf{x})$, les joueurs sont les $M$ features. Le modèle exige toutes ses entrées : on remplace les absentes par les valeurs d'un **fond** (*background*), $B$ lignes de référence, souvent un échantillon de l'entraînement. Une coalition vaut la prédiction **moyenne** quand les features de $S$ prennent les valeurs de $\mathbf{x}$ et les autres celles de chaque ligne du fond :
 
-$$v(S) = \mathbb{E}_{\mathbf{b} \sim \text{fond}}\left[f(\mathbf{x}_S, \mathbf{b}_{\bar{S}})\right] = \frac{1}{B}\sum_{k=1}^{B} f(\mathbf{x}_S, \mathbf{b}^{(k)}_{\bar S}).$$
+$$v(S) = \mathbb E_{\mathbf{b} \sim \text{fond}}\left[f(\mathbf x_S, \mathbf b_{\bar{S}})\right] = \frac{1}{B}\sum_{k=1}^{B} f(\mathbf x_S, \mathbf{b}^{(k)}_ {\bar S}).$$
 
 Ici $v(\varnothing)$ n'est pas nul : c'est la prédiction moyenne sur le fond, la **valeur de base** (*base value*). L'efficacité devient
 
@@ -281,9 +281,9 @@ $$\sum_{i=1}^{M} \phi_i = f(\mathbf{x}) - \mathbb{E}[f(\mathbf{b})],$$
 
 Prends un score $f(\mathbf{x}) = 2x_1 + x_1 x_2$, un exemple $\mathbf{x} = (3, 2)$, donc $f(\mathbf{x}) = 12$, et un fond de deux lignes, $\mathbf{b}^{(1)} = (1, 0)$ et $\mathbf{b}^{(2)} = (1, 2)$. Les quatre coalitions :
 - $v(\varnothing) = \frac{1}{2}\big[f(1, 0) + f(1, 2)\big] = \frac{1}{2}(2 + 4) = 3$, la valeur de base ;
-- $v(\{1\}) = \frac{1}{2}\big[f(3, 0) + f(3, 2)\big] = \frac{1}{2}(6 + 12) = 9$ : $x_1$ prend la valeur de l'exemple, $x_2$ celles du fond ;
-- $v(\{2\}) = \frac{1}{2}\big[f(1, 2) + f(1, 2)\big] = 4$ ;
-- $v(\{1, 2\}) = f(3, 2) = 12$.
+- $v(\lbrace 1\rbrace) = \frac{1}{2}\big[f(3, 0) + f(3, 2)\big] = \frac{1}{2}(6 + 12) = 9$ : $x_1$ prend la valeur de l'exemple, $x_2$ celles du fond ;
+- $v(\lbrace 2\rbrace) = \frac{1}{2}\big[f(1, 2) + f(1, 2)\big] = 4$ ;
+- $v(\lbrace 1, 2\rbrace) = f(3, 2) = 12$.
 
 Avec $M = 2$, les deux poids valent $\frac{1}{2}$ : chaque feature reçoit la moyenne de son apport quand elle arrive la première et la seconde.
 
@@ -317,7 +317,7 @@ print(f(X_S).mean())                                             # 9.0 = v({1})
 
 Pour un modèle linéaire $f(\mathbf{x}) = w_0 + \sum_j w_j x_j$, $v(S)$ se calcule terme par terme, et l'apport de $i$ ne dépend plus de $S$. Résultat (∂ B6.2, à démontrer) :
 
-$$\phi_i = w_i\,\big(x_i - \mathbb{E}[x_i]\big),$$
+$$\phi_i = w_i \cdot \big(x_i - \mathbb{E}[x_i]\big),$$
 
 où $\mathbb{E}[x_i]$ est la moyenne de la feature $i$ **sur le fond**. Une feature au niveau moyen reçoit 0 ; une feature à coefficient nul aussi (le joueur nul). Avec $\mathbf{w} = (1{,}5 ;\ -2 ;\ 0{,}5)$ et un fond aléatoire de 20 lignes, `shap.explainers.Exact` redonne cette formule au millionième près : un excellent test pour ta fonction.
 
@@ -341,13 +341,13 @@ $$f(\mathbf{x}) \approx \phi_0 + \sum_{i=1}^{M} \phi_i .$$
 
 Ils exigent la **précision locale** (la somme redonne $f(\mathbf{x})$), l'**absence** (une feature absente reçoit 0) et la **cohérence** (si une feature apporte plus à toute coalition, sa part ne baisse pas), et montrent que seules les valeurs de Shapley les vérifient : ce sont les **valeurs SHAP** (*SHapley Additive exPlanations*), calculées avec le $v(S)$ de 206.3. Le calcul exact étant exponentiel, ils proposent des approximations :
 
-- **KernelSHAP**, pour n'importe quel modèle, tire des coalitions, calcule leur $v(S)$ sur le fond et ajuste une **régression linéaire pondérée** dont les coefficients sont les $\phi_i$ ; `nsamples` coalitions (par défaut $2M + 2\,048$) : un estimateur **aléatoire**.
+- **KernelSHAP**, pour n'importe quel modèle, tire des coalitions, calcule leur $v(S)$ sur le fond et ajuste une **régression linéaire pondérée** dont les coefficients sont les $\phi_i$ ; `nsamples` coalitions (par défaut $2M + 2\ 048$) : un estimateur **aléatoire**.
 - **TreeSHAP** (Lundberg et coll., 2018 et 2020) est **exact** et rapide pour les arbres, forêts et gradient boostings : il parcourt les arbres au lieu d'énumérer les coalitions, sans rien d'exponentiel en $M$.
 
 <details>
 <summary>📚 Pour aller plus loin — le noyau de Shapley et le coût de TreeSHAP</summary>
 
-Le *noyau de Shapley* fait retomber la régression de KernelSHAP sur les valeurs de Shapley quand toutes les coalitions sont tirées. Il de Shapley vaut $\pi(S) = \frac{M - 1}{\binom{M}{|S|}\,|S|\,(M - |S|)}$ ; les coalitions vide et pleine ont un poids infini (elles sont imposées comme contraintes). La version « chemins de l'arbre » de TreeSHAP coûte $O(TLD^2)$ par exemple ($T$ arbres de $L$ feuilles, de profondeur $D$), sa version interventionnelle $O(TLR)$ pour un fond de $R$ lignes. Le défaut `nsamples = 2M + 2048` est celui de shap 0.54.1.
+Le *noyau de Shapley* fait retomber la régression de KernelSHAP sur les valeurs de Shapley quand toutes les coalitions sont tirées. Il de Shapley vaut $\pi(S) = \frac{M - 1}{\binom{M}{|S|}\thinspace|S| \cdot (M - |S|)}$ ; les coalitions vide et pleine ont un poids infini (elles sont imposées comme contraintes). La version « chemins de l'arbre » de TreeSHAP coûte $O(TLD^2)$ par exemple ($T$ arbres de $L$ feuilles, de profondeur $D$), sa version interventionnelle $O(TLR)$ pour un fond de $R$ lignes. Le défaut `nsamples = 2M + 2048` est celui de shap 0.54.1.
 
 </details>
 
@@ -402,7 +402,7 @@ Les données : $10\sin(\pi x_1 x_2) + 20(x_3 - 0{,}5)^2 + 10 x_4 + 5 x_5$ plus d
 
 ### Features corrélées : ce que SHAP répartit
 
-Avec des features corrélées, le Shapley interventionnel interroge le modèle sur des combinaisons $(\mathbf{x}_S, \mathbf{b}_{\bar S})$ qui n'existent pas, comme la permutation. Deux philosophies s'opposent (H. Chen et coll., 2020). L'**interventionnel** est **fidèle au modèle** : si deux features presque identiques entrent dans un modèle linéaire avec les coefficients 3 et 0, la seconde reçoit $\phi = 0$, car le modèle ne la lit pas. L'**observationnel** (ou conditionnel) tire les features absentes sachant celles de $S$ : **fidèle aux données**, il partage l'effet entre les deux copies, au risque de créditer une feature que le modèle ignore.
+Avec des features corrélées, le Shapley interventionnel interroge le modèle sur des combinaisons $(\mathbf x_S, \mathbf b_{\bar S})$ qui n'existent pas, comme la permutation. Deux philosophies s'opposent (H. Chen et coll., 2020). L'**interventionnel** est **fidèle au modèle** : si deux features presque identiques entrent dans un modèle linéaire avec les coefficients 3 et 0, la seconde reçoit $\phi = 0$, car le modèle ne la lit pas. L'**observationnel** (ou conditionnel) tire les features absentes sachant celles de $S$ : **fidèle aux données**, il partage l'effet entre les deux copies, au risque de créditer une feature que le modèle ignore.
 
 Conséquence pratique : entre features corrélées, la répartition dépend de **comment le modèle les a départagées** (une graine, l'ordre des colonnes) ; la **somme** de leurs valeurs est stable, leur **partage** non (🧠 Q6, 🔬 B6.16).
 
@@ -427,7 +427,7 @@ La **0.52.0** (28 mai 2026) a réécrit ses liaisons natives avec **nanobind** e
 
 ### Le gradient comme explication
 
-Une image CIFAR-10 a 3 072 entrées : pas question d'énumérer des coalitions. Mais une passe arrière donne le gradient du score d'une classe par rapport à **chaque** pixel : la **carte de saillance** (*saliency map* ; K. Simonyan et coll., 2014) vaut $\lvert \partial f / \partial x_i \rvert$ (le maximum sur les trois canaux), là où une **petite retouche** changerait le plus le score, comme le gradient de FGSM au ch. 21 (🔁 R1). Variante : **gradient × entrée**, $x_i \,\partial f/\partial x_i$ ; pour un modèle linéaire $\mathbf{w}^\top\mathbf{x}$, c'est exactement $w_i x_i$.
+Une image CIFAR-10 a 3 072 entrées : pas question d'énumérer des coalitions. Mais une passe arrière donne le gradient du score d'une classe par rapport à **chaque** pixel : la **carte de saillance** (*saliency map* ; K. Simonyan et coll., 2014) vaut $\lvert \partial f / \partial x_i \rvert$ (le maximum sur les trois canaux), là où une **petite retouche** changerait le plus le score, comme le gradient de FGSM au ch. 21 (🔁 R1). Variante : **gradient × entrée**, $x_i \cdot \partial f/\partial x_i$ ; pour un modèle linéaire $\mathbf{w}^\top\mathbf{x}$, c'est exactement $w_i x_i$.
 
 ### Le problème de la saturation
 
@@ -436,7 +436,7 @@ Une image CIFAR-10 a 3 072 entrées : pas question d'énumérer des coalitions. 
 >
 > <details><summary>Réponse</summary>
 >
-> $f(1) - f(0) \approx 1 - 0{,}5 = 0{,}5$, mais la pente en 1 vaut $10\,\sigma(10)(1 - \sigma(10)) \approx 0{,}0005$ : le gradient en $x$ ne voit presque rien de ce que l'entrée a fait.
+> $f(1) - f(0) \approx 1 - 0{,}5 = 0{,}5$, mais la pente en 1 vaut $10 \cdot \sigma(10)(1 - \sigma(10)) \approx 0{,}0005$ : le gradient en $x$ ne voit presque rien de ce que l'entrée a fait.
 >
 > </details>
 
@@ -444,7 +444,7 @@ Un gradient est **local** : si le réseau sature, la pente est nulle alors que l
 
 $$f(\mathbf{x}) = \sigma(x_1 x_2 - 2), \qquad \mathbf{x} = (2, 3), \qquad f(\mathbf{x}) = \sigma(4) = 0{,}9820.$$
 
-Par rapport à $(0, 0)$, où $f = \sigma(-2) = 0{,}1192$, la prédiction a gagné $0{,}8628$. Pourtant, en $\mathbf{x}$, la sigmoïde est presque plate : $\partial f/\partial x_1 = \sigma'(4)\,x_2 = 0{,}0530$ et $\partial f/\partial x_2 = \sigma'(4)\,x_1 = 0{,}0353$. Gradient × entrée donne $(0{,}106 ;\ 0{,}106)$, de somme 0,212 : un quart de l'écart.
+Par rapport à $(0, 0)$, où $f = \sigma(-2) = 0{,}1192$, la prédiction a gagné $0{,}8628$. Pourtant, en $\mathbf{x}$, la sigmoïde est presque plate : $\partial f/\partial x_1 = \sigma'(4) \cdot x_2 = 0{,}0530$ et $\partial f/\partial x_2 = \sigma'(4) \cdot x_1 = 0{,}0353$. Gradient × entrée donne $(0{,}106 ;\ 0{,}106)$, de somme 0,212 : un quart de l'écart.
 
 ### Les gradients intégrés
 
@@ -456,11 +456,11 @@ M. Sundararajan, A. Taly et Q. Yan (2017) regardent la pente **le long d'un chem
 
 Les **gradients intégrés** (*integrated gradients*, IG) font de cette aire l'attribution :
 
-$$\operatorname{IG}_i(\mathbf{x}) = (x_i - x'_i)\int_0^1 \frac{\partial f}{\partial x_i}\big(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}')\big)\, d\alpha .$$
+$$\operatorname{IG}_ i(\mathbf{x}) = (x_i - x'_ i)\int_0^1 \frac{\partial f}{\partial x_i}\big(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}')\big)\thinspace d\alpha .$$
 
-Leur propriété clé, la **complétude** (*completeness*), vient du théorème fondamental de l'analyse appliqué au chemin, avec la règle de la chaîne (0B) : la dérivée de $\alpha \mapsto f(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}'))$ est $\sum_i (x_i - x'_i)\,\partial f/\partial x_i$, donc
+Leur propriété clé, la **complétude** (*completeness*), vient du théorème fondamental de l'analyse appliqué au chemin, avec la règle de la chaîne (0B) : la dérivée de $\alpha \mapsto f(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}'))$ est $\sum_i (x_i - x'_ i) \cdot \partial f/\partial x_i$, donc
 
-$$\sum_{i=1}^{M} \operatorname{IG}_i(\mathbf{x}) = f(\mathbf{x}) - f(\mathbf{x}').$$
+$$\sum_{i=1}^{M} \operatorname{IG}_ i(\mathbf{x}) = f(\mathbf{x}) - f(\mathbf{x}').$$
 
 C'est l'efficacité de Shapley, transposée. Dans l'exemple, le chemin traverse la zone où la sigmoïde monte fort ; IG vaut $(0{,}4314 ;\ 0{,}4314)$, de somme $0{,}8628$ : tout l'écart.
 
@@ -486,7 +486,7 @@ Vérifie toujours la **complétude** : 20 à 300 pas suffisent en général pour
 <details>
 <summary>🧮 Rappel maths — approcher une intégrale par une somme</summary>
 
-L'intégrale $\int_0^1 g(\alpha)\,d\alpha$ est l'aire sous la courbe de $g$. On découpe $[0, 1]$ en $n$ intervalles de largeur $h = 1/n$. **Rectangles à gauche** : $h\sum_{k=0}^{n-1} g(k h)$ ; **à droite** : $h\sum_{k=1}^{n} g(kh)$ ; **au milieu** : $h\sum_{k=0}^{n-1} g\big((k + \tfrac12)h\big)$ ; **trapèzes** : $h\big[\tfrac12 g(0) + g(h) + \dots + g((n-1)h) + \tfrac12 g(1)\big]$, sur $n + 1$ points dont les extrêmes comptent pour moitié (l'aire sous la courbe ROC du ch. 3). Avec $g(\alpha) = \alpha^3$ (intégrale $\tfrac14$) et $n = 2$ : à gauche $\tfrac12(0 + \tfrac18) = 0{,}0625$, à droite $\tfrac12(\tfrac18 + 1) = 0{,}5625$, au milieu $\tfrac12(\tfrac{1}{64} + \tfrac{27}{64}) = 0{,}21875$, trapèzes $\tfrac12(0 + \tfrac18 + \tfrac12) = 0{,}3125$. Une fonction croissante est sous-estimée à gauche, surestimée à droite ; le milieu et les trapèzes se trompent bien moins, et leur erreur est divisée par 4 environ quand on double $n$ (fonction régulière).
+L'intégrale $\int_0^1 g(\alpha)\thinspace d\alpha$ est l'aire sous la courbe de $g$. On découpe $[0, 1]$ en $n$ intervalles de largeur $h = 1/n$. **Rectangles à gauche** : $h\sum_{k=0}^{n-1} g(k h)$ ; **à droite** : $h\sum_{k=1}^{n} g(kh)$ ; **au milieu** : $h\sum_{k=0}^{n-1} g\big((k + \tfrac12)h\big)$ ; **trapèzes** : $h\big[\tfrac12 g(0) + g(h) + \dots + g((n-1)h) + \tfrac12 g(1)\big]$, sur $n + 1$ points dont les extrêmes comptent pour moitié (l'aire sous la courbe ROC du ch. 3). Avec $g(\alpha) = \alpha^3$ (intégrale $\tfrac14$) et $n = 2$ : à gauche $\tfrac12(0 + \tfrac18) = 0{,}0625$, à droite $\tfrac12(\tfrac18 + 1) = 0{,}5625$, au milieu $\tfrac12(\tfrac{1}{64} + \tfrac{27}{64}) = 0{,}21875$, trapèzes $\tfrac12(0 + \tfrac18 + \tfrac12) = 0{,}3125$. Une fonction croissante est sous-estimée à gauche, surestimée à droite ; le milieu et les trapèzes se trompent bien moins, et leur erreur est divisée par 4 environ quand on double $n$ (fonction régulière).
 
 </details>
 
@@ -527,7 +527,7 @@ IG explique $f(\mathbf{x}) - f(\mathbf{x}')$ : la référence fait partie de la 
 
 Les attributions pixel à pixel sont bruitées. R. Selvaraju et coll. (2017) regardent une **couche convolutive profonde**, dont les cartes $A^c$ (ch. 21) portent des notions de haut niveau et gardent la **position**. Le poids d'un canal est la **moyenne spatiale** du gradient du score de la classe $k$ par rapport à ses activations, et la carte **Grad-CAM** est la somme pondérée des cartes, dont on garde le positif :
 
-$$\alpha_c = \frac{1}{HW}\sum_{i,j} \frac{\partial y^{k}}{\partial A^{c}_{ij}}, \qquad L_{\text{Grad-CAM}} = \operatorname{ReLU}\left(\sum_c \alpha_c A^c\right).$$
+$$\alpha_c = \frac{1}{HW}\sum_{i,j} \frac{\partial y^{k}}{\partial A^{c}_ {ij}}, \qquad L_{\text{Grad-CAM}} = \operatorname{ReLU}\left(\sum_c \alpha_c A^c\right).$$
 
 $y^k$ est le score de la classe $k$ **avant** la softmax, $H \times W$ la taille des cartes ; le **ReLU** garde les régions qui **augmentent** le score (sans lui, la carte montre aussi d'autres classes).
 
@@ -552,11 +552,11 @@ Plus on avance, plus les canaux portent des notions liées aux classes ; mais ap
 
 Une couche de trois canaux de 2 × 2, ses activations et les gradients du score de la classe :
 
-$$A^1 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix},\quad A^2 = \begin{pmatrix} 0 & 3 \\ 1 & 0 \end{pmatrix},\quad A^3 = \begin{pmatrix} 2 & 2 \\ 0 & 1 \end{pmatrix};\qquad \frac{\partial y^k}{\partial A^2} = \begin{pmatrix} -1 & -1 \\ 0 & -2 \end{pmatrix},$$
+$$A^1 = \begin{pmatrix} 1 & 0 \cr 2 & 1 \end{pmatrix},\quad A^2 = \begin{pmatrix} 0 & 3 \cr 1 & 0 \end{pmatrix},\quad A^3 = \begin{pmatrix} 2 & 2 \cr 0 & 1 \end{pmatrix};\qquad \frac{\partial y^k}{\partial A^2} = \begin{pmatrix} -1 & -1 \cr 0 & -2 \end{pmatrix},$$
 
 et des gradients tous égaux à 0,5 sur $A^1$ et sur $A^3$.
 
-Les poids sont les moyennes des gradients : $\alpha_1 = 0{,}5$, $\alpha_2 = -4/4 = -1$, $\alpha_3 = 0{,}5$. La somme $0{,}5\,A^1 - A^2 + 0{,}5\,A^3$ vaut $\begin{pmatrix} 1{,}5 & -2 \\ 0 & 1 \end{pmatrix}$ ; le ReLU met $-2$ à 0. Ta `grad_cam` (🔨 B6.18) divise ensuite chaque carte par sa plus grande valeur absolue : $\begin{pmatrix} 1 & 0 \\ 0 & 0{,}67 \end{pmatrix}$ ; une carte nulle reste nulle. Le canal 2 « vote contre » la classe : là où il s'active, la carte s'éteint.
+Les poids sont les moyennes des gradients : $\alpha_1 = 0{,}5$, $\alpha_2 = -4/4 = -1$, $\alpha_3 = 0{,}5$. La somme $0{,}5 \cdot A^1 - A^2 + 0{,}5 \cdot A^3$ vaut $\begin{pmatrix} 1{,}5 & -2 \cr 0 & 1 \end{pmatrix}$ ; le ReLU met $-2$ à 0. Ta `grad_cam` (🔨 B6.18) divise ensuite chaque carte par sa plus grande valeur absolue : $\begin{pmatrix} 1 & 0 \cr 0 & 0{,}67 \end{pmatrix}$ ; une carte nulle reste nulle. Le canal 2 « vote contre » la classe : là où il s'active, la carte s'éteint.
 
 ![Les trois cartes de 2 × 2 avec leurs poids 0,5, −1 et 0,5, leur somme pondérée, la carte après ReLU et normalisation, puis agrandie en 8 × 8](figures/gradcam.png)
 
@@ -678,7 +678,7 @@ Un modèle qui ne « voit » pas le sexe ne peut pas discriminer selon le sexe ?
 <details>
 <summary>Détails et sources : *Adult* et folktables</summary>
 
-*Adult* vient de l'UCI (1996). Ding, Hardt, Miller et Schmidt (2021) : le seuil de 50 000 $ correspondait au 88ᵉ centile pour la population noire ; l'efficacité des corrections change elle aussi avec ce seuil. folktables couvre le revenu, l'emploi, la santé…, pour plusieurs années et tous les États (non installé ; dernière version 0.0.12, 2023). *Sources :* [folktables](https://github.com/socialfoundations/folktables) ; [folktables sur PyPI](https://pypi.org/project/folktables/0.0.12/).
+*Adult* vient de l'UCI (1996). Ding, Hardt, Miller et Schmidt (2021) : le seuil de 50 000 dollars correspondait au 88ᵉ centile pour la population noire ; l'efficacité des corrections change elle aussi avec ce seuil. folktables couvre le revenu, l'emploi, la santé…, pour plusieurs années et tous les États (non installé ; dernière version 0.0.12, 2023). *Sources :* [folktables](https://github.com/socialfoundations/folktables) ; [folktables sur PyPI](https://pypi.org/project/folktables/0.0.12/).
 
 </details>
 
@@ -688,7 +688,7 @@ Un modèle qui ne « voit » pas le sexe ne peut pas discriminer selon le sexe ?
 
 ### Des taux par groupe
 
-Un classifieur décide $\hat{y} \in \{0, 1\}$ ; la vérité est $y$ ; chaque personne a un groupe $g$. Les indicateurs **de groupe** comparent des taux du ch. 3, calculés sur la **matrice de confusion de chaque groupe** (🔁 R3) :
+Un classifieur décide $\hat{y} \in \lbrace 0, 1\rbrace$ ; la vérité est $y$ ; chaque personne a un groupe $g$. Les indicateurs **de groupe** comparent des taux du ch. 3, calculés sur la **matrice de confusion de chaque groupe** (🔁 R3) :
 
 | Taux du groupe $g$ | Formule | Ce qu'il dit |
 |---|---|---|
@@ -707,7 +707,7 @@ $$\Delta_{\text{DP}} = \max_g P(\hat{y} = 1 \mid g) - \min_g P(\hat{y} = 1 \mid 
 Elle ignore $y$ : si les taux de base diffèrent, l'imposer oblige à sélectionner des négatifs ou à rejeter des positifs. En rapport : la « règle des quatre cinquièmes » américaine alerte sous 80 % du taux du groupe le mieux servi ([29 CFR 1607.4 D](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/section-1607.4)).
 - **Égalité des chances** (*equal opportunity*, M. Hardt et coll., 2016) : même **TPR** partout ; « parmi ceux qui rembourseraient, chacun a la même chance d'obtenir le prêt ».
 - **Equalized odds** (même article) : même TPR **et** même FPR ; l'écart est le plus grand des deux (le « pire cas » de fairlearn) :
-$$\Delta_{\text{EO}} = \max\left(\max_g \operatorname{TPR}_g - \min_g \operatorname{TPR}_g,\ \max_g \operatorname{FPR}_g - \min_g \operatorname{FPR}_g\right).$$
+$$\Delta_{\text{EO}} = \max\left(\max_g \operatorname{TPR}_ g - \min_g \operatorname{TPR}_ g,\ \max_g \operatorname{FPR}_ g - \min_g \operatorname{FPR}_ g\right).$$
 - **Parité prédictive** (*predictive parity*) : même precision dans tous les groupes.
 - **Calibration par groupe** (ch. 3) : dans **chaque** groupe, parmi ceux qui reçoivent le score 0,7, environ 70 % sont positifs ; elle porte sur le score, la parité prédictive sur la décision.
 
@@ -799,11 +799,11 @@ J. Kleinberg et coll. (2017) montrent la même chose pour les **scores** (calibr
 >
 > <details><summary>Réponse</summary>
 >
-> Plus : $P(A)\,P(y = 1) / P(A, y = 1) = 0{,}5 \times 0{,}2 / 0{,}05 = 2$. Les positifs rares de A comptent double.
+> Plus : $P(A) \cdot P(y = 1) / P(A, y = 1) = 0{,}5 \times 0{,}2 / 0{,}05 = 2$. Les positifs rares de A comptent double.
 >
 > </details>
 
-$$w(g, y) = \frac{P(g)\,P(y)}{P(g, y)}.$$
+$$w(g, y) = \frac{P(g) \cdot P(y)}{P(g, y)}.$$
 
 Sur les tranches d'âge de 206.9, les positifs des 18-30 ans, rares, reçoivent $\frac{0{,}2 \times 0{,}33}{0{,}04} = 1{,}65$, leurs négatifs $0{,}8375$, les positifs des 31-50 ans $0{,}825$ ; chaque tranche a alors le même taux de base pondéré, 0,33.
 

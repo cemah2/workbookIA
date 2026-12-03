@@ -132,7 +132,7 @@ Imagine une école où l'on récite toujours les mêmes faits, avec deux tests p
 | manchot B | 40,3 | 18,0 | 195 | 3 250 | Adelie |
 | … | … | … | … | … | … |
 
-Sans son label, chaque ligne est un **vecteur** de features (0B) : le manchot A est le vecteur $(39{,}5 ;\ 17{,}4 ;\ 186 ;\ 3\,800)$. Ce qui est feature ou label dépend de la question posée : pour prédire le sexe d'un manchot, c'est la colonne `sex` qui devient le label, et l'espèce une feature parmi d'autres.
+Sans son label, chaque ligne est un **vecteur** de features (0B) : le manchot A est le vecteur $(39{,}5 ;\ 17{,}4 ;\ 186 ;\ 3\ 800)$. Ce qui est feature ou label dépend de la question posée : pour prédire le sexe d'un manchot, c'est la colonne `sex` qui devient le label, et l'espèce une feature parmi d'autres.
 
 ![Les manchots d'entraînement du notebook : deux features et le label](figures/manchots_features_label.png)
 
@@ -165,7 +165,7 @@ flowchart LR
 
 Aucune valeur ne convient à tous les problèmes : on en essaie plusieurs et on compare les courbes de loss (1.17) ; le ch. 19 montre comment faire varier $\eta$ pendant l'entraînement.
 
-> ✋ **Arrête-toi — une étape de correction** — Le modèle est la droite $\hat{y} = w\,x + b$, avec $w = 1$ et $b = 0$ ; l'échantillon est $x = 2$, $y = 5$. Il prédit $\hat{y} = 2$, donc l'erreur $y - \hat{y}$ vaut 3. Avec la règle « $w \leftarrow w + \eta\,(y - \hat{y})\,x$ et $b \leftarrow b + \eta\,(y - \hat{y})$ » et $\eta = 0{,}1$ : que valent $w$ et $b$ après la correction, et que prédit la droite corrigée pour ce même $x$ ? Et avec $\eta = 0{,}5$ ?
+> ✋ **Arrête-toi — une étape de correction** — Le modèle est la droite $\hat{y} = w \cdot x + b$, avec $w = 1$ et $b = 0$ ; l'échantillon est $x = 2$, $y = 5$. Il prédit $\hat{y} = 2$, donc l'erreur $y - \hat{y}$ vaut 3. Avec la règle « $w \leftarrow w + \eta \cdot (y - \hat{y}) \cdot x$ et $b \leftarrow b + \eta \cdot (y - \hat{y})$ » et $\eta = 0{,}1$ : que valent $w$ et $b$ après la correction, et que prédit la droite corrigée pour ce même $x$ ? Et avec $\eta = 0{,}5$ ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -176,7 +176,7 @@ Aucune valeur ne convient à tous les problèmes : on en essaie plusieurs et on 
 
 **La règle de correction.** C'est celle du notebook (1.16), justifiée aux ch. 5 et 19 :
 
-$$w \leftarrow w + \eta\,(y - \hat{y})\,x \qquad b \leftarrow b + \eta\,(y - \hat{y})$$
+$$w \leftarrow w + \eta \cdot (y - \hat{y}) \cdot x \qquad b \leftarrow b + \eta \cdot (y - \hat{y})$$
 
 Quand la prédiction est juste, l'erreur vaut 0 et la correction aussi ; plus l'erreur est grande, plus on corrige ; et le signe de l'erreur dit dans quel sens.
 

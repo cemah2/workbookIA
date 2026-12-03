@@ -1024,8 +1024,8 @@ wb.record("9.16", r2_16, decimals=4, mistakes={
 
 Écris la classe `Ridge` (lis sa docstring) :
 - `fit(X, y)` vérifie d'abord `alpha` : une `ValueError` si `alpha < 0`, levée dans `fit` (`__init__` ne fait que ranger ses deux hyperparamètres) ;
-- puis, avec `fit_intercept=True`, centre `X` et `y`, et résous $(\mathbf{X}_c^\top\mathbf{X}_c + \alpha\,\mathbf{I})\,\mathbf{w} = \mathbf{X}_c^\top\mathbf{y}_c$ avec `np.linalg.solve` (jamais d'inverse) ; l'ordonnée à l'origine $b = \bar{y} - \bar{\mathbf{x}} \cdot \mathbf{w}$ n'est **pas** pénalisée ;
-- `alpha = 0` redonne les moindres carrés (quand $\mathbf{X}_c^\top\mathbf{X}_c$ est inversible) ;
+- puis, avec `fit_intercept=True`, centre `X` et `y`, et résous $(\mathbf X_c^\top\mathbf X_c + \alpha \cdot \mathbf{I})\mathbf{w} = \mathbf X_c^\top\mathbf y_c$ avec `np.linalg.solve` (jamais d'inverse) ; l'ordonnée à l'origine $b = \bar{y} - \bar{\mathbf{x}} \cdot \mathbf{w}$ n'est **pas** pénalisée ;
+- `alpha = 0` redonne les moindres carrés (quand $\mathbf X_c^\top\mathbf X_c$ est inversible) ;
 - mêmes conventions que `LinearRegression` : `coef_`, `intercept_` (un `float`, `0.0` sans ordonnée à l'origine), `fit` qui renvoie `self` sans créer d'attribut public, `predict`, `score` avec ton `r2_score`, et les mêmes `ValueError`.
 
 La vérification essaie l'exemple de la docstring, compare tes poids à ceux de `Ridge` de scikit-learn sur les features polynomiales de degré 15 de la boutique (standardisées avec les 16 réglages de la première journée) pour trois valeurs de `alpha`, vérifie leurs trois MSE du lendemain, dessine les trois courbes, puis lance les tests.
@@ -1184,7 +1184,7 @@ MEASURED_19 = {"prediction_19a": "all_shrink_19", "prediction_19b": "n_signs_19"
 
 WIDGET_PATH_MD = ("**🎛️ Manipulation (fournie, rien à écrire) : L1 contre L2 sur un même curseur.** Huit features "
                   "(trois inutiles, deux très corrélées), 100 exemples ; un seul curseur, la force $\\lambda$ de la "
-                  "pénalité posée sur la même loss $\\frac{1}{2n}\\sum_i (y_i - \\hat{y}_i)^2$ pour les deux "
+                  "pénalité posée sur la même loss $\\frac{1}{2n}\\sum_i (y_i - \\hat y_i)^2$ pour les deux "
                   "(scikit-learn : `Lasso(alpha=λ)` et `Ridge(alpha=2nλ)`). Les fines lignes sont les chemins des "
                   "huit poids, bleus pour Ridge, orange pour le Lasso ; les points, leur valeur au $\\lambda$ "
                   "choisi. Regarde le titre : le Lasso met les poids à zéro **un par un**, Ridge n'en annule aucun "
@@ -1601,8 +1601,8 @@ wb.record("9.19d", prediction_19d, mistakes={
        note="a) **False** : la norme baisse tout au long du chemin, mais la valeur absolue de cinq des six "
             "coefficients remonte à un moment ; celui de $x^2$ dépasse même sa valeur sans pénalité. b) **3** : "
             "les coefficients de $x^3$, $x^5$ et $x^6$ changent de signe. c) **1** : le coefficient de $x$ "
-            "s'annule le dernier, vers $\\alpha = 0{,}13$, juste au seuil $\\max_j |\\mathbf{x}_j^\\top "
-            "\\mathbf{y}_c| / n$ de la fiche. d) **False** : le coefficient de $x^5$ s'annule vers $5 \\cdot "
+            "s'annule le dernier, vers $\\alpha = 0{,}13$, juste au seuil $\\max_j |\\mathbf x_j^\\top "
+            "\\mathbf y_c| / n$ de la fiche. d) **False** : le coefficient de $x^5$ s'annule vers $5 \\cdot "
             "10^{-4}$, repart, puis s'annule pour de bon vers $4 \\cdot 10^{-3}$. Les colonnes $x, x^2, \\dots, "
             "x^6$ sont très corrélées : quand la pénalité grandit, le modèle redistribue le travail entre elles, "
             "et un coefficient peut grandir pour compenser ceux qui rétrécissent. « Rétrécir » est une propriété "
@@ -1701,7 +1701,7 @@ wb.record("9.21b", crossing_21, fractional="un nombre de districts est entier : 
 - `ridge_path_22` : le tableau `(33, 8)` des `coef_` de `Ridge(alpha=a)` entraîné sur `(Z_train_22, y_train_22)`, une ligne par valeur `a` de `RIDGE_ALPHAS_22` ;
 - `lasso_path_22` : le même tableau `(41, 8)` pour `Lasso(alpha=a)` et `LASSO_ALPHAS_22` (les réglages par défaut suffisent).
 
-a) `alpha_max_22` : la plus petite valeur de `alpha` qui met **tous** les poids du Lasso à 0, avec la formule de la fiche (§9.5) : $\max_j |\mathbf{x}_{c,j}^\top \mathbf{y}_c| / n$ ;
+a) `alpha_max_22` : la plus petite valeur de `alpha` qui met **tous** les poids du Lasso à 0, avec la formule de la fiche (§9.5) : $\max_j |\mathbf x_{c,j}^\top \mathbf y_c| / n$ ;
 b) `n_nonzero_22` : le nombre de poids non nuls du Lasso pour `alpha = 0.05` ;
 c) `last_feature_22` : le nom (une chaîne de `FEATURES_CAL`) de la dernière feature qui garde un poids non nul quand `alpha` grandit.
 
@@ -1758,9 +1758,9 @@ b ← moyenne(y) − moyenne(X) · w
 
 Écris `soft_threshold(z, gamma)` puis la classe `Lasso` (lis leurs docstrings) :
 - `soft_threshold` : sans boucle ni `if` sur les valeurs (`np.sign`, `np.abs`, `np.maximum`) ; le résultat garde la forme de `z` (un tableau de dimension 0 pour un nombre) et vaut **exactement** 0 sur $[-\gamma, \gamma]$ ; une `ValueError` si `gamma < 0` ;
-- `Lasso.fit` : une `ValueError` si `alpha <= 0` (dans `fit`, comme pour `Ridge`) ; avec `fit_intercept=True`, centre `X` et `y` ; pars de $\mathbf{w} = \mathbf{0}$ et du résidu $\mathbf{r} = \mathbf{y}_c$, puis fais des passes sur les coordonnées comme dans le pseudo-code, en tenant le **résidu à jour** à chaque changement de poids (ne recalcule pas $\mathbf{X}\mathbf{w}$ en entier) ;
+- `Lasso.fit` : une `ValueError` si `alpha <= 0` (dans `fit`, comme pour `Ridge`) ; avec `fit_intercept=True`, centre `X` et `y` ; pars de $\mathbf{w} = \mathbf{0}$ et du résidu $\mathbf{r} = \mathbf y_c$, puis fais des passes sur les coordonnées comme dans le pseudo-code, en tenant le **résidu à jour** à chaque changement de poids (ne recalcule pas $\mathbf{X}\mathbf{w}$ en entier) ;
 - une colonne nulle ($z_j = 0$) reçoit $w_j = 0$, **sans** division par zéro ;
-- arrête-toi après la **première** passe dont le plus grand changement d'un poids est `< tol`, ou après `max_iter` passes ; `n_iter_` est le nombre de passes faites : 1 quand $\alpha \geq \max_j |\mathbf{x}_{c,j}^\top \mathbf{y}_c| / n$, puisqu'aucun poids ne bouge ;
+- arrête-toi après la **première** passe dont le plus grand changement d'un poids est `< tol`, ou après `max_iter` passes ; `n_iter_` est le nombre de passes faites : 1 quand $\alpha \geq \max_j |\mathbf x_{c,j}^\top \mathbf y_c| / n$, puisqu'aucun poids ne bouge ;
 - mêmes conventions que `Ridge` : `coef_`, `intercept_` en `float`, attributs appris suffixés par `_` (ou privés, préfixés par `_`), `predict`, `score` avec ton `r2_score`.
 
 La vérification essaie les exemples des docstrings, compare ton Lasso à celui de scikit-learn sur 60 exemples de 10 features dont 3 seulement servent (`W_TRUE_23`), vérifie le nombre de poids exactement nuls pour `alpha = 0.25`, puis lance les tests (s'il ne converge pas, ton Lasso peut les ralentir : compte une minute).
@@ -2144,7 +2144,7 @@ Dans tes notes : où est le creux du U ? Pourquoi le biais² mesuré n'est-il pa
 - sans aucun point (`x` et `y` vides), le résultat est le prior normalisé ;
 - une `ValueError` si `len(x) != len(y)` ou si un écart-type est ≤ 0.
 
-La vérification essaie l'exemple de la docstring, calcule le posterior de 5 points (`X_26`, `Y_26`, simulés autour de la droite $y = -0{,}5\,x + 0{,}3$) sur une grille de 201 × 201 droites, compare sa moyenne à la formule fermée (C. Bishop, 2006, éq. 3.53 et 3.54), le dessine, puis lance les tests.
+La vérification essaie l'exemple de la docstring, calcule le posterior de 5 points (`X_26`, `Y_26`, simulés autour de la droite $y = -0{,}5 \cdot x + 0{,}3$) sur une grille de 201 × 201 droites, compare sa moyenne à la formule fermée (C. Bishop, 2006, éq. 3.53 et 3.54), le dessine, puis lance les tests.
 
 Dans tes notes : la croix de la droite simulée tombe-t-elle au centre de la tache ? Pourquoi la tache est-elle penchée (pense à la position des 5 points sur l'axe des $x$) ?""",
        given=GIVEN_26, check=RELOAD + CHECK_26, solution=solved(CHECK_26, "9.26"),
@@ -2162,7 +2162,7 @@ Dans tes notes : la croix de la droite simulée tombe-t-elle au centre de la tac
     Ex("9.27", "🎨", 3, 40, "Reproduire la suite prior, vraisemblances, posteriors et droites tirées",
        "dessiner les mises à jour bayésiennes successives d'une droite et des droites tirées du posterior.",
        "Ex 9.26 · fiche §9.7 (facultative)", thread="synthétique", tracks="M, C",
-       body=r"""Déroule en figure la règle de Bayes point par point : la vraisemblance d'un nouveau point, le posterior qui devient le prior suivant, et des droites tirées au hasard dans ce posterior. Avec tes propres réglages : trois points (`X_27`, `Y_27`) simulés autour de la droite $y = 0{,}4\,x - 0{,}6$, un bruit d'écart-type `NOISE_27` = 0,15 et un prior d'écart-type `PRIOR_27` = 0,8, sur la grille de 9.26.
+       body=r"""Déroule en figure la règle de Bayes point par point : la vraisemblance d'un nouveau point, le posterior qui devient le prior suivant, et des droites tirées au hasard dans ce posterior. Avec tes propres réglages : trois points (`X_27`, `Y_27`) simulés autour de la droite $y = 0{,}4 \cdot x - 0{,}6$, un bruit d'écart-type `NOISE_27` = 0,15 et un prior d'écart-type `PRIOR_27` = 0,8, sur la grille de 9.26.
 
 Écris :
 - `sample_lines_27(posterior, slopes, intercepts, n_lines, rng)` : `n_lines` droites tirées au hasard dans la grille, chaque case avec la probabilité que lui donne `posterior` (par exemple `rng.choice(posterior.size, size=n_lines, p=...)` sur la table aplatie, puis `np.unravel_index` pour retrouver la ligne et la colonne de chaque case tirée) ; elle renvoie un tableau `(n_lines, 2)` de `(pente, ordonnée)` ;
@@ -2878,7 +2878,7 @@ wb.record("9.29a", table_29, decimals=4, mistakes={
        "beaucoup plus de paramètres que d'exemples.",
        "Ex 9.16 · 📄 9.11 (Belkin et coll., 2019) · fiche §9.6.4 (🕰️ double descente ; la norme minimale dans l'annexe « 📚 Pour aller plus loin »)",
        thread="synthétique", tracks="M, C",
-       body=r"""On reprend, en petit, l'expérience de Belkin et ses collègues (📄 9.11). Les données : 40 points d'entraînement à 5 entrées (`X_tr_30`, `y_tr_30`), et 2 000 points de test (`X_te_30`, `y_te_30`), d'une fonction non linéaire plus un bruit d'écart-type 0,3. Le modèle : $p$ **features aléatoires** $\max(0,\ \mathbf{x} \cdot \mathbf{v}_k + c_k)$, $k = 1, \dots, p$, dont les $\mathbf{v}_k$ et les $c_k$ sont tirés au hasard une fois pour toutes (on ne les apprend pas), puis une régression linéaire sur ces $p$ colonnes, sans ordonnée à l'origine. Quand $p > n = 40$, une infinité de poids passent par les 40 points (en pratique, à partir d'un $p$ un peu plus grand que 40 : une feature nulle sur les 40 points n'ajoute rien) : on prend celui de **plus petite norme** (fiche §9.6.4, et l'annexe « 📚 Pour aller plus loin »).
+       body=r"""On reprend, en petit, l'expérience de Belkin et ses collègues (📄 9.11). Les données : 40 points d'entraînement à 5 entrées (`X_tr_30`, `y_tr_30`), et 2 000 points de test (`X_te_30`, `y_te_30`), d'une fonction non linéaire plus un bruit d'écart-type 0,3. Le modèle : $p$ **features aléatoires** $\max(0,\ \mathbf{x} \cdot \mathbf v_k + c_k)$, $k = 1, \dots, p$, dont les $\mathbf v_k$ et les $c_k$ sont tirés au hasard une fois pour toutes (on ne les apprend pas), puis une régression linéaire sur ces $p$ colonnes, sans ordonnée à l'origine. Quand $p > n = 40$, une infinité de poids passent par les 40 points (en pratique, à partir d'un $p$ un peu plus grand que 40 : une feature nulle sur les 40 points n'ajoute rien) : on prend celui de **plus petite norme** (fiche §9.6.4, et l'annexe « 📚 Pour aller plus loin »).
 
 Écris :
 - `relu_features_30(X, V, c)` : le tableau `max(0, X @ V + c)` (une colonne par colonne de `V`) ;
@@ -2973,11 +2973,11 @@ def objectives_cell() -> list:
                "- Appliquer l'early stopping avec patience, et choisir la régularisation par validation croisée.\n"
                "- Mesurer le biais² et la variance d'une famille de modèles, et ajuster une droite à la manière "
                "bayésienne.\n\n"
-               "**Rappel express.** $\\mathrm{MSE} = \\frac{1}{n}\\sum_i (y_i - \\hat{y}_i)^2$, "
-               "$\\mathrm{MAE} = \\frac{1}{n}\\sum_i |y_i - \\hat{y}_i|$, $R^2 = 1 - SS_{\\text{res}}/SS_{\\text{tot}}$ ; "
+               "**Rappel express.** $\\mathrm{MSE} = \\frac{1}{n}\\sum_i (y_i - \\hat y_i)^2$, "
+               "$\\mathrm{MAE} = \\frac{1}{n}\\sum_i |y_i - \\hat y_i|$, $R^2 = 1 - SS_{\\text{res}}/SS_{\\text{tot}}$ ; "
                "moindres carrés : $a = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2}$, "
-               "$b = \\bar{y} - a\\bar{x}$ ; Ridge : $(\\mathbf{X}_c^\\top\\mathbf{X}_c + \\alpha\\mathbf{I})\\mathbf{w} = "
-               "\\mathbf{X}_c^\\top\\mathbf{y}_c$ ; Lasso : $w_j = S(\\rho_j, \\alpha)/z_j$ avec "
+               "$b = \\bar{y} - a\\bar{x}$ ; Ridge : $(\\mathbf X_c^\\top\\mathbf X_c + \\alpha\\mathbf{I})\\mathbf{w} = "
+               "\\mathbf X_c^\\top\\mathbf y_c$ ; Lasso : $w_j = S(\\rho_j, \\alpha)/z_j$ avec "
                "$S(z, \\gamma) = \\operatorname{signe}(z)\\max(|z| - \\gamma, 0)$ ; erreur attendue = biais² + "
                "variance + $\\sigma^2$. En Python : `np.linalg.lstsq`, `np.linalg.solve`, "
                "`sklearn.preprocessing.PolynomialFeatures`, `sklearn.linear_model.LinearRegression`, `Ridge`, "

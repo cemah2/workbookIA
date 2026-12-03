@@ -156,7 +156,7 @@ a) La sigmoïde devient plate des deux côtés : son code est `2`. Pour les cinq
 
 <details><summary>Indice 1</summary>
 
-Relis le §17.6 de la fiche : SiLU $= z\,\sigma(z)$, GELU $= z\,\Phi(z)$.
+Relis le §17.6 de la fiche : SiLU $= z \cdot \sigma(z)$, GELU $= z \cdot \Phi(z)$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -166,7 +166,7 @@ Pour a), calcule $\sigma(-0{,}5)$ puis multiplie par $-0{,}5$. Pour b), regarde 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\sigma(-0{,}5) = 1/(1 + e^{0{,}5}) \approx 0{,}3775$, et $\mathrm{SiLU}(-0{,}5) = -0{,}5 \times 0{,}3775 \approx -0{,}1888$. b) Une fonction qui descend puis remonte est-elle croissante partout ? c) $1 \times \Phi(1)$. d) Pour $\beta$ très grand, $\sigma(\beta z)$ vaut presque 0 si $z < 0$ et presque 1 si $z > 0$ : que vaut alors $z\,\sigma(\beta z)$ de chaque côté ? e) Que vaut $\sigma(0)$ ?
+a) $\sigma(-0{,}5) = 1/(1 + e^{0{,}5}) \approx 0{,}3775$, et $\mathrm{SiLU}(-0{,}5) = -0{,}5 \times 0{,}3775 \approx -0{,}1888$. b) Une fonction qui descend puis remonte est-elle croissante partout ? c) $1 \times \Phi(1)$. d) Pour $\beta$ très grand, $\sigma(\beta z)$ vaut presque 0 si $z < 0$ et presque 1 si $z > 0$ : que vaut alors $z \cdot \sigma(\beta z)$ de chaque côté ? e) Que vaut $\sigma(0)$ ?
 
 </details>
 
@@ -290,17 +290,17 @@ a) $z = 0{,}3$ est sur le palier de droite : la pente y vaut 0. b) De quoi se se
 
 <details><summary>Indice 1</summary>
 
-Applique l'encadré de la fiche (§17.2) : $\mathbf{W}_{\text{eq}} = \mathbf{W}_1\mathbf{W}_2\mathbf{W}_3$, et chaque biais multiplié par les matrices qui le suivent.
+Applique l'encadré de la fiche (§17.2) : $\mathbf W_{\text{eq}} = \mathbf W_1\mathbf W_2\mathbf W_3$, et chaque biais multiplié par les matrices qui le suivent.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Calcule d'abord $\mathbf{W}_1\mathbf{W}_2$ (forme $(3, 2)$), puis multiplie par $\mathbf{W}_3$ (forme $(3, 1)$). Le biais : $\mathbf{b}_1\mathbf{W}_2\mathbf{W}_3 + \mathbf{b}_2\mathbf{W}_3 + b_3$. Pour d), fais passer $\mathbf{x}$ couche par couche et applique ReLU après chaque couche cachée.
+Calcule d'abord $\mathbf W_1\mathbf W_2$ (forme $(3, 2)$), puis multiplie par $\mathbf W_3$ (forme $(3, 1)$). Le biais : $\mathbf b_1\mathbf W_2\mathbf W_3 + \mathbf b_2\mathbf W_3 + b_3$. Pour d), fais passer $\mathbf{x}$ couche par couche et applique ReLU après chaque couche cachée.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) La première ligne de $\mathbf{W}_1\mathbf{W}_2$ vaut $(1 \times 2 + (-2) \times (-1) ;\ 1 \times 1 + (-2) \times 3) = (4 ;\ -5)$, et son produit par $\mathbf{W}_3$ donne $4 - 2 \times (-5) = 14$ : c'est le premier poids. Fais de même pour les deux autres lignes. b) Calcule $\mathbf{b}_1\mathbf{W}_2$, ajoute $\mathbf{b}_2$, multiplie par $\mathbf{W}_3$, ajoute $b_3$. c) $\mathbf{x}\cdot\mathbf{w}_{\text{eq}} + b_{\text{eq}}$. d) Les pré-activations de la première couche cachée pour ce $\mathbf{x}$ sont-elles positives ? e) et f) Compte les poids et les biais de chaque couche.
+a) La première ligne de $\mathbf W_1\mathbf W_2$ vaut $(1 \times 2 + (-2) \times (-1) ;\ 1 \times 1 + (-2) \times 3) = (4 ;\ -5)$, et son produit par $\mathbf W_3$ donne $4 - 2 \times (-5) = 14$ : c'est le premier poids. Fais de même pour les deux autres lignes. b) Calcule $\mathbf b_1\mathbf W_2$, ajoute $\mathbf b_2$, multiplie par $\mathbf W_3$, ajoute $b_3$. c) $\mathbf{x}\cdot\mathbf w_{\text{eq}} + b_{\text{eq}}$. d) Les pré-activations de la première couche cachée pour ce $\mathbf{x}$ sont-elles positives ? e) et f) Compte les poids et les biais de chaque couche.
 
 </details>
 
@@ -313,7 +313,7 @@ a) La première ligne de $\mathbf{W}_1\mathbf{W}_2$ vaut $(1 \times 2 + (-2) \ti
 </details>
 <details><summary>Indice 2</summary>
 
-Pour $z < 0$ : ReLU rend 0, la leaky $0{,}1z$, la décalée $\max(z, -0{,}5)$, ELU $e^{z} - 1$. Softplus : $\ln(1 + e^{z})$ ; sigmoïde $1/(1 + e^{-z})$ ; SiLU $z\,\sigma(z)$ ; GELU $z\,\Phi(z)$, avec les valeurs de $\Phi$ données. Garde les valeurs exactes jusqu'à la fin.
+Pour $z < 0$ : ReLU rend 0, la leaky $0{,}1z$, la décalée $\max(z, -0{,}5)$, ELU $e^{z} - 1$. Softplus : $\ln(1 + e^{z})$ ; sigmoïde $1/(1 + e^{-z})$ ; SiLU $z \cdot \sigma(z)$ ; GELU $z \cdot \Phi(z)$, avec les valeurs de $\Phi$ données. Garde les valeurs exactes jusqu'à la fin.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -336,7 +336,7 @@ Pour 1 et 2, développe comme dans l'encadré de la fiche (§17.2). Pour 3, une 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $(\mathbf{x}\mathbf{W}_1 + \mathbf{b}_1)\mathbf{W}_2 + \mathbf{b}_2 = \mathbf{x}(\mathbf{W}_1\mathbf{W}_2) + (\mathbf{b}_1\mathbf{W}_2 + \mathbf{b}_2)$, de matrice $(n_0, n_2)$ et de vecteur de taille $n_2$. Pour les autres questions, les critères : 2. que devient le biais accumulé quand on ajoute la couche $L$ ? 3. pour ReLU, compare $f(u + v)$ et $f(u) + f(v) - f(0)$ avec $u = 1$ et $v = -1$. 4. Pour quelles pentes la leaky ReLU est-elle une seule droite ? 5. Entre deux coudes consécutifs, chaque neurone est-il affine ? Combien de coudes au plus ? 6. Une composée de fonctions affines par morceaux est-elle affine sur chaque morceau commun ?
+1. $(\mathbf{x}\mathbf W_1 + \mathbf b_1)\mathbf W_2 + \mathbf b_2 = \mathbf{x}(\mathbf W_1\mathbf W_2) + (\mathbf b_1\mathbf W_2 + \mathbf b_2)$, de matrice $(n_0, n_2)$ et de vecteur de taille $n_2$. Pour les autres questions, les critères : 2. que devient le biais accumulé quand on ajoute la couche $L$ ? 3. pour ReLU, compare $f(u + v)$ et $f(u) + f(v) - f(0)$ avec $u = 1$ et $v = -1$. 4. Pour quelles pentes la leaky ReLU est-elle une seule droite ? 5. Entre deux coudes consécutifs, chaque neurone est-il affine ? Combien de coudes au plus ? 6. Une composée de fonctions affines par morceaux est-elle affine sur chaque morceau commun ?
 
 </details>
 
@@ -349,12 +349,12 @@ Pour 1 et 2, développe comme dans l'encadré de la fiche (§17.2). Pour 3, une 
 </details>
 <details><summary>Indice 2</summary>
 
-1. $\sigma'(z) = e^{-z}/(1 + e^{-z})^2$ : écris-le comme un produit de deux fractions. 2. Mets $\tanh(z)$ au même dénominateur que $2\sigma(2z) - 1$ ; puis dérive $2\sigma(2z) - 1$ avec la chaîne. 3. Dérive $\ln(1 + e^{z})$. 4. Dérive $\sigma(1 - \sigma)$ avec la règle du produit. 5. Règle du produit sur $z\,\sigma(z)$. Pour les vérifications, utilise $\sigma(\ln 3) = 3/4$, $\tanh(\ln 2) = 3/5$, $\sigma(\ln 4) = 4/5$.
+1. $\sigma'(z) = e^{-z}/(1 + e^{-z})^2$ : écris-le comme un produit de deux fractions. 2. Mets $\tanh(z)$ au même dénominateur que $2\sigma(2z) - 1$ ; puis dérive $2\sigma(2z) - 1$ avec la chaîne. 3. Dérive $\ln(1 + e^{z})$. 4. Dérive $\sigma(1 - \sigma)$ avec la règle du produit. 5. Règle du produit sur $z \cdot \sigma(z)$. Pour les vérifications, utilise $\sigma(\ln 3) = 3/4$, $\tanh(\ln 2) = 3/5$, $\sigma(\ln 4) = 4/5$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\sigma'(z) = \frac{1}{1 + e^{-z}} \cdot \frac{e^{-z}}{1 + e^{-z}}$, et le second facteur vaut $1 - \sigma(z)$. Pour les vérifications : a) $\sigma(\ln 3)(1 - \sigma(\ln 3)) = \frac34 \cdot \frac14 = 0{,}1875$. Pour les autres, le calcul posé : b) $1 - \tanh^2(\ln 2)$ ; c) $\sigma(\ln 4)$ ; d) $\sigma'(\ln 3)(1 - 2\sigma(\ln 3))$ ; e) $\tanh'(0) / \sigma'(0)$ ; f) $\sigma(\ln 3)\,(1 + \ln 3\,(1 - \sigma(\ln 3)))$.
+1. $\sigma'(z) = \frac{1}{1 + e^{-z}} \cdot \frac{e^{-z}}{1 + e^{-z}}$, et le second facteur vaut $1 - \sigma(z)$. Pour les vérifications : a) $\sigma(\ln 3)(1 - \sigma(\ln 3)) = \frac34 \cdot \frac14 = 0{,}1875$. Pour les autres, le calcul posé : b) $1 - \tanh^2(\ln 2)$ ; c) $\sigma(\ln 4)$ ; d) $\sigma'(\ln 3)(1 - 2\sigma(\ln 3))$ ; e) $\tanh'(0) / \sigma'(0)$ ; f) $\sigma(\ln 3) \cdot (1 + \ln 3 \cdot (1 - \sigma(\ln 3)))$.
 
 </details>
 
@@ -403,7 +403,7 @@ a) $p_C / p_B = e^{0{,}8 - 0{,}1} = e^{0{,}7} \approx 2{,}01$. Pour les autres, 
 </details>
 <details><summary>Indice 2</summary>
 
-1. Règle du quotient sur $e^{z_i} / S$ ; distingue $j = i$ (le numérateur dépend de $z_j$) et $j \ne i$ (il n'en dépend pas). 2. Somme une ligne : $\sum_j p_i(\delta_{ij} - p_j)$. Pour l'inversibilité, regarde $\mathbf{J}$ appliquée au vecteur $(1, \dots, 1)$. 4. Règle de la chaîne : $\partial \mathcal{L} / \partial z_j = \sum_i (\partial \mathcal{L} / \partial p_i)\,J_{ij}$, avec $\partial \mathcal{L} / \partial p_i = -\mathbb{1}[i = y] / p_y$. 6. $\mathbf{g}\mathbf{J} = \mathbf{g}\,\mathrm{diag}(\mathbf{p}) - (\mathbf{g}\,\mathbf{p}^\top)\,\mathbf{p}$.
+1. Règle du quotient sur $e^{z_i} / S$ ; distingue $j = i$ (le numérateur dépend de $z_j$) et $j \ne i$ (il n'en dépend pas). 2. Somme une ligne : $\sum_j p_i(\delta_{ij} - p_j)$. Pour l'inversibilité, regarde $\mathbf{J}$ appliquée au vecteur $(1, \dots, 1)$. 4. Règle de la chaîne : $\partial \mathcal{L} / \partial z_j = \sum_i (\partial \mathcal{L} / \partial p_i) \cdot J_{ij}$, avec $\partial \mathcal{L} / \partial p_i = -\mathbb{1}[i = y] / p_y$. 6. $\mathbf{g}\mathbf{J} = \mathbf{g}\ \mathrm{diag}(\mathbf{p}) - (\mathbf{g}\mathbf{p}^\top)\mathbf{p}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -426,7 +426,7 @@ Multiplications : $n \times n_{in} \times n_{out}$. Valeurs d'activation : $n \t
 </details>
 <details><summary>Indice 3</summary>
 
-a) $256 \times 1\,024 \times 1\,024 \approx 268{,}4$ millions, arrondi à 268. Pour les autres, le calcul posé : b) $256 \times 1\,024$ en milliers ; c) a) divisé par b), en nombres exacts ; d) $30 \times$ b) divisé par $(2 \times$ a) $+ 30 \times$ b)) ; e) $2 \times 4 \times$ b) octets, en Mo ; f) e) divisé par $2 \times 10^{12}$, en microsecondes ; g) $2 \times$ a) divisé par $5 \times 10^{13}$, en microsecondes.
+a) $256 \times 1\ 024 \times 1\ 024 \approx 268{,}4$ millions, arrondi à 268. Pour les autres, le calcul posé : b) $256 \times 1\ 024$ en milliers ; c) a) divisé par b), en nombres exacts ; d) $30 \times$ b) divisé par $(2 \times$ a) $+ 30 \times$ b)) ; e) $2 \times 4 \times$ b) octets, en Mo ; f) e) divisé par $2 \times 10^{12}$, en microsecondes ; g) $2 \times$ a) divisé par $5 \times 10^{13}$, en microsecondes.
 
 </details>
 
@@ -466,7 +466,7 @@ Lis d'abord le résumé et la section 2 ; la section 3 se survole (les tableaux 
 </details>
 <details><summary>Indice 3</summary>
 
-Pour 2 : $\mathrm{GELU}(1) = 1 \times \Phi(1)$ pour la formule exacte ; pour l'approximation, calcule $u = \sqrt{2/\pi}\,(1 + 0{,}044715)$, puis $\frac12(1 + \tanh u)$, et fais la différence (de l'ordre de $10^{-4}$). Pour 5, demande-toi ce qu'un succès de GELU sur MNIST, TIMIT ou CIFAR dit d'un Transformer de plusieurs milliards de paramètres, et relis l'encadré 🕰️ de la fiche.
+Pour 2 : $\mathrm{GELU}(1) = 1 \times \Phi(1)$ pour la formule exacte ; pour l'approximation, calcule $u = \sqrt{2/\pi} \cdot (1 + 0{,}044715)$, puis $\frac12(1 + \tanh u)$, et fais la différence (de l'ordre de $10^{-4}$). Pour 5, demande-toi ce qu'un succès de GELU sur MNIST, TIMIT ou CIFAR dit d'un Transformer de plusieurs milliards de paramètres, et relis l'encadré 🕰️ de la fiche.
 
 </details>
 
@@ -624,12 +624,12 @@ def softplus(z, beta=1.0, threshold=20.0):
 
 <details><summary>Indice 1</summary>
 
-ELU : la même protection de branche que pour softplus. SiLU : $z\,\sigma(z)$, avec ta sigmoïde stable. GELU : $z\,\Phi(z)$, avec `math.erf` vectorisé (NumPy n'a pas de fonction `erf`, et SciPy est réservé aux tests). Le registre : un dictionnaire nom → couple.
+ELU : la même protection de branche que pour softplus. SiLU : $z \cdot \sigma(z)$, avec ta sigmoïde stable. GELU : $z \cdot \Phi(z)$, avec `math.erf` vectorisé (NumPy n'a pas de fonction `erf`, et SciPy est réservé aux tests). Le registre : un dictionnaire nom → couple.
 
 </details>
 <details><summary>Indice 2</summary>
 
-`np.expm1(np.minimum(z, 0))` pour la branche négative de l'ELU ; `_erf = np.vectorize(math.erf, otypes=[float])` une fois au niveau du module ; la dérivée exacte de GELU, $\Phi(z) + z\,\varphi(z)$ ; celle de l'approximation, par la règle de la chaîne sur $\tanh(u(z))$, avec $1 - \tanh^2$. Vérifie `approximate` au début des deux fonctions. Pour le registre, mets le dictionnaire **après** la définition de toutes les fonctions, et un alias `"swish"`.
+`np.expm1(np.minimum(z, 0))` pour la branche négative de l'ELU ; `_erf = np.vectorize(math.erf, otypes=[float])` une fois au niveau du module ; la dérivée exacte de GELU, $\Phi(z) + z \cdot \varphi(z)$ ; celle de l'approximation, par la règle de la chaîne sur $\tanh(u(z))$, avec $1 - \tanh^2$. Vérifie `approximate` au début des deux fonctions. Pour le registre, mets le dictionnaire **après** la définition de toutes les fonctions, et un alias `"swish"`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -816,7 +816,7 @@ Lis les cinq versions buggées : pour chacune, quelle propriété du contrat ne 
 </details>
 <details><summary>Indice 2</summary>
 
-Cinq propriétés : la dérivée égale la pente numérique (loin du coude de ReLU) ; chaque fonction est croissante ; les valeurs restent finies pour $\pm 1\,000$ sans avertissement (`np.errstate(over="raise", ...)`) ; l'entrée n'est pas modifiée ; $\mathrm{ReLU}'(0) = 0$. Deux décorateurs `parametrize` empilés testent à la fois `f` et `f′`.
+Cinq propriétés : la dérivée égale la pente numérique (loin du coude de ReLU) ; chaque fonction est croissante ; les valeurs restent finies pour $\pm 1\ 000$ sans avertissement (`np.errstate(over="raise", ...)`) ; l'entrée n'est pas modifiée ; $\mathrm{ReLU}'(0) = 0$. Deux décorateurs `parametrize` empilés testent à la fois `f` et `f′`.
 
 </details>
 <details><summary>Indice 3</summary>

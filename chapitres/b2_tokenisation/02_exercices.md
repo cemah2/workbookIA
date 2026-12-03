@@ -3,7 +3,7 @@
 > Écris tes réponses dans **ta copie** `mon_travail/b2_tokenisation/06_mes_reponses.md` (créée par `python tools/start_chapter.py B2`), jamais dans ce fichier : il est mis à jour par Claude.
 > Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ B2.1 à B2.6 et de l'estimation 🧮 B2.9 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », la dérivation ∂ B2.7, l'estimation 🧮 B2.8, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`.
 > Formats de réponse : un nombre (`0.3` ou `"0,3"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), une forme de tenseur entre guillemets (`"(2, 3)"`), un mot entre guillemets (`"mot"`), des octets en liste, en hexadécimal ou en décimal (`[0x4E, 0x6F]` ou `[78, 111]`), des identifiants, une paire d'identifiants ou un vecteur en liste (`[4, 0, 7]`).
-> Conventions du chapitre (fiche) : l'**identifiant** d'un token est un entier de $0$ à $V - 1$ ; $d$ est la dimension des embeddings et $\mathbf{E}$, de forme $(V, d)$, la table d'embedding, dont $\mathbf{E}[i, :]$ est la ligne $i$ ; $w$ est un mot, $c$ un mot de son contexte, $\#(w, c)$ un compte ; $\log$ est le logarithme naturel. Les octets s'écrivent en hexadécimal (`C3`, ou `0xC3` en Python). Toutes les numérotations (identifiants, positions, lignes) commencent à 0, comme en Python.
+> Conventions du chapitre (fiche) : l'**identifiant** d'un token est un entier de $0$ à $V - 1$ ; $d$ est la dimension des embeddings et $\mathbf{E}$, de forme $(V, d)$, la table d'embedding, dont $\mathbf{E}[i, :]$ est la ligne $i$ ; $w$ est un mot, $c$ un mot de son contexte, $\sharp(w, c)$ un compte ; $\log$ est le logarithme naturel. Les octets s'écrivent en hexadécimal (`C3`, ou `0xC3` en Python). Toutes les numérotations (identifiants, positions, lignes) commencent à 0, comme en Python.
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ 🧮 Papier-crayon](#papier) · [🗣️ ⚖️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
 
@@ -104,7 +104,7 @@ e) Vrai ou faux : dans une table d'entrée sans poids liés, entraînée par SGD
 
 a) D'après l'hypothèse distributionnelle, deux mots ont des sens proches quand : (A) ils s'écrivent avec les mêmes lettres ; (B) ils apparaissent dans des contextes semblables ; (C) l'un apparaît souvent juste à côté de l'autre, comme « boire » et « café ».
 b) Vrai ou faux : une PMI négative signifie que $w$ et $c$ apparaissent ensemble moins souvent que s'ils étaient indépendants.
-c) Sur $N = 1\,000$ paires (mot, contexte), $\#(w, c) = 6$, le mot $w$ a 30 paires et le contexte $c$ en a 200. Que vaut $\operatorname{PMI}(w, c)$, à 2 décimales ?
+c) Sur $N = 1\ 000$ paires (mot, contexte), $\sharp(w, c) = 6$, le mot $w$ a 30 paires et le contexte $c$ en a 200. Que vaut $\operatorname{PMI}(w, c)$, à 2 décimales ?
 d) CBOW, l'autre version de word2vec, prédit : (A) les mots du contexte à partir du mot central ; (B) un mot tiré au hasard ; (C) le mot central à partir de la moyenne de ses contextes.
 e) Vrai ou faux : le sous-échantillonnage de word2vec jette plus souvent les occurrences des mots rares.
 
@@ -115,7 +115,7 @@ a) Avec des embeddings word2vec, « avocat » dans « l'avocat plaide » et dans
 b) À la sortie du dernier bloc d'un encodeur comme BERT, les deux « avocat » ont : (A) le même vecteur, celui de la ligne de la table ; (B) deux vecteurs différents, qui dépendent de la phrase ; (C) aucun vecteur.
 c) Vrai ou faux : appris sur un corpus juridique, le vecteur statique d'« avocat » est plus proche de celui de « tribunal » que de celui de « mangue ».
 d) L'embedding d'une phrase par mean pooling est : (A) le vecteur du premier token ; (B) la moyenne des lignes de la table d'embedding de ses tokens, avant tout bloc du Transformer ; (C) la moyenne des vecteurs de sortie de ses vrais tokens, sans le padding.
-e) Une phrase de trois vrais tokens, complétée par un `[PAD]` : $\mathbf{h}_0 = (1, 2)$, $\mathbf{h}_1 = (3, 0)$, $\mathbf{h}_2 = (2, 4)$, $\mathbf{h}_3 = (0, 0)$ pour le `[PAD]`, masque $(1, 1, 1, 0)$. Que vaut la première composante de $\mathbf{s}$, à 1 décimale ?
+e) Une phrase de trois vrais tokens, complétée par un `[PAD]` : $\mathbf h_0 = (1, 2)$, $\mathbf h_1 = (3, 0)$, $\mathbf h_2 = (2, 4)$, $\mathbf h_3 = (0, 0)$ pour le `[PAD]`, masque $(1, 1, 1, 0)$. Que vaut la première composante de $\mathbf{s}$, à 1 décimale ?
 
 ### B2.Q12 — Cosinus ou distance euclidienne pour des embeddings normalisés ? 🧠 ★★ ⏱️ 3 min
 *Fiche §202.9 · parcours M*
@@ -194,11 +194,11 @@ Sept mots ont pour embeddings des vecteurs jouets de dimension 3, dont les axes 
 | homme | $(0{,}1 ;\ 1 ;\ 0{,}9)$ | trône | $(3 ;\ 0 ;\ 0{,}5)$ |
 | femme | $(0{,}1 ;\ -1 ;\ 0{,}9)$ | | |
 
-On cherche « homme est à roi ce que femme est à ? » : la requête est $\mathbf{q} = \mathbf{v}_{\text{roi}} - \mathbf{v}_{\text{homme}} + \mathbf{v}_{\text{femme}}$.
+On cherche « homme est à roi ce que femme est à ? » : la requête est $\mathbf{q} = \mathbf v_{\text{roi}} - \mathbf v_{\text{homme}} + \mathbf v_{\text{femme}}$.
 
-a) Le produit scalaire $\mathbf{q} \cdot \mathbf{v}_{\text{reine}}$, à 2 décimales.
-b) $\cos(\mathbf{q}, \mathbf{v}_{\text{reine}})$, à 3 décimales.
-c) $\cos(\mathbf{q}, \mathbf{v}_{\text{femme}})$, à 3 décimales.
+a) Le produit scalaire $\mathbf{q} \cdot \mathbf v_{\text{reine}}$, à 2 décimales.
+b) $\cos(\mathbf{q}, \mathbf v_{\text{reine}})$, à 3 décimales.
+c) $\cos(\mathbf{q}, \mathbf v_{\text{femme}})$, à 3 décimales.
 d) Le mot de plus grand cosinus avec $\mathbf{q}$ parmi les sept, **sans** rien exclure.
 e) La réponse de 3CosAdd : le mot de plus grand cosinus avec $\mathbf{q}$, roi, homme et femme exclus.
 f) Le mot de plus grand **produit scalaire** avec $\mathbf{q}$ (sans diviser par les normes), roi, homme et femme exclus.
@@ -261,9 +261,9 @@ Dans ta copie : pourquoi l'ordre de lecture fautif de c) produit-il un découpag
 
 Une table d'embedding de $V = 5$ tokens en dimension $d = 3$ :
 
-$$\mathbf{E} = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 2 & -1 & 0 \\ -1 & 3 & 1 \\ 0 & 2 & 2 \end{pmatrix} \quad \text{(ligne } i \text{ = embedding du token } i\text{)}.$$
+$$\mathbf{E} = \begin{pmatrix} 1 & 0 & 2 \cr 0 & 1 & -1 \cr 2 & -1 & 0 \cr -1 & 3 & 1 \cr 0 & 2 & 2 \end{pmatrix} \quad \text{(ligne } i \text{ = embedding du token } i\text{)}.$$
 
-Une séquence de 4 tokens a les identifiants $(3, 0, 3, 1)$, aux positions $t = 0, 1, 2, 3$. On note $\mathbf{X}$ la matrice des one-hot de la séquence (une ligne par position) et $\mathbf{e}_t$ la ligne $t$ de $\mathbf{X}\mathbf{E}$. La loss est $L = \sum_{t=0}^{3} \mathbf{w} \cdot \mathbf{e}_t$, avec $\mathbf{w} = (1 ;\ -2 ;\ 0{,}5)$.
+Une séquence de 4 tokens a les identifiants $(3, 0, 3, 1)$, aux positions $t = 0, 1, 2, 3$. On note $\mathbf{X}$ la matrice des one-hot de la séquence (une ligne par position) et $\mathbf e_t$ la ligne $t$ de $\mathbf{X}\mathbf{E}$. La loss est $L = \sum_{t=0}^{3} \mathbf{w} \cdot \mathbf e_t$, avec $\mathbf{w} = (1 ;\ -2 ;\ 0{,}5)$.
 
 a) La forme de $\mathbf{X}$.
 b) La ligne de $\mathbf{X}\mathbf{E}$ à la position $t = 1$.
@@ -280,9 +280,9 @@ Dans ta copie : écris $\mathbf{X}$ en entier. Pourquoi `nn.Embedding` ne constr
 **Objectif :** construire une matrice de co-occurrences avec une fenêtre de 1, puis calculer des PMI et une PPMI lissée.
 **Prérequis :** fiche §202.8 (encadré 🧮 sur la PMI, lissage des contextes) · ch. 6 (logarithme, probabilités) · **Parcours :** M
 
-La séquence de 8 tokens « le chat court le chat le rat court » a quatre mots distincts, numérotés dans l'ordre alphabétique : chat 0, court 1, le 2, rat 3. On compte les co-occurrences avec une fenêtre de 1, symétrique et uniforme : chaque couple de tokens voisins $(x, y)$ ajoute 1 à $\#(x, y)$ **et** 1 à $\#(y, x)$. On note $\mathbf{C}$ la matrice $4 \times 4$ des comptes (lignes : mots, colonnes : contextes), $N$ la somme de ses cases, et $\log$ le logarithme naturel.
+La séquence de 8 tokens « le chat court le chat le rat court » a quatre mots distincts, numérotés dans l'ordre alphabétique : chat 0, court 1, le 2, rat 3. On compte les co-occurrences avec une fenêtre de 1, symétrique et uniforme : chaque couple de tokens voisins $(x, y)$ ajoute 1 à $\sharp(x, y)$ **et** 1 à $\sharp(y, x)$. On note $\mathbf{C}$ la matrice $4 \times 4$ des comptes (lignes : mots, colonnes : contextes), $N$ la somme de ses cases, et $\log$ le logarithme naturel.
 
-a) $\#(\text{chat}, \text{le})$, la case $\mathbf{C}[0, 2]$.
+a) $\sharp(\text{chat}, \text{le})$, la case $\mathbf{C}[0, 2]$.
 b) $N$.
 c) $\operatorname{PMI}(\text{chat}, \text{le})$, à 3 décimales.
 d) $\operatorname{PMI}(\text{court}, \text{le})$, à 3 décimales.
@@ -298,22 +298,22 @@ Dans ta copie : écris $\mathbf{C}$ en entier, et vérifie que $N = 2(n - 1)$ po
 **Prérequis :** Ex B2.5 · fiche §202.8 (loss du skip-gram, Levy et Goldberg) · ch. 17 (sigmoïde) · ch. 18 (règle de la chaîne) · **Parcours :** M
 
 Pour une paire (mot $w$, vrai contexte $c$) et $K$ négatifs $n_1, \dots, n_K$, la loss est
-$$L = -\log \sigma(s_c) - \sum_{k=1}^{K} \log \sigma(-s_k), \qquad s_c = \mathbf{u}_c^\top \mathbf{v}_w, \quad s_k = \mathbf{u}_{n_k}^\top \mathbf{v}_w,$$
+$$L = -\log \sigma(s_c) - \sum_{k=1}^{K} \log \sigma(-s_k), \qquad s_c = \mathbf u_c^\top \mathbf v_w, \quad s_k = \mathbf u_{n_k}^\top \mathbf v_w,$$
 avec $\sigma(s) = 1/(1 + e^{-s})$. Réponds dans ta copie.
 
-1. Montre que $\sigma'(s) = \sigma(s)\,(1 - \sigma(s))$ et que $\sigma(-s) = 1 - \sigma(s)$. En déduire $\frac{d}{ds}\big[-\log \sigma(s)\big] = \sigma(s) - 1$ et $\frac{d}{ds}\big[-\log \sigma(-s)\big] = \sigma(s)$.
-2. Calcule $\partial L / \partial \mathbf{u}_c$, $\partial L / \partial \mathbf{u}_{n_k}$ et $\partial L / \partial \mathbf{v}_w$ (pense au gradient de $\mathbf{u}^\top \mathbf{v}$ par rapport à chacun des deux vecteurs).
-3. Interprète : que vaut le gradient de $\mathbf{u}_c$ quand $s_c$ est déjà très grand ? Celui d'un négatif de score très négatif ? Compte, sur tes gradients de la question 2, les lignes des tables $\mathbf{E}$ et $\mathbf{E}'$ qu'un pas de SGD modifie.
-4. Application : $d = 2$, $K = 2$, $\mathbf{v}_w = (2 ;\ -1)$, $\mathbf{u}_c = (1 ;\ 1)$, $\mathbf{u}_{n_1} = (0{,}5 ;\ 0{,}5)$, $\mathbf{u}_{n_2} = (-1 ;\ 2)$. Calcule les trois scores, $L$ à 4 décimales, puis les quatre gradients. Après un pas de SGD de learning rate $\eta = 0{,}5$ sur $\mathbf{u}_{n_1}$ seul, que devient son score $s_1$ ?
-5. Un négatif tiré au hasard tombe sur le vrai contexte : $n_1 = c$. Écris le gradient total reçu par $\mathbf{u}_c$. Pour quelle valeur de $s_c$ s'annule-t-il ? Pourquoi word2vec accepte-t-il ces collisions ?
-6. L'optimum (Levy et Goldberg, 2014). Sur tout le corpus, la paire $(w, c)$ apparaît $\#(w, c)$ fois comme vraie paire, et, si les négatifs sont tirés selon la loi des contextes $p(c) = \#(c)/N$, $K\,\#(w)\,\#(c)/N$ fois en moyenne comme paire négative. En supposant que le score $x = \mathbf{u}_c^\top \mathbf{v}_w$ de chaque paire peut être choisi librement, la loss totale de la paire est $\ell(x) = -\#(w, c)\log \sigma(x) - \frac{K\,\#(w)\,\#(c)}{N}\log \sigma(-x)$. Annule $\ell'(x)$, puis montre que $x^* = \operatorname{PMI}(w, c) - \log K$.
+1. Montre que $\sigma'(s) = \sigma(s) \cdot (1 - \sigma(s))$ et que $\sigma(-s) = 1 - \sigma(s)$. En déduire $\frac{d}{ds}\big[-\log \sigma(s)\big] = \sigma(s) - 1$ et $\frac{d}{ds}\big[-\log \sigma(-s)\big] = \sigma(s)$.
+2. Calcule $\partial L / \partial \mathbf u_c$, $\partial L / \partial \mathbf u_{n_k}$ et $\partial L / \partial \mathbf v_w$ (pense au gradient de $\mathbf{u}^\top \mathbf{v}$ par rapport à chacun des deux vecteurs).
+3. Interprète : que vaut le gradient de $\mathbf u_c$ quand $s_c$ est déjà très grand ? Celui d'un négatif de score très négatif ? Compte, sur tes gradients de la question 2, les lignes des tables $\mathbf{E}$ et $\mathbf{E}'$ qu'un pas de SGD modifie.
+4. Application : $d = 2$, $K = 2$, $\mathbf v_w = (2 ;\ -1)$, $\mathbf u_c = (1 ;\ 1)$, $\mathbf u_{n_1} = (0{,}5 ;\ 0{,}5)$, $\mathbf u_{n_2} = (-1 ;\ 2)$. Calcule les trois scores, $L$ à 4 décimales, puis les quatre gradients. Après un pas de SGD de learning rate $\eta = 0{,}5$ sur $\mathbf u_{n_1}$ seul, que devient son score $s_1$ ?
+5. Un négatif tiré au hasard tombe sur le vrai contexte : $n_1 = c$. Écris le gradient total reçu par $\mathbf u_c$. Pour quelle valeur de $s_c$ s'annule-t-il ? Pourquoi word2vec accepte-t-il ces collisions ?
+6. L'optimum (Levy et Goldberg, 2014). Sur tout le corpus, la paire $(w, c)$ apparaît $\sharp(w, c)$ fois comme vraie paire, et, si les négatifs sont tirés selon la loi des contextes $p(c) = \sharp(c)/N$, $K\thinspace\sharp(w)\thinspace\sharp(c)/N$ fois en moyenne comme paire négative. En supposant que le score $x = \mathbf u_c^\top \mathbf v_w$ de chaque paire peut être choisi librement, la loss totale de la paire est $\ell(x) = -\sharp(w, c)\log \sigma(x) - \frac{K\thinspace\sharp(w)\thinspace\sharp(c)}{N}\log \sigma(-x)$. Annule $\ell'(x)$, puis montre que $x^\ast = \operatorname{PMI}(w, c) - \log K$.
 7. Le lien avec la régression logistique (ch. 13) : pour un mot $w$ fixé, quelles sont les « entrées », les « labels » et les « poids » de la régression que résout chaque terme de $L$ ?
 
 ### Ex B2.8 — Fermi : fertilité française et anglaise, pages dans 8 192 tokens, prix d'un roman traduit par API 🧮 ★★ ⏱️ 15 min
 **Objectif :** chiffrer en ordres de grandeur ce que coûte la traduction d'un roman par une API facturée au token, et ce que la langue change à la fenêtre de contexte et à la facture.
 **Prérequis :** Ex B2.1 · fiche §202.6 (fertilité, contexte, prix) · **Parcours :** R, M
 
-Hypothèses de calcul (des ordres de grandeur, pas des mesures) : un roman anglais de 90 000 mots ; une page de roman fait 250 mots ; la traduction française compte 15 % de mots de plus que l'original ; le tokenizer du modèle a une fertilité de 1,3 token par mot en anglais et de 1,6 en français ; la fenêtre de contexte du modèle est de 8 192 tokens, entrée et sortie comprises ; chaque appel envoie 300 tokens d'instructions en plus du passage à traduire. Prix (pages officielles relevées le 1ᵉʳ novembre 2026, fiche §202.6) : un modèle économique à 0,10 $ par million de tokens d'entrée et 0,40 $ par million de tokens de sortie ; un modèle haut de gamme à 10 $ et 50 $. Réponds dans ta copie.
+Hypothèses de calcul (des ordres de grandeur, pas des mesures) : un roman anglais de 90 000 mots ; une page de roman fait 250 mots ; la traduction française compte 15 % de mots de plus que l'original ; le tokenizer du modèle a une fertilité de 1,3 token par mot en anglais et de 1,6 en français ; la fenêtre de contexte du modèle est de 8 192 tokens, entrée et sortie comprises ; chaque appel envoie 300 tokens d'instructions en plus du passage à traduire. Prix (pages officielles relevées le 1ᵉʳ novembre 2026, fiche §202.6) : un modèle économique à 0,10 dollar par million de tokens d'entrée et 0,40 dollar par million de tokens de sortie ; un modèle haut de gamme à 10 dollars et 50 dollars. Réponds dans ta copie.
 
 1. Combien de pages de roman tiennent dans 8 192 tokens, en anglais, puis en français ?
 2. Combien de tokens d'entrée (le roman anglais) et de sortie (la traduction française) demande la traduction complète, sans les instructions ?
@@ -328,9 +328,9 @@ Hypothèses de calcul (des ordres de grandeur, pas des mesures) : un roman angla
 **Prérequis :** Ex B2.5 · fiche §202.7 (poids de la table, poids liés) · **Parcours :** M
 
 Données (lues dans les fichiers `config.json` et les en-têtes des poids sur le Hugging Face Hub, le 1ᵉʳ novembre 2026) :
-- **GPT-2** (*small*) : $V = 50\,257$ tokens, $d = 768$, poids liés ; 124 439 808 paramètres en tout ;
-- **Llama 3.1 8B** : $V = 128\,256$ tokens, $d = 4\,096$, poids **non** liés (une table d'entrée et une matrice de sortie de même forme) ; 8 030 261 248 paramètres ;
-- **Llama 3.2 1B** : $V = 128\,256$ tokens, $d = 2\,048$, poids liés ; 1 235 814 400 paramètres.
+- **GPT-2** (*small*) : $V = 50\ 257$ tokens, $d = 768$, poids liés ; 124 439 808 paramètres en tout ;
+- **Llama 3.1 8B** : $V = 128\ 256$ tokens, $d = 4\ 096$, poids **non** liés (une table d'entrée et une matrice de sortie de même forme) ; 8 030 261 248 paramètres ;
+- **Llama 3.2 1B** : $V = 128\ 256$ tokens, $d = 2\ 048$, poids liés ; 1 235 814 400 paramètres.
 
 a) Le nombre de paramètres de la table d'embedding de GPT-2.
 b) Sa part des paramètres de GPT-2, en pourcentage, à 1 décimale.

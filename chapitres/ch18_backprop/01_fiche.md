@@ -53,7 +53,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 <details>
 <summary>Lire les formules</summary>
 
-Comme au ch. 16, un exemple est une **ligne** : une couche reçoit $\mathbf{x}$ (ou $\mathbf{a}_{\text{prev}}$, les sorties de la couche d'avant), calcule la **pré-activation** $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$ avec $\mathbf{W}$ de forme $(n_{in}, n_{out})$, puis l'**activation** $\mathbf{a} = f(\mathbf{z})$ ; $w_{ij}$ relie le neurone $i$ d'une couche au neurone $j$ de la suivante, comme le nom « $AC$ » relie $A$ à $C$. $L$ (ou $\mathcal{L}$ quand $L$ désigne aussi le nombre de couches) est la **loss**, $\hat{y}$ la prédiction et $y$ la cible, $\eta$ le **learning rate**. Le **delta** d'un neurone $j$ est $\delta_j = \partial L / \partial z_j$ ; pour un batch, les deltas d'une couche forment la matrice $\boldsymbol{\Delta}$ de forme $(n, n_{out})$, une ligne par exemple. $\odot$ est le produit case par case, $\mathbf{1}$ un vecteur de uns. $\log$ est le logarithme naturel : les losses de ce chapitre sont en **nats**, comme dans PyTorch.
+Comme au ch. 16, un exemple est une **ligne** : une couche reçoit $\mathbf{x}$ (ou $\mathbf a_{\text{prev}}$, les sorties de la couche d'avant), calcule la **pré-activation** $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$ avec $\mathbf{W}$ de forme $(n_{in}, n_{out})$, puis l'**activation** $\mathbf{a} = f(\mathbf{z})$ ; $w_{ij}$ relie le neurone $i$ d'une couche au neurone $j$ de la suivante, comme le nom « $AC$ » relie $A$ à $C$. $L$ (ou $\mathcal{L}$ quand $L$ désigne aussi le nombre de couches) est la **loss**, $\hat{y}$ la prédiction et $y$ la cible, $\eta$ le **learning rate**. Le **delta** d'un neurone $j$ est $\delta_j = \partial L / \partial z_j$ ; pour un batch, les deltas d'une couche forment la matrice $\boldsymbol{\Delta}$ de forme $(n, n_{out})$, une ligne par exemple. $\odot$ est le produit case par case, $\mathbf{1}$ un vecteur de uns. $\log$ est le logarithme naturel : les losses de ce chapitre sont en **nats**, comme dans PyTorch.
 
 </details>
 
@@ -79,18 +79,18 @@ Comme au ch. 16, un exemple est une **ligne** : une couche reçoit $\mathbf{x}$ 
 
 1. Entraîner un réseau, c'est faire baisser une **loss** en ajustant ses poids ; il faut savoir dans quel sens pousser **chaque** poids : c'est le signe de la dérivée $\partial L / \partial w$.
 2. Essayer les poids un par un coûterait au moins une passe avant par poids : des millions de passes pour un seul pas. La rétropropagation donne **tous** les gradients pour le prix d'environ trois passes.
-3. Le **delta** d'un neurone, $\delta_j = \partial L / \partial z_j$, dit de combien la loss bouge quand sa pré-activation bouge un peu : $\Delta L \approx \delta_j\,\Delta z_j$.
-4. Pour un neurone de sortie et la loss $\frac12\sum_k(\hat{y}_k - y_k)^2$ sans activation, $\delta_k = \hat{y}_k - y_k$ : la prédiction **moins** la cible.
-5. Le gradient d'un poids est le produit de ce qui **entre** par le delta de ce qui **reçoit** : $\partial L / \partial w_{ij} = a_i\,\delta_j$ ; celui d'un biais est $\delta_j$.
-6. Le delta d'un neurone caché se calcule à partir des deltas de la couche **suivante** : $\delta_j = f'(z_j) \sum_k w_{jk}\,\delta_k$, une somme sur tous les chemins. D'où le nom **rétro**propagation.
-7. On met ensuite à jour tous les poids d'un coup : $w \leftarrow w - \eta\,\partial L / \partial w$. Trop grand, le **learning rate** $\eta$ fait diverger ; trop petit, il fait ramper ; il y a souvent des **plateaux**.
-8. Pour un mini-batch, tout s'écrit en matrices : $d\mathbf{W} = \mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$, $d\mathbf{b} = \mathbf{1}^\top\boldsymbol{\Delta}$, et $\boldsymbol{\Delta}\mathbf{W}^\top$ repart vers la couche d'avant. Les formes dictent les formules.
+3. Le **delta** d'un neurone, $\delta_j = \partial L / \partial z_j$, dit de combien la loss bouge quand sa pré-activation bouge un peu : $\Delta L \approx \delta_j \cdot \Delta z_j$.
+4. Pour un neurone de sortie et la loss $\frac12\sum_k(\hat y_k - y_k)^2$ sans activation, $\delta_k = \hat y_k - y_k$ : la prédiction **moins** la cible.
+5. Le gradient d'un poids est le produit de ce qui **entre** par le delta de ce qui **reçoit** : $\partial L / \partial w_{ij} = a_i \cdot \delta_j$ ; celui d'un biais est $\delta_j$.
+6. Le delta d'un neurone caché se calcule à partir des deltas de la couche **suivante** : $\delta_j = f'(z_j) \sum_k w_{jk} \cdot \delta_k$, une somme sur tous les chemins. D'où le nom **rétro**propagation.
+7. On met ensuite à jour tous les poids d'un coup : $w \leftarrow w - \eta \cdot \partial L / \partial w$. Trop grand, le **learning rate** $\eta$ fait diverger ; trop petit, il fait ramper ; il y a souvent des **plateaux**.
+8. Pour un mini-batch, tout s'écrit en matrices : $d\mathbf{W} = \mathbf A_{\text{prev}}^\top\boldsymbol{\Delta}$, $d\mathbf{b} = \mathbf{1}^\top\boldsymbol{\Delta}$, et $\boldsymbol{\Delta}\mathbf{W}^\top$ repart vers la couche d'avant. Les formes dictent les formules.
 9. Softmax suivie de la cross-entropy : le gradient par rapport aux logits vaut $\mathbf{p} - \mathbf{y}$ ; on calcule toujours ces losses **sur les logits**.
 10. Un gradient se **vérifie** par différences finies centrées ; la rétropropagation est un cas de **différentiation automatique en mode inverse**, ce que font `torch.autograd` et ton micro-autograd `Value`.
 
 ![Les deux passes d'un neurone H : à l'aller, la somme pondérée des sorties de la couche d'avant puis l'activation ; au retour, la somme pondérée des deltas de la couche d'après, multipliée par la dérivée de l'activation au même z](figures/deux_passes.png)
 
-*À regarder : la carte du chapitre. Le même neurone, deux fois : à l'aller il pondère des sorties et applique $f$, au retour il pondère des deltas et multiplie par $f'(z)$, avec le $z$ gardé de l'aller.*
+*À regarder : la carte du chapitre. Le même neurone, deux fois : à l'aller il pondère des sorties et applique* $f$*, au retour il pondère des deltas et multiplie par* $f'(z)$*, avec le* $z$ *gardé de l'aller.*
 
 ## 18.1 à 18.3 · Pourquoi un gradient, et pourquoi pas les différences finies ⏩
 
@@ -117,7 +117,7 @@ L'apprentissage d'un exemple se fait en deux étapes : la rétropropagation prop
 
 ### 18.4.1 · L'erreur change proportionnellement ⏩
 
-Dans un réseau fait de produits et de sommes, l'effet sur la loss d'un petit changement de la sortie d'un neurone est **proportionnel** à ce changement : deux fois plus grand, deux fois plus d'effet. Ce coefficient est le **delta** du neurone. Seul compte l'écart **absolu**, jamais l'écart relatif : une sortie qui passe de 7 à 7,5, ou de 700 à 700,5, fait bouger la loss du même $0{,}5\,\delta$.
+Dans un réseau fait de produits et de sommes, l'effet sur la loss d'un petit changement de la sortie d'un neurone est **proportionnel** à ce changement : deux fois plus grand, deux fois plus d'effet. Ce coefficient est le **delta** du neurone. Seul compte l'écart **absolu**, jamais l'écart relatif : une sortie qui passe de 7 à 7,5, ou de 700 à 700,5, fait bouger la loss du même $0{,}5 \cdot \delta$.
 
 > ✋ **Arrête-toi — le signe du delta** — Un neurone de delta $1{,}5$ voit sa sortie monter de $0{,}2$. La loss monte-t-elle ou baisse-t-elle, et d'environ combien ?
 > Écris ta réponse avant de lire la suite.
@@ -128,13 +128,13 @@ Dans un réseau fait de produits et de sommes, l'effet sur la loss d'un petit ch
 >
 > </details>
 
-$$\Delta L \approx \delta\,\Delta a .$$
+$$\Delta L \approx \delta \cdot \Delta a .$$
 
 Le signe se lit d'un coup d'œil : si $\delta$ et $\Delta a$ ont le **même** signe, la loss monte ; s'ils ont des signes **opposés**, elle baisse. Le même raisonnement vaut pour un **poids**, qui multiplie une sortie : connaître ce coefficient pour chaque poids, c'est savoir dans quel sens le corriger.
 
-> 🧮 **Rappel maths — la dérivée, meilleure approximation linéaire** — Pour une fonction $L(a)$ dérivable, $L(a + h) = L(a) + L'(a)\,h + \text{(un reste négligeable devant } h\text{)}$ quand $h$ tend vers 0 (0B, ch. 5). Le delta est exactement $L'(a)$ : la pente de la tangente. La prévision $\Delta L \approx L'(a)\,h$ est d'autant meilleure que $h$ est petit, et peut être très fausse pour un grand pas : c'est pour cela que la descente de gradient avance à petits pas. Avec plusieurs variables, $\Delta L \approx \sum_j \frac{\partial L}{\partial a_j}\,\Delta a_j$.
+> 🧮 **Rappel maths — la dérivée, meilleure approximation linéaire** — Pour une fonction $L(a)$ dérivable, $L(a + h) = L(a) + L'(a) \cdot h + \text{(un reste négligeable devant } h\text{)}$ quand $h$ tend vers 0 (0B, ch. 5). Le delta est exactement $L'(a)$ : la pente de la tangente. La prévision $\Delta L \approx L'(a) \cdot h$ est d'autant meilleure que $h$ est petit, et peut être très fausse pour un grand pas : c'est pour cela que la descente de gradient avance à petits pas. Avec plusieurs variables, $\Delta L \approx \sum_j \frac{\partial L}{\partial a_j} \cdot \Delta a_j$.
 
-> 📐 **Conventions de la fiche — de quel delta parle-t-on ?** — Le delta est ici la dérivée par rapport à la **pré-activation**, $\delta_j = \partial L / \partial z_j$, comme dans `mylearn`, chez Nielsen et dans la plupart des cours. Dès qu'il y a une activation, c'est un autre nombre que $\partial L / \partial a_j$ : $\partial L / \partial z = f'(z)\,\partial L / \partial a$. Sans activation, $a = z$ et les deux coïncident.
+> 📐 **Conventions de la fiche — de quel delta parle-t-on ?** — Le delta est ici la dérivée par rapport à la **pré-activation**, $\delta_j = \partial L / \partial z_j$, comme dans `mylearn`, chez Nielsen et dans la plupart des cours. Dès qu'il y a une activation, c'est un autre nombre que $\partial L / \partial a_j$ : $\partial L / \partial z = f'(z) \cdot \partial L / \partial a$. Sans activation, $a = z$ et les deux coïncident.
 
 ## 18.5 · Un réseau minuscule ⏩
 
@@ -142,7 +142,7 @@ Tout l'algorithme se déroule sur un réseau à deux entrées $X$ et $Y$, deux n
 
 Dans les conventions du ch. 16, ce réseau a deux couches (la couche d'entrée ne calcule rien et ne compte pas) et deux matrices de poids, une ligne par neurone de départ et une colonne par neurone d'arrivée :
 
-$$\mathbf{W}_1 = \begin{pmatrix} XA & XB \\ YA & YB \end{pmatrix}, \qquad \mathbf{W}_2 = \begin{pmatrix} AC & AD \\ BC & BD \end{pmatrix}.$$
+$$\mathbf W_1 = \begin{pmatrix} XA & XB \cr YA & YB \end{pmatrix}, \qquad \mathbf W_2 = \begin{pmatrix} AC & AD \cr BC & BD \end{pmatrix}.$$
 
 Tu feras sa rétropropagation à la main dans ✏️ 18.30 (la passe avant donnée), puis en entier dans ✏️ 18.4 ; le notebook (🔮 18.27) comparera tes nombres à ceux de ton `mlp_backward`, de ton micro-autograd et des différences finies.
 
@@ -152,7 +152,7 @@ On part de la fin. Pour comparer les sorties $(P_1, P_2)$ au label, on code celu
 
 ![La cuvette de la loss quadratique pour le label (1 ; 0), vue de dessus : le point des deux sorties part de (−0,3 ; 0,6) et descend à petits pas vers le label ; à droite, la tranche à P2 actuel et sa tangente, redessinées à chaque pas, avec la pente δ₁ et le minimum de la tranche](figures/anim_cuvette.gif)
 
-*Regarde la tranche de droite : à chaque pas elle change, sa pente (le delta) rapetisse, et son minimum n'est pas 0 tant que $P_2$ est faux. D'où les petits pas : chaque mouvement change les deltas. — [version fixe](figures/anim_cuvette.png) · [pas à pas](figures/anim_cuvette_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
+*Regarde la tranche de droite : à chaque pas elle change, sa pente (le delta) rapetisse, et son minimum n'est pas 0 tant que* $P_2$ *est faux. D'où les petits pas : chaque mouvement change les deltas. — [version fixe](figures/anim_cuvette.png) · [pas à pas](figures/anim_cuvette_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > ✋ **Arrête-toi — le delta de sortie** — Une sortie vaut 2 et sa cible 3, avec la loss $\frac12(\hat{y} - y)^2$ et sans activation. Son delta est-il positif ou négatif ? Faut-il augmenter ou baisser la sortie ?
 > Écris ta réponse avant de lire la suite.
@@ -165,21 +165,21 @@ On part de la fin. Pour comparer les sorties $(P_1, P_2)$ au label, on code celu
 
 En pratique, on choisit une loss dont la dérivée s'écrit simplement. Pour l'**erreur quadratique**
 
-$$L = \frac12 \sum_k (\hat{y}_k - y_k)^2, \qquad \frac{\partial L}{\partial \hat{y}_k} = \hat{y}_k - y_k ,$$
+$$L = \frac12 \sum_k (\hat y_k - y_k)^2, \qquad \frac{\partial L}{\partial \hat y_k} = \hat y_k - y_k ,$$
 
 le delta d'un neurone de sortie sans activation est donc **la prédiction moins la cible**. Sur l'animation, le label est $(1 ;\ 0)$ et les sorties valent d'abord $(-0{,}3 ;\ 0{,}6)$ : $\delta_C = -0{,}3 - 1 = -1{,}3$ (augmenter $P_1$ fait baisser la loss) et $\delta_D = 0{,}6$ (il faut baisser $P_2$). Le $\frac12$ n'est là que pour simplifier la dérivée ; sans lui, tous les deltas doublent. La **MSE** de scikit-learn et de PyTorch, $\frac{1}{n}\sum (\hat{y} - y)^2$, est une moyenne sans $\frac12$ : son gradient vaut $\frac{2}{n}(\hat{\mathbf{y}} - \mathbf{y})$, et c'est la convention de ton `mse_loss`.
 
-> ⚠️ **Piège classique — le signe du delta de sortie** — On lit parfois que le delta de sortie est « la cible moins la sortie ». C'est l'**opposé** de la pente : pour $L = \frac12(\hat{y} - y)^2$, la dérivée vaut $\hat{y} - y$. Combinée à une mise à jour qui **soustrait** $\eta\,a\,\delta$, cette convention ferait **monter** la loss à chaque pas. Retiens une seule convention : $\delta = \partial L / \partial z$, ici $\hat{y} - y$, et $w \leftarrow w - \eta\,a\,\delta$. ✏️ 18.2 te fait vérifier le signe sur un pas.
+> ⚠️ **Piège classique — le signe du delta de sortie** — On lit parfois que le delta de sortie est « la cible moins la sortie ». C'est l'**opposé** de la pente : pour $L = \frac12(\hat{y} - y)^2$, la dérivée vaut $\hat{y} - y$. Combinée à une mise à jour qui **soustrait** $\eta \cdot a \cdot \delta$, cette convention ferait **monter** la loss à chaque pas. Retiens une seule convention : $\delta = \partial L / \partial z$, ici $\hat{y} - y$, et $w \leftarrow w - \eta \cdot a \cdot \delta$. ✏️ 18.2 te fait vérifier le signe sur un pas.
 
 > 🕰️ **Mise à jour (2026) — la loss d'un classifieur** — **En 2018 :** l'erreur quadratique sur des sorties « ressemblances », sans softmax, pour garder les calculs simples. · **Aujourd'hui :** un classifieur sort des **logits**, et la loss est une cross-entropy calculée directement sur eux : `torch.nn.CrossEntropyLoss` (qui attend « *the unnormalized logits for each class* ») ou `torch.nn.BCEWithLogitsLoss` pour une sortie binaire (qui s'appuie sur « *the log-sum-exp trick for numerical stability* ») ; l'erreur quadratique est réservée à la régression. · **Faut-il quand même l'apprendre ?** Oui : elle rend les calculs à la main faciles, et c'est la loss de toute régression. · *Source :* [documentation de `CrossEntropyLoss`](https://docs.pytorch.org/docs/2.11/generated/torch.nn.CrossEntropyLoss.html), [de `BCEWithLogitsLoss`](https://docs.pytorch.org/docs/2.11/generated/torch.nn.BCEWithLogitsLoss.html)
 
 ## 18.7 · Étape 2 : utiliser les deltas pour changer les poids ⏩
 
-Regarde maintenant le poids $AC$. La valeur qui arrive dans $C$ par ce fil est $A_o \times AC$. Si l'on ajoute $\Delta w$ au poids, cette valeur change de $A_o\,\Delta w$, la sortie de $C$ aussi (sans activation), et la loss de $A_o\,\Delta w\,\delta_C$. Autrement dit :
+Regarde maintenant le poids $AC$. La valeur qui arrive dans $C$ par ce fil est $A_o \times AC$. Si l'on ajoute $\Delta w$ au poids, cette valeur change de $A_o \cdot \Delta w$, la sortie de $C$ aussi (sans activation), et la loss de $A_o \cdot \Delta w \cdot \delta_C$. Autrement dit :
 
-$$\frac{\partial L}{\partial w_{AC}} = A_o\,\delta_C \qquad \text{et, en général,} \qquad \frac{\partial L}{\partial w_{ij}} = a_i\,\delta_j, \qquad \frac{\partial L}{\partial b_j} = \delta_j .$$
+$$\frac{\partial L}{\partial w_{AC}} = A_o \cdot \delta_C \qquad \text{et, en général,} \qquad \frac{\partial L}{\partial w_{ij}} = a_i \cdot \delta_j, \qquad \frac{\partial L}{\partial b_j} = \delta_j .$$
 
-Le gradient d'un poids est la sortie du neurone de **départ** multipliée par le delta du neurone d'**arrivée**. Pour faire baisser la loss, on retire au poids une petite fraction de ce produit : $w_{ij} \leftarrow w_{ij} - \eta\,a_i\,\delta_j$. Mini-exemple : une sortie $a_i = 0{,}8$ et un delta $\delta_j = -0{,}5$ donnent un gradient de $-0{,}4$ ; avec $\eta = 0{,}2$, le poids **augmente** de $0{,}08$. Combien baisse la loss ? Pas d'une quantité fixe : d'environ $\eta\,(a_i\,\delta_j)^2$ pour un petit pas, ce que ∂ 18.6 te fera démontrer.
+Le gradient d'un poids est la sortie du neurone de **départ** multipliée par le delta du neurone d'**arrivée**. Pour faire baisser la loss, on retire au poids une petite fraction de ce produit : $w_{ij} \leftarrow w_{ij} - \eta \cdot a_i \cdot \delta_j$. Mini-exemple : une sortie $a_i = 0{,}8$ et un delta $\delta_j = -0{,}5$ donnent un gradient de $-0{,}4$ ; avec $\eta = 0{,}2$, le poids **augmente** de $0{,}08$. Combien baisse la loss ? Pas d'une quantité fixe : d'environ $\eta \cdot (a_i \cdot \delta_j)^2$ pour un petit pas, ce que ∂ 18.6 te fera démontrer.
 
 ## 18.8 · Étape 3 : les deltas des autres neurones ⏩
 
@@ -190,7 +190,7 @@ Reste à trouver les deltas des neurones cachés, et c'est là le tour de force.
 >
 > <details><summary>Réponse</summary>
 >
-> Deux chemins, donc deux termes : par $C$, l'effet $AC \cdot \delta_C$ ; par $D$, l'effet $AD \cdot \delta_D$. Ils s'**additionnent** : $\delta_A = AC\,\delta_C + AD\,\delta_D$.
+> Deux chemins, donc deux termes : par $C$, l'effet $AC \cdot \delta_C$ ; par $D$, l'effet $AD \cdot \delta_D$. Ils s'**additionnent** : $\delta_A = AC \cdot \delta_C + AD \cdot \delta_D$.
 >
 > </details>
 
@@ -198,13 +198,13 @@ Reste à trouver les deltas des neurones cachés, et c'est là le tour de force.
 
 *Suis les flèches orange : chaque delta caché est la somme de ce qui revient par chaque chemin, et chaque fil reçoit (sortie de départ) × (delta d'arrivée). — [version fixe](figures/anim_retropropagation.png) · [pas à pas](figures/anim_retropropagation_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
-Si la sortie de $A$ monte de $\Delta a$, la valeur qui arrive dans $C$ monte de $AC\,\Delta a$, et la loss de $AC\,\delta_C\,\Delta a$ par ce chemin. Par le second chemin, elle bouge encore de $AD\,\delta_D\,\Delta a$. D'où
+Si la sortie de $A$ monte de $\Delta a$, la valeur qui arrive dans $C$ monte de $AC \cdot \Delta a$, et la loss de $AC \cdot \delta_C \cdot \Delta a$ par ce chemin. Par le second chemin, elle bouge encore de $AD \cdot \delta_D \cdot \Delta a$. D'où
 
-$$\delta_A = AC\,\delta_C + AD\,\delta_D \qquad \text{et, en général,} \qquad \delta_j = \sum_k w_{jk}\,\delta_k \ \ \text{(sans activation)}.$$
+$$\delta_A = AC \cdot \delta_C + AD \cdot \delta_D \qquad \text{et, en général,} \qquad \delta_j = \sum_k w_{jk} \cdot \delta_k \ \ \text{(sans activation)}.$$
 
 Mini-exemple : un neurone caché relié à deux neurones de sortie par des poids $2$ et $-1$, de deltas $0{,}5$ et $0{,}25$, a pour delta $2 \times 0{,}5 + (-1) \times 0{,}25 = 0{,}75$. Plus besoin de $C$ lui-même : son delta suffit. Il suffit, pour une couche, des deltas de la couche **suivante** et des poids qui y mènent, quelle que soit la profondeur du réseau.
 
-> 🧮 **Rappel maths — la règle de la chaîne à plusieurs chemins** — Si $L$ dépend de $a$ à travers plusieurs quantités intermédiaires $z_1, \dots, z_m$ (ici les pré-activations des neurones qui reçoivent $a$), alors $\dfrac{\partial L}{\partial a} = \sum_{k=1}^{m} \dfrac{\partial L}{\partial z_k}\,\dfrac{\partial z_k}{\partial a}$ : on **somme sur tous les chemins** (0B.29, et son animation [`anim_somme_chemins.gif`](../ch00b_maths/figures/anim_somme_chemins.gif)). Avec $z_k = \sum_i a_i w_{ik} + b_k$, $\partial z_k / \partial a_j = w_{jk}$, et l'on retrouve la formule. Tu la démontreras dans ∂ 18.6.
+> 🧮 **Rappel maths — la règle de la chaîne à plusieurs chemins** — Si $L$ dépend de $a$ à travers plusieurs quantités intermédiaires $z_1, \dots, z_m$ (ici les pré-activations des neurones qui reçoivent $a$), alors $\dfrac{\partial L}{\partial a} = \sum_{k=1}^{m} \dfrac{\partial L}{\partial z_k} \cdot \dfrac{\partial z_k}{\partial a}$ : on **somme sur tous les chemins** (0B.29, et son animation [`anim_somme_chemins.gif`](../ch00b_maths/figures/anim_somme_chemins.gif)). Avec $z_k = \sum_i a_i w_{ik} + b_k$, $\partial z_k / \partial a_j = w_{jk}$, et l'on retrouve la formule. Tu la démontreras dans ∂ 18.6.
 
 Une belle symétrie, celle de la carte du chapitre : à l'aller, un neurone **pondère les sorties** de la couche d'avant et les somme ; au retour, il **pondère les deltas** de la couche d'après et les somme, avec les mêmes poids sur les mêmes fils. Même nombre de multiplications : calculer les deltas coûte à peu près autant que calculer les sorties.
 
@@ -224,11 +224,11 @@ pour chaque poids w_ij : w_ij ← w_ij − η a_i δ_j ;   pour chaque biais : b
 
 ## 18.10 · Avec les fonctions d'activation ⏩
 
-Remettons les activations. Un neurone calcule $z$, puis $a = f(z)$. Un petit changement de $z$ change la sortie de $f'(z)\,\Delta z$ : il passe d'autant mieux que la courbe est raide, et il est presque effacé sur une partie plate. Il suffit donc de **multiplier** par la dérivée de l'activation, **évaluée au $z$ de la passe avant** :
+Remettons les activations. Un neurone calcule $z$, puis $a = f(z)$. Un petit changement de $z$ change la sortie de $f'(z) \cdot \Delta z$ : il passe d'autant mieux que la courbe est raide, et il est presque effacé sur une partie plate. Il suffit donc de **multiplier** par la dérivée de l'activation, **évaluée au $z$ de la passe avant** :
 
-$$\delta_j = f'(z_j) \sum_k w_{jk}\,\delta_k \quad \text{(neurone caché)}, \qquad \delta_k = f'(z_k)\,(\hat{y}_k - y_k) \quad \text{(sortie activée, loss quadratique)}.$$
+$$\delta_j = f'(z_j) \sum_k w_{jk} \cdot \delta_k \quad \text{(neurone caché)}, \qquad \delta_k = f'(z_k) \cdot (\hat y_k - y_k) \quad \text{(sortie activée, loss quadratique)}.$$
 
-Tout est **local** : l'aller ne demande que les sorties de la couche d'avant, le retour que les deltas de la couche d'après, les poids et $f'$. Avec l'activation identité, $f' = 1$, et l'on retrouve tout ce qui précède. Mini-exemple : un neurone sigmoïde de pré-activation $z = 2$ multiplie son delta par $\sigma'(2) = \sigma(2)\,(1 - \sigma(2)) \approx 0{,}105$ : à peine un dixième passe. C'est pour cela que ton `mlp_forward` du ch. 16 garde dans son cache, pour chaque couche, l'entrée $\mathbf{a}_{\text{prev}}$ **et** la pré-activation $\mathbf{z}$ : les fonctions `<nom>_derivative` du ch. 17 prennent $z$, jamais $a$.
+Tout est **local** : l'aller ne demande que les sorties de la couche d'avant, le retour que les deltas de la couche d'après, les poids et $f'$. Avec l'activation identité, $f' = 1$, et l'on retrouve tout ce qui précède. Mini-exemple : un neurone sigmoïde de pré-activation $z = 2$ multiplie son delta par $\sigma'(2) = \sigma(2) \cdot (1 - \sigma(2)) \approx 0{,}105$ : à peine un dixième passe. C'est pour cela que ton `mlp_forward` du ch. 16 garde dans son cache, pour chaque couche, l'entrée $\mathbf a_{\text{prev}}$ **et** la pré-activation $\mathbf{z}$ : les fonctions `<nom>_derivative` du ch. 17 prennent $z$, jamais $a$.
 
 > ⚠️ **Piège classique — une activation qui « amplifie »** — Le changement est multiplié par $f'(z)$ : il n'est amplifié que si $f'(z) > 1$. La sigmoïde ne dépasse jamais $\frac14$, elle **atténue** toujours ; tanh atteint 1 en 0 sans le dépasser ; ReLU transmet tel quel du côté positif. Cette atténuation, couche après couche, éteint les gradients d'un réseau profond à sigmoïdes (ch. 17).
 
@@ -236,9 +236,9 @@ Tout est **local** : l'aller ne demande que les sorties de la couche d'avant, le
 
 ## 18.11 · Le learning rate ⏩
 
-Le produit $a_i\,\delta_j$ donne une pente, pas une distance : la dérivée ne vaut que près du point, et un pas égal au gradient brut peut largement dépasser le creux. On le multiplie donc par un petit nombre, le **learning rate** $\eta$. Un $\eta$ minuscule rend chaque pas sûr mais l'apprentissage interminable ; un $\eta$ trop grand fait rebondir les poids d'un bord à l'autre du creux, ou les envoie vers l'infini. La manipulation 🎛️ du notebook, juste avant 🔮 18.13, te fait tourner ce bouton sur une parabole et dans une vallée : regarde-la avant l'encadré, qui en donne la raison.
+Le produit $a_i \cdot \delta_j$ donne une pente, pas une distance : la dérivée ne vaut que près du point, et un pas égal au gradient brut peut largement dépasser le creux. On le multiplie donc par un petit nombre, le **learning rate** $\eta$. Un $\eta$ minuscule rend chaque pas sûr mais l'apprentissage interminable ; un $\eta$ trop grand fait rebondir les poids d'un bord à l'autre du creux, ou les envoie vers l'infini. La manipulation 🎛️ du notebook, juste avant 🔮 18.13, te fait tourner ce bouton sur une parabole et dans une vallée : regarde-la avant l'encadré, qui en donne la raison.
 
-> 🧮 **Rappel maths — la descente sur une parabole** — Le cas le plus simple dit tout : $L(w) = \frac{a}{2}(w - w^\star)^2$, de courbure $a > 0$ et de minimum $w^\star$. Sa dérivée vaut $a\,(w - w^\star)$, donc un pas de descente donne $w_{t+1} - w^\star = (1 - \eta a)\,(w_t - w^\star)$. L'écart au minimum est multiplié à chaque pas par le **même facteur** $1 - \eta a$ : la suite converge si ce facteur est strictement entre $-1$ et $1$, en oscillant autour de $w^\star$ s'il est négatif ; elle diverge si $|1 - \eta a| > 1$. La bonne taille de pas dépend donc de la **courbure**. Pour un réseau, la loss a des courbures très différentes selon les directions, et c'est la plus forte qui limite $\eta$. Tu en tireras les seuils dans ✏️ 18.3.
+> 🧮 **Rappel maths — la descente sur une parabole** — Le cas le plus simple dit tout : $L(w) = \frac{a}{2}(w - w^\star)^2$, de courbure $a > 0$ et de minimum $w^\star$. Sa dérivée vaut $a \cdot (w - w^\star)$, donc un pas de descente donne $w_{t+1} - w^\star = (1 - \eta a) \cdot (w_t - w^\star)$. L'écart au minimum est multiplié à chaque pas par le **même facteur** $1 - \eta a$ : la suite converge si ce facteur est strictement entre $-1$ et $1$, en oscillant autour de $w^\star$ s'il est négatif ; elle diverge si $|1 - \eta a| > 1$. La bonne taille de pas dépend donc de la **courbure**. Pour un réseau, la loss a des courbures très différentes selon les directions, et c'est la plus forte qui limite $\eta$. Tu en tireras les seuils dans ✏️ 18.3.
 
 > ⚠️ **Piège classique — « un nombre entre 0 et 1 »** — Le learning rate n'est pas une fraction de correction bornée par 1 : la limite au-delà de laquelle la descente diverge dépend de la courbure (✏️ 18.3). Avec les réseaux et les losses usuels, les bonnes valeurs sont en général bien plus petites que 1.
 
@@ -294,7 +294,7 @@ Les remèdes sont ceux des ch. 16 et 17 : une **initialisation** qui garde les p
 
 Plutôt que de corriger les poids après chaque exemple, on passe un **mini-batch** de 16, 32 ou 64 exemples, en parallèle, on calcule leurs gradients et l'on fait **une seule** mise à jour, avec leur **moyenne**. C'est plus rapide sur du matériel parallèle, et la moyenne lisse l'effet d'un exemple aberrant. Le nombre de mises à jour d'une epoch est le nombre de mini-batches. Si la loss du batch est la moyenne des losses des exemples, son gradient est la moyenne de leurs gradients, et le $\frac{1}{n}$ se retrouve dans $\boldsymbol{\Delta}$.
 
-> ⚠️ **Piège classique — moyenner les deltas** — Le gradient d'un poids est la **moyenne des produits** $\frac{1}{n}\sum_{\text{ex.}} a_i\,\delta_j$. Moyenner d'abord les deltas, puis les multiplier par la moyenne des sorties, ne donne pas en général le même nombre. La matrice $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$ fait le bon calcul toute seule ; tu compareras les deux dans ∂ 18.7.
+> ⚠️ **Piège classique — moyenner les deltas** — Le gradient d'un poids est la **moyenne des produits** $\frac{1}{n}\sum_{\text{ex.}} a_i \cdot \delta_j$. Moyenner d'abord les deltas, puis les multiplier par la moyenne des sorties, ne donne pas en général le même nombre. La matrice $\mathbf A_{\text{prev}}^\top\boldsymbol{\Delta}$ fait le bon calcul toute seule ; tu compareras les deux dans ∂ 18.7.
 
 > 🕰️ **Mise à jour (2026) — la moyenne d'un mini-batch** — **En 2018 :** des mini-batches de 16 à 64 exemples, choisis selon le matériel. · **Aujourd'hui :** la moyenne vient de la loss elle-même (`reduction="mean"`, le défaut de PyTorch) ; les batches vont de 32 à plusieurs milliers d'exemples, et quand la mémoire manque, on **accumule** les gradients de plusieurs petits batches avant une mise à jour (ils s'ajoutent tant qu'on n'appelle pas `zero_grad()`). · **Faut-il quand même l'apprendre ?** Oui : confondre somme et moyenne change l'échelle du gradient, donc le bon learning rate. · *Source :* [documentation de `CrossEntropyLoss` (paramètre `reduction`)](https://docs.pytorch.org/docs/2.11/generated/torch.nn.CrossEntropyLoss.html)
 
@@ -306,7 +306,7 @@ Pour corriger un poids, il suffit de deux nombres : la sortie du neurone d'où i
 
 Son attrait tient en un chiffre : le gradient par rapport à **tous** les poids coûte un petit nombre fixe de passes avant, quel que soit le nombre de poids. Les différences finies centrées en demandent $2P$ pour $P$ poids : deux millions de passes contre environ trois, pour un million de poids. Aucune autre méthode connue ne fait mieux, malgré ses défauts (learning rate délicat, saturation, neurones morts).
 
-> ⚠️ **Piège classique — « la passe arrière coûte une passe avant »** — Vrai pour les **deltas** seuls. Mais il faut aussi les gradients des poids, $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$, un second produit matriciel de la même taille par couche : la passe arrière coûte environ **deux** passes avant, un pas d'entraînement environ trois. Le point essentiel : une constante, indépendante du nombre de poids (A. Griewank, 2012). Tu le compteras dans ∂ 18.7.
+> ⚠️ **Piège classique — « la passe arrière coûte une passe avant »** — Vrai pour les **deltas** seuls. Mais il faut aussi les gradients des poids, $\mathbf A_{\text{prev}}^\top\boldsymbol{\Delta}$, un second produit matriciel de la même taille par couche : la passe arrière coûte environ **deux** passes avant, un pas d'entraînement environ trois. Le point essentiel : une constante, indépendante du nombre de poids (A. Griewank, 2012). Tu le compteras dans ∂ 18.7.
 
 ### 18.12.8 · Aucune garantie ⏩
 
@@ -320,30 +320,30 @@ Le mode inverse est écrit sous sa forme moderne par S. Linnainmaa dans son mém
 
 Pour lire une présentation mathématique : relever la notation, fixer les indices et réécrire l'équation pour **un** poids, dessiner les objets, reconnaître la règle de la chaîne. Le workbook suit cet ordre : ✏️ 18.4 et ∂ 18.6 neurone par neurone, puis ∂ 18.7 en matrices. Pour retrouver une formule matricielle, une astuce sûre : **les formes**.
 
-> ✋ **Arrête-toi — la forme d'un gradient** — Une couche reçoit $\mathbf{A}_{\text{prev}}$ de forme $(16, 128)$ et ses deltas $\boldsymbol{\Delta}$ ont la forme $(16, 5)$. Quelle forme doit avoir $d\mathbf{W}$, et quel est le seul produit des deux tableaux qui la donne ?
+> ✋ **Arrête-toi — la forme d'un gradient** — Une couche reçoit $\mathbf A_{\text{prev}}$ de forme $(16, 128)$ et ses deltas $\boldsymbol{\Delta}$ ont la forme $(16, 5)$. Quelle forme doit avoir $d\mathbf{W}$, et quel est le seul produit des deux tableaux qui la donne ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $d\mathbf{W}$ a la forme de $\mathbf{W}$, $(128, 5)$ ; le seul produit possible est $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$, $(128, 16) \times (16, 5)$. Le batch disparaît dans la somme.
+> $d\mathbf{W}$ a la forme de $\mathbf{W}$, $(128, 5)$ ; le seul produit possible est $\mathbf A_{\text{prev}}^\top\boldsymbol{\Delta}$, $(128, 16) \times (16, 5)$. Le batch disparaît dans la somme.
 >
 > </details>
 
 ![Une couche dense pour n = 6 exemples, 4 entrées, 3 neurones, chaque bloc dessiné à l'échelle : à l'aller X (6, 4) @ W (4, 3) + b = Z (6, 3) ; au retour dW = Xᵀ (4, 6) @ Δ (6, 3), db = 1ᵀ @ Δ, dX = Δ @ Wᵀ (3, 4)](figures/formes_retropropagation.png)
 
-*À regarder : chaque gradient a exactement la forme de son tableau ($d\mathbf{W}$ comme $\mathbf{W}$, $d\mathbf{X}$ comme $\mathbf{X}$), et la dimension commune d'un produit est toujours celle qui disparaît. Le produit matriciel lui-même s'anime au ch. 0B ([`anim_produit_matriciel.gif`](../ch00b_maths/figures/anim_produit_matriciel.gif)).*
+*À regarder : chaque gradient a exactement la forme de son tableau (*$d\mathbf{W}$ *comme* $\mathbf{W}$, $d\mathbf{X}$ *comme* $\mathbf{X}$*), et la dimension commune d'un produit est toujours celle qui disparaît. Le produit matriciel lui-même s'anime au ch. 0B ([`anim_produit_matriciel.gif`](../ch00b_maths/figures/anim_produit_matriciel.gif)).*
 
-> 🧮 **Rappel maths — gradients matriciels** — Pour une couche $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{1}\mathbf{b}^\top$ et une loss scalaire, notons $\boldsymbol{\Delta} = \partial L / \partial \mathbf{Z}$. Comme $Z_{ik} = \sum_j X_{ij} W_{jk} + b_k$, la règle de la chaîne donne $\dfrac{\partial L}{\partial W_{jk}} = \sum_i X_{ij}\,\Delta_{ik}$, soit $\dfrac{\partial L}{\partial \mathbf{W}} = \mathbf{X}^\top\boldsymbol{\Delta}$ ; de même $\dfrac{\partial L}{\partial \mathbf{X}} = \boldsymbol{\Delta}\mathbf{W}^\top$ et $\dfrac{\partial L}{\partial \mathbf{b}} = \mathbf{1}^\top\boldsymbol{\Delta}$, la somme des lignes. Pour une activation $\mathbf{A} = f(\mathbf{Z})$ case par case, $\partial L / \partial \mathbf{Z} = (\partial L / \partial \mathbf{A}) \odot f'(\mathbf{Z})$. Tu les démontreras dans ∂ 18.7.
+> 🧮 **Rappel maths — gradients matriciels** — Pour une couche $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{1}\mathbf{b}^\top$ et une loss scalaire, notons $\boldsymbol{\Delta} = \partial L / \partial \mathbf{Z}$. Comme $Z_{ik} = \sum_j X_{ij} W_{jk} + b_k$, la règle de la chaîne donne $\dfrac{\partial L}{\partial W_{jk}} = \sum_i X_{ij} \cdot \Delta_{ik}$, soit $\dfrac{\partial L}{\partial \mathbf{W}} = \mathbf{X}^\top\boldsymbol{\Delta}$ ; de même $\dfrac{\partial L}{\partial \mathbf{X}} = \boldsymbol{\Delta}\mathbf{W}^\top$ et $\dfrac{\partial L}{\partial \mathbf{b}} = \mathbf{1}^\top\boldsymbol{\Delta}$, la somme des lignes. Pour une activation $\mathbf{A} = f(\mathbf{Z})$ case par case, $\partial L / \partial \mathbf{Z} = (\partial L / \partial \mathbf{A}) \odot f'(\mathbf{Z})$. Tu les démontreras dans ∂ 18.7.
 
 ## 18.13 · Les losses calculées sur les logits
 
 Les losses de `mylearn.nn.backward` rendent leur valeur **et** leur gradient, moyennés sur le batch comme le `reduction="mean"` de PyTorch, et en nats.
 
 - **Erreur quadratique moyenne** (régression) : $L = \frac{1}{m}\sum (\hat{y} - y)^2$ sur les $m$ cases du tableau, de gradient $\frac{2}{m}(\hat{\mathbf{y}} - \mathbf{y})$ (`mse_loss`).
-- **Cross-entropy binaire sur le logit** : avec $p = \sigma(z)$, $\ell = -[y \log p + (1 - y)\log(1 - p)]$. On ne calcule jamais $p$ puis son logarithme : pour $z = 40$, $1 - \sigma(z)$ s'arrondit à 0 et $\log 0 = -\infty$. On écrit directement $\ell = \max(z, 0) - y\,z + \log(1 + e^{-|z|})$, où l'exponentielle ne voit que des nombres négatifs, et le gradient est simplement $\partial \ell / \partial z = \sigma(z) - y$ (`binary_cross_entropy_with_logits`). Mini-exemple : pour $z = 3$ et $y = 1$, $\ell = \log(1 + e^{-3}) \approx 0{,}049$ et le gradient vaut $\sigma(3) - 1 \approx -0{,}047$.
+- **Cross-entropy binaire sur le logit** : avec $p = \sigma(z)$, $\ell = -[y \log p + (1 - y)\log(1 - p)]$. On ne calcule jamais $p$ puis son logarithme : pour $z = 40$, $1 - \sigma(z)$ s'arrondit à 0 et $\log 0 = -\infty$. On écrit directement $\ell = \max(z, 0) - y \cdot z + \log(1 + e^{-|z|})$, où l'exponentielle ne voit que des nombres négatifs, et le gradient est simplement $\partial \ell / \partial z = \sigma(z) - y$ (`binary_cross_entropy_with_logits`). Mini-exemple : pour $z = 3$ et $y = 1$, $\ell = \log(1 + e^{-3}) \approx 0{,}049$ et le gradient vaut $\sigma(3) - 1 \approx -0{,}047$.
 - **Cross-entropy softmax** ($K$ classes) : $\ell = -\sum_k y_k \log p_k$ avec $\mathbf{p} = \mathrm{softmax}(\mathbf{z})$ et $\mathbf{y}$ en one-hot (ou des probabilités cibles). Avec `log_softmax` du ch. 17, $\log p_k = z_k - \mathrm{logsumexp}(\mathbf{z})$ ne déborde jamais, et le gradient vaut $\mathbf{p} - \mathbf{y}$ ; pour un batch, $(\mathbf{P} - \mathbf{Y})/n$ (`softmax_cross_entropy`). Mini-exemple : pour les logits $(2 ;\ 0 ;\ -1)$ et la classe d'indice 0, $\mathbf{p} \approx (0{,}844 ;\ 0{,}114 ;\ 0{,}042)$, $\ell \approx 0{,}170$ et le gradient vaut environ $(-0{,}156 ;\ 0{,}114 ;\ 0{,}042)$ : la bonne classe est poussée vers le haut, les autres vers le bas, d'autant plus qu'elles sont probables.
 
-Pourquoi ce gradient si simple compte-t-il autant ? Comparé à l'erreur quadratique sur une sortie sigmoïde, $(\sigma(z) - y)\,\sigma'(z)$, il **ne s'éteint pas** quand la sortie se trompe avec assurance (figure du §18.12.4). Tu le démontreras dans ∂ 18.8. Rappel du ch. 6 : `mylearn.info.cross_entropy` compte en **bits** par défaut ; ici, en nats.
+Pourquoi ce gradient si simple compte-t-il autant ? Comparé à l'erreur quadratique sur une sortie sigmoïde, $(\sigma(z) - y) \cdot \sigma'(z)$, il **ne s'éteint pas** quand la sortie se trompe avec assurance (figure du §18.12.4). Tu le démontreras dans ∂ 18.8. Rappel du ch. 6 : `mylearn.info.cross_entropy` compte en **bits** par défaut ; ici, en nats.
 
 ## 18.14 · Vérifier un gradient
 
@@ -396,12 +396,12 @@ Ton `Value` (🔨 18.26) sera lent (une `Value` par nombre, des boucles Python) 
 
 | Piège | Exemple | Ce qu'il faut faire |
 |---|---|---|
-| Se tromper de signe | delta de sortie pris comme « cible − sortie », puis $w \leftarrow w - \eta a \delta$ : la loss monte | une seule convention, $\delta = \partial L / \partial z$ ($\hat{y} - y$ pour la loss quadratique), et l'on **soustrait** $\eta\,a\,\delta$ |
+| Se tromper de signe | delta de sortie pris comme « cible − sortie », puis $w \leftarrow w - \eta a \delta$ : la loss monte | une seule convention, $\delta = \partial L / \partial z$ ($\hat{y} - y$ pour la loss quadratique), et l'on **soustrait** $\eta \cdot a \cdot \delta$ |
 | Dériver par rapport à la sortie au lieu de $z$ | `sigmoid_derivative(a)` au lieu de `sigmoid_derivative(z)` | les dérivées du ch. 17 prennent $z$ : le cache garde $z$ pour cela |
 | Oublier un chemin | delta d'un neurone caché calculé avec un seul des neurones qu'il alimente | sommer sur **tous** les neurones de la couche suivante |
 | Une transposée en trop ou en moins | `dW = delta.T @ x`, de forme $(n_{out}, n_{in})$ | vérifier les formes : $d\mathbf{W} = \mathbf{X}^\top\boldsymbol{\Delta}$ a la forme de $\mathbf{W}$ |
 | Somme ou moyenne ? | gradient sommé sur le batch, learning rate réglé pour une moyenne | décider une fois ; `mylearn` et PyTorch prennent la **moyenne**, le $\frac{1}{n}$ est dans $\boldsymbol{\Delta}$ |
-| Moyenner les deltas | $\frac{1}{n}\sum a_i \cdot \frac{1}{n}\sum \delta_j$ au lieu de $\frac{1}{n}\sum a_i\delta_j$ | laisser $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$ faire la moyenne des produits |
+| Moyenner les deltas | $\frac{1}{n}\sum a_i \cdot \frac{1}{n}\sum \delta_j$ au lieu de $\frac{1}{n}\sum a_i\delta_j$ | laisser $\mathbf A_{\text{prev}}^\top\boldsymbol{\Delta}$ faire la moyenne des produits |
 | `log` d'une probabilité arrondie | `np.log(sigmoid(z))` pour $z = -800$ | calculer la loss sur les **logits** : forme stable, `log_softmax` |
 | Une softmax en trop | softmax en sortie du réseau, puis `CrossEntropyLoss` | la loss attend les **logits** ; la softmax ne sert qu'à afficher des probabilités |
 | Learning rate mal réglé | une loss qui oscille ou explose ; une loss qui baisse à peine | balayage logarithmique ; baisser d'abord fortement si rien ne marche |
@@ -416,8 +416,8 @@ Ton `Value` (🔨 18.26) sera lent (une `Value` par nombre, des boucles Python) 
 - **0B** : la règle de la chaîne à plusieurs chemins (0B.29) et le produit matriciel, avec leurs animations.
 - **Ch. 5** : descente de gradient, dérivée numérique et choix du pas $\varepsilon$ : la vérification d'un gradient, c'est `mylearn.calculus` appliqué aux poids d'un réseau ; les points selles des plateaux.
 - **Ch. 6 et 13** : la cross-entropy (ici en nats) ; la log-loss de la régression logistique, dont le gradient $\sigma(z) - y$ est celui de la sortie d'un réseau binaire.
-- **Ch. 16 et 17** : `mlp_forward` et son cache $(\mathbf{a}_{\text{prev}}, \mathbf{z})$, que `mlp_backward` consomme ; l'ordre topologique, que `Value.backward` parcourt à l'envers ; les dérivées en $z$ et `log_softmax`.
-- **Ch. 19** : les optimiseurs remplacent la mise à jour $w \leftarrow w - \eta\,g$ ; la rétropropagation, elle, ne change pas.
+- **Ch. 16 et 17** : `mlp_forward` et son cache $(\mathbf a_{\text{prev}}, \mathbf{z})$, que `mlp_backward` consomme ; l'ordre topologique, que `Value.backward` parcourt à l'envers ; les dérivées en $z$ et `log_softmax`.
+- **Ch. 19** : les optimiseurs remplacent la mise à jour $w \leftarrow w - \eta \cdot g$ ; la rétropropagation, elle, ne change pas.
 - **Ch. 20 à 22** : les mêmes calculs en PyTorch, avec `loss.backward()` ; la rétropropagation à travers une convolution et à travers le temps ; **MP4** : ton mini-framework repose sur `dense_backward`, les losses et `gradient_check`.
 - **Annexe [L'algèbre linéaire comme outil](../../annexes/algebre_lineaire_outil.md)** (§5.2) : le gradient traverse un produit de matrices transposées ; la plus grande valeur singulière dit s'il explose ou s'éteint.
 
@@ -460,7 +460,7 @@ La rétropropagation a été découverte plusieurs fois, sous plusieurs noms. S.
 
 > ⚠️ **Le livre, corrigé — le signe du delta de sortie** — p. 743 (légende de la figure 18.20), p. 744 et 760 : « le label moins la sortie », l'opposé de la pente ; sa figure 18.16 ne s'accorde pas avec cette règle, et avec sa mise à jour qui soustrait, la loss monterait (⚠️ du §18.6, ✏️ 18.2).
 
-> ⚠️ **Le livre, corrigé — de combien baisse l'erreur ?** — p. 747-749 (figure 18.23) : retirer $A_o \times C_\delta$ ne fait pas baisser l'erreur « de 1 » ; la baisse vaut environ $\eta\,(a\,\delta)^2$ (§18.7, ∂ 18.6).
+> ⚠️ **Le livre, corrigé — de combien baisse l'erreur ?** — p. 747-749 (figure 18.23) : retirer $A_o \times C_\delta$ ne fait pas baisser l'erreur « de 1 » ; la baisse vaut environ $\eta \cdot (a \cdot \delta)^2$ (§18.7, ∂ 18.6).
 
 > ⚠️ **Le livre, corrigé — une activation qui amplifie ?** — p. 767-768 (figure 18.40) : le changement est multiplié par $f'(z)$, amplifié seulement si $f'(z) > 1$ ; la sigmoïde atténue toujours (⚠️ du §18.10).
 

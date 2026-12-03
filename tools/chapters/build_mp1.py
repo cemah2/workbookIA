@@ -591,9 +591,9 @@ NOTES = {   # step -> (questions for the learner, observations of the reference 
     "MP1.2": ("""- Les lettres qui distinguent le mieux les deux langues :
 - Ce que mesure la case (données fr, code en) :
 - Pourquoi la diagonale est la plus petite valeur de sa ligne :""",
-              """- **Les lettres qui distinguent** : les lettres accentuées, presque absentes de l'anglais (é : 1,8 % des lettres du français ; à, è, ê, ç) ; côté anglais, w (2,7 % des lettres, contre 0,05 % en français), h (6,8 % contre 1,0 %), k et y ; q et u penchent vers le français. Les plus grandes contributions à $\\mathrm{KL}(p_{fr} \\| p_{en})$ viennent de é, u, à et q ; celles de $\\mathrm{KL}(p_{en} \\| p_{fr})$, de h, w et y.
-- **La case (données fr, code en)** vaut 4,674 bits : le coût moyen d'une lettre française codée avec les fréquences de l'anglais. Elle dépasse l'entropie du français (4,222) de 0,45 bit : c'est $\\mathrm{KL}(p_{fr} \\| p_{en})$, le surcoût d'un code fait pour l'autre langue.
-- **La diagonale est la plus petite valeur de sa ligne** parce que $H(p, q) = H(p) + \\mathrm{KL}(p \\| q)$ et que la KL est positive, nulle seulement si $q = p$ : aucun code ne fait mieux, en moyenne, que celui de la source elle-même."""),
+              """- **Les lettres qui distinguent** : les lettres accentuées, presque absentes de l'anglais (é : 1,8 % des lettres du français ; à, è, ê, ç) ; côté anglais, w (2,7 % des lettres, contre 0,05 % en français), h (6,8 % contre 1,0 %), k et y ; q et u penchent vers le français. Les plus grandes contributions à $\\mathrm{KL}(p_{fr} \\Vert p_{en})$ viennent de é, u, à et q ; celles de $\\mathrm{KL}(p_{en} \\Vert p_{fr})$, de h, w et y.
+- **La case (données fr, code en)** vaut 4,674 bits : le coût moyen d'une lettre française codée avec les fréquences de l'anglais. Elle dépasse l'entropie du français (4,222) de 0,45 bit : c'est $\\mathrm{KL}(p_{fr} \\Vert p_{en})$, le surcoût d'un code fait pour l'autre langue.
+- **La diagonale est la plus petite valeur de sa ligne** parce que $H(p, q) = H(p) + \\mathrm{KL}(p \\Vert q)$ et que la KL est positive, nulle seulement si $q = p$ : aucun code ne fait mieux, en moyenne, que celui de la source elle-même."""),
     "MP1.4": ("""- La longueur à partir de laquelle l'accuracy dépasse 95 % :
 - Pourquoi les extraits courts sont difficiles :
 - L'erreur qui domine sur 5 caractères :""",

@@ -1074,7 +1074,7 @@ print(f"{'ton' if UNET_OK_21 else 'le'} U-Net : une passe sur un batch de 64 ima
 # --- 🎛️ after 📈 B5.15: a noisy digit, step by step, for the two schedules (V7) ----------------------------------------
 WIDGET_T_MD = ("#### 🎛️ Manipulation : le pas, planning linéaire contre cosinus (rien à écrire)\n\n"
                "Un chiffre de test et un bruit fixés, bruités par la forme fermée au même pas des deux plannings de "
-               "$T = 1\\,000$ : à gauche le linéaire (L), à droite le cosinus (C) ; les courbes donnent $\\bar\\alpha_t$, "
+               "$T = 1\\ 000$ : à gauche le linéaire (L), à droite le cosinus (C) ; les courbes donnent $\\bar\\alpha_t$, "
                "les points marquent le pas choisi, et le titre le rapport signal sur bruit en décibels "
                "($10 \\log_{10} \\operatorname{SNR}$). *Fais glisser le pas : le cosinus garde le chiffre lisible bien "
                "plus longtemps, et le linéaire passe sa seconde moitié dans le bruit.*")

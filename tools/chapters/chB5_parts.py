@@ -66,13 +66,13 @@ COMMON_DIFF = (
 PART_A = Part("A", "Les mathématiques de ta librairie et leurs contrôles",
               "Tu écris dans `mylearn/diffusion.py` tout ce qui, dans un modèle de diffusion, ne dépend pas du réseau : les "
               "plannings de bruit et leurs constantes (B5.12), le bruitage en forme fermée (B5.14), le posterior et "
-              "l'estimation de $\\mathbf{x}_0$ (B5.16), puis un pas DDPM et un pas DDIM (B5.17). Entre deux, tu prédis "
+              "l'estimation de $\\mathbf x_0$ (B5.16), puis un pas DDPM et un pas DDIM (B5.17). Entre deux, tu prédis "
               "ce qu'un classifieur voit encore d'un chiffre bruité (B5.13) et tu lis les plannings sur une figure "
               "(B5.15). Pour finir, tu enchaînes tes pas sur des points 2D avec le vrai bruit, le contrôle qui "
               "attrape les erreurs d'indice et de racine avant tout entraînement (B5.18).\n\n" + COMMON_DIFF + "\n\n"
               "La cellule suivante charge les outils des parties A et B : `TEST_DIFF` (le fichier des tests), `T_STEPS` "
               "(le nombre de pas du notebook : 400 en mode rapide, 1 000 en mode complet), `BETAS` (le planning linéaire "
-              "du notebook, aux bornes multipliées par $1\\,000/T$ : avec les bornes par défaut et $T = 400$, il "
+              "du notebook, aux bornes multipliées par $1\\ 000/T$ : avec les bornes par défaut et $T = 400$, il "
               "resterait trop d'image au dernier pas, le piège « SNR final non nul » de la fiche), `DIGITS` (1 000 "
               "chiffres de test de MNIST, ramenés dans $[-1, 1]$ par `wbd.to_signed`, toujours les mêmes), "
               "`toy_schedule` (les neuf constantes de `noise_schedule`, écrites sans ton code, pour les vérifications) "
@@ -91,9 +91,9 @@ PART_A = Part("A", "Les mathématiques de ta librairie et leurs contrôles",
 - `cosine_beta_schedule(n_steps, s=0.008, max_beta=0.999)` : la fonction $f$ de la docstring évaluée aux $T + 1$ points $t/T$, $t = 0 \dots T$ (ni $T$ points, ni des points de $[0, 1)$), puis $\beta_t = \min(1 - f(t+1)/f(t),\ \text{max\_beta})$ pour $t = 0 \dots T - 1$, en float64 ; l'écrêtage à `max_beta` est atteint au dernier indice ; `ValueError` si `n_steps < 1`, `s < 0` ou `max_beta` hors de $(0, 1)$ (`nan` compris).
 - `noise_schedule(betas)` : un dictionnaire aux neuf clés de la docstring, chacune un tableau float64 de forme `(T,)`, **même pour des betas en float32** ; `alpha_bars_prev[0]` vaut 1, donc `posterior_variance[0]` vaut 0 **exactement** ; `ValueError` si `betas` n'est pas 1-D ou si un $\beta$ est hors de $(0, 1)$, `nan` compris.
 
-La première cellule de vérification essaie tes trois fonctions sur les exemples des docstrings, contre `np.linspace` et la forme fermée du cosinus, sur le cas $T = 1$, l'écrêtage et six refus, puis affiche $\bar\alpha$ au dernier indice du planning linéaire de $T$ = `T_STEPS` pas, avec les bornes par défaut puis multipliées par $1\,000/T$ (rien à taper). La seconde lance les 60 tests de l'exercice (`-k "test_linear_beta_schedule_ or test_cosine_beta_schedule_ or test_noise_schedule_"`).
+La première cellule de vérification essaie tes trois fonctions sur les exemples des docstrings, contre `np.linspace` et la forme fermée du cosinus, sur le cas $T = 1$, l'écrêtage et six refus, puis affiche $\bar\alpha$ au dernier indice du planning linéaire de $T$ = `T_STEPS` pas, avec les bornes par défaut puis multipliées par $1\ 000/T$ (rien à taper). La seconde lance les 60 tests de l'exercice (`-k "test_linear_beta_schedule_ or test_cosine_beta_schedule_ or test_noise_schedule_"`).
 
-Dans tes notes : pourquoi `posterior_variance[0]` vaut-il 0, et qu'en conclure pour le dernier pas de l'échantillonnage ? Avec $T = 400$, que vaut $\bar\alpha$ au dernier indice avec les bornes par défaut, quelle part de l'image reste-t-il (son coefficient $\sqrt{\bar\alpha}$), et pourquoi multiplier les bornes par $1\,000/T$ règle-t-il le problème (✏️ B5.2) ? Pourquoi un test « aucun $\beta$ n'est $\le 0$ ni $\ge 1$ » laisse-t-il passer un `nan` ?""",
+Dans tes notes : pourquoi `posterior_variance[0]` vaut-il 0, et qu'en conclure pour le dernier pas de l'échantillonnage ? Avec $T = 400$, que vaut $\bar\alpha$ au dernier indice avec les bornes par défaut, quelle part de l'image reste-t-il (son coefficient $\sqrt{\bar\alpha}$), et pourquoi multiplier les bornes par $1\ 000/T$ règle-t-il le problème (✏️ B5.2) ? Pourquoi un test « aucun $\beta$ n'est $\le 0$ ni $\ge 1$ » laisse-t-il passer un `nan` ?""",
        check=C.RELOAD + C.CHECK_12, solution=C.CHECK_12,
        after=tests_after("B5.12", "mylearn.diffusion.linear_beta_schedule(2)",
                          "test_linear_beta_schedule_ or test_cosine_beta_schedule_ or test_noise_schedule_", 60)),
@@ -103,7 +103,7 @@ Dans tes notes : pourquoi `posterior_variance[0]` vaut-il 0, et qu'en conclure p
        "bruité, et comparer à la convention de lisibilité de ✏️ B5.3.",
        "Ex B5.12 · ✏️ B5.3 · fiche §205.2 (« Le rapport signal sur bruit ») · ch. 27 (le classifieur de la partie B)",
        tracks="R, C", hypothesis=True,
-       body=r"""En ✏️ B5.3, tu as adopté une **convention** : un chiffre reste lisible tant que son rapport signal sur bruit vaut au moins 0,1. Qu'en pense un vrai lecteur ? La cellule suivante prépare `CLF`, le petit CNN de la partie B du ch. 27 (`wbd.classifier`), entraîné une fois sur 10 000 chiffres **propres** de MNIST ; il en reconnaît environ 96 % sur les 1 000 chiffres de test. Elle donne aussi `noisy_13(planning, pas)`, qui bruite ces 1 000 chiffres par la forme fermée, au **pas de l'article** 100, 300 ou 600 (les indices 99, 299 et 599), du planning linéaire ou cosinus de $T = 1\,000$, toujours avec le même bruit.
+       body=r"""En ✏️ B5.3, tu as adopté une **convention** : un chiffre reste lisible tant que son rapport signal sur bruit vaut au moins 0,1. Qu'en pense un vrai lecteur ? La cellule suivante prépare `CLF`, le petit CNN de la partie B du ch. 27 (`wbd.classifier`), entraîné une fois sur 10 000 chiffres **propres** de MNIST ; il en reconnaît environ 96 % sur les 1 000 chiffres de test. Elle donne aussi `noisy_13(planning, pas)`, qui bruite ces 1 000 chiffres par la forme fermée, au **pas de l'article** 100, 300 ou 600 (les indices 99, 299 et 599), du planning linéaire ou cosinus de $T = 1\ 000$, toujours avec le même bruit.
 
 L'expérience montre quatre chiffres à ces trois pas pour chaque planning, puis, pour chacun des six cas, le SNR et l'**accuracy** du classifieur sur les chiffres bruités. Tu peux calculer les six SNR (✏️ B5.3), pas l'accuracy. **Avant d'exécuter**, écris tes deux prédictions :
 - a) `strong_13` : dans combien des six cas (3 pas × 2 plannings) le classifieur reconnaît-il **au moins 70 %** des chiffres ? Un entier de 0 à 6 ;
@@ -145,13 +145,13 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
        body=mylearn_howto() + r"""
 
 **Contrat** de `q_sample(x0, t, alpha_bars, noise=None, rng=None)`, qui rend le couple `(x_t, noise)` :
-- $\mathbf{x}_t = \sqrt{\bar\alpha_{t}}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_{t}}\,\boldsymbol{\varepsilon}$ pour chaque exemple, avec **son** indice `t[n]` ; le coefficient est remis en forme `(N, 1, …, 1)`, quel que soit le nombre d'axes de `x0` (1-D, 2-D, `(N, C, H, W)`) ;
+- $\mathbf x_t = \sqrt{\bar\alpha_{t}} \cdot \mathbf x_0 + \sqrt{1 - \bar\alpha_{t}} \cdot \boldsymbol{\varepsilon}$ pour chaque exemple, avec **son** indice `t[n]` ; le coefficient est remis en forme `(N, 1, …, 1)`, quel que soit le nombre d'axes de `x0` (1-D, 2-D, `(N, C, H, W)`) ;
 - `t` a **exactement un indice entier par exemple**, de forme `(N,)` : un `t` de longueur 1 pour un batch de plusieurs exemples lève `ValueError`, **même si NumPy saurait le diffuser** ; un indice hors de $[0, T)$ aussi ;
 - `noise`, s'il est donné, a **exactement** la forme de `x0` (un bruit de forme `(2,)` pour `x0` de forme `(3, 2)` est refusé, même s'il se diffuse) ; sinon, **un seul** appel `rng.standard_normal(x0.shape)`, et c'est ce bruit qui est rendu (la cible de l'entraînement) ; `rng=None` : `np.random.default_rng()`, sans graine.
 
 La première cellule de vérification essaie ta fonction sur l'exemple de la docstring, sur 6 chiffres de MNIST `(6, 1, 28, 28)` à 6 indices différents, sur un `x0` en 1-D, sur le bruit tiré par `rng`, et quatre refus ; elle montre les 6 chiffres bruités. La seconde lance les 19 tests de l'exercice (`-k "test_q_sample_"`).
 
-Dans tes notes : que se passe-t-il, sans erreur, si tu multiplies `x0` de forme `(3, 1, 4, 3)` par `np.sqrt(alpha_bars[t])` de forme `(3,)` sans remise en forme (fiche, piège « `alpha_bars[t]` sans remise en forme ») ? Pourquoi rendre le bruit tiré, et pas seulement $\mathbf{x}_t$ ? Pourquoi refuser un `t` de longueur 1 que NumPy diffuserait volontiers ?""",
+Dans tes notes : que se passe-t-il, sans erreur, si tu multiplies `x0` de forme `(3, 1, 4, 3)` par `np.sqrt(alpha_bars[t])` de forme `(3,)` sans remise en forme (fiche, piège « `alpha_bars[t]` sans remise en forme ») ? Pourquoi rendre le bruit tiré, et pas seulement $\mathbf x_t$ ? Pourquoi refuser un `t` de longueur 1 que NumPy diffuserait volontiers ?""",
        check=C.RELOAD + C.CHECK_14, solution=C.CHECK_14,
        after=tests_after("B5.14", "mylearn.diffusion.q_sample([0.0], [0], [0.5], noise=[0.0])", "test_q_sample_", 19,
                          "ta fonction q_sample")),
@@ -160,7 +160,7 @@ Dans tes notes : que se passe-t-il, sans erreur, si tu multiplies `x0` de forme 
        "lire sur une figure ce qui distingue les plannings, et voir un même chiffre se dissoudre dans le bruit.",
        "Ex B5.14 · ✏️ B5.3 · fiche §205.2 (« Le planning linéaire… », « Le planning cosinus… », « Le rapport signal sur "
        "bruit » et le piège « un SNR final qui n'est pas nul »)", thread="MNIST", tracks="C",
-       body=r"""La figure trace $\bar\alpha$ (à gauche) et $\ln \operatorname{SNR}$ (à droite) de quatre plannings, en fonction de la **fraction de la chaîne** parcourue, (indice + 1)/$T$, pour les comparer malgré leurs $T$ différents : **L**, le linéaire de Ho et coll. ($T = 1\,000$) ; **C**, le cosinus ($T = 1\,000$) ; **D**, le linéaire raccourci à $T = 400$ avec les bornes par défaut ; **S**, le linéaire à $T = 400$ avec les bornes multipliées par $1\,000/T$, celui du notebook en mode rapide. Dessous, le même chiffre et le même bruit aux indices 0, 99, 199, …, 999 de L, puis de C. Rien ne dépend de ton code. Réponds en lisant la figure :
+       body=r"""La figure trace $\bar\alpha$ (à gauche) et $\ln \operatorname{SNR}$ (à droite) de quatre plannings, en fonction de la **fraction de la chaîne** parcourue, (indice + 1)/$T$, pour les comparer malgré leurs $T$ différents : **L**, le linéaire de Ho et coll. ($T = 1\ 000$) ; **C**, le cosinus ($T = 1\ 000$) ; **D**, le linéaire raccourci à $T = 400$ avec les bornes par défaut ; **S**, le linéaire à $T = 400$ avec les bornes multipliées par $1\ 000/T$, celui du notebook en mode rapide. Dessous, le même chiffre et le même bruit aux indices 0, 99, 199, …, 999 de L, puis de C. Rien ne dépend de ton code. Réponds en lisant la figure :
 - a) `same_curve_15` : laquelle des deux courbes à $T = 400$ suit celle de L : `"D"` ou `"S"` ?
 - b) `largest_end_15` : quel planning garde **le plus** de l'image à son dernier indice : `"L"`, `"C"`, `"D"` ou `"S"` ?
 - c) `cos_above_15` : sur quelle part de la chaîne le $\ln \operatorname{SNR}$ de C est-il au-dessus de celui de L ? `"A"` moins de la moitié ; `"B"` entre la moitié et 90 % ; `"C"` plus de 95 %.
@@ -181,8 +181,8 @@ Dans tes notes : avec L, à partir de quelle colonne de la grille ne distingues-
        after=[("md", C.WIDGET_T_MD), ("code", C.WIDGET_T)]),
 
     Ex("B5.16", "🔨", 2, 30, "q_posterior_mean_variance et predict_x0_from_eps",
-       "écrire la moyenne et la variance du posterior d'un pas, et l'estimation de $\\mathbf{x}_0$ à partir d'un bruit.",
-       "Ex B5.14 · ∂ B5.7 · fiche §205.3 (« Le posterior : un pas en arrière quand on connaît $\\mathbf{x}_0$ », « Prédire "
+       "écrire la moyenne et la variance du posterior d'un pas, et l'estimation de $\\mathbf x_0$ à partir d'un bruit.",
+       "Ex B5.14 · ∂ B5.7 · fiche §205.3 (« Le posterior : un pas en arrière quand on connaît $\\mathbf x_0$ », « Prédire "
        "le bruit »)", tracks="R, M, C", mylearn="diffusion.py",
        body=mylearn_howto() + r"""
 
@@ -191,11 +191,11 @@ Dans tes notes : avec L, à partir de quelle colonne de la grille ne distingues-
   - `schedule` est le dictionnaire de `noise_schedule` (B5.12) ; tu y lis `posterior_mean_coef1`, `posterior_mean_coef2` et `posterior_variance` à l'indice de chaque exemple ;
   - `mean` a la forme de `x0` ; `variance` a la forme `(N, 1, …, 1)`, avec **autant d'axes que `x0`** (`(N,)` si `x0` est 1-D), et vaut 0 à l'indice 0 ;
   - mêmes règles que `q_sample` pour `t` (un indice entier par exemple, dans $[0, T)$) ; `x_t` a **exactement** la forme de `x0`, sans diffusion.
-- `predict_x0_from_eps(x_t, t, eps, alpha_bars)` : $\hat{\mathbf{x}}_0 = \big(\mathbf{x}_t - \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}\big) / \sqrt{\bar\alpha_t}$, de la forme de `x_t` ; `eps` a exactement la forme de `x_t` ; mêmes règles pour `t`. L'aller-retour `predict_x0_from_eps(q_sample(x0, t, ab, noise)[0], t, noise, ab)` redonne `x0`.
+- `predict_x0_from_eps(x_t, t, eps, alpha_bars)` : $\hat{\mathbf{x}}_ 0 = \big(\mathbf x_t - \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol{\varepsilon}\big) / \sqrt{\bar\alpha_t}$, de la forme de `x_t` ; `eps` a exactement la forme de `x_t` ; mêmes règles pour `t`. L'aller-retour `predict_x0_from_eps(q_sample(x0, t, ab, noise)[0], t, noise, ab)` redonne `x0`.
 
 La première cellule de vérification essaie tes deux fonctions sur les exemples des docstrings, les formes de la variance en 4-D et en 1-D, un **Bayes numérique** en dimension 1 (le produit des deux densités gaussiennes de ∂ B5.7, normalisé sur une grille de 600 001 points, dont on lit la moyenne et la variance), l'aller-retour avec le vrai bruit et quatre refus. La seconde lance les 29 tests de l'exercice (`-k "test_q_posterior_mean_variance_ or test_predict_x0_from_eps_"`).
 
-Dans tes notes : à l'indice 0, que valent la moyenne et la variance du posterior, et pourquoi ? À combien près la moyenne du Bayes numérique et ta formule s'accordent-elles (la ligne sous les vérifications), et pourquoi une grille suffit-elle ici ? Que devient l'erreur de $\hat{\mathbf{x}}_0$ quand le bruit prédit se trompe de 0,1, au pas 10 puis au dernier pas du planning du notebook ?""",
+Dans tes notes : à l'indice 0, que valent la moyenne et la variance du posterior, et pourquoi ? À combien près la moyenne du Bayes numérique et ta formule s'accordent-elles (la ligne sous les vérifications), et pourquoi une grille suffit-elle ici ? Que devient l'erreur de $\hat{\mathbf{x}}_ 0$ quand le bruit prédit se trompe de 0,1, au pas 10 puis au dernier pas du planning du notebook ?""",
        check=C.RELOAD + C.CHECK_16, solution=C.CHECK_16,
        after=tests_after("B5.16", "mylearn.diffusion.predict_x0_from_eps([0.0], [0], [0.0], [0.5])",
                          "test_q_posterior_mean_variance_ or test_predict_x0_from_eps_", 29)),
@@ -207,12 +207,12 @@ Dans tes notes : à l'indice 0, que valent la moyenne et la variance du posterio
        body=mylearn_howto() + r"""
 
 **Contrat**
-- `ddpm_step(x_t, t, eps_pred, schedule, rng=None, variance="posterior", clip_x0=None)` rend $\mathbf{x}_{t-1}$, de la forme de `x_t` :
+- `ddpm_step(x_t, t, eps_pred, schedule, rng=None, variance="posterior", clip_x0=None)` rend $\mathbf x_{t-1}$, de la forme de `x_t` :
   - `t` est un **entier Python** de $[0, T)$, le même pour tout le batch ; −1 est refusé ;
   - `variance` vaut exactement `"posterior"` ($\tilde\beta_t$) ou `"beta"` ($\beta_t$), et se vérifie **même à $t = 0$** : la clause *Raises* de la docstring est inconditionnelle ;
-  - sans `clip_x0`, la moyenne de l'algorithme 2 de Ho et coll. ; avec `clip_x0`, $\hat{\mathbf{x}}_0$ écrêté à `[-clip_x0, clip_x0]` (la borne reçue, pas 1), puis la moyenne du posterior ;
+  - sans `clip_x0`, la moyenne de l'algorithme 2 de Ho et coll. ; avec `clip_x0`, $\hat{\mathbf{x}}_ 0$ écrêté à `[-clip_x0, clip_x0]` (la borne reçue, pas 1), puis la moyenne du posterior ;
   - à $t > 0$, on ajoute `sqrt(var) * z` : **l'écart-type**, pas la variance ; $\mathbf{z}$ est tiré de `rng`, de la forme de `x_t`, sans dépendre des valeurs de `x_t` ni de `eps_pred` (deux appels avec la même graine tirent le même $\mathbf{z}$ : c'est ainsi que les tests isolent la moyenne) ; **aucun bruit à $t = 0$**.
-- `ddim_step(x_t, t, t_prev, eps_pred, alpha_bars, eta=0.0, rng=None)` rend $\mathbf{x}_{t_{\text{prev}}}$ :
+- `ddim_step(x_t, t, t_prev, eps_pred, alpha_bars, eta=0.0, rng=None)` rend $\mathbf x_{t_{\text{prev}}}$ :
   - `t_prev = -1` veut dire « l'image propre » : $\bar\alpha_{\text{prev}} = 1$ ; **ne lis pas `alpha_bars[-1]`** ;
   - `ValueError` si $-1 \le t_{\text{prev}} < t < T$ n'est pas vérifié (`t_prev >= t` refusé), ou si `eta` est hors de $[0, 1]$, `nan` compris ;
   - avec `eta = 0`, **aucun nombre n'est tiré de `rng`** (les tests vérifient l'état du générateur).
@@ -225,23 +225,23 @@ Dans tes notes : pourquoi n'ajoute-t-on pas de bruit au dernier pas, et que verr
                          "test_ddpm_step_ or test_ddim_step_", 101)),
 
     Ex("B5.18", "🔬", 2, 25, "Avec le vrai bruit, DDPM et DDIM retrouvent-ils x_0 ? Contrôle sur des données 2D",
-       "enchaîner tes pas DDPM et DDIM avec le vrai bruit, pour savoir lesquels doivent retrouver $\\mathbf{x}_0$ "
+       "enchaîner tes pas DDPM et DDIM avec le vrai bruit, pour savoir lesquels doivent retrouver $\\mathbf x_0$ "
        "exactement : le contrôle de ta librairie avant tout entraînement.",
        "Ex B5.17 · fiche §205.5 (« L'algorithme »), §205.6 (« L'idée de DDIM », « Le paramètre η »)", tracks="M, C",
-       body=r"""Un réseau parfait prédirait le **vrai** bruit. Sans réseau, on peut donc éprouver une chaîne d'échantillonnage : partir d'une donnée $\mathbf{x}_0$ connue, la bruiter jusqu'au dernier indice, puis remonter en donnant aux pas « le vrai bruit » à la place de $\boldsymbol{\varepsilon}_\theta$. La fiche dit qu'**un** pas DDIM vers l'indice −1 rend alors $\mathbf{x}_0$. Mais quel est « le vrai bruit » au milieu d'une chaîne, et qu'en est-il des chaînes entières ?
+       body=r"""Un réseau parfait prédirait le **vrai** bruit. Sans réseau, on peut donc éprouver une chaîne d'échantillonnage : partir d'une donnée $\mathbf x_0$ connue, la bruiter jusqu'au dernier indice, puis remonter en donnant aux pas « le vrai bruit » à la place de $\boldsymbol\varepsilon_\theta$. La fiche dit qu'**un** pas DDIM vers l'indice −1 rend alors $\mathbf x_0$. Mais quel est « le vrai bruit » au milieu d'une chaîne, et qu'en est-il des chaînes entières ?
 
 **Contrat**
-- `true_noise_18(x_t, t, x0, alpha_bars)` : le bruit $\boldsymbol{\varepsilon}$ tel que $\mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}$, pour un indice `t` entier (le même pour tout le batch) ; un nouveau tableau, de la forme de `x_t` ;
+- `true_noise_18(x_t, t, x0, alpha_bars)` : le bruit $\boldsymbol{\varepsilon}$ tel que $\mathbf x_t = \sqrt{\bar\alpha_t} \cdot \mathbf x_0 + \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol{\varepsilon}$, pour un indice `t` entier (le même pour tout le batch) ; un nouveau tableau, de la forme de `x_t` ;
 - `ddpm_chain_18(x0, eps, schedule, rng, oracle=False)` : $\mathbf{x}$ à l'indice $T - 1$ fait de `x0` et `eps` par la forme fermée, puis ta `ddpm_step` de l'indice $T - 1$ à 0 (avec `rng`, sans écrêtage, la variance par défaut), avec pour `eps_pred` le bruit **initial** `eps` à chaque pas (`oracle=False`), ou le vrai bruit du $\mathbf{x}$ **courant**, `true_noise_18(x, t, x0, …)` (`oracle=True`) ; rend le $\mathbf{x}$ final ;
 - `ddim_chain_18(x0, eps, alpha_bars, timesteps, eta=0.0, rng=None)` : $\mathbf{x}$ à l'indice `timesteps[0]` fait de `x0` et `eps`, puis ta `ddim_step` de chaque indice de la sous-séquence décroissante `timesteps` au suivant, et du dernier à −1, toujours avec `eps_pred = eps`, le bruit initial ; rend le $\mathbf{x}$ final.
 
-La cellule de vérification essaie tes trois fonctions sur un planning de 3 pas, contre la chaîne écrite pas à pas. Puis l'expérience prend 500 points de l'anneau de 8 gaussiennes (`wbd.ring`), le planning du notebook (ta `noise_schedule` de `BETAS`), et mesure l'écart maximal entre $\mathbf{x}_0$ et la fin de cinq chaînes : DDPM avec le bruit initial ; DDPM avec le vrai bruit du $\mathbf{x}$ courant ; DDIM ($\eta = 0$) sur tous les indices ; DDIM ($\eta = 0$) sur 10 indices (`wbd.ddim_timesteps(T_STEPS, 10)`) ; DDIM ($\eta = 1$) sur tous les indices. Réponds ensuite, d'après le tableau, par `True` ou `False` : la chaîne retrouve-t-elle $\mathbf{x}_0$ à $10^{-6}$ près ?
+La cellule de vérification essaie tes trois fonctions sur un planning de 3 pas, contre la chaîne écrite pas à pas. Puis l'expérience prend 500 points de l'anneau de 8 gaussiennes (`wbd.ring`), le planning du notebook (ta `noise_schedule` de `BETAS`), et mesure l'écart maximal entre $\mathbf x_0$ et la fin de cinq chaînes : DDPM avec le bruit initial ; DDPM avec le vrai bruit du $\mathbf{x}$ courant ; DDIM ($\eta = 0$) sur tous les indices ; DDIM ($\eta = 0$) sur 10 indices (`wbd.ddim_timesteps(T_STEPS, 10)`) ; DDIM ($\eta = 1$) sur tous les indices. Réponds ensuite, d'après le tableau, par `True` ou `False` : la chaîne retrouve-t-elle $\mathbf x_0$ à $10^{-6}$ près ?
 - a) `ddpm_fixed_18` : DDPM, bruit initial à chaque pas ;
 - b) `ddpm_oracle_18` : DDPM, vrai bruit du $\mathbf{x}$ courant ;
 - c) `ddim_ten_18` : DDIM, $\eta = 0$, 10 pas ;
 - d) `ddim_eta1_18` : DDIM, $\eta = 1$, tous les pas.
 
-Dans tes notes : pourquoi le bruit initial n'est-il plus « le vrai bruit » d'un $\mathbf{x}_t$ de la chaîne DDPM après le premier pas, alors qu'il le reste tout au long de la chaîne DDIM avec $\eta = 0$ ? Pourquoi la chaîne DDPM avec le vrai bruit courant finit-elle exactement sur $\mathbf{x}_0$, quelle que soit sa trajectoire (regarde le dernier pas) ? Pourquoi le nombre de pas de DDIM ne change-t-il rien ici, alors qu'il comptera avec un réseau ? Quelle erreur de ta librairie ce contrôle aurait-il attrapée (un indice décalé, $\bar\alpha$ au lieu de $\sqrt{\bar\alpha}$), et laquelle pas ?""",
+Dans tes notes : pourquoi le bruit initial n'est-il plus « le vrai bruit » d'un $\mathbf x_t$ de la chaîne DDPM après le premier pas, alors qu'il le reste tout au long de la chaîne DDIM avec $\eta = 0$ ? Pourquoi la chaîne DDPM avec le vrai bruit courant finit-elle exactement sur $\mathbf x_0$, quelle que soit sa trajectoire (regarde le dernier pas) ? Pourquoi le nombre de pas de DDIM ne change-t-il rien ici, alors qu'il comptera avec un réseau ? Quelle erreur de ta librairie ce contrôle aurait-il attrapée (un indice décalé, $\bar\alpha$ au lieu de $\sqrt{\bar\alpha}$), et laquelle pas ?""",
        todo=C.TODO_18, check=C.CHECK_18, solution=C.SOLUTION_18 + "\n\n\n" + C.ANSWERS_18 + "\n\n\n" + C.CHECK_18,
        record=(f'wb.record("B5.18a", {B18["a"]}, mistakes={{"relis l\'écart de la première ligne du tableau": {not B18["a"]}}})\n'
                f'wb.record("B5.18b", {B18["b"]}, mistakes={{"relis l\'écart de la deuxième ligne du tableau": {not B18["b"]}}})\n'
@@ -283,7 +283,7 @@ PART_B = Part("B", "Jouets 2D : un MLP débruiteur, puis le flow matching",
               "suivante affiche ses deux repères, deux échantillons de l'anneau et du bruit pur.\n\n"
               "**Encoder le pas.** Le MLP reçoit une **position entière**, comme le U-Net : l'indice $t$ du pas pour la "
               "diffusion ; pour le flow matching, dont le temps $s$ est continu sur $[0, 1]$, on le prend sur une "
-              "grille de 1 000 valeurs, $s = u / 1\\,000$ avec $u$ entier de 1 à 1 000 (`wbd.FM_POSITIONS` = 1 001 "
+              "grille de 1 000 valeurs, $s = u / 1\\ 000$ avec $u$ entier de 1 à 1 000 (`wbd.FM_POSITIONS` = 1 001 "
               "positions). La position $p$ est encodée par la ligne $p$ de ta `positional_encoding` de B3 "
               "(`mylearn.attention`) : si tu n'as pas écrit `attention.py`, la référence la remplace (une ligne ℹ️ le "
               "dit) ; s'il existe sans cette fonction, la vérification te le signale. La référence d'`attention.py` "
@@ -305,12 +305,12 @@ PART_B = Part("B", "Jouets 2D : un MLP débruiteur, puis le flow matching",
   - `forward(x, t)` : `x` de forme `(N, 2)` en float32, `t` de forme `(N,)` en int64 → `net` appliqué aux coordonnées **suivies** de l'encodage de la position, `(N, 2)`.
 - `train_19(model, data, alpha_bars, n_iters, batch_size, lr, generator)` entraîne `model` sur place et rend la liste des `n_iters` loss (des floats Python) :
   - un `torch.optim.AdamW(model.parameters(), lr=lr)`, avec ses autres réglages par défaut ;
-  - à chaque itération, **dans cet ordre**, trois tirages par `generator` : les indices du batch `torch.randint(len(data), (batch_size,))`, les pas `torch.randint(0, T, (batch_size,))` ($T$ = `len(alpha_bars)`), le bruit `torch.randn((batch_size, 2))` ; puis $\mathbf{x}_t$ par la forme fermée en float32, la loss `F.mse_loss(model(x_t, t), eps)`, les gradients et un pas de l'optimiseur.
+  - à chaque itération, **dans cet ordre**, trois tirages par `generator` : les indices du batch `torch.randint(len(data), (batch_size,))`, les pas `torch.randint(0, T, (batch_size,))` ($T$ = `len(alpha_bars)`), le bruit `torch.randn((batch_size, 2))` ; puis $\mathbf x_t$ par la forme fermée en float32, la loss `F.mse_loss(model(x_t, t), eps)`, les gradients et un pas de l'optimiseur.
 - `sample_19(model, n, schedule, generator, rng)` : `n` points par l'échantillonnage ancestral : $\mathbf{x}$ = `torch.randn((n, 2), generator=generator)` converti en float64 NumPy, puis, pour $t$ de $T - 1$ à 0, la prédiction du réseau (sans gradient, en float32) et ta `ddpm_step(x, t, eps, schedule, rng=rng)` (variance du posterior, sans écrêtage) ; rend un tableau float64 `(n, 2)`.
 
 La cellule de vérification contrôle ton MLP (noms et formes du `state_dict`, le buffer `pe`, la sortie aux mêmes poids que le modèle du contrat), 5 itérations de `train_19` contre la recette du contrat (mêmes tirages, mêmes loss) et `sample_19` sur 6 points. La cellule suivante entraîne ton MLP avec les réglages de `SETTINGS_B` sur `DATA_B`, génère 2 000 points, trace la loss et les points, et vérifie qu'ils couvrent les 8 modes (une distance en tranches sous 0,2, plus de 80 % des points sur un mode). Le temps affiché est une mesure, pas une réponse.
 
-Dans tes notes : la loss descend-elle vers 0 ? Pourquoi pas, alors que le modèle génère de bons points (pense à ce que vaut l'erreur sur $\boldsymbol{\varepsilon}$ aux petits indices, où $\mathbf{x}_t$ ne dit presque rien du bruit) ? Combien de passes du réseau a coûté l'échantillonnage ? Que se passe-t-il si tu supprimes l'encodage du pas (des zéros à la place) ?""",
+Dans tes notes : la loss descend-elle vers 0 ? Pourquoi pas, alors que le modèle génère de bons points (pense à ce que vaut l'erreur sur $\boldsymbol{\varepsilon}$ aux petits indices, où $\mathbf x_t$ ne dit presque rien du bruit) ? Combien de passes du réseau a coûté l'échantillonnage ? Que se passe-t-il si tu supprimes l'encodage du pas (des zéros à la place) ?""",
        todo=C.TODO_19, check=C.CHECK_19, solution=C.SOLUTION_19 + "\n\n\n" + C.CHECK_19,
        after=[("code", C.EXPERIMENT_19)]),
 
@@ -319,10 +319,10 @@ Dans tes notes : la loss descend-elle vers 0 ? Pourquoi pas, alors que le modèl
        "du modèle de B5.19 selon le nombre de pas, sans présumer du gagnant.",
        "Ex B5.19 · fiche §205.9 (« Flow matching et rectified flow », encadré « la méthode d'Euler »), §205.6 (« L'idée "
        "de DDIM »)", tracks="M, C",
-       body=r"""Le flow matching relie la donnée et le bruit par la ligne droite $\mathbf{x}_s = (1 - s)\,\mathbf{x}_0 + s\,\boldsymbol{\varepsilon}$ (fiche §205.9) et fait prédire au réseau la vitesse $\mathbf{v} = \boldsymbol{\varepsilon} - \mathbf{x}_0$ ; on génère en suivant le champ des vitesses de $s = 1$ (le bruit) à $s = 0$. La question : à nombre de pas égal, ces points valent-ils mieux que ceux de DDIM avec le modèle de B5.19, qui prédit le bruit ? Même MLP, même budget d'entraînement, mêmes points de départ.
+       body=r"""Le flow matching relie la donnée et le bruit par la ligne droite $\mathbf x_s = (1 - s) \cdot \mathbf x_0 + s \cdot \boldsymbol{\varepsilon}$ (fiche §205.9) et fait prédire au réseau la vitesse $\mathbf{v} = \boldsymbol{\varepsilon} - \mathbf x_0$ ; on génère en suivant le champ des vitesses de $s = 1$ (le bruit) à $s = 0$. La question : à nombre de pas égal, ces points valent-ils mieux que ceux de DDIM avec le modèle de B5.19, qui prédit le bruit ? Même MLP, même budget d'entraînement, mêmes points de départ.
 
 **Contrat**
-- `train_fm_20(model, data, n_iters, batch_size, lr, generator)` : la recette de `train_19`, à trois différences près : le deuxième tirage est la position `u = torch.randint(1, 1001, (batch_size,))`, et $s = u / 1\,000$ ; l'entrée est $\mathbf{x}_s$ ; la cible est $\boldsymbol{\varepsilon} - \mathbf{x}_0$, et le modèle reçoit la position `u` (un `Denoiser2D_19(wbd.FM_POSITIONS)`, 1 001 positions). Rend la liste des loss.
+- `train_fm_20(model, data, n_iters, batch_size, lr, generator)` : la recette de `train_19`, à trois différences près : le deuxième tirage est la position `u = torch.randint(1, 1001, (batch_size,))`, et $s = u / 1\ 000$ ; l'entrée est $\mathbf x_s$ ; la cible est $\boldsymbol{\varepsilon} - \mathbf x_0$, et le modèle reçoit la position `u` (un `Denoiser2D_19(wbd.FM_POSITIONS)`, 1 001 positions). Rend la liste des loss.
 - `euler_20(model, n, n_steps, generator)` : $\mathbf{x}$ = `torch.randn((n, 2), generator=generator)`, puis `n_steps` pas d'Euler égaux, de $s = 1$ vers $s = 0$ : au pas $k$ (de 0 à `n_steps` − 1), la position `round(1000 * (1 - k / n_steps))` et $\mathbf{x} \leftarrow \mathbf{x} - \mathbf{v}/\text{n\_steps}$ ; sans gradient ; rend un tableau float64 `(n, 2)`.
 - `ddim_20(model, n, n_steps, alpha_bars, generator)` : $\mathbf{x}$ = `torch.randn((n, 2), generator=generator)` en float64 NumPy, puis ta `ddim_step` ($\eta = 0$) d'un indice au suivant de `wbd.ddim_timesteps(T, n_steps)` (de $T - 1$ à 0, `n_steps` indices), et du dernier à −1 ; rend un tableau float64 `(n, 2)`.
 
@@ -330,7 +330,7 @@ La cellule de vérification compare tes trois fonctions aux fonctions du contrat
 - a) `fewest_20` : le plus petit nombre de pas de `STEPS_20` à partir duquel la distance d'Euler est au plus le triple de sa distance à 100 pas ;
 - b) `better5_20` : à 5 pas, lequel a la plus petite distance : `"D"` (DDIM) ou `"E"` (Euler) ?
 
-Dans tes notes : pourquoi DDIM à 1 ou 2 pas rend-il des points aussi loin (regarde $\hat{\mathbf{x}}_0$ au dernier indice, et la division par $\sqrt{\bar\alpha_t}$) ? Et Euler à 1 pas, où envoie-t-il tous les points (fiche, encadré 🧮 « la MSE apprend une moyenne ») ? Le gagnant change-t-il avec le nombre de pas ? À 100 pas, compare le DDIM et le DDPM de B5.19 sur le même modèle : que conclus-tu de l'aléa de l'échantillonnage ancestral ? Qu'est-ce que la comparaison ne dit pas (un seul dataset, des réglages choisis pour l'un ou l'autre, la loss de chaque modèle) ?""",
+Dans tes notes : pourquoi DDIM à 1 ou 2 pas rend-il des points aussi loin (regarde $\hat{\mathbf{x}}_ 0$ au dernier indice, et la division par $\sqrt{\bar\alpha_t}$) ? Et Euler à 1 pas, où envoie-t-il tous les points (fiche, encadré 🧮 « la MSE apprend une moyenne ») ? Le gagnant change-t-il avec le nombre de pas ? À 100 pas, compare le DDIM et le DDPM de B5.19 sur le même modèle : que conclus-tu de l'aléa de l'échantillonnage ancestral ? Qu'est-ce que la comparaison ne dit pas (un seul dataset, des réglages choisis pour l'un ou l'autre, la loss de chaque modèle) ?""",
        given=GIVEN_20, todo=C.TODO_20, check=C.CHECK_20, solution=C.SOLUTION_20 + "\n\n\n" + C.CHECK_20,
        after=[("code", C.EXPERIMENT_20), ("todo", C.TODO_20B), ("check", C.CHECK_20B),
               ("solution", f'fewest_20, better5_20 = {A20["fewest"]}, "{A20["better5"]}"\n\n' + C.CHECK_20B),
@@ -348,7 +348,7 @@ PART_C = Part("C", "Le U-Net sur MNIST et Fashion-MNIST",
               "Place aux images. Tu écris d'abord le **U-Net minuscule** de la fiche (B5.21), que la suite de la partie "
               "entraîne sur MNIST, échantillonne, conditionne par la classe et évalue. Les images sont ramenées dans "
               "$[-1, 1]$ par une seule fonction, `wbd.to_signed` ($x / 127{,}5 - 1$ pour des octets) : le réseau, la "
-              "forme fermée et l'écrêtage de $\\hat{\\mathbf{x}}_0$ supposent tous cette échelle, et `wbd.to_unit` les "
+              "forme fermée et l'écrêtage de $\\hat{\\mathbf{x}}_ 0$ supposent tous cette échelle, et `wbd.to_unit` les "
               "ramène dans $[0, 1]$ pour l'affichage. Les données d'entraînement sont un sous-ensemble **figé** "
               "(`wbd.image_subset`) : 10 000 images en mode rapide, les 60 000 en mode complet, toujours dans le même "
               "ordre, de sorte que les petits sous-ensembles sont inclus dans les grands.",

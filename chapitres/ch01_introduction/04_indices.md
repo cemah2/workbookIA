@@ -282,7 +282,7 @@ d) Pour que le code soit juste, il faut que le 1ᵉʳ chiffre soit juste **et** 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\frac{9\,905}{10\,000} = 0{,}9905$. b) $1 -$ a), à écrire en pourcentage. c) $1\,200\,000 \times (1 - 0{,}9905)$. d) $0{,}9905^5$. e) $240\,000 \times (1 - 0{,}9905^5)$ : garde toutes les décimales de $0{,}9905^5$ sur ta calculatrice avant de multiplier.
+a) $\frac{9\ 905}{10\ 000} = 0{,}9905$. b) $1 -$ a), à écrire en pourcentage. c) $1\ 200\ 000 \times (1 - 0{,}9905)$. d) $0{,}9905^5$. e) $240\ 000 \times (1 - 0{,}9905^5)$ : garde toutes les décimales de $0{,}9905^5$ sur ta calculatrice avant de multiplier.
 
 </details>
 
@@ -300,7 +300,7 @@ b) pente $= \frac{\text{spectateurs du 12} - \text{spectateurs du 5}}{12 - 5}$. 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\frac{1\,290 + 1\,390}{2} = 1\,340$. b) $\frac{1\,550 - 1\,200}{12 - 5}$. c) $1\,200 + 3 \times$ pente. d) $1\,550 + 1 \times$ pente. e) pente des deux derniers jours $= 1\,550 - 1\,520$, à ajouter à la valeur du 12. f) spectateurs prévus en d) $\times 25 \times 0{,}10$.
+a) $\frac{1\ 290 + 1\ 390}{2} = 1\ 340$. b) $\frac{1\ 550 - 1\ 200}{12 - 5}$. c) $1\ 200 + 3 \times$ pente. d) $1\ 550 + 1 \times$ pente. e) pente des deux derniers jours $= 1\ 550 - 1\ 520$, à ajouter à la valeur du 12. f) spectateurs prévus en d) $\times 25 \times 0{,}10$.
 
 </details>
 
@@ -331,7 +331,7 @@ La pluie, toujours nulle, t'apprend-elle quelque chose sur un jour plutôt qu'un
 </details>
 <details><summary>Indice 2</summary>
 
-d) $\sqrt{240^2 + 320^2}$. e) le vecteur unitaire de la route est $\frac{(600 ;\ 800)}{1\,000}$ ; un point à 750 m est 750 fois ce vecteur. f) produit scalaire de $Q$ avec ce vecteur unitaire. g) Pythagore dans le triangle départ–$Q$–projection de $Q$.
+d) $\sqrt{240^2 + 320^2}$. e) le vecteur unitaire de la route est $\frac{(600 ;\ 800)}{1\ 000}$ ; un point à 750 m est 750 fois ce vecteur. f) produit scalaire de $Q$ avec ce vecteur unitaire. g) Pythagore dans le triangle départ–$Q$–projection de $Q$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -358,7 +358,7 @@ Temps total = nombre d'images × secondes par image × nombre d'annotateurs par 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : avec 2 s par image, $70\,000 \times 2 = 140\,000$ s, soit environ 39 h pour un passage. Pour les autres : 2, deux passages, plus l'arbitrage de 2 % des images ; 3, heures × coût horaire ; 4, divise $14 \times 10^6$ par $7 \times 10^4$ (divise les nombres, soustrais les exposants), puis compare le nombre de réponses possibles pour un chiffre et pour une photo ; 5, demande-toi qui fournit la « bonne réponse » quand on prédit le mot suivant, et combien d'heures coûterait l'étiquetage humain d'un milliard de textes.
+1 : avec 2 s par image, $70\ 000 \times 2 = 140\ 000$ s, soit environ 39 h pour un passage. Pour les autres : 2, deux passages, plus l'arbitrage de 2 % des images ; 3, heures × coût horaire ; 4, divise $14 \times 10^6$ par $7 \times 10^4$ (divise les nombres, soustrais les exposants), puis compare le nombre de réponses possibles pour un chiffre et pour une photo ; 5, demande-toi qui fournit la « bonne réponse » quand on prédit le mot suivant, et combien d'heures coûterait l'étiquetage humain d'un milliard de textes.
 
 </details>
 

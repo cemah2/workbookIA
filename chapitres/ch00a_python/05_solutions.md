@@ -135,7 +135,7 @@ a) `54` · b) `1` (6 est pair : il passe par le `if`, jamais par le `elif`) · c
 
 ### Ex 0A.4 — Un `groupby` à la main sur huit manchots ✏️
 
-a) Gentoo : $(5200 + 4650 + 5550) / 3 = 15\,400 / 3 \approx$ **5133,3** · b) Adelie : $(3750 + 3400 + 3900) / 3 = 11\,050 / 3 \approx$ **3683,3** · c) **3** manchots sur Dream (lignes 1, 3, 6) · d) **3950** (le plus lourd de Dream, ligne 6) · e) **2** Gentoo mâles (lignes 2 et 7) · f) **Adelie** : les moyennes sont Adelie 3683,3, Chinstrap $(3700 + 3950) / 2 = 3825$, Gentoo 5133,3.
+a) Gentoo : $(5200 + 4650 + 5550) / 3 = 15\ 400 / 3 \approx$ **5133,3** · b) Adelie : $(3750 + 3400 + 3900) / 3 = 11\ 050 / 3 \approx$ **3683,3** · c) **3** manchots sur Dream (lignes 1, 3, 6) · d) **3950** (le plus lourd de Dream, ligne 6) · e) **2** Gentoo mâles (lignes 2 et 7) · f) **Adelie** : les moyennes sont Adelie 3683,3, Chinstrap $(3700 + 3950) / 2 = 3825$, Gentoo 5133,3.
 
 **Démarche** : `groupby("species")` sépare les lignes en trois groupes, `["body_mass_g"]` garde la colonne, `.mean()` calcule une moyenne par groupe, `["Gentoo"]` lit la valeur de l'index `Gentoo`. Un filtre (`df[df["sex"] == "male"]`) garde les lignes où la condition est vraie, **avant** le comptage.
 **Erreurs fréquentes** : 3 en e, en comptant tous les Gentoo sans garder d'abord les mâles ; 3683,3 en f : `idxmin` renvoie le **nom** de l'espèce (le label de l'index), pas la valeur de la moyenne ; 5550 en d, le maximum de toute la colonne au lieu de celui du groupe Dream.
@@ -311,7 +311,7 @@ a) **22** : $x = 2 \to 2 \times 3 = 6 \to 6 + 1 = 7 \to 7 \times 3 = 21 \to 21 +
 
 ### Ex 0A.14 — Nombres et f-strings : la fiche d'un manchot 🔨
 a) **5.08** (`round(5076 / 1000, 2)`) · b) **`Gentoo (Biscoe): 5.1 kg, flipper 21.7 cm`**, avec `f"{species} ({island}): {mass_g / 1000:.1f} kg, flipper {flipper_mm / 10:.1f} cm"` · c) **9** (`50_000 // 5076`) · d) **4316** g (`50_000 % 5076`).
-**Pourquoi** : `:.1f` arrondit à l'affichage, sans modifier la variable ; `//` et `%` sont le quotient et le reste de la division euclidienne ($50\,000 = 5076 \times 9 + 4316$).
+**Pourquoi** : `:.1f` arrondit à l'affichage, sans modifier la variable ; `//` et `%` sont le quotient et le reste de la division euclidienne ($50\ 000 = 5076 \times 9 + 4316$).
 **Erreurs fréquentes** : `round(mass_g / 1000, 1)` en a ; oublier de convertir la nageoire en cm ; `50 // 5076` (des kg divisés par des g : 0).
 **Variante** : affiche la masse avec un séparateur de milliers : `f"{mass_g:,} g"` donne `5,076 g`.
 

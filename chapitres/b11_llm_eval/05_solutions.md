@@ -37,7 +37,7 @@ a) **B**. b) **2,45** : $(|14 - 6| - 1)^2 / 20 = 49 / 20$. c) **Vrai** : p > 0,0
 **À retenir** : mêmes questions, comparaison appariée ; seuls les désaccords informent.
 
 ### B11.R3 — Ch. B3 : le KV cache : ce qu'il garde, ce qu'il évite de recalculer, ce qu'il coûte en mémoire
-a) **A**. b) **36** Kio : $2 \times 12 \times 12 \times 64 \times 2 = 36\,864$ octets. c) **Vrai**.
+a) **A**. b) **36** Kio : $2 \times 12 \times 12 \times 64 \times 2 = 36\ 864$ octets. c) **Vrai**.
 **À retenir** : $2 \times L \times n_{kv} \times d_{tête} \times$ octets par token, multiplié par la longueur et par le batch.
 
 <a id="papier"></a>
@@ -52,7 +52,7 @@ a) **A**. b) **36** Kio : $2 \times 12 \times 12 \times 64 \times 2 = 36\,864$ o
 
 ### Ex B11.2 — Un juge et un humain sur dix réponses : accord, kappa de Cohen, kappa quadratique ✏️
 **Réponse** : a) **0,70** ; b) **0,42** ; c) **0,483** ; d) **0,559** ; e) **9** ; f) **Vrai**.
-**Démarche** : les colonnes 3, 6 et 9 diffèrent : $p_o = 0{,}7$. Parts de l'humain : 0,3 / 0,2 / 0,5 ; du juge : 0,1 / 0,2 / 0,7 ; $p_e = 0{,}03 + 0{,}04 + 0{,}35 = 0{,}42$. $\kappa = (0{,}7 - 0{,}42)/0{,}58 ≈ 0{,}483$. Kappa quadratique : les désaccords pèsent 1 (colonne 3), 1 (6) et 4 (9), soit 0,6 en moyenne ; l'attendu vaut $\sum p_h(i)\,p_j(j)\,(i-j)^2 = 0{,}06 + 0{,}84 + 0{,}02 + 0{,}14 + 0{,}2 + 0{,}1 = 1{,}36$ ; $\kappa_w = 1 - 0{,}6/1{,}36 ≈ 0{,}559$. e) La colonne 9 : 0 contre 2. f) Le juge met 2 sept fois, l'humain cinq.
+**Démarche** : les colonnes 3, 6 et 9 diffèrent : $p_o = 0{,}7$. Parts de l'humain : 0,3 / 0,2 / 0,5 ; du juge : 0,1 / 0,2 / 0,7 ; $p_e = 0{,}03 + 0{,}04 + 0{,}35 = 0{,}42$. $\kappa = (0{,}7 - 0{,}42)/0{,}58 ≈ 0{,}483$. Kappa quadratique : les désaccords pèsent 1 (colonne 3), 1 (6) et 4 (9), soit 0,6 en moyenne ; l'attendu vaut $\sum p_h(i) \cdot p_j(j) \cdot (i-j)^2 = 0{,}06 + 0{,}84 + 0{,}02 + 0{,}14 + 0{,}2 + 0{,}1 = 1{,}36$ ; $\kappa_w = 1 - 0{,}6/1{,}36 ≈ 0{,}559$. e) La colonne 9 : 0 contre 2. f) Le juge met 2 sept fois, l'humain cinq.
 **Erreurs fréquentes** : rapporter $p_o - p_e$ (0,28) ; calculer $p_e$ avec les parts d'un seul notateur ; pondérer par $|i - j|$ au lieu de $(i - j)^2$.
 **Variante** : le juge recopie l'humain sauf sur la colonne 9. Réponse : $p_o = 0{,}9$ ; parts du juge 0,2 / 0,2 / 0,6 ; $p_e = 0{,}06 + 0{,}04 + 0{,}30 = 0{,}40$ ; $\kappa = 0{,}5/0{,}6 ≈ 0{,}833$.
 
@@ -63,16 +63,16 @@ a) **A**. b) **36** Kio : $2 \times 12 \times 12 \times 64 \times 2 = 36\,864$ o
 **Variante** : la question complète la phrase par « data ». Réponse : 14 mots, 12 trigrammes, 9 dans le corpus (0,75) ; 7 huit-grammes, 4 dans le corpus (0,571).
 
 ### Ex B11.4 — Servir à la main : p50, p95, débit, coût en tokens et mémoire du KV cache ✏️
-**Réponse** : a) **1,05** s ; b) **3,325** s ; c) **0,680** requête par seconde ; d) **1,71** $ ; e) **128** Mio ; f) **1,0** Gio ; g) **Vrai**.
-**Démarche** : a) la moyenne des 5e et 6e valeurs triées. b) position $0{,}95 \times 9 = 8{,}55$ : $2{,}5 + 0{,}55 \times (4{,}0 - 2{,}5) = 3{,}325$. c) $10 / 14{,}7$. d) $10\,000 \times (900 \times 0{,}15 + 60 \times 0{,}60)/10^6 = 1{,}71$ $ : le prompt coûte quatre fois plus que la réponse, malgré un prix au token quatre fois plus bas. e) $2 \times 16 \times 8 \times 64 \times 4\,096 \times 2 = 134\,217\,728$ octets = 128 Mio. f) 8 × 128 Mio = 1 024 Mio = 1 Gio. g) Débit 3,3 contre 1 requête par seconde ; latence 2,4 s contre 1,0 s.
+**Réponse** : a) **1,05** s ; b) **3,325** s ; c) **0,680** requête par seconde ; d) **1,71** dollar ; e) **128** Mio ; f) **1,0** Gio ; g) **Vrai**.
+**Démarche** : a) la moyenne des 5e et 6e valeurs triées. b) position $0{,}95 \times 9 = 8{,}55$ : $2{,}5 + 0{,}55 \times (4{,}0 - 2{,}5) = 3{,}325$. c) $10 / 14{,}7$. d) $10\ 000 \times (900 \times 0{,}15 + 60 \times 0{,}60)/10^6 = 1{,}71$ dollar : le prompt coûte quatre fois plus que la réponse, malgré un prix au token quatre fois plus bas. e) $2 \times 16 \times 8 \times 64 \times 4\ 096 \times 2 = 134\ 217\ 728$ octets = 128 Mio. f) 8 × 128 Mio = 1 024 Mio = 1 Gio. g) Débit 3,3 contre 1 requête par seconde ; latence 2,4 s contre 1,0 s.
 **Erreurs fréquentes** : la moyenne (1,47) au lieu de la médiane ; le p95 « au plus proche » (4,0) ; inverser les prix ; oublier le facteur 2 des clés et des valeurs.
-**Variante** : le même modèle avec un contexte de 32 768 tokens et un batch de 4. Réponse : $128 \times 8 \times 4 = 4\,096$ Mio = 4 Gio, plus que les poids d'un modèle de 1 B en bfloat16.
+**Variante** : le même modèle avec un contexte de 32 768 tokens et un batch de 4. Réponse : $128 \times 8 \times 4 = 4\ 096$ Mio = 4 Gio, plus que les poids d'un modèle de 1 B en bfloat16.
 
 ### Ex B11.5 — Fermi : un assistant RAG pour 2 000 employés, API facturée au token ou GPU loué 🧮
-**Réponse** : a) **200 000** requêtes ; b) **84** $ ; c) **1 095** $ ; d) **0,35** requête par seconde ; e) **A**.
-**Démarche** : $2\,000 \times 5 \times 20 = 200\,000$. API : $200\,000 \times (2\,000 \times 0{,}15 + 200 \times 0{,}60)/10^6 = 200\,000 \times 0{,}00042 = 84$ $. GPU : $1{,}50 \times 730 = 1\,095$ $. Débit moyen : $200\,000 / (20 \times 8 \times 3\,600) ≈ 0{,}35$ requête par seconde, que n'importe quel serveur absorbe : le GPU passe l'essentiel du mois à attendre.
+**Réponse** : a) **200 000** requêtes ; b) **84** dollars ; c) **1 095** dollars ; d) **0,35** requête par seconde ; e) **A**.
+**Démarche** : $2\ 000 \times 5 \times 20 = 200\ 000$. API : $200\ 000 \times (2\ 000 \times 0{,}15 + 200 \times 0{,}60)/10^6 = 200\ 000 \times 0{,}00042 = 84$ dollars. GPU : $1{,}50 \times 730 = 1\ 095$ dollars. Débit moyen : $200\ 000 / (20 \times 8 \times 3\ 600) ≈ 0{,}35$ requête par seconde, que n'importe quel serveur absorbe : le GPU passe l'essentiel du mois à attendre.
 **Erreurs fréquentes** : compter le GPU seulement aux heures de bureau (il est loué tout le mois) ; oublier les passages dans les tokens envoyés.
-**Variante** : les documents ne peuvent pas sortir de l'entreprise. Réponse : l'API d'un fournisseur externe est exclue (ou demande un contrat et un hébergement dédiés) ; un serveur à soi, éteint la nuit (≈ 240 h, 360 $), devient l'option ; un petit modèle sur CPU (B11.20) se discute si la qualité, mesurée sur vos questions, suffit.
+**Variante** : les documents ne peuvent pas sortir de l'entreprise. Réponse : l'API d'un fournisseur externe est exclue (ou demande un contrat et un hébergement dédiés) ; un serveur à soi, éteint la nuit (≈ 240 h, 360 dollars), devient l'option ; un petit modèle sur CPU (B11.20) se discute si la qualité, mesurée sur vos questions, suffit.
 
 <a id="reflexion"></a>
 
@@ -184,7 +184,7 @@ a) **A**. b) **36** Kio : $2 \times 12 \times 12 \times 64 \times 2 = 36\,864$ o
 **Variante** : que donnerait une quantification qui garde en float32 la dernière couche (la tête de langage) ? Réponse : ici rien de plus à garder : la tête est liée à la table d'embedding, déjà en float32 ; on essaierait plutôt d'exclure les premières couches, puis on remesurerait.
 
 ### Ex B11.20 — Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés 📦
-**Réponse** : a) taux de succès du cache normalisé **0,9427** ; b) du cache brut **0,7990** ; c) **0,1004** $ pour 1 000 requêtes. Mesures en direct (machine de référence) : 48 tokens en 2,6 s avec KV cache, 37 s sans (× 14) ; premier texte après 1,0 s, fin après 3,8 s.
+**Réponse** : a) taux de succès du cache normalisé **0,9427** ; b) du cache brut **0,7990** ; c) **0,1004** dollar pour 1 000 requêtes. Mesures en direct (machine de référence) : 48 tokens en 2,6 s avec KV cache, 37 s sans (× 14) ; premier texte après 1,0 s, fin après 3,8 s.
 **Démarche** : sans KV cache, chaque nouveau token relit les ≈ 650 tokens du prompt : le coût de chaque pas est celui d'un prompt entier, et l'écart grandit avec la longueur générée. Le streaming n'accélère rien mais change ce que l'utilisateur ressent : il lit au bout d'une seconde. Le journal répète beaucoup ses questions (55 questions différentes pour 960 requêtes) : un cache à clé normalisée sert 94 % des requêtes sans appeler le modèle, 14 points de plus qu'un cache mot pour mot. Le coût en tokens est dominé par le prompt (≈ 620 tokens envoyés contre ≈ 12 reçus).
 **Erreurs fréquentes** : chronométrer sans `min_new_tokens` (le modèle s'arrête plus tôt sans cache et la comparaison est fausse) ; lire le streamer après `join` (le premier texte paraît arriver à la fin) ; compter le premier passage d'une question comme un succès du cache.
 **Variante** : quelle taille de batch pour un p95 sous 10 s au meilleur coût (manipulation) ? Réponse : int8 au batch 4 (p95 ≈ 6,2 s, 0,90 requête par seconde) ; au batch 8, le p95 dépasse 11 s.

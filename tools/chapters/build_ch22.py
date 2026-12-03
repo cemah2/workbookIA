@@ -1434,10 +1434,10 @@ Dans tes notes : pourquoi `output[:, -1]` n'est-il pas l'état final d'un résea
             "couche, concaténés ; `h_n` a la forme `(couches × 2, N, H)` = `(6, 4, 20)`, même avec `batch_first=True`, "
             "rangée couche par couche puis sens par sens : l'indice $2\\ell + s$. Le sens arrière lit la séquence à "
             "l'envers : il finit au pas 0, d'où `output[:, 0, 20:] == h_n[5]` ; `output[:, -1]` mélange donc l'état "
-            "final du sens avant et le **premier** état du sens arrière. Paramètres : $2 \\times 4\\,(10 \\cdot 20 + "
-            "20^2 + 40) = 5\\,120$ pour la première couche, $2 \\times 4\\,(40 \\cdot 20 + 20^2 + 40) = 9\\,920$ pour "
+            "final du sens avant et le **premier** état du sens arrière. Paramètres : $2 \\times 4 \\cdot (10 \\cdot 20 + "
+            "20^2 + 40) = 5\\ 120$ pour la première couche, $2 \\times 4 \\cdot (40 \\cdot 20 + 20^2 + 40) = 9\\ 920$ pour "
             "chacune des deux autres, qui lisent les $2H = 40$ valeurs de la couche du dessous : 24 960 en tout ; "
-            "avec un seul sens, $2\\,560 + 2 \\times 4\\,(20 \\cdot 20 + 400 + 40) = 9\\,280$."),
+            "avec un seul sens, $2\\ 560 + 2 \\times 4 \\cdot (20 \\cdot 20 + 400 + 40) = 9\\ 280$."),
 
     Ex("22.23", "📦", 3, 45, "Prévoir les taches solaires avec nn.LSTM, face à la persistance",
        "préparer une série sans fuite, entraîner un LSTM many-to-one et le juger face à la persistance.",
@@ -2089,8 +2089,8 @@ Dans tes notes : pourquoi l'accuracy s'effondre-t-elle quand on mélange les ima
             "voit plus qu'une suite de positions sans ordre et tombe autour de 50 % (il reconnaît encore une partie des "
             "vols à plat). À l'envers, une balle qui monte devient une balle qui descend, et elle va de droite à gauche, "
             "ce que le réseau n'a jamais vu : il confond les deux pentes et même le vol à plat, d'où un quart environ. "
-            "Avec la carte entière, le LSTM recevrait 2 048 valeurs par image : $4 \\times (2\\,048 \\times 32 + "
-            "32^2 + 64) = 266\\,496$ poids, treize fois plus, pour une information que le max pooling garde."),
+            "Avec la carte entière, le LSTM recevrait 2 048 valeurs par image : $4 \\times (2\\ 048 \\times 32 + "
+            "32^2 + 64) = 266\\ 496$ poids, treize fois plus, pour une information que le max pooling garde."),
 
     Ex("22.29", "🏆", 4, 120, "Défi taches solaires : battre la persistance de 20 % à six mois",
        "construire la meilleure prévision à six mois des taches solaires, jugée sur une période qu'on ne voit qu'une fois.",
@@ -2132,7 +2132,7 @@ def objectives_cell() -> list:
                "**Rappel express.** Cellule RNN : $h_t = \\tanh(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh})$. "
                "LSTM (portes $i, f, g, o$) : $c_t = f_t \\odot c_{t-1} + i_t \\odot g_t$, "
                "$h_t = o_t \\odot \\tanh(c_t)$. GRU (portes $r, z, n$) : $h_t = (1 - z_t) \\odot n_t + z_t \\odot "
-               "h_{t-1}$. Paramètres d'une couche PyTorch : $k\\,(DH + H^2 + 2H)$, $k = 1, 4, 3$. Fenêtres : "
+               "h_{t-1}$. Paramètres d'une couche PyTorch : $k \\cdot (DH + H^2 + 2H)$, $k = 1, 4, 3$. Fenêtres : "
                "$N = \\lfloor (T - w - h)/s \\rfloor + 1$. Température : $p = \\mathrm{softmax}(z/T)$.")]
 
 

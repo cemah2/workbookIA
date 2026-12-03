@@ -76,7 +76,7 @@ Dans B : 40 % de 200. Dans A et B : le quart de ce nombre. $P(A, B)$ est ce dern
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : B reçoit 40 % des 200 fléchettes, $0{,}4 \times 200 = 80$ ; A et B à la fois en reçoivent le quart, soit 20. Pour les autres : 2 : divise ce dernier nombre par 200, ou calcule $P(A \mid B)\,P(B)$ ; 3 : multiplie par $P(B)$ la définition $P(A \mid B) = \frac{P(A, B)}{P(B)}$, puis fais de même avec $P(B \mid A)$ ; 4 : « A et B » et « B et A » désignent-ils la même région du mur ? 5 : la partie commune est-elle incluse dans A ? Compare leurs aires ; 6 : pour des événements indépendants, la règle du produit devient $P(A, B) = P(A)\,P(B)$.
+Question 1 : B reçoit 40 % des 200 fléchettes, $0{,}4 \times 200 = 80$ ; A et B à la fois en reçoivent le quart, soit 20. Pour les autres : 2 : divise ce dernier nombre par 200, ou calcule $P(A \mid B) \cdot P(B)$ ; 3 : multiplie par $P(B)$ la définition $P(A \mid B) = \frac{P(A, B)}{P(B)}$, puis fais de même avec $P(B \mid A)$ ; 4 : « A et B » et « B et A » désignent-ils la même région du mur ? 5 : la partie commune est-elle incluse dans A ? Compare leurs aires ; 6 : pour des événements indépendants, la règle du produit devient $P(A, B) = P(A) \cdot P(B)$.
 
 </details>
 
@@ -166,7 +166,7 @@ Quelles transactions ce modèle classe-t-il bien, et lesquelles rate-t-il ? L'ac
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : le modèle classe bien les 990 transactions normales et rate les 10 fraudes : accuracy $\frac{990}{1\,000} = 0{,}99$, recall $\frac{0}{10} = 0$. Pour les autres : 2 : que mesure ici l'accuracy : ce que le modèle a appris, ou la rareté des fraudes ? 3 : relis le ch. 1 : quel score un modèle doit-il battre pour avoir appris quelque chose, et comment l'obtient-on sans rien apprendre ? 4 : l'écart-type d'une proportion $p$ mesurée sur $n$ exemples vaut environ $\sqrt{p(1 - p)/n}$ : calcule-le avec $p = 0{,}7$, pour $n = 20$ puis pour $n = 20\,000$ ; 5 : dans $\frac{TP + TN}{n}$, une erreur sur un malade et une erreur sur une personne saine retirent-elles la même chose ? 6 : dans le tableau de la fiche §3.7.9, cherche la mesure qui calcule un score sur les positifs, un autre sur les négatifs, puis fait la moyenne des deux.
+Question 1 : le modèle classe bien les 990 transactions normales et rate les 10 fraudes : accuracy $\frac{990}{1\ 000} = 0{,}99$, recall $\frac{0}{10} = 0$. Pour les autres : 2 : que mesure ici l'accuracy : ce que le modèle a appris, ou la rareté des fraudes ? 3 : relis le ch. 1 : quel score un modèle doit-il battre pour avoir appris quelque chose, et comment l'obtient-on sans rien apprendre ? 4 : l'écart-type d'une proportion $p$ mesurée sur $n$ exemples vaut environ $\sqrt{p(1 - p)/n}$ : calcule-le avec $p = 0{,}7$, pour $n = 20$ puis pour $n = 20\ 000$ ; 5 : dans $\frac{TP + TN}{n}$, une erreur sur un malade et une erreur sur une personne saine retirent-elles la même chose ? 6 : dans le tableau de la fiche §3.7.9, cherche la mesure qui calcule un score sur les positifs, un autre sur les négatifs, puis fait la moyenne des deux.
 
 </details>
 
@@ -242,7 +242,7 @@ Calcule d'abord les quatre écarts à la moyenne, puis leurs carrés et leur som
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : la moyenne vaut $\frac{2 + 4 + 4 + 6}{4} = 4$ ; les écarts sont $-2, 0, 0, 2$, leurs carrés $4, 0, 0, 4$, de somme 8 ; divisée par $n = 4$, la variance vaut 2. Pour les autres : 2 : divise la même somme par $n - 1$, puis prends les racines ; 3 : l'une des deux bibliothèques divise par $n$ par défaut (`ddof=0`), l'autre par $n - 1$ (`ddof=1`) : laquelle fait quoi ? 4 : le nom de l'argument est dans l'indice 1 ; 5 : compare $\frac{1}{n}$ et $\frac{1}{n - 1}$ pour $n = 4$, puis pour $n = 10\,000$.
+Question 1 : la moyenne vaut $\frac{2 + 4 + 4 + 6}{4} = 4$ ; les écarts sont $-2, 0, 0, 2$, leurs carrés $4, 0, 0, 4$, de somme 8 ; divisée par $n = 4$, la variance vaut 2. Pour les autres : 2 : divise la même somme par $n - 1$, puis prends les racines ; 3 : l'une des deux bibliothèques divise par $n$ par défaut (`ddof=0`), l'autre par $n - 1$ (`ddof=1`) : laquelle fait quoi ? 4 : le nom de l'argument est dans l'indice 1 ; 5 : compare $\frac{1}{n}$ et $\frac{1}{n - 1}$ pour $n = 4$, puis pour $n = 10\ 000$.
 
 </details>
 
@@ -260,7 +260,7 @@ Sport seulement : 40 − 12 ; musique seulement : 30 − 12. L'union est la somm
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : les 12 élèves qui font les deux forment $S \cap M$, et $|S \cup M| = 40 + 30 - 12 = 58$. Pour les autres : 2 : retire de 100 les élèves de l'union ; 3 : divise chaque effectif (celui de S, celui de $S \cap M$, puis celui de l'union) par 100 ; 4 : la probabilité du complémentaire vaut $1 - P(S)$ ; 5 : compare $P(S \cap M)$ au produit $P(S)\,P(M)$ ; 6 : dans $|S| + |M|$, combien de fois chaque élève qui fait les deux est-il compté ?
+Question 1 : les 12 élèves qui font les deux forment $S \cap M$, et $|S \cup M| = 40 + 30 - 12 = 58$. Pour les autres : 2 : retire de 100 les élèves de l'union ; 3 : divise chaque effectif (celui de S, celui de $S \cap M$, puis celui de l'union) par 100 ; 4 : la probabilité du complémentaire vaut $1 - P(S)$ ; 5 : compare $P(S \cap M)$ au produit $P(S) \cdot P(M)$ ; 6 : dans $|S| + |M|$, combien de fois chaque élève qui fait les deux est-il compté ?
 
 </details>
 
@@ -300,7 +300,7 @@ La partie commune est le rectangle où les deux conditions sur $x$ et les deux c
 </details>
 <details><summary>Indice 3</summary>
 
-a) l'aire de A vaut $2 \times 1{,}5 = 3$ m², celle du mur $4 \times 2{,}5 = 10$ m² : $P(A) = \frac{3}{10} = 0{,}3$. Pour les autres : b) la même division avec l'aire de B ; c) l'aire de la partie commune de l'indice 2, divisée par l'aire du mur ; d) $P(A \mid B) = \frac{\text{aire commune}}{\text{aire de B}}$ : sachant B, B devient le nouveau mur ; e) la même méthode, sachant A ; f) $1 - P(A \text{ ou } B)$, avec $P(A \text{ ou } B) = P(A) + P(B) - P(A, B)$ ; g) et h) 400 × la probabilité de b, puis celle de c ; i) les fléchettes dans A et B, divisées par les fléchettes dans B ; j) compare $P(A, B)$ au produit $P(A)\,P(B)$ ; k) un comptage sur 400 tirages au hasard tombe-t-il toujours pile sur la valeur attendue (ch. 2) ? Comment son erreur typique varie-t-elle avec le nombre de fléchettes ?
+a) l'aire de A vaut $2 \times 1{,}5 = 3$ m², celle du mur $4 \times 2{,}5 = 10$ m² : $P(A) = \frac{3}{10} = 0{,}3$. Pour les autres : b) la même division avec l'aire de B ; c) l'aire de la partie commune de l'indice 2, divisée par l'aire du mur ; d) $P(A \mid B) = \frac{\text{aire commune}}{\text{aire de B}}$ : sachant B, B devient le nouveau mur ; e) la même méthode, sachant A ; f) $1 - P(A \text{ ou } B)$, avec $P(A \text{ ou } B) = P(A) + P(B) - P(A, B)$ ; g) et h) 400 × la probabilité de b, puis celle de c ; i) les fléchettes dans A et B, divisées par les fléchettes dans B ; j) compare $P(A, B)$ au produit $P(A) \cdot P(B)$ ; k) un comptage sur 400 tirages au hasard tombe-t-il toujours pile sur la valeur attendue (ch. 2) ? Comment son erreur typique varie-t-elle avec le nombre de fléchettes ?
 
 </details>
 
@@ -318,7 +318,7 @@ Fais un tableau 2 × 2 et une croix par point. Vérifie que le total fait 20 et 
 </details>
 <details><summary>Indice 3</summary>
 
-a) les couples (vérité 1, prédiction 1) sont les points 5, 9, 10, 11, 14, 17 et 19 : TP = 7. Pour les autres : b) à d) la même méthode avec les couples (0, 1), (1, 0) et (0, 0) ; vérifie que TP + FN est le nombre de 1 de la ligne « vérité », TP + FP celui de la ligne « prédiction », et que les quatre cases font 20 ; e) `[[TN, FP], [FN, TP]]`, avec tes quatre cases ; f) $\frac{TP + TN}{20}$ ; g) $\frac{TP}{TP + FP}$ ; h) $\frac{TP}{TP + FN}$ ; i) $F_1 = \frac{2\,TP}{2\,TP + FP + FN}$ : cette forme évite de partir d'une precision arrondie ; j) si les positifs sont des fraudes, que coûte un faux négatif, et que coûte un faux positif ?
+a) les couples (vérité 1, prédiction 1) sont les points 5, 9, 10, 11, 14, 17 et 19 : TP = 7. Pour les autres : b) à d) la même méthode avec les couples (0, 1), (1, 0) et (0, 0) ; vérifie que TP + FN est le nombre de 1 de la ligne « vérité », TP + FP celui de la ligne « prédiction », et que les quatre cases font 20 ; e) `[[TN, FP], [FN, TP]]`, avec tes quatre cases ; f) $\frac{TP + TN}{20}$ ; g) $\frac{TP}{TP + FP}$ ; h) $\frac{TP}{TP + FN}$ ; i) $F_1 = \frac{2 \cdot TP}{2 \cdot TP + FP + FN}$ : cette forme évite de partir d'une precision arrondie ; j) si les positifs sont des fraudes, que coûte un faux négatif, et que coûte un faux positif ?
 
 </details>
 
@@ -354,7 +354,7 @@ Pour 2, égalise les deux écritures de $P(A, B)$. Pour 3, découpe la tache A e
 </details>
 <details><summary>Indice 3</summary>
 
-1. Multiplie par $P(B) > 0$ les deux membres de la définition : $P(A, B) = P(A \mid B)\,P(B)$. Pour la seconde égalité, écris $P(B \mid A) = \frac{P(B, A)}{P(A)}$, multiplie par $P(A) > 0$, et utilise $P(B, A) = P(A, B)$. Pour les autres : 2 : égalise les deux expressions de 1, puis divise par $P(B)$ ; pour la condition, écris $\frac{P(A, B)}{P(B)} = \frac{P(A, B)}{P(A)}$ et distingue les cas $P(A, B) > 0$ et $P(A, B) = 0$ ; 3 : $\text{aire}(A) = \text{aire}(A \cap B) + \text{aire}(A \cap \text{non } B)$ ; divise par l'aire du mur, puis applique la règle du produit à chaque terme ; 4 : le même découpage en $K$ morceaux, et une somme $\sum_{j=1}^{K}$ ; pour la vérification, chaque terme est (case « femelle » / total de sa colonne) × (total de sa colonne / 333) ; 5 : remplace $P(A, B)$ par $P(A)\,P(B)$ dans la définition de $P(A \mid B)$ ; 6 : prends A = V et B = C dans les formules de 1 et de 3, avec les nombres de la table de 3.3.
+1. Multiplie par $P(B) > 0$ les deux membres de la définition : $P(A, B) = P(A \mid B) \cdot P(B)$. Pour la seconde égalité, écris $P(B \mid A) = \frac{P(B, A)}{P(A)}$, multiplie par $P(A) > 0$, et utilise $P(B, A) = P(A, B)$. Pour les autres : 2 : égalise les deux expressions de 1, puis divise par $P(B)$ ; pour la condition, écris $\frac{P(A, B)}{P(B)} = \frac{P(A, B)}{P(A)}$ et distingue les cas $P(A, B) > 0$ et $P(A, B) = 0$ ; 3 : $\text{aire}(A) = \text{aire}(A \cap B) + \text{aire}(A \cap \text{non } B)$ ; divise par l'aire du mur, puis applique la règle du produit à chaque terme ; 4 : le même découpage en $K$ morceaux, et une somme $\sum_{j=1}^{K}$ ; pour la vérification, chaque terme est (case « femelle » / total de sa colonne) × (total de sa colonne / 333) ; 5 : remplace $P(A, B)$ par $P(A) \cdot P(B)$ dans la définition de $P(A \mid B)$ ; 6 : prends A = V et B = C dans les formules de 1 et de 3, avec les nombres de la table de 3.3.
 
 </details>
 
@@ -372,7 +372,7 @@ Chaque mesure est une case divisée par un total : les **taux** (recall, FNR, sp
 </details>
 <details><summary>Indice 3</summary>
 
-a) la prévalence est la part de positifs réels : $\frac{TP + FN}{1\,000} = \frac{50}{1\,000} = 0{,}050$. Pour les autres, une case divisée par un total : b) $\frac{TP + TN}{1\,000}$ ; c) et d) TP divisé par la colonne « prédit positif » (precision), puis par la ligne « positif réel » (recall) ; e) à j) chaque **taux** divise par une ligne (les 50 positifs réels ou les 950 négatifs réels), chaque **valeur prédictive** par une colonne (les 100 prédictions positives ou les 900 négatives) : par exemple, la spécificité et la NPV ont toutes deux TN au numérateur, mais l'une divise par une ligne, l'autre par une colonne ; k) $F_1 = \frac{2\,TP}{2\,TP + FP + FN}$ ; l) $\frac{\text{recall} + \text{spécificité}}{2}$, avec la spécificité exacte (une fraction), pas arrondie ; m) au numérateur $TP \cdot TN - FP \cdot FN$, au dénominateur la racine du produit des totaux des deux lignes et des deux colonnes ; n) pour chaque mesure, regarde si elle divise par une ligne (elle décrit le détecteur) ou par une colonne (elle dépend de la part de fraudes), puis pense à celles qui mélangent les deux.
+a) la prévalence est la part de positifs réels : $\frac{TP + FN}{1\ 000} = \frac{50}{1\ 000} = 0{,}050$. Pour les autres, une case divisée par un total : b) $\frac{TP + TN}{1\ 000}$ ; c) et d) TP divisé par la colonne « prédit positif » (precision), puis par la ligne « positif réel » (recall) ; e) à j) chaque **taux** divise par une ligne (les 50 positifs réels ou les 950 négatifs réels), chaque **valeur prédictive** par une colonne (les 100 prédictions positives ou les 900 négatives) : par exemple, la spécificité et la NPV ont toutes deux TN au numérateur, mais l'une divise par une ligne, l'autre par une colonne ; k) $F_1 = \frac{2 \cdot TP}{2 \cdot TP + FP + FN}$ ; l) $\frac{\text{recall} + \text{spécificité}}{2}$, avec la spécificité exacte (une fraction), pas arrondie ; m) au numérateur $TP \cdot TN - FP \cdot FN$, au dénominateur la racine du produit des totaux des deux lignes et des deux colonnes ; n) pour chaque mesure, regarde si elle divise par une ligne (elle décrit le détecteur) ou par une colonne (elle dépend de la part de fraudes), puis pense à celles qui mélangent les deux.
 
 </details>
 
@@ -390,7 +390,7 @@ TP : la case de la diagonale. FP : le reste de la **colonne** (des manchots pré
 </details>
 <details><summary>Indice 3</summary>
 
-a) le support est le total de chaque ligne : [45, 20, 35]. Pour les autres, l'Adélie donne la méthode : TP = 41 (la diagonale), FP = 7 (le reste de la colonne Adélie), FN = 4 (le reste de la ligne Adélie). b) pour chaque espèce, TP divisé par le total de sa colonne ; c) TP divisé par le total de sa ligne ; d) $F_1 = \frac{2\,TP}{2\,TP + FP + FN}$, espèce par espèce ; e) et f) la moyenne simple des trois valeurs, calculée avec les fractions exactes, pas avec les valeurs arrondies de b et d ; g) la moyenne des trois F1 pondérée par les supports de a ; h) additionne d'abord les TP, les FP et les FN des trois espèces, puis une seule fraction ; i) chaque erreur, hors de la diagonale, est un FP pour une espèce et un FN pour une autre : compare le total des FP et celui des FN.
+a) le support est le total de chaque ligne : [45, 20, 35]. Pour les autres, l'Adélie donne la méthode : TP = 41 (la diagonale), FP = 7 (le reste de la colonne Adélie), FN = 4 (le reste de la ligne Adélie). b) pour chaque espèce, TP divisé par le total de sa colonne ; c) TP divisé par le total de sa ligne ; d) $F_1 = \frac{2 \cdot TP}{2 \cdot TP + FP + FN}$, espèce par espèce ; e) et f) la moyenne simple des trois valeurs, calculée avec les fractions exactes, pas avec les valeurs arrondies de b et d ; g) la moyenne des trois F1 pondérée par les supports de a ; h) additionne d'abord les TP, les FP et les FN des trois espèces, puis une seule fraction ; i) chaque erreur, hors de la diagonale, est un FP pour une espèce et un FN pour une autre : compare le total des FP et celui des FN.
 
 </details>
 
@@ -408,7 +408,7 @@ Les TP et FN viennent des malades (99 % et 1 % de ce groupe) ; les TN et FP vien
 </details>
 <details><summary>Indice 3</summary>
 
-a) 1 % de 50 000 habitants : 500 malades, et donc 49 500 personnes saines. Pour les autres : b) et c) 99 % et 1 % des 500 malades ; d) et e) 1 % et 99 % des 49 500 personnes **saines**, pas de toute la ville ; f) $\frac{TP}{TP + FP}$ ; g) $\frac{TN}{TN + FN}$ ; h) $\frac{TP + TN}{50\,000}$ ; i) et j) refais l'arbre avec 0,2 % puis 10 % de malades (les personnes saines sont tous les autres habitants), puis $\frac{TP}{TP + FP}$ ; k) et l) construis la matrice de l'article : 1 % de 10 000 habitants sont malades ; applique la sensibilité 0,99 aux malades et la spécificité 0,98 aux personnes saines, puis compare les dénominateurs : $TN + FP$ pour la spécificité, $TN + FN$ pour la NPV ; m) pour chaque phrase du livre, quelles cases de la matrice entrent dans le calcul qu'elle décrit ?
+a) 1 % de 50 000 habitants : 500 malades, et donc 49 500 personnes saines. Pour les autres : b) et c) 99 % et 1 % des 500 malades ; d) et e) 1 % et 99 % des 49 500 personnes **saines**, pas de toute la ville ; f) $\frac{TP}{TP + FP}$ ; g) $\frac{TN}{TN + FN}$ ; h) $\frac{TP + TN}{50\ 000}$ ; i) et j) refais l'arbre avec 0,2 % puis 10 % de malades (les personnes saines sont tous les autres habitants), puis $\frac{TP}{TP + FP}$ ; k) et l) construis la matrice de l'article : 1 % de 10 000 habitants sont malades ; applique la sensibilité 0,99 aux malades et la spécificité 0,98 aux personnes saines, puis compare les dénominateurs : $TN + FP$ pour la spécificité, $TN + FN$ pour la NPV ; m) pour chaque phrase du livre, quelles cases de la matrice entrent dans le calcul qu'elle décrit ?
 
 </details>
 
@@ -466,7 +466,7 @@ Commence par les chiffres : l'arbre des fréquences naturelles, comme en 3.7.
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : sur 100 000 personnes, les 500 malades donnent $0{,}95 \times 500 = 475$ TP (et 25 FN) ; les 99 500 personnes saines donnent $0{,}03 \times 99\,500 = 2\,985$ FP (et 96 515 TN). Precision : $\frac{475}{475 + 2\,985} \approx 0{,}137$, environ une personne positive sur sept est malade. Pour la question 2, tire de ce calcul un ordre de grandeur facile à lire. Pour la question 5, refais l'arbre avec 5 % de malades. Pour la question 6, cherche ce que dit le RGPD des données de santé (article 9).
+Question 1 : sur 100 000 personnes, les 500 malades donnent $0{,}95 \times 500 = 475$ TP (et 25 FN) ; les 99 500 personnes saines donnent $0{,}03 \times 99\ 500 = 2\ 985$ FP (et 96 515 TN). Precision : $\frac{475}{475 + 2\ 985} \approx 0{,}137$, environ une personne positive sur sept est malade. Pour la question 2, tire de ce calcul un ordre de grandeur facile à lire. Pour la question 5, refais l'arbre avec 5 % de malades. Pour la question 6, cherche ce que dit le RGPD des données de santé (article 9).
 
 </details>
 
@@ -609,7 +609,7 @@ def estimate_pi(n, rng):
     inside = ((points - 1) ** 2).sum(axis=1) <= 1    # one boolean per dart: is it in the disc?
     # return 4 times the share of True, as a Python float
 ```
-a) le même calcul, avec `np.random.default_rng(3)` et $n = 10\,000$ ; b) crée le générateur `np.random.default_rng(12)` **avant** la liste de l'énoncé, puis prends `np.std` de cette liste ; c) si l'erreur typique vaut $\frac{C}{\sqrt{n}}$, écris-la pour $k\,n$ fléchettes, et cherche $k$ pour qu'elle soit divisée par 10.
+a) le même calcul, avec `np.random.default_rng(3)` et $n = 10\ 000$ ; b) crée le générateur `np.random.default_rng(12)` **avant** la liste de l'énoncé, puis prends `np.std` de cette liste ; c) si l'erreur typique vaut $\frac{C}{\sqrt{n}}$, écris-la pour $k \cdot n$ fléchettes, et cherche $k$ pour qu'elle soit divisée par 10.
 
 </details>
 
@@ -731,7 +731,7 @@ Affiche `skm.confusion_matrix(test_truth, test_result)` et demande-toi dans quel
 </details>
 <details><summary>Indice 2</summary>
 
-Classifieur 1 : tous les positifs sont trouvés, et tous les négatifs deviennent de fausses alertes. Classifieur 2 : un seul vrai positif, aucune fausse alerte, les autres positifs sont manqués. Applique ensuite les formules : accuracy $\frac{TP + TN}{n}$, $F_1 = \frac{2\,TP}{2\,TP + FP + FN}$, balanced accuracy $\frac{\text{recall} + \text{spécificité}}{2}$.
+Classifieur 1 : tous les positifs sont trouvés, et tous les négatifs deviennent de fausses alertes. Classifieur 2 : un seul vrai positif, aucune fausse alerte, les autres positifs sont manqués. Applique ensuite les formules : accuracy $\frac{TP + TN}{n}$, $F_1 = \frac{2 \cdot TP}{2 \cdot TP + FP + FN}$, balanced accuracy $\frac{\text{recall} + \text{spécificité}}{2}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -818,7 +818,7 @@ def simulate_screening(n, prevalence, sensitivity, specificity, rng):
     positive = np.where(sick, u < sensitivity, u < 1 - specificity)    # the rule of the sick, or of the healthy
     # 3. return sick, positive
 ```
-c) résous $0{,}99\,p = 0{,}02\,(1 - p)$. d) tire `u2 = rng.random(100_000)` juste après la simulation de a, avec le même `rng` ; applique-lui la même règle (`np.where`) pour obtenir `positive_2` ; les personnes positives aux deux tests sont `positive & positive_2`, et la precision est la part de malades parmi elles.
+c) résous $0{,}99 \cdot p = 0{,}02 \cdot (1 - p)$. d) tire `u2 = rng.random(100_000)` juste après la simulation de a, avec le même `rng` ; applique-lui la même règle (`np.where`) pour obtenir `positive_2` ; les personnes positives aux deux tests sont `positive & positive_2`, et la precision est la part de malades parmi elles.
 
 </details>
 

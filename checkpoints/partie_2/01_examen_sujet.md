@@ -23,7 +23,7 @@
 | CP2.3 | ✏️ | Une itération de k-means et l'inertie obtenue | 2 | 16 min |
 | CP2.4 | ✏️ | Densité d'échantillons et écorce en dimension $d$ | 1 | 6 min |
 | CP2.5 | ✏️ | Plan d'évaluation : tailles des jeux, nombre d'entraînements, fuites | 1,5 | 8 min |
-| CP2.6 | ∂ | Ridge en dimension 1 : dériver $w^*$ et interpréter $\lambda$ | 2 | 18 min |
+| CP2.6 | ∂ | Ridge en dimension 1 : dériver $w^\ast$ et interpréter $\lambda$ | 2 | 18 min |
 | CP2.7 | 📈 | Diagnostiquer trois paires de courbes d'apprentissage | 1,5 | 6 min |
 | CP2.8 | ✏️ | Perceptron : une epoch sur NAND, puis pourquoi pas XOR | 2 | 14 min |
 | CP2.9 | ✏️ | Bandits et induction : regret, exploration, échantillon biaisé | 1 | 5 min |
@@ -74,7 +74,7 @@ g) La classe prédite (sa lettre) si l'on départage plutôt deux classes à ég
 
 ### CP2.3 — Une itération de k-means et l'inertie obtenue ✏️ ★★ ⏱️ 16 min · 2 points
 
-Six points du plan : $P_1\,(2 ; 6)$, $P_2\,(3 ; 6)$, $P_3\,(4 ; 6)$, $P_4\,(6 ; 4)$, $P_5\,(9 ; 5)$, $P_6\,(9 ; 6)$. On cherche $k = 2$ clusters avec l'algorithme de Lloyd, à partir des centres $c_1 = P_2$ et $c_2 = P_3$. L'inertie est la somme des carrés des distances de chaque point à son centre. Compare des distances **au carré** : pas besoin de racines.
+Six points du plan : $P_1 \cdot (2 ; 6)$, $P_2 \cdot (3 ; 6)$, $P_3 \cdot (4 ; 6)$, $P_4 \cdot (6 ; 4)$, $P_5 \cdot (9 ; 5)$, $P_6 \cdot (9 ; 6)$. On cherche $k = 2$ clusters avec l'algorithme de Lloyd, à partir des centres $c_1 = P_2$ et $c_2 = P_3$. L'inertie est la somme des carrés des distances de chaque point à son centre. Compare des distances **au carré** : pas besoin de racines.
 
 a) Après la première affectation, le cluster (1 ou 2) de chaque point, dans l'ordre $P_1$ à $P_6$. **[0,2]**
 b) L'inertie de cette affectation, calculée avec les centres de départ. **[0,2]**
@@ -107,9 +107,9 @@ On veut prédire l'espèce des 333 manchots sans valeur manquante. Règles de la
 
 a) On met d'abord de côté un test de 20 % : sa taille. **[0,15]**
 b) Une validation croisée à 5 folds sur les manchots restants : la taille de chaque fold, dans l'ordre des folds (une liste). **[0,2]**
-c) On essaie toutes les combinaisons d'un degré de features polynomiales dans $\{1, 2, 3\}$ et d'une force de régularisation dans $\{0{,}01 ;\ 0{,}1 ;\ 1 ;\ 10 ;\ 100\}$, chacune en validation croisée à 5 folds, puis on réentraîne le réglage retenu sur tous les manchots hors test. Combien d'entraînements en tout ? **[0,2]**
+c) On essaie toutes les combinaisons d'un degré de features polynomiales dans $\lbrace 1, 2, 3\rbrace$ et d'une force de régularisation dans $\lbrace 0{,}01 ;\ 0{,}1 ;\ 1 ;\ 10 ;\ 100\rbrace$, chacune en validation croisée à 5 folds, puis on réentraîne le réglage retenu sur tous les manchots hors test. Combien d'entraînements en tout ? **[0,2]**
 d) La même recherche dans une validation croisée **imbriquée** : 5 folds extérieurs ; dans chaque tour extérieur, toute la recherche de c) (la validation croisée à 5 folds de chaque réglage, puis le réentraînement du réglage retenu) sur la partie qui reste. La note du modèle sur le fold extérieur ne demande pas d'entraînement, et l'on ne compte pas la recherche finale qui produirait le modèle livré. Combien d'entraînements en tout ? **[0,2]**
-e) Le modèle retenu obtient une accuracy d'environ 0,94 sur les manchots de test. Avec $\hat{p} = 0{,}94$ et $n$ la taille du test, son erreur type $\sqrt{\hat{p}(1 - \hat{p})/n}$, puis la demi-largeur $1{,}96\,\mathrm{SE}$ de l'intervalle à 95 % : une liste de deux nombres (3 décimales). **[0,25]**
+e) Le modèle retenu obtient une accuracy d'environ 0,94 sur les manchots de test. Avec $\hat{p} = 0{,}94$ et $n$ la taille du test, son erreur type $\sqrt{\hat{p}(1 - \hat{p})/n}$, puis la demi-largeur $1{,}96\ \mathrm{SE}$ de l'intervalle à 95 % : une liste de deux nombres (3 décimales). **[0,25]**
 f) Parmi ces cinq façons de faire, lesquelles contiennent une fuite de données ? Donne leurs numéros. **[0,5]**
 1. Remplacer les masses manquantes du fichier brut (344 manchots) par la moyenne de toutes les masses connues, puis tirer le jeu de test.
 2. Standardiser les quatre mesures une seule fois, avec la moyenne et l'écart-type des manchots hors test, puis lancer la validation croisée.
@@ -117,22 +117,22 @@ f) Parmi ces cinq façons de faire, lesquelles contiennent une fuite de données
 4. Choisir le réglage par validation croisée, le réentraîner sur tous les manchots hors test, puis l'évaluer une seule fois sur le test.
 5. Le score de test déçoit : changer de degré, réévaluer sur le test, et recommencer jusqu'à dépasser 0,95.
 
-### CP2.6 — Ridge en dimension 1 : dériver $w^*$ et interpréter $\lambda$ ∂ ★★ ⏱️ 18 min · 2 points
+### CP2.6 — Ridge en dimension 1 : dériver $w^\ast$ et interpréter $\lambda$ ∂ ★★ ⏱️ 18 min · 2 points
 
-Un modèle avec ordonnée à l'origine, $\hat{y} = w\,x + b$, est ajusté par Ridge : on minimise
-$$L(w, b) = \sum_{i=1}^{n} (y_i - w\,x_i - b)^2 + \lambda\,w^2, \qquad \lambda \ge 0,$$
+Un modèle avec ordonnée à l'origine, $\hat{y} = w \cdot x + b$, est ajusté par Ridge : on minimise
+$$L(w, b) = \sum_{i=1}^{n} (y_i - w \cdot x_i - b)^2 + \lambda \cdot w^2, \qquad \lambda \ge 0,$$
 où l'ordonnée à l'origine $b$ n'est pas pénalisée. On note $\bar{x}$ et $\bar{y}$ les moyennes, $S_{xx} = \sum_i (x_i - \bar{x})^2$ et $S_{xy} = \sum_i (x_i - \bar{x})(y_i - \bar{y})$.
 
-1. Montre que la condition $\frac{\partial L}{\partial b} = 0$ donne $b = \bar{y} - w\,\bar{x}$. **[0,25]**
-2. Remplace $b$ par cette expression, puis montre que $L$ est minimale en $w^* = \frac{S_{xy}}{S_{xx} + \lambda}$ (vérifie que c'est bien un minimum). **[0,35]**
-3. Écris $w^*$ en fonction de la pente des moindres carrés, $w_{\text{MC}} = \frac{S_{xy}}{S_{xx}}$. Que devient le modèle quand $\lambda \to +\infty$ ? Pourquoi ne prédit-il pas 0 ? **[0,25]**
+1. Montre que la condition $\frac{\partial L}{\partial b} = 0$ donne $b = \bar{y} - w \cdot \bar{x}$. **[0,25]**
+2. Remplace $b$ par cette expression, puis montre que $L$ est minimale en $w^\ast = \frac{S_{xy}}{S_{xx} + \lambda}$ (vérifie que c'est bien un minimum). **[0,35]**
+3. Écris $w^\ast$ en fonction de la pente des moindres carrés, $w_{\text{MC}} = \frac{S_{xy}}{S_{xx}}$. Que devient le modèle quand $\lambda \to +\infty$ ? Pourquoi ne prédit-il pas 0 ? **[0,25]**
 
 Données : $x = (1, 2, 3, 4, 5)$ et $y = (2, 3, 5, 4, 6)$.
 
-a) $[w^*, b]$ pour $\lambda = 0$. **[0,2]**
-b) $[w^*, b]$ pour $\lambda = 5$. **[0,2]**
-c) La somme des carrés des résidus d'entraînement, $\sum_i (y_i - \hat{y}_i)^2$, pour $\lambda = 0$ puis pour $\lambda = 5$ : une liste de deux nombres. **[0,25]**
-d) On mesure maintenant $x$ dans une unité dix fois plus petite : les données deviennent $x' = 10\,x = (10, 20, 30, 40, 50)$, et l'on garde $\lambda = 5$. Donne la prédiction du nouveau modèle pour le point $x' = 50$ (3 décimales). Compare-la à la prédiction du modèle de b) pour le même point ($x = 5$) : que montre l'écart, et que faut-il faire avant une régression Ridge ? **[0,3]**
+a) $[w^\ast, b]$ pour $\lambda = 0$. **[0,2]**
+b) $[w^\ast, b]$ pour $\lambda = 5$. **[0,2]**
+c) La somme des carrés des résidus d'entraînement, $\sum_i (y_i - \hat y_i)^2$, pour $\lambda = 0$ puis pour $\lambda = 5$ : une liste de deux nombres. **[0,25]**
+d) On mesure maintenant $x$ dans une unité dix fois plus petite : les données deviennent $x' = 10 \cdot x = (10, 20, 30, 40, 50)$, et l'on garde $\lambda = 5$. Donne la prédiction du nouveau modèle pour le point $x' = 50$ (3 décimales). Compare-la à la prédiction du modèle de b) pour le même point ($x = 5$) : que montre l'écart, et que faut-il faire avant une régression Ridge ? **[0,3]**
 e) Peut-on choisir $\lambda$ en minimisant l'erreur d'entraînement ? Comment le choisir ? **[0,2]**
 
 ### CP2.7 — Diagnostiquer trois paires de courbes d'apprentissage 📈 ★ ⏱️ 6 min · 1,5 point
@@ -150,7 +150,7 @@ f) Pour chaque panneau, ton diagnostic et ce que tu ferais ensuite. **[0,45]**
 
 ### CP2.8 — Perceptron : une epoch sur NAND, puis pourquoi pas XOR ✏️ ★★ ⏱️ 14 min · 2 points
 
-Un perceptron avec biais apprend la porte **NAND** (sa sortie vaut 0 seulement pour l'entrée $(1, 1)$), avec la règle de la fiche du ch. 10 : la sortie 1 est codée $y = +1$ et la sortie 0, $y = -1$ ; on part de $\mathbf{w} = (0, 0)$ et $b = 0$, avec $\eta = 1$ ; un exemple est mal classé quand $y\,(\mathbf{w}\cdot\mathbf{x} + b) \le 0$, et il déclenche alors $\mathbf{w} \leftarrow \mathbf{w} + \eta\, y\, \mathbf{x}$ et $b \leftarrow b + \eta\, y$. Les exemples sont présentés dans l'ordre $(0, 0)$, $(0, 1)$, $(1, 0)$, $(1, 1)$. Tiens un tableau : exemple, $z = \mathbf{w}\cdot\mathbf{x} + b$ calculé avant la mise à jour, erreur ou non, $\mathbf{w}$ et $b$ après l'exemple.
+Un perceptron avec biais apprend la porte **NAND** (sa sortie vaut 0 seulement pour l'entrée $(1, 1)$), avec la règle de la fiche du ch. 10 : la sortie 1 est codée $y = +1$ et la sortie 0, $y = -1$ ; on part de $\mathbf{w} = (0, 0)$ et $b = 0$, avec $\eta = 1$ ; un exemple est mal classé quand $y \cdot (\mathbf{w}\cdot\mathbf{x} + b) \le 0$, et il déclenche alors $\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y \cdot \mathbf{x}$ et $b \leftarrow b + \eta \cdot y$. Les exemples sont présentés dans l'ordre $(0, 0)$, $(0, 1)$, $(1, 0)$, $(1, 1)$. Tiens un tableau : exemple, $z = \mathbf{w}\cdot\mathbf{x} + b$ calculé avant la mise à jour, erreur ou non, $\mathbf{w}$ et $b$ après l'exemple.
 
 a) Les quatre valeurs de $z$ pendant la première epoch, dans l'ordre des exemples (une liste). **[0,3]**
 b) $[w_1, w_2, b]$ à la fin de la première epoch. **[0,25]**
@@ -184,7 +184,7 @@ d) Le collègue a aussi comparé des cases de 0,5°, 0,1° et 0,05° avec son co
 **Dans le notebook** (partie A).
 
 a) Écris `epsilon_greedy_action(q_values, epsilon, rng)`. Avec la probabilité $\varepsilon$ (un tirage `rng.random() < epsilon`), elle explore : un bras au hasard parmi **tous** les bras, `rng.integers(K)` ($K$ = nombre de bras). Sinon, elle exploite : un bras d'estimation maximale, tiré au hasard parmi les ex aequo avec `rng.choice`. Elle renvoie un `int` et ne modifie pas `q_values`. **[0,5]**
-b) Écris `incremental_estimates(rewards, step=None)`, qui renvoie la liste des estimations successives d'un bras, une après chaque récompense, en partant de $Q = 0$ : à la $n$-ième récompense $R$, $Q \leftarrow Q + a\,(R - Q)$, avec $a = 1/n$ si `step` vaut `None` (la moyenne exacte), et $a$ = `step` sinon (un pas constant). La fonction ne recalcule jamais la somme de toutes les récompenses. **[0,3]**
+b) Écris `incremental_estimates(rewards, step=None)`, qui renvoie la liste des estimations successives d'un bras, une après chaque récompense, en partant de $Q = 0$ : à la $n$-ième récompense $R$, $Q \leftarrow Q + a \cdot (R - Q)$, avec $a = 1/n$ si `step` vaut `None` (la moyenne exacte), et $a$ = `step` sinon (un pas constant). La fonction ne recalcule jamais la somme de toutes les récompenses. **[0,3]**
 c) Avec ta fonction, la dernière estimation pour les récompenses `[1, 0, 0, 1, 1, 1, 0, 1]` et un pas constant de 0,25 (4 décimales, sur ta feuille). **[0,2]**
 
 ### CP2.12 — Entretien : « comment savez-vous que votre modèle ne surapprend pas ? » 💼 ★ ⏱️ 5 min · 1 point

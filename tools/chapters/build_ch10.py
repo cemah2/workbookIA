@@ -865,7 +865,7 @@ wb.record("10.16b", n_params_16, mistakes={"n'oublie pas les biais : chaque neur
             "le premier neurone caché (OR) répond $+1$ au-dessus de la première, le second (NAND) sous la seconde, et "
             "le neurone de sortie ne répond $+1$ que si les deux sont d'accord. Avec des frontières à mi-chemin, la "
             "somme $x_1 + x_2$ d'un coin est à 0,5 de la frontière la plus proche, soit plus de deux écarts-types du "
-            "bruit de cette somme ($0{,}15\\sqrt{2} \\approx 0{,}21$) : l'accuracy vaut 0,99. Avec des entrées $h_1, h_2 \\in \\{-1, +1\\}$, la somme $h_1 + h_2$ du neurone de "
+            "bruit de cette somme ($0{,}15\\sqrt{2} \\approx 0{,}21$) : l'accuracy vaut 0,99. Avec des entrées $h_1, h_2 \\in \\lbrace-1, +1\\rbrace$, la somme $h_1 + h_2$ du neurone de "
             "sortie vaut $-2$, 0 ou 2 : tout biais $b$ strictement entre $-2$ et 0 donne AND. Le $-1{,}5$ de ✏️ 10.5 "
             "marche donc encore ; $-1$ est au milieu de la plage, la marge la plus sûre."),
 ])
@@ -1199,7 +1199,7 @@ wb.record("10.19f", proof_19, mistakes={"une marge minuscule peut demander un no
             "Pour **prouver** qu'aucun hyperplan ne sépare les données, il faut un autre outil : un problème "
             "d'optimisation linéaire (*linear programming*) sans solution, ou un SVM à marge dure qui n'atteint pas "
             "100 % sur l'entraînement (ch. 13). Le programme linéaire « trouver $\\mathbf{w}$ et $b$ tels que "
-            "$y_i(\\mathbf{w}\\cdot\\mathbf{x}_i + b) \\ge 1$ pour tout $i$ » (`scipy.optimize.linprog`) confirme "
+            "$y_i(\\mathbf{w}\\cdot\\mathbf x_i + b) \\ge 1$ pour tout $i$ » (`scipy.optimize.linprog`) confirme "
             "les courbes : il a une solution pour C et D, aucune pour E."),
 
     Ex("10.20", "🛠️", 2, 20, "Docstring NumPy et doctest pour neuron_forward",
@@ -1232,7 +1232,7 @@ Dans tes notes : que verrait doctest si ta fonction renvoyait `np.float64(2.0)` 
        body=MYLEARN_SHORT + r"""
 
 Écris la classe `Perceptron(eta0=1.0, max_iter=100, fit_intercept=True, shuffle=False, random_state=None)` (lis sa docstring ; `__init__` est déjà écrit) :
-- `fit(X, y)` : lève une `ValueError` si `y` n'a pas exactement deux classes, si `eta0 <= 0`, si `max_iter < 1` ou si `len(X) != len(y)` ; range les classes triées dans `classes_` et code `classes_[0]` en $-1$, `classes_[1]` en $+1$ ; pars de poids et d'un biais **nuls** ; à chaque epoch, parcours les exemples dans l'ordre (dans un ordre aléatoire tiré avec `rng = np.random.default_rng(random_state)`, créé dans `fit`, si `shuffle=True`) ; un exemple est une erreur si $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$, et alors $\mathbf{w} \leftarrow \mathbf{w} + \eta\,y\,\mathbf{x}$, $b \leftarrow b + \eta\,y$ (pas de biais si `fit_intercept=False`) ; compte les erreurs de chaque epoch dans la liste `errors_` (des `int` Python) ; arrête-toi après une epoch sans erreur ou après `max_iter` epochs ; renvoie `self`, avec `coef_` (forme `(n_features,)`), `intercept_` (un `float` Python), `n_iter_` et `errors_` ;
+- `fit(X, y)` : lève une `ValueError` si `y` n'a pas exactement deux classes, si `eta0 <= 0`, si `max_iter < 1` ou si `len(X) != len(y)` ; range les classes triées dans `classes_` et code `classes_[0]` en $-1$, `classes_[1]` en $+1$ ; pars de poids et d'un biais **nuls** ; à chaque epoch, parcours les exemples dans l'ordre (dans un ordre aléatoire tiré avec `rng = np.random.default_rng(random_state)`, créé dans `fit`, si `shuffle=True`) ; un exemple est une erreur si $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$, et alors $\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y \cdot \mathbf{x}$, $b \leftarrow b + \eta \cdot y$ (pas de biais si `fit_intercept=False`) ; compte les erreurs de chaque epoch dans la liste `errors_` (des `int` Python) ; arrête-toi après une epoch sans erreur ou après `max_iter` epochs ; renvoie `self`, avec `coef_` (forme `(n_features,)`), `intercept_` (un `float` Python), `n_iter_` et `errors_` ;
 - `decision_function(X)` : `X @ coef_ + intercept_` ;
 - `predict(X)` : `classes_[1]` là où le score est $> 0$, `classes_[0]` ailleurs ;
 - `score(X, y)` : l'accuracy.
@@ -1780,7 +1780,7 @@ Dans tes notes : pour chaque bug, la ligne fautive, le symptôme et la correctio
             "« erreur », et l'entraînement s'arrête après une epoch **sans rien apprendre**. C'est le faux succès du "
             "collègue : `errors_ = [0]`, des poids nuls, et 0,75 d'accuracy sur AND parce que trois entrées sur quatre "
             "ont le label 0. (2) `yi` vaut 0 ou 1 : les exemples de la classe 0 ne corrigent rien "
-            "($y\\,\\mathbf{x} = \\mathbf{0}$), et avec le test $\\le 0$ ils comptent comme des erreurs à chaque "
+            "($y \\cdot \\mathbf{x} = \\mathbf{0}$), et avec le test $\\le 0$ ils comptent comme des erreurs à chaque "
             "epoch, si bien que l'entraînement ne s'arrête plus ; des labels texte font même planter `fit`. Il faut "
             "coder `classes_[0]` en $-1$ et `classes_[1]` en $+1$. (3) Le biais n'est jamais corrigé : la frontière "
             "passe par l'origine, et AND devient impossible (✏️ 10.2 g). (4) `rng.shuffle(X)` mélange les lignes de "
@@ -1798,7 +1798,7 @@ Dans tes notes : pour chaque bug, la ligne fautive, le symptôme et la correctio
        body=r"""`sphere_data_23(n, gamma, d, seed, band=None)` (fournie) tire $n$ points sur la sphère unité de $\mathbb{R}^d$ (donc $R = 1$), tous à une distance au moins $\gamma$ de l'hyperplan $x_1 = 0$, avec le label 1 si $x_1 > 0$ et 0 sinon : le vecteur $\mathbf{u} = (1, 0, \dots, 0)$ les sépare avec une marge d'au moins $\gamma$. Avec `band`, les points sont en plus tous **près** de la marge : $\gamma \le |x_1| \le \gamma + \text{band}$.
 
 Écris :
-- `margin_23(X, y, u)` : la marge $\min_i y_i\, \mathbf{u}\cdot\mathbf{x}_i$ du séparateur `u`, ramené à la norme 1, avec les labels 0 et 1 codés $-1$ et $+1$ ;
+- `margin_23(X, y, u)` : la marge $\min_i y_i \cdot \mathbf{u}\cdot\mathbf x_i$ du séparateur `u`, ramené à la norme 1, avec les labels 0 et 1 codés $-1$ et $+1$ ;
 - `updates_23(X, y, seed)` : le nombre total de corrections de **ton** `Perceptron` (10.21) sans biais (`fit_intercept=False`, le cadre du théorème), mélangé à chaque epoch (`shuffle=True`, `random_state=seed`), avec au plus 100 000 epochs : la somme de `errors_`.
 
 La vérification contrôle ta marge, puis entraîne 50 perceptrons en dimension 50 (500 points, cinq marges de 0,4 à 0,025, cinq tirages chacune, avec et sans `band = 0.05`), vérifie la borne $(R/\gamma)^2$ pour chacun, et trace le nombre moyen de corrections contre $1/\gamma$ en échelles logarithmiques ; puis elle refait la mesure pour $\gamma = 0{,}1$ en dimension 2, 10, 50 et 200.
@@ -1844,7 +1844,7 @@ wb.record("10.24c", accuracy_ovo_24, decimals=4, mistakes={"c'est l'accuracy du 
             "prise pour un Gentoo). Seul « Gentoo contre le reste » est séparable (2 epochs) ; « Adélie contre le "
             "reste » et « Chinstrap contre le reste » font encore 5 et 10 corrections à la 100e epoch (AC). Cela ne "
             "prouve rien à soi seul (📈 10.19 f), mais un programme linéaire le confirme : chercher $\\mathbf{w}$ et $b$ "
-            "tels que $y_i(\\mathbf{w}\\cdot\\mathbf{x}_i + b) \\ge 1$ pour tout $i$ (`scipy.optimize.linprog`) "
+            "tels que $y_i(\\mathbf{w}\\cdot\\mathbf x_i + b) \\ge 1$ pour tout $i$ (`scipy.optimize.linprog`) "
             "n'a pas de solution pour ces deux problèmes, et en a une pour « Gentoo contre le reste ». Pourtant, chaque "
             "**paire** d'espèces est séparable : le un-contre-un converge sur les trois (32, 2 et 2 epochs). Les deux "
             "frontières qui séparent les Adélie des Chinstrap et des Gentoo n'ont pas la "
@@ -1987,8 +1987,8 @@ def objectives_cell() -> list:
                "- Documenter une fonction avec des exemples vérifiés par doctest.\n\n"
                "**Rappel express.** $z = \\mathbf{w}\\cdot\\mathbf{x} + b$ ; seuil : $+1$ si $z > 0$, $-1$ sinon ; "
                "astuce du biais : $\\tilde{\\mathbf{x}} = (1, \\mathbf{x})$, $\\tilde{\\mathbf{w}} = (b, \\mathbf{w})$ ; "
-               "règle : si $y(\\mathbf{w}\\cdot\\mathbf{x} + b) \\le 0$, $\\mathbf{w} \\leftarrow \\mathbf{w} + \\eta\\,y\\,"
-               "\\mathbf{x}$ et $b \\leftarrow b + \\eta\\,y$ ; au plus $(R/\\gamma)^2$ corrections sur des données "
+               "règle : si $y(\\mathbf{w}\\cdot\\mathbf{x} + b) \\le 0$, $\\mathbf{w} \\leftarrow \\mathbf{w} + \\eta \\cdot y \\cdot "
+               "\\mathbf{x}$ et $b \\leftarrow b + \\eta \\cdot y$ ; au plus $(R/\\gamma)^2$ corrections sur des données "
                "séparables ; une couche : $\\mathbf{Z} = \\mathbf{X}\\mathbf{W} + \\mathbf{b}$ (mylearn), "
                "`x @ weight.T + bias` (PyTorch). En Python : `sklearn.linear_model.Perceptron`, "
                "`torch.nn.Linear`, `torch.nn.functional.linear`, `doctest`.")]

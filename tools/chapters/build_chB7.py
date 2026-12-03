@@ -715,12 +715,12 @@ def objectives_cell() -> list:
                "- Empaqueter un modèle avec son prétraitement, le servir par une API HTTP et mesurer sa latence.\n"
                "- Exporter et accélérer l'inférence sur CPU en vérifiant l'équivalence numérique ; détecter une "
                "dérive des données et décider d'une action.\n\n"
-               "**Rappel express.** Intervalle sur $n$ graines : $\\bar a \\pm t_{0{,}975;\\,n-1}\\,\\frac{s}{\\sqrt n}$ "
+               "**Rappel express.** Intervalle sur $n$ graines : $\\bar a \\pm t_{0{,}975;\\thinspace n-1} \\cdot \\frac{s}{\\sqrt n}$ "
                "($s$ divisé par $n - 1$). Percentile de `np.percentile` : position $h = \\frac{q}{100}(n - 1)$ dans "
                "les mesures triées, interpolation linéaire. Débit $= \\frac{\\text{taille du batch}}{\\text{latence "
                "du batch}}$ ; loi de Little $L = \\lambda W$. Taille des poids $= N \\times$ octets par paramètre "
-               "(4, 2, 1). $\\operatorname{PSI} = \\sum_k (p_k - q_k)\\ln\\frac{p_k}{q_k} = D_{\\text{KL}}(p\\,\\|\\,q) "
-               "+ D_{\\text{KL}}(q\\,\\|\\,p)$ ; $D = \\sup_x |F_{\\text{réf}}(x) - F_{\\text{prod}}(x)|$.")]
+               "(4, 2, 1). $\\operatorname{PSI} = \\sum_k (p_k - q_k)\\ln\\frac{p_k}{q_k} = D_{\\text{KL}}(p \\parallel q) "
+               "+ D_{\\text{KL}}(q \\parallel p)$ ; $D = \\sup_x |F_{\\text{réf}}(x) - F_{\\text{prod}}(x)|$.")]
 
 
 def footer_cells(kind: str) -> list:

@@ -73,7 +73,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 7. Une **convolution 1 × 1** mélange les canaux de chaque pixel, sans regarder ses voisins : elle réduit ou augmente le nombre de canaux à peu de frais. Une **convolution 1D** glisse le long d'une seule dimension (une séquence).
 8. La **convolution transposée** agrandit l'image : chaque pixel d'entrée dépose une copie du noyau dans la sortie ; elle peut laisser des **artefacts en damier**.
 9. Rétropropagation : le gradient d'un poids partagé est la **somme** des contributions de toutes les positions ; le gradient par rapport à l'entrée est une convolution transposée du gradient de sortie.
-10. Un **exemple adversarial** est une image modifiée de façon invisible qui trompe le réseau ; FGSM le construit d'un seul pas, $\mathbf{x} + \varepsilon\,\mathrm{sign}(\nabla_{\mathbf{x}} L)$.
+10. Un **exemple adversarial** est une image modifiée de façon invisible qui trompe le réseau ; FGSM le construit d'un seul pas, $\mathbf{x} + \varepsilon\ \mathrm{sign}(\nabla_{\mathbf{x}} L)$.
 
 ![Trois vignettes : un neurone sur les trois canaux d'un pixel ; le même neurone recopié sur chaque pixel, ses poids partagés ; le neurone élargi à 3 × 3 pixels sur 3 canaux, un noyau](figures/neurone_couche.png)
 
@@ -87,7 +87,7 @@ Les images sont des données à part : des millions de pixels, mais une structur
 
 ## 21.2 · Introduction
 
-On se limite ici aux images 2D. Une image en niveaux de gris a **un** canal, une image en couleur en a **trois** (rouge, vert, bleu) : chaque pixel porte une valeur par canal, si bien qu'une photo de $224 \times 224$ pixels aplatie ferait $3 \times 224 \times 224 = 150\,528$ features. Le CNN ne l'aplatit justement pas : il garde la structure `(C, H, W)` pour profiter du voisinage des pixels. Ce qui sort d'une couche de convolution a autant de canaux qu'on veut ; on peut l'afficher tranche par tranche comme des images en niveaux de gris, mais ce n'est plus vraiment une image.
+On se limite ici aux images 2D. Une image en niveaux de gris a **un** canal, une image en couleur en a **trois** (rouge, vert, bleu) : chaque pixel porte une valeur par canal, si bien qu'une photo de $224 \times 224$ pixels aplatie ferait $3 \times 224 \times 224 = 150\ 528$ features. Le CNN ne l'aplatit justement pas : il garde la structure `(C, H, W)` pour profiter du voisinage des pixels. Ce qui sort d'une couche de convolution a autant de canaux qu'on veut ; on peut l'afficher tranche par tranche comme des images en niveaux de gris, mais ce n'est plus vraiment une image.
 
 ### 21.2.1 · Les deux sens de « profondeur »
 
@@ -127,11 +127,11 @@ Deux listes de même longueur, des entrées et des poids, qu'on multiplie terme 
 
 **La formule.** Pour une image $x$ d'un canal et un noyau $w$ de $k_h \times k_w$ poids, sans padding, la sortie $y$ en position $(i, j)$ est
 
-$$y_{i,j} = b + \sum_{u=0}^{k_h-1}\sum_{v=0}^{k_w-1} w_{u,v}\; x_{i+u,\ j+v},$$
+$$y_{i,j} = b + \sum_{u=0}^{k_h-1}\sum_{v=0}^{k_w-1} w_{u,v}\  x_{i+u,\ j+v},$$
 
 où $(i, j)$ est la position du **coin en haut à gauche** de la fenêtre (la convention des bibliothèques : l'indice 0 de la sortie correspond à la première fenêtre entière). Avec une ancre au centre, c'est la même chose décalée de $\frac{k-1}{2}$.
 
-> 🧮 **Rappel maths — corrélation croisée et convolution** — La convolution des mathématiciens **retourne** le noyau avant de le faire glisser : en une dimension, $(x * w)_i = \sum_u w_u\,x_{i-u}$, alors que la corrélation croisée calcule $\sum_u w_u\,x_{i+u}$. Sur un exemple : $x = (2, 0, 1, 3)$ et $w = (1, 2)$ donnent, en corrélation, $(2, 2, 7)$, et en convolution, avec le noyau retourné $(2, 1)$, $(4, 1, 5)$. Pour un noyau symétrique, les deux coïncident. Dans un réseau, peu importe (le noyau est **appris**) ; mais elle compte quand on programme l'opération ou qu'on compare à SciPy (`convolve2d` retourne le noyau, `correlate2d` non).
+> 🧮 **Rappel maths — corrélation croisée et convolution** — La convolution des mathématiciens **retourne** le noyau avant de le faire glisser : en une dimension, $(x \ast w)_ i = \sum_u w_u \cdot x_{i-u}$, alors que la corrélation croisée calcule $\sum_u w_u \cdot x_{i+u}$. Sur un exemple : $x = (2, 0, 1, 3)$ et $w = (1, 2)$ donnent, en corrélation, $(2, 2, 7)$, et en convolution, avec le noyau retourné $(2, 1)$, $(4, 1, 5)$. Pour un noyau symétrique, les deux coïncident. Dans un réseau, peu importe (le noyau est **appris**) ; mais elle compte quand on programme l'opération ou qu'on compare à SciPy (`convolve2d` retourne le noyau, `correlate2d` non).
 
 > 🕰️ **Mise à jour (2026) — « convolution » ou corrélation croisée** — **En 2018 :** on parlait de convolution en laissant de côté la définition formelle, qui ne changerait rien. · **Aujourd'hui :** la documentation de PyTorch le dit en toutes lettres : `nn.Conv2d` calcule une **corrélation croisée** ; le noyau n'est jamais retourné, et tous les frameworks font de même. · **Faut-il quand même l'apprendre ?** Oui : c'est indispensable pour coder `conv2d`, sa rétropropagation (où le noyau retourné apparaît) et la convolution transposée. · *Source :* [documentation de `torch.nn.Conv2d`](https://docs.pytorch.org/docs/2.11/generated/torch.nn.Conv2d.html)
 
@@ -212,7 +212,7 @@ Rien n'oblige le filtre à avancer d'un pixel à la fois : on peut sauter des po
 
 **La formule des tailles.** Avec une entrée de longueur $H$, un noyau $k$, un padding $p$ de chaque côté, un stride $s$ et une dilatation $d$ (on saute $d - 1$ pixels entre deux poids du noyau : un 3 × 3 de dilatation 2 couvre 5 × 5 pixels ; $d = 1$ sinon), la longueur de sortie est
 
-$$H_{out} = \left\lfloor \frac{H + 2p - d\,(k-1) - 1}{s} \right\rfloor + 1 .$$
+$$H_{out} = \left\lfloor \frac{H + 2p - d \cdot (k-1) - 1}{s} \right\rfloor + 1 .$$
 
 On la lit ainsi : la fenêtre couvre $d(k - 1) + 1$ cases ; dans les $H + 2p$ cases de l'entrée complétée, elle peut se poser à la première case, puis tous les $s$ cases, tant qu'elle tient. La partie entière $\lfloor\cdot\rfloor$ (0B) dit qu'une fenêtre incomplète en fin de ligne est **perdue**. Exemples : une entrée de 32, un noyau de 5 et un padding de 2 donnent $\lfloor (32 + 4 - 5)/1 \rfloor + 1 = 32$ ; avec un stride de 2, $\lfloor 31/2 \rfloor + 1 = 16$. C'est la formule de PyTorch ; elle vaut aussi pour le pooling (avec $d = 1$), et c'est ta fonction `conv_output_size` (🔨 21.12). La manipulation qui précède 21.12 dans le notebook te laisse régler les quatre lettres sur une image de 9 × 9 et voir la rangée perdue.
 
@@ -228,9 +228,9 @@ On peut aussi appliquer trois filtres 2D séparés, chacun à **son** canal, qui
 
 **La formule générale.** Pour un mini-batch $x$ de forme $(N, C_{in}, H, W)$, des poids $W$ de forme $(C_{out}, C_{in}, k_h, k_w)$ (l'ordre de PyTorch) et un biais $b$ par canal de sortie, avec un stride $s$ et un padding $p$ (l'entrée complétée est notée $x$ aussi) :
 
-$$y_{n,o,i,j} = b_o + \sum_{c=0}^{C_{in}-1}\ \sum_{u=0}^{k_h-1}\ \sum_{v=0}^{k_w-1} W_{o,c,u,v}\; x_{n,\,c,\ s\,i+u,\ s\,j+v} .$$
+$$y_{n,o,i,j} = b_o + \sum_{c=0}^{C_{in}-1}\ \sum_{u=0}^{k_h-1}\ \sum_{v=0}^{k_w-1} W_{o,c,u,v}\  x_{n,\thinspace c,\ s \cdot i+u,\ s \cdot j+v} .$$
 
-Le filtre $o$ produit la carte $o$ de la sortie, en sommant sur **tous** les canaux d'entrée. Avec une dilatation $d$, les indices deviennent $s\,i + d\,u$ et $s\,j + d\,v$.
+Le filtre $o$ produit la carte $o$ de la sortie, en sommant sur **tous** les canaux d'entrée. Avec une dilatation $d$, les indices deviennent $s \cdot i + d \cdot u$ et $s \cdot j + d \cdot v$.
 
 ### 21.4.1 · Des filtres à plusieurs canaux ⏩
 
@@ -247,9 +247,9 @@ On peut appliquer plusieurs filtres à la même entrée : chacun produit sa cart
 
 Une couche est donc décrite par $(C_{in}, C_{out}, k)$, et elle a
 
-$$\#\text{param} = C_{out}\,(C_{in}\,k_h\,k_w + 1)$$
+$$\sharp\text{param} = C_{out} \cdot (C_{in} \cdot k_h \cdot k_w + 1)$$
 
-paramètres (un biais par filtre), quelle que soit la taille de l'image. Exemple : 16 filtres 5 × 5 sur une entrée à 8 canaux, $16 \times (8 \times 25 + 1) = 3\,216$ paramètres. PyTorch te fait écrire $C_{in}$ (`nn.Conv2d(C_in, C_out, k)`) et refuse un tenseur au mauvais nombre de canaux.
+paramètres (un biais par filtre), quelle que soit la taille de l'image. Exemple : 16 filtres 5 × 5 sur une entrée à 8 canaux, $16 \times (8 \times 25 + 1) = 3\ 216$ paramètres. PyTorch te fait écrire $C_{in}$ (`nn.Conv2d(C_in, C_out, k)`) et refuse un tenseur au mauvais nombre de canaux.
 
 ![Une entrée à 5 canaux, trois filtres de 5 canaux et une sortie à 3 canaux, une carte par filtre](figures/canaux.png)
 
@@ -269,7 +269,7 @@ Un stride de 2 divise la taille par 2, un stride de 3 par 3 : c'est un moyen sim
 
 ## 21.5 · La convolution 1D
 
-Dans une **convolution 1D**, le filtre glisse le long d'**une seule** dimension. Exemple : un texte, où chaque mot est un vecteur de nombres (son *embedding*, bonus B2) ; le filtre couvre toute la largeur du vecteur et quelques mots consécutifs, et il descend d'un mot à la fois. Le nom vient de cette direction unique, pas de la forme du filtre. En PyTorch, c'est `nn.Conv1d(C_in, C_out, k)` sur des tenseurs `(N, C, L)` : la longueur $L$ est l'axe de glissement, et la largeur du vecteur devient le nombre de canaux $C_{in}$. Un filtre a donc $C_{in}\,k$ poids. Elles servent aux sons et aux séries temporelles (ch. 22).
+Dans une **convolution 1D**, le filtre glisse le long d'**une seule** dimension. Exemple : un texte, où chaque mot est un vecteur de nombres (son *embedding*, bonus B2) ; le filtre couvre toute la largeur du vecteur et quelques mots consécutifs, et il descend d'un mot à la fois. Le nom vient de cette direction unique, pas de la forme du filtre. En PyTorch, c'est `nn.Conv1d(C_in, C_out, k)` sur des tenseurs `(N, C, L)` : la longueur $L$ est l'axe de glissement, et la largeur du vecteur devient le nombre de canaux $C_{in}$. Un filtre a donc $C_{in} \cdot k$ poids. Elles servent aux sons et aux séries temporelles (ch. 22).
 
 ## 21.6 · Les convolutions 1 × 1
 
@@ -280,7 +280,7 @@ Un filtre 1 × 1 ne regarde qu'**un pixel**, mais tous ses canaux : en chaque po
 >
 > <details><summary>Réponse</summary>
 >
-> $64 \times (256 + 1) = 16\,448$ paramètres ; la hauteur et la largeur ne changent pas (un noyau de 1 sans padding garde la taille).
+> $64 \times (256 + 1) = 16\ 448$ paramètres ; la hauteur et la largeur ne changent pas (un noyau de 1 sans padding garde la taille).
 >
 > </details>
 
@@ -303,22 +303,22 @@ Dans une bibliothèque, on décrit une couche de convolution par le nombre de fi
 
 ### 21.7.1 · Initialiser les poids des filtres
 
-Deux filtres identiques n'apportent rien de plus qu'un seul. Pire, si **tous** les poids (et les biais) d'un réseau partent de la même valeur, les filtres d'une couche reçoivent les mêmes gradients et restent identiques pour toujours : c'est le problème de **symétrie** (ch. 16). Des valeurs aléatoires le **brisent** (*symmetry breaking*) ; les initialisations de **Glorot** (ou Xavier) et de **He** (ch. 16) choisissent leur échelle. Pour une convolution, le **fan-in** d'un neurone est le nombre de valeurs qu'il reçoit : $C_{in}\,k_h\,k_w$ (et le fan-out, $C_{out}\,k_h\,k_w$). He tire les poids avec un écart-type $\sqrt{2/\text{fan-in}}$ ; pour un filtre 3 × 3 sur 32 canaux, $\sqrt{2/288} \approx 0{,}083$. Glorot équilibre l'entrée **et** la sortie, avec une variance $\frac{2}{\text{fan-in} + \text{fan-out}}$.
+Deux filtres identiques n'apportent rien de plus qu'un seul. Pire, si **tous** les poids (et les biais) d'un réseau partent de la même valeur, les filtres d'une couche reçoivent les mêmes gradients et restent identiques pour toujours : c'est le problème de **symétrie** (ch. 16). Des valeurs aléatoires le **brisent** (*symmetry breaking*) ; les initialisations de **Glorot** (ou Xavier) et de **He** (ch. 16) choisissent leur échelle. Pour une convolution, le **fan-in** d'un neurone est le nombre de valeurs qu'il reçoit : $C_{in} \cdot k_h \cdot k_w$ (et le fan-out, $C_{out} \cdot k_h \cdot k_w$). He tire les poids avec un écart-type $\sqrt{2/\text{fan-in}}$ ; pour un filtre 3 × 3 sur 32 canaux, $\sqrt{2/288} \approx 0{,}083$. Glorot équilibre l'entrée **et** la sortie, avec une variance $\frac{2}{\text{fan-in} + \text{fan-out}}$.
 
 > 🕰️ **Mise à jour (2026) — l'initialisation par défaut** — **En 2018 :** Keras initialisait ses convolutions avec Glorot. · **Aujourd'hui :** `nn.Conv2d` tire ses poids uniformément entre $\pm 1/\sqrt{\text{fan-in}}$ (`kaiming_uniform_(a=√5)`) : une variance six fois plus petite que celle de He. On écrit souvent `nn.init.kaiming_normal_(conv.weight, nonlinearity="relu")` ; avec une batchnorm après chaque convolution, le choix compte beaucoup moins. · **Faut-il quand même l'apprendre ?** Oui : un réseau profond sans normalisation peut ne pas apprendre du tout avec une mauvaise échelle (🔬 21.25). · *Source :* [documentation de `torch.nn.init`](https://docs.pytorch.org/docs/2.11/nn.init.html)
 
 ### 21.7.2 · La rétropropagation d'une convolution
 
-Comment les filtres s'apprennent-ils ? Par la même rétropropagation qu'au ch. 18, avec une seule idée nouvelle : un poids **partagé** sert à toutes les positions. Prenons une dimension, sans padding ni stride : $y_i = b + \sum_u w_u\,x_{i+u}$, et notons $g_i = \partial L/\partial y_i$ le gradient qui arrive de la couche suivante.
-- **Le gradient d'un poids.** Le poids $w_u$ intervient dans **chaque** sortie $y_i$, avec le coefficient $x_{i+u}$. Comme au ch. 18 pour un nœud utilisé plusieurs fois, les contributions s'**additionnent** : $\frac{\partial L}{\partial w_u} = \sum_i g_i\,x_{i+u}$, une corrélation de l'entrée par le gradient de sortie. Sur un mini-batch, on additionne aussi sur les exemples. Le biais reçoit $\sum_i g_i$.
-- **Le gradient par rapport à l'entrée.** Un pixel $x_j$ intervient dans toutes les fenêtres qui le recouvrent, avec le poids $w_{j-i}$ dans la fenêtre $i$ : $\frac{\partial L}{\partial x_j} = \sum_i g_i\,w_{j-i}$. C'est une convolution « pleine » (*full*, padding de $k - 1$) de $g$ par le noyau **retourné**, et exactement une **convolution transposée** de $g$ par $w$ (§21.8) : la passe arrière d'une convolution est une convolution transposée, et inversement.
+Comment les filtres s'apprennent-ils ? Par la même rétropropagation qu'au ch. 18, avec une seule idée nouvelle : un poids **partagé** sert à toutes les positions. Prenons une dimension, sans padding ni stride : $y_i = b + \sum_u w_u \cdot x_{i+u}$, et notons $g_i = \partial L/\partial y_i$ le gradient qui arrive de la couche suivante.
+- **Le gradient d'un poids.** Le poids $w_u$ intervient dans **chaque** sortie $y_i$, avec le coefficient $x_{i+u}$. Comme au ch. 18 pour un nœud utilisé plusieurs fois, les contributions s'**additionnent** : $\frac{\partial L}{\partial w_u} = \sum_i g_i \cdot x_{i+u}$, une corrélation de l'entrée par le gradient de sortie. Sur un mini-batch, on additionne aussi sur les exemples. Le biais reçoit $\sum_i g_i$.
+- **Le gradient par rapport à l'entrée.** Un pixel $x_j$ intervient dans toutes les fenêtres qui le recouvrent, avec le poids $w_{j-i}$ dans la fenêtre $i$ : $\frac{\partial L}{\partial x_j} = \sum_i g_i \cdot w_{j-i}$. C'est une convolution « pleine » (*full*, padding de $k - 1$) de $g$ par le noyau **retourné**, et exactement une **convolution transposée** de $g$ par $w$ (§21.8) : la passe arrière d'une convolution est une convolution transposée, et inversement.
 
 > ✋ **Arrête-toi — trois positions** — $\mathbf{x} = (2, 0, 1, 3)$, $\mathbf{w} = (1, -1)$, et le gradient de sortie $\mathbf{g} = (1, 0, -1)$. Que valent $\partial L/\partial w_0$ et $\partial L/\partial w_1$ ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $\sum_i g_i\,x_i = 2 + 0 - 1 = 1$ et $\sum_i g_i\,x_{i+1} = 0 + 0 - 3 = -3$. Et $\partial L/\partial \mathbf{x} = (1, -1, -1, 1)$ : chaque $g_i$ repose une copie de $\mathbf{w}$ à sa place, la vue « tampon » du §21.8.
+> $\sum_i g_i \cdot x_i = 2 + 0 - 1 = 1$ et $\sum_i g_i \cdot x_{i+1} = 0 + 0 - 3 = -3$. Et $\partial L/\partial \mathbf{x} = (1, -1, -1, 1)$ : chaque $g_i$ repose une copie de $\mathbf{w}$ à sa place, la vue « tampon » du §21.8.
 >
 > </details>
 
@@ -337,9 +337,9 @@ Pour **agrandir** une image (*upsampling*), par exemple dans un réseau qui prod
 >
 > </details>
 
-**La vue « tampon ».** Chaque pixel d'entrée $x_{i,j}$ dépose dans la sortie une copie du noyau multipliée par sa valeur, $x_{i,j}\,w$, avec son coin en $(s\,i, s\,j)$ ; là où les tampons se chevauchent, on additionne (puis on retire $p$ cases de chaque bord). Avec un noyau $k$, un stride $s$ et un padding $p$ (au sens de PyTorch : ce qu'on retire de chaque côté de la sortie),
+**La vue « tampon ».** Chaque pixel d'entrée $x_{i,j}$ dépose dans la sortie une copie du noyau multipliée par sa valeur, $x_{i,j} \cdot w$, avec son coin en $(s \cdot i, s \cdot j)$ ; là où les tampons se chevauchent, on additionne (puis on retire $p$ cases de chaque bord). Avec un noyau $k$, un stride $s$ et un padding $p$ (au sens de PyTorch : ce qu'on retire de chaque côté de la sortie),
 
-$$H_{out} = (H - 1)\,s - 2p + k .$$
+$$H_{out} = (H - 1) \cdot s - 2p + k .$$
 
 Exemple : une entrée de 4, un noyau de 5, un stride de 2 et un padding de 1 donnent $3 \times 2 - 2 + 5 = 9$. Une recette équivalente, celle de ta fonction `conv_transpose2d` (🔨 21.30) : insérer $s - 1$ zéros entre les pixels (« un stride de $1/s$ », d'où le nom), ajouter $k - 1 - p$ zéros de chaque côté, et corréler avec le noyau **retourné** dans les deux directions (ses deux axes de canaux échangés).
 
@@ -385,7 +385,7 @@ Pourquoi des filtres 3 × 3 seulement ? Parce que deux ou trois convolutions 3 �
 
 Un noyau 3 × 3 d'une couche profonde ne se lit pas à l'œil. On le regarde **indirectement** : on cherche l'image qui fait **le plus réagir** un filtre donné. La méthode part d'une image de bruit et l'améliore pas à pas par **montée de gradient** : on calcule le gradient de la sortie du filtre **par rapport aux pixels de l'image**, et l'on modifie les pixels dans le sens qui l'augmente, sans toucher aux poids du réseau. Sur VGG16, on trouve des bords au premier bloc, des textures au troisième, des motifs organiques au-delà : une hiérarchie.
 
-> 🧮 **Rappel maths — le gradient par rapport à l'entrée** — Jusqu'ici, on dérivait la loss par rapport aux **poids**. Rien n'empêche de dériver une quantité du réseau (la sortie d'un filtre, le score d'une classe, la loss) par rapport à l'**entrée** $\mathbf{x}$ : $\nabla_{\mathbf{x}} a$ est une image de même forme que $\mathbf{x}$, qui dit, pixel par pixel, dans quel sens changer l'image pour augmenter $a$. La **montée de gradient** fait $\mathbf{x} \leftarrow \mathbf{x} + \eta\,\nabla_{\mathbf{x}} a$ (ch. 5). En PyTorch : une image avec `requires_grad=True`, un optimiseur qui ne contient qu'elle, les poids gelés (`requires_grad_(False)`) et `model.eval()`.
+> 🧮 **Rappel maths — le gradient par rapport à l'entrée** — Jusqu'ici, on dérivait la loss par rapport aux **poids**. Rien n'empêche de dériver une quantité du réseau (la sortie d'un filtre, le score d'une classe, la loss) par rapport à l'**entrée** $\mathbf{x}$ : $\nabla_{\mathbf{x}} a$ est une image de même forme que $\mathbf{x}$, qui dit, pixel par pixel, dans quel sens changer l'image pour augmenter $a$. La **montée de gradient** fait $\mathbf{x} \leftarrow \mathbf{x} + \eta \cdot \nabla_{\mathbf{x}} a$ (ch. 5). En PyTorch : une image avec `requires_grad=True`, un optimiseur qui ne contient qu'elle, les poids gelés (`requires_grad_(False)`) et `model.eval()`.
 
 Sans précaution, l'image obtenue est souvent un bruit de haute fréquence : le gradient trouve des motifs que le réseau aime mais que l'œil ne voit pas (c'est déjà l'idée des exemples adversariaux, §21.10). On **régularise** donc l'image : on la floute un peu, on la décale au hasard à chaque pas (*jitter*), on pénalise ses grandes valeurs. 📦 21.28 te fera appliquer la méthode à ton propre CNN Fashion-MNIST.
 
@@ -408,15 +408,15 @@ La plus simple des attaques tient en une ligne (I. Goodfellow, J. Shlens et C. S
 >
 > <details><summary>Réponse</summary>
 >
-> De $0{,}05 \times 1\,000 \times 0{,}02 = 1$ : chaque pixel bouge à peine, mais les 1 000 petits effets s'additionnent tous dans le même sens.
+> De $0{,}05 \times 1\ 000 \times 0{,}02 = 1$ : chaque pixel bouge à peine, mais les 1 000 petits effets s'additionnent tous dans le même sens.
 >
 > </details>
 
 Pour une image $\mathbf{x}$ de label $y$ et la loss $L(\mathbf{x}, y)$ du réseau, on calcule le gradient de la loss **par rapport à l'image**, et l'on fait un seul pas dans le sens qui l'**augmente**, de la même taille pour chaque pixel :
 
-$$\mathbf{x}_{adv} = \mathbf{x} + \varepsilon\,\operatorname{sign}\!\big(\nabla_{\mathbf{x}} L(\mathbf{x}, y)\big),$$
+$$\mathbf x_{adv} = \mathbf{x} + \varepsilon\ \operatorname{sign}\big(\nabla_{\mathbf{x}} L(\mathbf{x}, y)\big),$$
 
-où $\operatorname{sign}$ vaut $+1$, $0$ ou $-1$ (0B), puis l'on ramène les pixels dans leur plage (`clamp` entre 0 et 1). C'est la **Fast Gradient Sign Method** (FGSM). Chaque pixel bouge d'au plus $\varepsilon$, un ou deux pour cent de la plage : à peine visible. L'explication des auteurs : en grande dimension, même un modèle **linéaire** est vulnérable, la perturbation $\varepsilon\,\operatorname{sign}(\mathbf{w})$ changeant le score de $\varepsilon\sum_j \lvert w_j \rvert$, qui grandit avec le nombre de pixels ; un réseau de ReLU est en grande partie linéaire par morceaux. 📦 21.29 te fera attaquer ton CNN Fashion-MNIST et mesurer son accuracy en fonction de $\varepsilon$.
+où $\operatorname{sign}$ vaut $+1$, $0$ ou $-1$ (0B), puis l'on ramène les pixels dans leur plage (`clamp` entre 0 et 1). C'est la **Fast Gradient Sign Method** (FGSM). Chaque pixel bouge d'au plus $\varepsilon$, un ou deux pour cent de la plage : à peine visible. L'explication des auteurs : en grande dimension, même un modèle **linéaire** est vulnérable, la perturbation $\varepsilon\ \operatorname{sign}(\mathbf{w})$ changeant le score de $\varepsilon\sum_j \lvert w_j \rvert$, qui grandit avec le nombre de pixels ; un réseau de ReLU est en grande partie linéaire par morceaux. 📦 21.29 te fera attaquer ton CNN Fashion-MNIST et mesurer son accuracy en fonction de $\varepsilon$.
 
 ![Un pantalon, la perturbation FGSM agrandie vingt fois et l'image perturbée ; un petit CNN dit « Trouser » à 0,9, puis « T-shirt/top » à 0,61](figures/fgsm_trois.png)
 

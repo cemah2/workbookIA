@@ -40,7 +40,7 @@ $\operatorname{SE} = \sqrt{\hat p(1-\hat p)/n}$, puis × 100 pour des points. La
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\sqrt{0{,}9 \times 0{,}1/400} = \sqrt{0{,}000225} = 0{,}015$, soit **1,5** point. Pour b), résous $1/\sqrt{kn} = \frac12 \cdot 1/\sqrt n$. Pour c), pose $1{,}96 \times \sqrt{0{,}8 \times 0{,}2/10\,000}$, en points. Pour d), étudie $p(1-p)$ sur $[0, 1]$. Pour e), calcule $\sqrt{0{,}85 \times 0{,}15/1\,000}$ en points et compare-le à 0,5.
+a) $\sqrt{0{,}9 \times 0{,}1/400} = \sqrt{0{,}000225} = 0{,}015$, soit **1,5** point. Pour b), résous $1/\sqrt{kn} = \frac12 \cdot 1/\sqrt n$. Pour c), pose $1{,}96 \times \sqrt{0{,}8 \times 0{,}2/10\ 000}$, en points. Pour d), étudie $p(1-p)$ sur $[0, 1]$. Pour e), calcule $\sqrt{0{,}85 \times 0{,}15/1\ 000}$ en points et compare-le à 0,5.
 
 </details>
 
@@ -125,7 +125,7 @@ Relis « Le protocole », « Regarder trop tôt » et « La métrique de garde �
 </details>
 <details><summary>Indice 2</summary>
 
-Un test se prépare par écrit avant d'être lancé. Le niveau de 5 % ne vaut que pour un regard. Règle de pouce : $n \approx 16\,p(1-p)/\text{écart}^2$ par groupe.
+Un test se prépare par écrit avant d'être lancé. Le niveau de 5 % ne vaut que pour un regard. Règle de pouce : $n \approx 16 \cdot p(1-p)/\text{écart}^2$ par groupe.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -170,7 +170,7 @@ Sous $H_0$, chacun des 6 désaccords est gagné par B avec probabilité 1/2 : $k
 </details>
 <details><summary>Indice 3</summary>
 
-a) $|2k - 6| \ge 4$ pour $k \in \{0, 1, 5, 6\}$ : $\binom60 + \binom61 + \binom65 + \binom66 = 14$ cas sur 64, soit $14/64 \approx$ **0,22**. Pour b), pose $(24 + 1)/(999 + 1)$. Pour c), les données observées font-elles partie des permutations possibles ? Pour d), que vaut $d_i$ pour un exemple réussi par les deux, échangé ou non ?
+a) $|2k - 6| \ge 4$ pour $k \in \lbrace 0, 1, 5, 6\rbrace$ : $\binom60 + \binom61 + \binom65 + \binom66 = 14$ cas sur 64, soit $14/64 \approx$ **0,22**. Pour b), pose $(24 + 1)/(999 + 1)$. Pour c), les données observées font-elles partie des permutations possibles ? Pour d), que vaut $d_i$ pour un exemple réussi par les deux, échangé ou non ?
 
 </details>
 
@@ -223,12 +223,12 @@ Relis « L'erreur standard d'une accuracy » et « Ce que vaut un gain de 0,5 po
 </details>
 <details><summary>Indice 2</summary>
 
-$\operatorname{SE} = \sqrt{p(1-p)/n}$ ; demi-largeur $1{,}96\,\operatorname{SE}$ ; pour deux mesures **indépendantes**, les variances s'additionnent ; pour g), retourne la formule : $n = p(1-p)/\operatorname{SE}^2$.
+$\operatorname{SE} = \sqrt{p(1-p)/n}$ ; demi-largeur $1{,}96\ \operatorname{SE}$ ; pour deux mesures **indépendantes**, les variances s'additionnent ; pour g), retourne la formule : $n = p(1-p)/\operatorname{SE}^2$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\sqrt{0{,}87 \times 0{,}13/2\,000} = \sqrt{0{,}00005655} \approx 0{,}00752$, soit **0,75** point. Pour b), multiplie a) par 1,96. Pour c), retranche b) de 87,0. Pour d), compare 0,5 à a). Pour e), pose $\sqrt{0{,}87 \times 0{,}13/2\,000 + 0{,}865 \times 0{,}135/2\,000}$. Pour f), divise 0,5 point par e). Pour g), pose $0{,}87 \times 0{,}13/0{,}0025^2$ et arrondis au-dessus.
+a) $\sqrt{0{,}87 \times 0{,}13/2\ 000} = \sqrt{0{,}00005655} \approx 0{,}00752$, soit **0,75** point. Pour b), multiplie a) par 1,96. Pour c), retranche b) de 87,0. Pour d), compare 0,5 à a). Pour e), pose $\sqrt{0{,}87 \times 0{,}13/2\ 000 + 0{,}865 \times 0{,}135/2\ 000}$. Pour f), divise 0,5 point par e). Pour g), pose $0{,}87 \times 0{,}13/0{,}0025^2$ et arrondis au-dessus.
 
 </details>
 
@@ -246,7 +246,7 @@ Relis « La différence de deux modèles : apparier » (§209.2) et la conventio
 </details>
 <details><summary>Indice 3</summary>
 
-A a raison sur (1, 1, 1, 0, 1, 1, 0, 1) ; B sur (1, 0, 1, 0, 1, 0, 1, 1). a) A réussit 6 exemples sur 8 : **0,750**. Pour b), compte les réussites de B. Pour c), recopie les 0/1 de A aux indices 0, 1, 1, 3, 5, 6, 6, 7 et fais la moyenne. Pour d), fais de même pour A et B sur chaque rééchantillon et soustrais. Pour e), moyenne des quatre. Pour f), A sur r1 moins B sur r2. Pour g), avec les valeurs triées $v_0 \le v_1 \le v_2 \le v_3$, pose $h = 0{,}025 \times 3 = 0{,}075$ et $v_0 + 0{,}075\,(v_1 - v_0)$ ; pour h), $h = 2{,}925$.
+A a raison sur (1, 1, 1, 0, 1, 1, 0, 1) ; B sur (1, 0, 1, 0, 1, 0, 1, 1). a) A réussit 6 exemples sur 8 : **0,750**. Pour b), compte les réussites de B. Pour c), recopie les 0/1 de A aux indices 0, 1, 1, 3, 5, 6, 6, 7 et fais la moyenne. Pour d), fais de même pour A et B sur chaque rééchantillon et soustrais. Pour e), moyenne des quatre. Pour f), A sur r1 moins B sur r2. Pour g), avec les valeurs triées $v_0 \le v_1 \le v_2 \le v_3$, pose $h = 0{,}025 \times 3 = 0{,}075$ et $v_0 + 0{,}075 \cdot (v_1 - v_0)$ ; pour h), $h = 2{,}925$.
 
 </details>
 
@@ -264,7 +264,7 @@ A a raison quand les deux ont raison **ou** quand A seul a raison. $b$ = A seul,
 </details>
 <details><summary>Indice 3</summary>
 
-a) $(1\,030 + 47)/1\,200 = 1\,077/1\,200 =$ **0,8975**. Pour b), même calcul avec 25. Pour c), $b + c$. Pour d), pose $(|47 - 25| - 1)^2/72$. Pour e), avec d) $= 6{,}125$, $\sqrt{6{,}125/2} = 1{,}75$ : utilise la valeur de $\operatorname{erfc}$ donnée. Pour f), compare e) à 0,05. Pour g), sans le « − 1 ». Pour h), $P(\operatorname{Bin}(7, \frac12) \le 1) = (\binom70 + \binom71)/2^7$, puis × 2. Pour i), combien de désaccords y a-t-il, et quelle est la règle ?
+a) $(1\ 030 + 47)/1\ 200 = 1\ 077/1\ 200 =$ **0,8975**. Pour b), même calcul avec 25. Pour c), $b + c$. Pour d), pose $(|47 - 25| - 1)^2/72$. Pour e), avec d) $= 6{,}125$, $\sqrt{6{,}125/2} = 1{,}75$ : utilise la valeur de $\operatorname{erfc}$ donnée. Pour f), compare e) à 0,05. Pour g), sans le « − 1 ». Pour h), $P(\operatorname{Bin}(7, \frac12) \le 1) = (\binom70 + \binom71)/2^7$, puis × 2. Pour i), combien de désaccords y a-t-il, et quelle est la règle ?
 
 </details>
 
@@ -277,7 +277,7 @@ Relis « Le t apparié sur des folds, et sa correction » et le rappel outil sur
 </details>
 <details><summary>Indice 2</summary>
 
-$s^2 = \frac{1}{k-1}\sum_j (d_j - \bar d)^2$ ; t naïf : $\bar d/(s/\sqrt k)$ ; t corrigé : $\bar d/\sqrt{(1/k + 1/9)\,s^2}$.
+$s^2 = \frac{1}{k-1}\sum_j (d_j - \bar d)^2$ ; t naïf : $\bar d/(s/\sqrt k)$ ; t corrigé : $\bar d/\sqrt{(1/k + 1/9) \cdot s^2}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -300,7 +300,7 @@ Calcule $\bar p = (p_1 + p_2)/2$, les deux racines, la somme pondérée par les 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\bar p = 0{,}86$ ; $1{,}96 \times \sqrt{2 \times 0{,}86 \times 0{,}14} \approx 0{,}9618$ ; $0{,}8416 \times \sqrt{0{,}85 \times 0{,}15 + 0{,}87 \times 0{,}13} \approx 0{,}4128$ ; $(0{,}9618 + 0{,}4128)^2/0{,}02^2 \approx 4\,723{,}8$, soit **4 724** par groupe. Pour b), deux groupes. Pour c), recommence avec $p_2 = 0{,}86$ (le dénominateur devient $0{,}01^2$). Pour d), recommence avec $p_1 = 0{,}03$ et $p_2 = 0{,}033$. Pour e), pose $2n/12\,000$ et arrondis au-dessus. Pour f), le multiple de 7 au-dessus de e).
+a) $\bar p = 0{,}86$ ; $1{,}96 \times \sqrt{2 \times 0{,}86 \times 0{,}14} \approx 0{,}9618$ ; $0{,}8416 \times \sqrt{0{,}85 \times 0{,}15 + 0{,}87 \times 0{,}13} \approx 0{,}4128$ ; $(0{,}9618 + 0{,}4128)^2/0{,}02^2 \approx 4 \times 723{,}8$, soit **4 724** par groupe. Pour b), deux groupes. Pour c), recommence avec $p_2 = 0{,}86$ (le dénominateur devient $0{,}01^2$). Pour d), recommence avec $p_1 = 0{,}03$ et $p_2 = 0{,}033$. Pour e), pose $2n/12\ 000$ et arrondis au-dessus. Pour f), le multiple de 7 au-dessus de e).
 
 </details>
 
@@ -318,7 +318,7 @@ Relis « Le meilleur de vingt » (§209.6) ; pour 4, la probabilité d'une réun
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\hat p_{\max} \ge \hat p_1$ toujours, donc $\mathbb{E}[\hat p_{\max}] \ge \mathbb{E}[\hat p_1] = p$ ; pour la stricte inégalité, regarde l'événement où $\hat p_2 > \hat p_1$. 2. Pose $\sigma = \sqrt{0{,}6 \times 0{,}4/300}$, puis $1{,}87\,\sigma$ en points. 3. Conditionne sur le modèle choisi $J$ : $\mathbb{E}[\text{test}_J \mid J = j] = p$ pour tout $j$. 4. $P(\text{aucun}) = (1 - \alpha)^m$ si indépendants ; sinon, la borne de la réunion. 5. Remplace $\alpha$ par $\alpha/m$ dans la borne.
+1. $\hat p_{\max} \ge \hat p_1$ toujours, donc $\mathbb{E}[\hat p_{\max}] \ge \mathbb{E}[\hat p_1] = p$ ; pour la stricte inégalité, regarde l'événement où $\hat p_2 > \hat p_1$. 2. Pose $\sigma = \sqrt{0{,}6 \times 0{,}4/300}$, puis $1{,}87 \cdot \sigma$ en points. 3. Conditionne sur le modèle choisi $J$ : $\mathbb{E}[\text{test}_ J \mid J = j] = p$ pour tout $j$. 4. $P(\text{aucun}) = (1 - \alpha)^m$ si indépendants ; sinon, la borne de la réunion. 5. Remplace $\alpha$ par $\alpha/m$ dans la borne.
 
 </details>
 
@@ -331,12 +331,12 @@ Relis la fin de « Combien d'exemples » (§209.4) : la règle de pouce et le ca
 </details>
 <details><summary>Indice 2</summary>
 
-Deux échantillons : $n \approx 16\,p(1-p)/\delta^2$ par groupe. Apparié : $n \approx 7{,}85\,r/\delta^2$, $r$ la part de désaccords. Le temps : nombre de tickets × annotateurs × 30 s. Pour 4, retourne la formule appariée : $\delta \approx \sqrt{7{,}85\,r/n}$.
+Deux échantillons : $n \approx 16 \cdot p(1-p)/\delta^2$ par groupe. Apparié : $n \approx 7{,}85 \cdot r/\delta^2$, $r$ la part de désaccords. Le temps : nombre de tickets × annotateurs × 30 s. Pour 4, retourne la formule appariée : $\delta \approx \sqrt{7{,}85 \cdot r/n}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $16 \times 0{,}9 \times 0{,}1/0{,}01^2 = 14\,400$ tickets par groupe, deux groupes. Pour 2, pose $7{,}85 \times 0{,}06/0{,}01^2$. Pour 3, convertis 2 × 30 s par ticket en heures, puis en euros. Pour 4, pose $\sqrt{7{,}85 \times 0{,}06/1\,500}$ et écris la phrase « avec ce test, on ne pouvait voir qu'un écart de … ».
+1. $16 \times 0{,}9 \times 0{,}1/0{,}01^2 = 14\ 400$ tickets par groupe, deux groupes. Pour 2, pose $7{,}85 \times 0{,}06/0{,}01^2$. Pour 3, convertis 2 × 30 s par ticket en heures, puis en euros. Pour 4, pose $\sqrt{7{,}85 \times 0{,}06/1\ 500}$ et écris la phrase « avec ce test, on ne pouvait voir qu'un écart de … ».
 
 </details>
 
@@ -452,7 +452,7 @@ Avant : hypothèse, métrique principale, plus petit écart utile, gardes, taill
 </details>
 <details><summary>Indice 3</summary>
 
-Plan : l'hypothèse et la métrique (une seule) → le plus petit écart qui compte → la taille par la puissance (formule ou règle $16\,p(1-p)/\delta^2$) → la durée en semaines entières → les gardes → l'arrêt prématuré et les tests séquentiels → la décision écrite d'avance.
+Plan : l'hypothèse et la métrique (une seule) → le plus petit écart qui compte → la taille par la puissance (formule ou règle $16 \cdot p(1-p)/\delta^2$) → la durée en semaines entières → les gardes → l'arrêt prématuré et les tests séquentiels → la décision écrite d'avance.
 
 </details>
 
@@ -632,7 +632,7 @@ Avec $b + c$ désaccords, sous $H_0$, $b - c$ a un écart-type d'environ $\sqrt{
 </details>
 <details><summary>Indice 3</summary>
 
-Pour a), compare 20 à $2\sqrt{80}$ ; pour b), à $2\sqrt{400}$ ; pour c), l'erreur standard de la différence de deux proportions indépendantes autour de 85 % sur 2 000 exemples chacune vaut à peu près $\sqrt{2 \times 0{,}855 \times 0{,}145/2\,000}$ : compare-la à un point.
+Pour a), compare 20 à $2\sqrt{80}$ ; pour b), à $2\sqrt{400}$ ; pour c), l'erreur standard de la différence de deux proportions indépendantes autour de 85 % sur 2 000 exemples chacune vaut à peu près $\sqrt{2 \times 0{,}855 \times 0{,}145/2\ 000}$ : compare-la à un point.
 
 </details>
 
@@ -663,7 +663,7 @@ Relis « Le t apparié sur des folds, et sa correction » (§209.3) ; `scipy.sta
 </details>
 <details><summary>Indice 2</summary>
 
-Naïf : moyenne, écart-type corrigé (`ddof=1`), $t = \bar d/(s/\sqrt k)$, $p = 2\,P(T_{k-1} > |t|)$. Corrigé : le dénominateur devient $\sqrt{(1/k + r)\,s^2}$ avec $r = \text{test\_share}/(1 - \text{test\_share})$.
+Naïf : moyenne, écart-type corrigé (`ddof=1`), $t = \bar d/(s/\sqrt k)$, $p = 2 \cdot P(T_{k-1} > |t|)$. Corrigé : le dénominateur devient $\sqrt{(1/k + r) \cdot s^2}$ avec $r = \text{test\_share}/(1 - \text{test\_share})$.
 
 </details>
 <details><summary>Indice 3</summary>

@@ -130,11 +130,11 @@
  ],
  "formulas": [
   "$x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$",
-  "$x' = a + (b - a)\\,\\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$ (vers $[a, b]$)",
-  "$z = \\frac{x - \\mu}{\\sigma}$ et $x = z\\,\\sigma + \\mu$ (inverse)",
-  "$\\boldsymbol{\\Sigma} = \\frac{1}{n-1}\\,\\mathbf{X}_c^\\top \\mathbf{X}_c$ ($\\mathbf{X}_c$ : données centrées)",
-  "$\\operatorname{Var}(\\mathbf{X}_c\\mathbf{u}) = \\mathbf{u}^\\top \\boldsymbol{\\Sigma}\\,\\mathbf{u}$ avec $\\lVert\\mathbf{u}\\rVert = 1$",
-  "$\\mathbf{Z} = (\\mathbf{X} - \\boldsymbol{\\mu})\\,\\mathbf{W}_k^\\top$ et $\\hat{\\mathbf{X}} = \\mathbf{Z}\\,\\mathbf{W}_k + \\boldsymbol{\\mu}$",
+  "$x' = a + (b - a) \\cdot \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$ (vers $[a, b]$)",
+  "$z = \\frac{x - \\mu}{\\sigma}$ et $x = z \\cdot \\sigma + \\mu$ (inverse)",
+  "$\\boldsymbol{\\Sigma} = \\frac{1}{n-1} \\cdot \\mathbf X_c^\\top \\mathbf X_c$ ($\\mathbf X_c$ : données centrées)",
+  "$\\operatorname{Var}(\\mathbf X_c\\mathbf{u}) = \\mathbf{u}^\\top \\boldsymbol{\\Sigma}\\mathbf{u}$ avec $\\lVert\\mathbf{u}\\rVert = 1$",
+  "$\\mathbf{Z} = (\\mathbf{X} - \\boldsymbol{\\mu})\\mathbf W_k^\\top$ et $\\hat{\\mathbf{X}} = \\mathbf{Z}\\mathbf W_k + \\boldsymbol{\\mu}$",
   "ratio de variance expliquée : $\\lambda_j / \\sum_i \\lambda_i$"
  ],
  "examples": [

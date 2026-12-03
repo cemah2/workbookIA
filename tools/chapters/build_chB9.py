@@ -379,11 +379,11 @@ def objectives_cell() -> list:
                "- Reconnaître le biais du meilleur de vingt, corriger une famille de tests, et écrire un résultat "
                "honnête.\n\n"
                "**Rappel express.** $\\operatorname{SE}(\\hat p) = \\sqrt{\\hat p(1 - \\hat p)/n}$ ; bootstrap "
-               "percentile : les percentiles $100\\,\\alpha/2$ et $100(1 - \\alpha/2)$ des métriques de $B$ "
+               "percentile : les percentiles $100 \\cdot \\alpha/2$ et $100(1 - \\alpha/2)$ des métriques de $B$ "
                "rééchantillons des exemples du test (le **même** rééchantillon pour deux modèles comparés). McNemar : "
                "$\\chi^2 = (|b - c| - 1)^2/(b + c)$, ou le test binomial exact sur les $b + c$ désaccords. Permutation : "
                "$p = (C + 1)/(n_{\\text{perm}} + 1)$. t corrigé : $\\bar d / \\sqrt{(1/k + n_{\\text{test}}/"
-               "n_{\\text{train}})\\,s^2}$. Taille par groupe : $n = (z_{1-\\alpha/2}\\sqrt{2\\bar p\\bar q} + "
+               "n_{\\text{train}}) \\cdot s^2}$. Taille par groupe : $n = (z_{1-\\alpha/2}\\sqrt{2\\bar p\\bar q} + "
                "z_{1-\\beta}\\sqrt{p_1q_1 + p_2q_2})^2/(p_2 - p_1)^2$. Bonferroni : seuil $\\alpha/m$.")]
 
 

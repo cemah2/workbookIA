@@ -8,7 +8,7 @@
 | **Temps total estimé** | ≈ 20 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 18 h, 19 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
 | **Prérequis** | ch. 2 et 4 (variance d'une somme, Bayes) · ch. 19 à 21 (AdamW, moyenne mobile, boucle PyTorch, convolutions) · ch. 25 (débruiteur, VAE, ELBO) · ch. 27 (distance de Fréchet) · B3 (encodage sinusoïdal, ViT) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
-| **mylearn** | `diffusion.py` (NumPy) : les plannings et `noise_schedule` (B5.12), `q_sample` (B5.14), le posterior et $\hat{\mathbf{x}}_0$ (B5.16), `ddpm_step` et `ddim_step` (B5.17) ; il réutilise ta `positional_encoding` (B3) et ta distance de Fréchet (ch. 27) |
+| **mylearn** | `diffusion.py` (NumPy) : les plannings et `noise_schedule` (B5.12), `q_sample` (B5.14), le posterior et $\hat{\mathbf{x}}_ 0$ (B5.16), `ddpm_step` et `ddim_step` (B5.17) ; il réutilise ta `positional_encoding` (B3) et ta distance de Fréchet (ch. 27) |
 
 **Dans l'ordre 2026** : ce chapitre vient après le ch. 27 (les GAN) et clôt la piste générative ouverte au ch. 25, dont il reprend le débruiteur et l'espace latent ; il prépare la synthèse du checkpoint CP6, qui compare les trois familles, après le ch. 26 et B8 (l'apprentissage par renforcement).
 
@@ -45,7 +45,7 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se saut
 ## Objectifs d'apprentissage
 
 À la fin de ce chapitre, tu sais :
-1. **Dériver** la forme fermée $q(\mathbf{x}_t \mid \mathbf{x}_0)$ et le posterior $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0)$, et **calculer** à la main un pas DDPM et un pas DDIM.
+1. **Dériver** la forme fermée $q(\mathbf x_t \mid \mathbf x_0)$ et le posterior $q(\mathbf x_{t-1} \mid \mathbf x_t, \mathbf x_0)$, et **calculer** à la main un pas DDPM et un pas DDIM.
 2. **Implémenter** en NumPy les plannings de bruit, le bruitage et les pas d'échantillonnage, et les **tester** par leurs propriétés (l'aller-retour exact avec le vrai bruit).
 3. **Écrire** et **entraîner** en PyTorch un petit U-Net conditionné par le pas de temps, avec une moyenne exponentielle des poids.
 4. **Accélérer** l'échantillonnage par DDIM et **mesurer** le compromis entre qualité et nombre de pas.
@@ -63,26 +63,26 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se saut
 ## L'essentiel en 10 lignes
 
 1. Un **modèle de diffusion** apprend à **débruiter** : on abîme une donnée par $T$ petits ajouts de bruit gaussien (le **processus direct**, fixé), et un réseau apprend à remonter la chaîne (le **processus inverse**). Partir de bruit pur et remonter donne une donnée nouvelle.
-2. Chaque pas fait $\mathbf{x}_t = \sqrt{1 - \beta_t}\,\mathbf{x}_{t-1} + \sqrt{\beta_t}\,\boldsymbol{\varepsilon}$ ; le **planning de bruit** $\beta_1, \dots, \beta_T$ dit combien de bruit on ajoute à chaque pas.
-3. Les variances de gaussiennes indépendantes s'additionnent, donc les $t$ premiers pas n'en font qu'un : $\mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}$, avec $\bar\alpha_t = \prod_{s \le t}(1 - \beta_s)$. On bruite n'importe quelle image à n'importe quel pas en un seul calcul.
+2. Chaque pas fait $\mathbf x_t = \sqrt{1 - \beta_t} \cdot \mathbf x_{t-1} + \sqrt{\beta_t} \cdot \boldsymbol{\varepsilon}$ ; le **planning de bruit** $\beta_1, \dots, \beta_T$ dit combien de bruit on ajoute à chaque pas.
+3. Les variances de gaussiennes indépendantes s'additionnent, donc les $t$ premiers pas n'en font qu'un : $\mathbf x_t = \sqrt{\bar\alpha_t} \cdot \mathbf x_0 + \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol{\varepsilon}$, avec $\bar\alpha_t = \prod_{s \le t}(1 - \beta_s)$. On bruite n'importe quelle image à n'importe quel pas en un seul calcul.
 4. Le **rapport signal sur bruit** $\bar\alpha_t / (1 - \bar\alpha_t)$ décroît de très grand à presque 0 ; le planning **cosinus** le fait décroître plus régulièrement que le planning **linéaire**.
-5. Le réseau $\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t)$ apprend à **prédire le bruit** ajouté, par une simple MSE : c'est la **loss simplifiée**, une version repondérée de l'ELBO du VAE.
-6. Sachant $\mathbf{x}_0$, le pas en arrière $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0)$ est une gaussienne connue (le **posterior**) ; l'échantillonnage **DDPM** y remplace $\mathbf{x}_0$ par l'estimation qu'en donne le réseau, et ajoute un peu de bruit : $T$ passes du réseau, un tirage à chaque pas.
+5. Le réseau $\boldsymbol\varepsilon_\theta(\mathbf x_t, t)$ apprend à **prédire le bruit** ajouté, par une simple MSE : c'est la **loss simplifiée**, une version repondérée de l'ELBO du VAE.
+6. Sachant $\mathbf x_0$, le pas en arrière $q(\mathbf x_{t-1} \mid \mathbf x_t, \mathbf x_0)$ est une gaussienne connue (le **posterior**) ; l'échantillonnage **DDPM** y remplace $\mathbf x_0$ par l'estimation qu'en donne le réseau, et ajoute un peu de bruit : $T$ passes du réseau, un tirage à chaque pas.
 7. Le débruiteur est un **U-Net** : un encodeur, un décodeur et des **connexions de saut** entre les deux ; le pas $t$ y entre par un **encodage sinusoïdal**, comme une position dans un Transformer.
-8. **DDIM** réutilise le même réseau sans réentraînement : il estime $\hat{\mathbf{x}}_0$, puis le rebruite directement au niveau d'un pas bien antérieur, sans tirage. 50 pas au lieu de 1 000, et un même bruit de départ donne toujours la même image.
-9. La **guidance sans classifieur** entraîne un seul réseau avec et sans la condition, puis extrapole : $(1 + w)\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, c) - w\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, \varnothing)$ ; $w$ échange de la diversité contre de la fidélité à la condition.
+8. **DDIM** réutilise le même réseau sans réentraînement : il estime $\hat{\mathbf{x}}_ 0$, puis le rebruite directement au niveau d'un pas bien antérieur, sans tirage. 50 pas au lieu de 1 000, et un même bruit de départ donne toujours la même image.
+9. La **guidance sans classifieur** entraîne un seul réseau avec et sans la condition, puis extrapole : $(1 + w) \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, c) - w \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, \varnothing)$ ; $w$ échange de la diversité contre de la fidélité à la condition.
 10. Aujourd'hui, la diffusion se fait dans l'**espace latent** d'un autoencodeur, avec un **transformer** à la place du U-Net, et souvent par **flow matching** (une ligne droite entre la donnée et le bruit) ; on l'évalue par des distances de Fréchet et en cherchant ce qu'elle **recopie** de ses données d'entraînement.
 
 ![Une spirale de points de plus en plus floue jusqu'à une tache gaussienne ; flèche du haut, le processus direct fixé ; flèche du bas, le processus inverse appris](figures/chaine.png)
 
 *À regarder : la carte du chapitre ; la flèche du haut ne s'apprend pas (§205.2), celle du bas est le réseau (§205.3 à §205.5), que la suite accélère, guide et mesure.*
 
-> 📐 **Conventions de la fiche** — Les pas vont de $t = 1$ à $t = T$ dans les formules (comme chez Ho et coll., 2020), mais sont des **indices de 0 à $T - 1$** dans le code : le pas $t$ est l'indice $t - 1$, `alpha_bars[i]` vaut $\bar\alpha_{i+1}$, et $\bar\alpha_0 = 1$. Chaque exemple chiffré donne les deux (« pas $t = 4$, indice 3 »). $\boldsymbol{\varepsilon}$ est le vrai bruit, $\boldsymbol{\varepsilon}_\theta$ celui que prédit le réseau, $\mathbf{z}$ le bruit tiré pendant l'échantillonnage.
+> 📐 **Conventions de la fiche** — Les pas vont de $t = 1$ à $t = T$ dans les formules (comme chez Ho et coll., 2020), mais sont des **indices de 0 à $T - 1$** dans le code : le pas $t$ est l'indice $t - 1$, `alpha_bars[i]` vaut $\bar\alpha_{i+1}$, et $\bar\alpha_0 = 1$. Chaque exemple chiffré donne les deux (« pas $t = 4$, indice 3 »). $\boldsymbol{\varepsilon}$ est le vrai bruit, $\boldsymbol\varepsilon_\theta$ celui que prédit le réseau, $\mathbf{z}$ le bruit tiré pendant l'échantillonnage.
 
 <details>
 <summary>📐 Les autres notations, et les écarts au §6 (≈ 1 min)</summary>
 
-$\mathbf{x}_0$ est la donnée propre, $\mathbf{x}_T$ le bruit presque pur. $\mathcal{N}(\boldsymbol{\mu}, \sigma^2\mathbf{I})$ est une gaussienne de moyenne $\boldsymbol{\mu}$ dont chaque coordonnée a la variance $\sigma^2$. Une donnée a $p$ valeurs (784 pixels pour MNIST, ramenés dans $[-1, 1]$), un batch en contient $N$ (comme dans les docstrings). En 205.9, le temps du flow matching s'écrit $s \in [0, 1]$, pour ne pas le confondre avec le pas $t$ (en 205.2, le $s$ du planning cosinus est un petit décalage, celui des docstrings) ; $q$ et $p_\theta$ sont des lois, $p$ seul un nombre de valeurs. $\ln$ est le logarithme naturel. **Écarts au §6** : $\mathbf{x}_t$ désigne la donnée **au pas $t$** (pas l'exemple numéro $t$), et $\sigma_t$ un écart-type d'échantillonnage (pas une activation) ; $\eta$ est le réglage de hasard de DDIM (pas un learning rate) et $f$ la courbe du planning cosinus ou le facteur de réduction d'un autoencodeur (pas une activation), comme dans les articles.
+$\mathbf x_0$ est la donnée propre, $\mathbf x_T$ le bruit presque pur. $\mathcal{N}(\boldsymbol{\mu}, \sigma^2\mathbf{I})$ est une gaussienne de moyenne $\boldsymbol{\mu}$ dont chaque coordonnée a la variance $\sigma^2$. Une donnée a $p$ valeurs (784 pixels pour MNIST, ramenés dans $[-1, 1]$), un batch en contient $N$ (comme dans les docstrings). En 205.9, le temps du flow matching s'écrit $s \in [0, 1]$, pour ne pas le confondre avec le pas $t$ (en 205.2, le $s$ du planning cosinus est un petit décalage, celui des docstrings) ; $q$ et $p_\theta$ sont des lois, $p$ seul un nombre de valeurs. $\ln$ est le logarithme naturel. **Écarts au §6** : $\mathbf x_t$ désigne la donnée **au pas $t$** (pas l'exemple numéro $t$), et $\sigma_t$ un écart-type d'échantillonnage (pas une activation) ; $\eta$ est le réglage de hasard de DDIM (pas un learning rate) et $f$ la courbe du planning cosinus ou le facteur de réduction d'un autoencodeur (pas une activation), comme dans les articles.
 
 </details>
 
@@ -100,7 +100,7 @@ Prends une image de MNIST, ramenée dans $[-1, 1]$. Ajoute à chaque pixel un to
 
 ### Reconstruire s'apprend
 
-Le **processus inverse** (*reverse process*) va dans l'autre sens : partir du bruit pur et retirer, pas après pas, un peu de bruit. Si chaque pas direct n'ajoute qu'**un peu** de bruit, chaque pas inverse n'a qu'**un peu** à retirer : regarder une image légèrement bruitée et dire quel bruit s'y trouve, un réseau sait l'apprendre. Le même réseau sert à tous les pas ; il reçoit le numéro du pas $t$ en plus de l'image. Pour **générer**, on tire un bruit pur $\mathbf{x}_T \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ et l'on applique le pas inverse $T$ fois : chaque bruit de départ donne une image différente, qui ne figure pas dans le dataset.
+Le **processus inverse** (*reverse process*) va dans l'autre sens : partir du bruit pur et retirer, pas après pas, un peu de bruit. Si chaque pas direct n'ajoute qu'**un peu** de bruit, chaque pas inverse n'a qu'**un peu** à retirer : regarder une image légèrement bruitée et dire quel bruit s'y trouve, un réseau sait l'apprendre. Le même réseau sert à tous les pas ; il reçoit le numéro du pas $t$ en plus de l'image. Pour **générer**, on tire un bruit pur $\mathbf x_T \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ et l'on applique le pas inverse $T$ fois : chaque bruit de départ donne une image différente, qui ne figure pas dans le dataset.
 
 > ✋ **Arrête-toi — débruiter en un seul coup** — Un pixel bruité pourrait venir, avec la même probabilité, d'un pixel propre de valeur 0,2 ou de valeur 0,8. Un réseau entraîné par MSE doit rendre un seul nombre : lequel minimise l'erreur moyenne ? Et que devient une image entière débruitée ainsi en un coup ?
 > Écris ta réponse avant de lire la suite.
@@ -122,7 +122,7 @@ Si la même entrée $x$ peut avoir plusieurs cibles $y$, la prédiction $\hat{y}
 
 ### Trois façons de fabriquer une image
 
-> 🔗 **Lien avec les ch. 25 et 27** — Le **débruiteur** du ch. 25 retirait un bruit **d'un seul niveau** pour rendre une image propre ; le modèle de diffusion apprend tous les niveaux à la fois, du grain léger au bruit pur, et c'est en les enchaînant qu'il génère (ligne 2 de la vignette ci-dessous). La diffusion ressemble aussi à un VAE à $T$ étages dont l'« encodeur » est fixé (le bruitage) et dont tous les codes $\mathbf{x}_1, \dots, \mathbf{x}_T$ ont la taille de l'image ; sa loss vient de la même ELBO (205.3). Le **VAE** et le **GAN** génèrent en **une** passe (le GAN en apprenant contre un discriminateur, sans loss de reconstruction : instable, sujet à l'effondrement de mode) ; la diffusion, stable à entraîner et qui couvre bien les modes, paie par **beaucoup de passes** du réseau (🧠 Q1, 🔁 R3).
+> 🔗 **Lien avec les ch. 25 et 27** — Le **débruiteur** du ch. 25 retirait un bruit **d'un seul niveau** pour rendre une image propre ; le modèle de diffusion apprend tous les niveaux à la fois, du grain léger au bruit pur, et c'est en les enchaînant qu'il génère (ligne 2 de la vignette ci-dessous). La diffusion ressemble aussi à un VAE à $T$ étages dont l'« encodeur » est fixé (le bruitage) et dont tous les codes $\mathbf x_1, \dots, \mathbf x_T$ ont la taille de l'image ; sa loss vient de la même ELBO (205.3). Le **VAE** et le **GAN** génèrent en **une** passe (le GAN en apprenant contre un discriminateur, sans loss de reconstruction : instable, sujet à l'effondrement de mode) ; la diffusion, stable à entraîner et qui couvre bien les modes, paie par **beaucoup de passes** du réseau (🧠 Q1, 🔁 R3).
 
 ![Trois lignes : le débruiteur du ch. 25 en une passe ; la diffusion, le même débruiteur appliqué T fois depuis le bruit pur ; la diffusion latente, sur un petit latent décodé par un VAE](../ch25_autoencodeurs/figures/vignette_debruiteur_diffusion.png)
 
@@ -151,7 +151,7 @@ Stable Diffusion 3 (2024), FLUX.1 (2024) et FLUX.2 (novembre 2025 ; 32 milliards
 
 À chaque pas, on rétrécit un peu l'image et l'on ajoute un peu de bruit :
 
-$$q(\mathbf{x}_t \mid \mathbf{x}_{t-1}) = \mathcal{N}\big(\sqrt{1 - \beta_t}\,\mathbf{x}_{t-1},\ \beta_t \mathbf{I}\big), \qquad \text{soit} \qquad \mathbf{x}_t = \sqrt{1 - \beta_t}\,\mathbf{x}_{t-1} + \sqrt{\beta_t}\,\boldsymbol{\varepsilon}_t, \quad \boldsymbol{\varepsilon}_t \sim \mathcal{N}(\mathbf{0}, \mathbf{I}).$$
+$$q(\mathbf x_t \mid \mathbf x_{t-1}) = \mathcal{N}\big(\sqrt{1 - \beta_t} \cdot \mathbf x_{t-1},\ \beta_t \mathbf{I}\big), \qquad \text{soit} \qquad \mathbf x_t = \sqrt{1 - \beta_t} \cdot \mathbf x_{t-1} + \sqrt{\beta_t} \cdot \boldsymbol\varepsilon_t, \quad \boldsymbol\varepsilon_t \sim \mathcal{N}(\mathbf{0}, \mathbf{I}).$$
 
 Le nombre $\beta_t \in (0, 1)$, petit ($10^{-4}$ à $10^{-2}$), est la **variance du bruit** ajouté au pas $t$ ; la suite $\beta_1, \dots, \beta_T$ est le **planning de bruit** (*noise schedule*). La seconde écriture est l'astuce de reparamétrisation du ch. 25 : « moyenne + écart-type × bruit standard ».
 
@@ -164,7 +164,7 @@ Le nombre $\beta_t \in (0, 1)$, petit ($10^{-4}$ à $10^{-2}$), est la **varianc
 >
 > </details>
 
-**Pourquoi rétrécir par $\sqrt{1 - \beta_t}$ ?** Pour garder la variance stable : si une coordonnée de $\mathbf{x}_{t-1}$ a la variance 1, celle de $\mathbf{x}_t$ vaut $(1 - \beta_t) \cdot 1 + \beta_t = 1$ (le ✋ ci-dessus ; la règle est dans l'encadré replié). Sans ce facteur, la variance grandirait à chaque pas et le bruit final n'aurait pas d'échelle fixe. On parle de diffusion **à variance préservée**. On note aussi $\alpha_t = 1 - \beta_t$.
+**Pourquoi rétrécir par $\sqrt{1 - \beta_t}$ ?** Pour garder la variance stable : si une coordonnée de $\mathbf x_{t-1}$ a la variance 1, celle de $\mathbf x_t$ vaut $(1 - \beta_t) \cdot 1 + \beta_t = 1$ (le ✋ ci-dessus ; la règle est dans l'encadré replié). Sans ce facteur, la variance grandirait à chaque pas et le bruit final n'aurait pas d'échelle fixe. On parle de diffusion **à variance préservée**. On note aussi $\alpha_t = 1 - \beta_t$.
 
 <details>
 <summary>🧮 Rappel maths — somme de deux gaussiennes indépendantes, vérifiée sur un million de tirages (≈ 1 min)</summary>
@@ -183,11 +183,11 @@ print(s.mean().round(2), s.std().round(2))                                # -1.0
 
 ### La forme fermée
 
-Enchaîne deux pas : $\mathbf{x}_t$ devient $\sqrt{\alpha_t \alpha_{t-1}}\,\mathbf{x}_{t-2}$ plus **deux** bruits gaussiens indépendants, qui n'en font qu'un. En répétant jusqu'à $\mathbf{x}_0$, on obtient la **forme fermée** (*closed form*) du processus direct :
+Enchaîne deux pas : $\mathbf x_t$ devient $\sqrt{\alpha_t \alpha_{t-1}} \cdot \mathbf x_{t-2}$ plus **deux** bruits gaussiens indépendants, qui n'en font qu'un. En répétant jusqu'à $\mathbf x_0$, on obtient la **forme fermée** (*closed form*) du processus direct :
 
-$$\bar\alpha_t = \prod_{s=1}^{t} \alpha_s, \qquad q(\mathbf{x}_t \mid \mathbf{x}_0) = \mathcal{N}\big(\sqrt{\bar\alpha_t}\,\mathbf{x}_0,\ (1 - \bar\alpha_t)\,\mathbf{I}\big), \qquad \mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}.$$
+$$\bar\alpha_t = \prod_{s=1}^{t} \alpha_s, \qquad q(\mathbf x_t \mid \mathbf x_0) = \mathcal{N}\big(\sqrt{\bar\alpha_t} \cdot \mathbf x_0,\ (1 - \bar\alpha_t) \cdot \mathbf{I}\big), \qquad \mathbf x_t = \sqrt{\bar\alpha_t} \cdot \mathbf x_0 + \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol{\varepsilon}.$$
 
-Le calcul complet est la dérivation ∂ B5.6. Ce qu'il change en pratique : **on n'a jamais besoin de simuler la chaîne**. Pour fabriquer un exemple d'entraînement au pas 700, on tire un seul $\boldsymbol{\varepsilon}$ et l'on calcule $\mathbf{x}_{700}$ directement. Le coefficient $\sqrt{\bar\alpha_t}$ dit **quelle part de l'image** reste, $\sqrt{1 - \bar\alpha_t}$ **quelle part de bruit** il y a, et leurs carrés font 1 : $\bar\alpha_t$ est la part de la variance qui vient de l'image (🧠 Q3).
+Le calcul complet est la dérivation ∂ B5.6. Ce qu'il change en pratique : **on n'a jamais besoin de simuler la chaîne**. Pour fabriquer un exemple d'entraînement au pas 700, on tire un seul $\boldsymbol{\varepsilon}$ et l'on calcule $\mathbf x_{700}$ directement. Le coefficient $\sqrt{\bar\alpha_t}$ dit **quelle part de l'image** reste, $\sqrt{1 - \bar\alpha_t}$ **quelle part de bruit** il y a, et leurs carrés font 1 : $\bar\alpha_t$ est la part de la variance qui vient de l'image (🧠 Q3).
 
 ### Un planning jouet, à la main
 
@@ -199,7 +199,7 @@ Prends $T = 5$ et un planning **linéaire** de $\beta_1 = 0{,}02$ à $\beta_5 = 
 | $\sqrt{\bar\alpha_t}$ (part de l'image) | 0,9899 | 0,9700 | 0,9404 | 0,9020 | 0,8557 |
 | $\sqrt{1 - \bar\alpha_t}$ (part du bruit) | 0,1414 | 0,2433 | 0,3401 | 0,4317 | 0,5174 |
 
-Au pas 4 (indice 3), une valeur de pixel $x_0 = 0{,}6$ et un bruit $\varepsilon = -0{,}5$ donnent $x_4 = 0{,}90200 \times 0{,}6 + 0{,}43174 \times (-0{,}5) = 0{,}3253$ (garde cinq décimales dans les calculs intermédiaires de cette fiche, sinon le dernier chiffre bouge). Avec si peu de pas et des $\beta$ si petits, ce planning jouet ne détruit rien : les vrais plannings prennent $T = 1\,000$.
+Au pas 4 (indice 3), une valeur de pixel $x_0 = 0{,}6$ et un bruit $\varepsilon = -0{,}5$ donnent $x_4 = 0{,}90200 \times 0{,}6 + 0{,}43174 \times (-0{,}5) = 0{,}3253$ (garde cinq décimales dans les calculs intermédiaires de cette fiche, sinon le dernier chiffre bouge). Avec si peu de pas et des $\beta$ si petits, ce planning jouet ne détruit rien : les vrais plannings prennent $T = 1\ 000$.
 
 <details>
 <summary>📚 Pour aller plus loin — le planning jouet en NumPy (≈ 1 min)</summary>
@@ -216,7 +216,7 @@ print(round(x4, 4))                                # 0.3253  (step t = 4 is inde
 
 ### Le planning linéaire de Ho et coll.
 
-Ho et ses coauteurs prennent $T = 1\,000$ et des $\beta_t$ qui croissent **linéairement** de $10^{-4}$ à $0{,}02$ : petits, pour que chaque pas inverse reste presque gaussien, et assez nombreux pour qu'il reste aussi peu d'image que possible dans $\mathbf{x}_T$. C'est `linear_beta_schedule(1000)` de ta librairie (🔨 B5.12), identique à `np.linspace(1e-4, 0.02, 1000)`.
+Ho et ses coauteurs prennent $T = 1\ 000$ et des $\beta_t$ qui croissent **linéairement** de $10^{-4}$ à $0{,}02$ : petits, pour que chaque pas inverse reste presque gaussien, et assez nombreux pour qu'il reste aussi peu d'image que possible dans $\mathbf x_T$. C'est `linear_beta_schedule(1000)` de ta librairie (🔨 B5.12), identique à `np.linspace(1e-4, 0.02, 1000)`.
 
 > ✋ **Arrête-toi — ce qu'il reste au bout** — 200 pas, tous de $\beta = 0{,}005$. Sachant que $\ln(1 - \beta) \approx -\beta$ pour $\beta$ petit, que vaut à peu près $\bar\alpha_{200}$, et quelle part de l'image reste-t-il ?
 > Écris ta réponse avant de lire la suite.
@@ -231,20 +231,20 @@ Pour savoir ce qu'il reste au bout, cette approximation suffit :
 
 $$\ln \bar\alpha_T = \sum_{t=1}^{T} \ln(1 - \beta_t) \approx -\sum_{t=1}^{T} \beta_t, \qquad \bar\alpha_T \approx e^{-\sum_t \beta_t}.$$
 
-Attention : ce résultat dépend de $T$. Avec les mêmes bornes mais $T = 200$, la somme des $\beta$ vaut $200 \times 0{,}01005 = 2{,}01$, et $\bar\alpha_{200} \approx e^{-2{,}01} \approx 0{,}134$ (le produit exact donne 0,1322) : il reste $\sqrt{0{,}132} \approx 36\,\%$ de l'image au bout, on ne part plus d'un bruit pur. Raccourcir la chaîne demande de **grossir les $\beta$** : on multiplie les deux bornes par $1\,000 / T$ (le notebook le fait, à $T = 400$). ✏️ B5.2 fait le calcul pour $T = 4$ et $T = 1\,000$.
+Attention : ce résultat dépend de $T$. Avec les mêmes bornes mais $T = 200$, la somme des $\beta$ vaut $200 \times 0{,}01005 = 2{,}01$, et $\bar\alpha_{200} \approx e^{-2{,}01} \approx 0{,}134$ (le produit exact donne 0,1322) : il reste $\sqrt{0{,}132} \approx 36$ % de l'image au bout, on ne part plus d'un bruit pur. Raccourcir la chaîne demande de **grossir les $\beta$** : on multiplie les deux bornes par $1\ 000 / T$ (le notebook le fait, à $T = 400$). ✏️ B5.2 fait le calcul pour $T = 4$ et $T = 1\ 000$.
 
 ### Le planning cosinus de Nichol et Dhariwal
 
 A. Nichol et P. Dhariwal (2021) ont remarqué que le planning linéaire détruit l'information **plus vite que nécessaire** (on pouvait sauter jusqu'à 20 % de la fin de la chaîne sans beaucoup abîmer le FID). Ils définissent directement $\bar\alpha$, par une courbe lente au début, à peu près linéaire au milieu, lente à la fin :
 
-$$f(u) = \cos^2\!\left(\frac{u + s}{1 + s} \cdot \frac{\pi}{2}\right), \qquad \bar\alpha(u) = \frac{f(u)}{f(0)}, \qquad u = \frac{t}{T} \in [0, 1].$$
+$$f(u) = \cos^2\left(\frac{u + s}{1 + s} \cdot \frac{\pi}{2}\right), \qquad \bar\alpha(u) = \frac{f(u)}{f(0)}, \qquad u = \frac{t}{T} \in [0, 1].$$
 
 On en tire les $\beta$ par rapport de deux valeurs consécutives, $\beta_t = 1 - \bar\alpha_t / \bar\alpha_{t-1}$, écrêtés à $0{,}999$ (près de $u = 1$, ce rapport tend vers 1). Le petit décalage $s = 0{,}008$ évite des $\beta$ quasi nuls au début.
 
 <details>
 <summary>📚 Pour aller plus loin — le choix de s, la docstring de `cosine_beta_schedule`, diffusers (≈ 1 min)</summary>
 
-Les auteurs ont choisi $s$ pour que $\sqrt{\beta}$ du premier pas soit un peu plus petit que l'écart entre deux niveaux de gris, $1/127{,}5$ (les entiers de 0 à 255 ramenés dans $[-1, 1]$) ; avec $T = 1\,000$, le premier $\beta$ vaut environ $4{,}1 \times 10^{-5}$. Le cos² est un choix « arbitraire », disent-ils : d'autres courbes de même allure marcheraient aussi ; le dernier $\beta$ vaut exactement le plafond.
+Les auteurs ont choisi $s$ pour que $\sqrt{\beta}$ du premier pas soit un peu plus petit que l'écart entre deux niveaux de gris, $1/127{,}5$ (les entiers de 0 à 255 ramenés dans $[-1, 1]$) ; avec $T = 1\ 000$, le premier $\beta$ vaut environ $4{,}1 \times 10^{-5}$. Le cos² est un choix « arbitraire », disent-ils : d'autres courbes de même allure marcheraient aussi ; le dernier $\beta$ vaut exactement le plafond.
 
 Dans ta librairie, `cosine_beta_schedule(T)` évalue $f$ aux $T + 1$ points $u = 0, 1/T, \dots, 1$, puis fait les rapports : l'indice $i$ (de 0 à $T - 1$) reçoit $\beta = \min\big(1 - \bar\alpha((i+1)/T) / \bar\alpha(i/T),\ 0{,}999\big)$, et la docstring écrit $\bar\alpha(t)$ pour la valeur de la courbe au point $t/T$. Les deux plannings sont ceux de diffusers (`beta_schedule="linear"` et `"squaredcos_cap_v2"`) : on l'a vérifié à $10^{-7}$ près (diffusers calcule en float32).
 
@@ -296,19 +296,19 @@ print(a.shape, x_t.shape)                          # (3, 1, 1, 1) (3, 1, 4, 4)
 
 ## 205.3 · Le processus inverse et la loss simplifiée : prédire le bruit, lien avec l'ELBO ⏩
 
-### Ce qu'on voudrait : $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t)$
+### Ce qu'on voudrait : $q(\mathbf x_{t-1} \mid \mathbf x_t)$
 
-Pour générer, il faudrait savoir tirer $\mathbf{x}_{t-1}$ connaissant $\mathbf{x}_t$. Cette loi dépend de toutes les images possibles, on ne la connaît pas. Mais quand $\beta_t$ est petit, elle est **presque gaussienne** : on l'approche par une gaussienne dont un réseau donne la moyenne,
+Pour générer, il faudrait savoir tirer $\mathbf x_{t-1}$ connaissant $\mathbf x_t$. Cette loi dépend de toutes les images possibles, on ne la connaît pas. Mais quand $\beta_t$ est petit, elle est **presque gaussienne** : on l'approche par une gaussienne dont un réseau donne la moyenne,
 
-$$p_\theta(\mathbf{x}_{t-1} \mid \mathbf{x}_t) = \mathcal{N}\big(\boldsymbol{\mu}_\theta(\mathbf{x}_t, t),\ \sigma_t^2 \mathbf{I}\big).$$
+$$p_\theta(\mathbf x_{t-1} \mid \mathbf x_t) = \mathcal{N}\big(\boldsymbol\mu_\theta(\mathbf x_t, t),\ \sigma_t^2 \mathbf{I}\big).$$
 
-Ensuite, si l'on connaît **aussi** l'image propre $\mathbf{x}_0$, la loi du pas en arrière se calcule exactement.
+Ensuite, si l'on connaît **aussi** l'image propre $\mathbf x_0$, la loi du pas en arrière se calcule exactement.
 
-### Le posterior : un pas en arrière quand on connaît $\mathbf{x}_0$
+### Le posterior : un pas en arrière quand on connaît $\mathbf x_0$
 
-La règle de Bayes (ch. 4) retourne le pas direct : $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0)$ est proportionnel à $q(\mathbf{x}_t \mid \mathbf{x}_{t-1}) \times q(\mathbf{x}_{t-1} \mid \mathbf{x}_0)$, un produit de deux densités gaussiennes en $\mathbf{x}_{t-1}$, donc une gaussienne (encadré replié ci-dessous) : le **posterior** du pas $t$ (Ho et coll., éq. 6 et 7),
+La règle de Bayes (ch. 4) retourne le pas direct : $q(\mathbf x_{t-1} \mid \mathbf x_t, \mathbf x_0)$ est proportionnel à $q(\mathbf x_t \mid \mathbf x_{t-1}) \times q(\mathbf x_{t-1} \mid \mathbf x_0)$, un produit de deux densités gaussiennes en $\mathbf x_{t-1}$, donc une gaussienne (encadré replié ci-dessous) : le **posterior** du pas $t$ (Ho et coll., éq. 6 et 7),
 
-$$q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0) = \mathcal{N}\big(\tilde{\boldsymbol{\mu}}_t,\ \tilde\beta_t \mathbf{I}\big), \qquad \tilde{\boldsymbol{\mu}}_t = \frac{\sqrt{\bar\alpha_{t-1}}\,\beta_t}{1 - \bar\alpha_t}\,\mathbf{x}_0 + \frac{\sqrt{\alpha_t}\,(1 - \bar\alpha_{t-1})}{1 - \bar\alpha_t}\,\mathbf{x}_t, \qquad \tilde\beta_t = \frac{1 - \bar\alpha_{t-1}}{1 - \bar\alpha_t}\,\beta_t.$$
+$$q(\mathbf x_{t-1} \mid \mathbf x_t, \mathbf x_0) = \mathcal{N}\big(\tilde{\boldsymbol{\mu}}_ t,\ \tilde\beta_t \mathbf{I}\big), \qquad \tilde{\boldsymbol{\mu}}_ t = \frac{\sqrt{\bar\alpha_{t-1}} \cdot \beta_t}{1 - \bar\alpha_t} \cdot \mathbf x_0 + \frac{\sqrt{\alpha_t} \cdot (1 - \bar\alpha_{t-1})}{1 - \bar\alpha_t} \cdot \mathbf x_t, \qquad \tilde\beta_t = \frac{1 - \bar\alpha_{t-1}}{1 - \bar\alpha_t} \cdot \beta_t.$$
 
 La moyenne est un **mélange pondéré** de l'image propre et de l'image bruitée (les coefficients `posterior_mean_coef1` et `posterior_mean_coef2` de `noise_schedule` ; $\tilde\beta_t$ est `posterior_variance`). Au premier pas ($t = 1$, indice 0), $\bar\alpha_0 = 1$ : le premier coefficient vaut 1, le second 0 et la variance 0. Et $\tilde\beta_t \le \beta_t$ toujours, puisque $1 - \bar\alpha_{t-1} < 1 - \bar\alpha_t$ : savoir où l'on va réduit l'incertitude du pas. La dérivation est l'exercice ∂ B5.7.
 
@@ -339,9 +339,9 @@ print(round(m, 4), round(np.trapezoid((g - m) ** 2 * dens, g), 4))  # 0.4358 0.0
 
 ### Prédire le bruit
 
-À la génération, on ne connaît pas $\mathbf{x}_0$ : c'est lui qu'on cherche. Mais la forme fermée le relie à $\mathbf{x}_t$ et au bruit.
+À la génération, on ne connaît pas $\mathbf x_0$ : c'est lui qu'on cherche. Mais la forme fermée le relie à $\mathbf x_t$ et au bruit.
 
-> ✋ **Arrête-toi — retrouver l'image** — À un pas où $\mathbf{x}_t = 0{,}6\,\mathbf{x}_0 + 0{,}8\,\boldsymbol{\varepsilon}$, tu observes un pixel $x_t = 1{,}0$, et un réseau te dit que le bruit y vaut $\varepsilon = 0{,}5$. Que vaut le pixel propre ?
+> ✋ **Arrête-toi — retrouver l'image** — À un pas où $\mathbf x_t = 0{,}6 \cdot \mathbf x_0 + 0{,}8 \cdot \boldsymbol{\varepsilon}$, tu observes un pixel $x_t = 1{,}0$, et un réseau te dit que le bruit y vaut $\varepsilon = 0{,}5$. Que vaut le pixel propre ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -350,40 +350,40 @@ print(round(m, 4), round(np.trapezoid((g - m) ** 2 * dens, g), 4))  # 0.4358 0.0
 >
 > </details>
 
-Si un réseau devine le bruit $\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t)$ contenu dans $\mathbf{x}_t$, on en déduit une estimation de l'image propre en inversant la formule,
+Si un réseau devine le bruit $\boldsymbol\varepsilon_\theta(\mathbf x_t, t)$ contenu dans $\mathbf x_t$, on en déduit une estimation de l'image propre en inversant la formule,
 
-$$\hat{\mathbf{x}}_0 = \frac{\mathbf{x}_t - \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t)}{\sqrt{\bar\alpha_t}},$$
+$$\hat{\mathbf{x}}_ 0 = \frac{\mathbf x_t - \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, t)}{\sqrt{\bar\alpha_t}},$$
 
-c'est `predict_x0_from_eps` (🔨 B5.16), et l'on met $\hat{\mathbf{x}}_0$ dans la moyenne du posterior. En simplifiant, la moyenne du pas inverse ne dépend plus que de $\mathbf{x}_t$ et du bruit prédit :
+c'est `predict_x0_from_eps` (🔨 B5.16), et l'on met $\hat{\mathbf{x}}_ 0$ dans la moyenne du posterior. En simplifiant, la moyenne du pas inverse ne dépend plus que de $\mathbf x_t$ et du bruit prédit :
 
-$$\boldsymbol{\mu}_\theta(\mathbf{x}_t, t) = \frac{1}{\sqrt{\alpha_t}}\left(\mathbf{x}_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t)\right).$$
+$$\boldsymbol\mu_\theta(\mathbf x_t, t) = \frac{1}{\sqrt{\alpha_t}}\left(\mathbf x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}} \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, t)\right).$$
 
-Ho et ses coauteurs ont comparé : faire prédire $\mathbf{x}_0$ au réseau donnait de moins bons échantillons, et avec la loss simplifiée, prédire le bruit marchait nettement mieux que prédire $\tilde{\boldsymbol{\mu}}_t$. Une raison intuitive : le bruit est toujours une gaussienne standard, de la même échelle à tous les pas, alors que la moyenne à prédire change d'échelle avec $t$.
+Ho et ses coauteurs ont comparé : faire prédire $\mathbf x_0$ au réseau donnait de moins bons échantillons, et avec la loss simplifiée, prédire le bruit marchait nettement mieux que prédire $\tilde{\boldsymbol{\mu}}_ t$. Une raison intuitive : le bruit est toujours une gaussienne standard, de la même échelle à tous les pas, alors que la moyenne à prédire change d'échelle avec $t$.
 
-> 🔗 **Lien avec la reparamétrisation (ch. 25)** — C'est la même écriture qu'au ch. 25 : $\mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}$ est un tirage de $\mathcal{N}(\sqrt{\bar\alpha_t}\,\mathbf{x}_0, 1 - \bar\alpha_t)$ écrit « moyenne + écart-type × bruit ». Dans le VAE, ce bruit tiré à part laissait passer le gradient ; ici, il devient la **cible** du réseau.
+> 🔗 **Lien avec la reparamétrisation (ch. 25)** — C'est la même écriture qu'au ch. 25 : $\mathbf x_t = \sqrt{\bar\alpha_t} \cdot \mathbf x_0 + \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol{\varepsilon}$ est un tirage de $\mathcal{N}(\sqrt{\bar\alpha_t} \cdot \mathbf x_0, 1 - \bar\alpha_t)$ écrit « moyenne + écart-type × bruit ». Dans le VAE, ce bruit tiré à part laissait passer le gradient ; ici, il devient la **cible** du réseau.
 
 ### La loss simplifiée
 
-D'où l'entraînement (algorithme 1 de Ho et coll.), répété jusqu'à convergence : une image $\mathbf{x}_0$ du dataset, un indice $t$ uniforme dans $\{0, \dots, T-1\}$ (un par image du batch), un bruit $\boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$, $\mathbf{x}_t$ par la forme fermée (`q_sample`), puis un pas de gradient sur
+D'où l'entraînement (algorithme 1 de Ho et coll.), répété jusqu'à convergence : une image $\mathbf x_0$ du dataset, un indice $t$ uniforme dans $\lbrace 0, \dots, T-1\rbrace$ (un par image du batch), un bruit $\boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$, $\mathbf x_t$ par la forme fermée (`q_sample`), puis un pas de gradient sur
 
-$$L_{\text{simple}} = \mathbb{E}_{t,\ \mathbf{x}_0,\ \boldsymbol{\varepsilon}}\left[\big\lVert \boldsymbol{\varepsilon} - \boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t) \big\rVert^2\right].$$
+$$L_{\text{simple}} = \mathbb E_{t,\ \mathbf x_0,\ \boldsymbol{\varepsilon}}\left[\big\lVert \boldsymbol{\varepsilon} - \boldsymbol\varepsilon_\theta(\mathbf x_t, t) \big\rVert^2\right].$$
 
 C'est une **MSE sur le bruit** (`F.mse_loss(model(x_t, t), eps)`) : pas d'adversaire, pas de terme KL à doser. Chaque batch mélange des pas tirés au hasard, si bien qu'un seul réseau apprend tous les niveaux de bruit. La loss n'atteint jamais 0 : c'est la qualité des **échantillons**, pas la valeur de la loss, qui dit quand arrêter (📦 B5.23).
 
 ### Le lien avec l'ELBO
 
-D'où vient cette loss ? Comme le VAE (ch. 25), le modèle de diffusion maximise une borne inférieure de $\ln p_\theta(\mathbf{x}_0)$, l'ELBO, où les $\mathbf{x}_1, \dots, \mathbf{x}_T$ jouent le rôle des latents et le processus direct celui de l'encodeur (fixé, sans paramètres). Elle se décompose en un terme par pas, qui compare le **posterior exact** au **pas appris** ; avec la paramétrisation par le bruit, chacun devient une MSE sur le bruit **multipliée par un poids** qui dépend du pas. $L_{\text{simple}}$ est l'ELBO **dont on a retiré ces poids** : les pas très bruités, où le réseau doit inventer la forme de l'image, comptent alors davantage, et les auteurs ont observé de meilleurs échantillons ainsi, au prix d'une vraisemblance un peu moins bonne.
+D'où vient cette loss ? Comme le VAE (ch. 25), le modèle de diffusion maximise une borne inférieure de $\ln p_\theta(\mathbf x_0)$, l'ELBO, où les $\mathbf x_1, \dots, \mathbf x_T$ jouent le rôle des latents et le processus direct celui de l'encodeur (fixé, sans paramètres). Elle se décompose en un terme par pas, qui compare le **posterior exact** au **pas appris** ; avec la paramétrisation par le bruit, chacun devient une MSE sur le bruit **multipliée par un poids** qui dépend du pas. $L_{\text{simple}}$ est l'ELBO **dont on a retiré ces poids** : les pas très bruités, où le réseau doit inventer la forme de l'image, comptent alors davantage, et les auteurs ont observé de meilleurs échantillons ainsi, au prix d'une vraisemblance un peu moins bonne.
 
 <details>
 <summary>📚 Pour aller plus loin — l'ELBO terme à terme, et les poids retirés (≈ 2 min)</summary>
 
 Son opposé se décompose en une somme de termes, un par pas :
 
-$$L_{\text{VLB}} = \underbrace{\mathrm{KL}\big(q(\mathbf{x}_T \mid \mathbf{x}_0)\,\|\,p(\mathbf{x}_T)\big)}_{\text{constante}} + \sum_{t=2}^{T} \underbrace{\mathrm{KL}\big(q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0)\,\|\,p_\theta(\mathbf{x}_{t-1} \mid \mathbf{x}_t)\big)}_{L_{t-1}} \; - \ln p_\theta(\mathbf{x}_0 \mid \mathbf{x}_1).$$
+$$L_{\text{VLB}} = \underbrace{\mathrm{KL}\big(q(\mathbf x_T \mid \mathbf x_0) \parallel p(\mathbf x_T)\big)}_ {\text{constante}} + \sum_{t=2}^{T} \underbrace{\mathrm{KL}\big(q(\mathbf x_{t-1} \mid \mathbf x_t, \mathbf x_0) \parallel p_\theta(\mathbf x_{t-1} \mid \mathbf x_t)\big)}_ {L_{t-1}} \  - \ln p_\theta(\mathbf x_0 \mid \mathbf x_1).$$
 
 Chaque terme $L_{t-1}$ compare deux gaussiennes de variances fixées, dont la KL se réduit, à une constante près, à l'écart de leurs moyennes au carré divisé par $2\sigma_t^2$ (ch. 6 et 25). Avec la paramétrisation par le bruit, Ho et ses coauteurs obtiennent (leur éq. 12)
 
-$$L_{t-1} = \mathbb{E}\left[\frac{\beta_t^2}{2\sigma_t^2\,\alpha_t\,(1 - \bar\alpha_t)}\,\big\lVert \boldsymbol{\varepsilon} - \boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t) \big\rVert^2\right] + \text{constante}.$$
+$$L_{t-1} = \mathbb{E}\left[\frac{\beta_t^2}{2\sigma_t^2 \cdot \alpha_t \cdot (1 - \bar\alpha_t)}\thinspace\big\lVert \boldsymbol{\varepsilon} - \boldsymbol\varepsilon_\theta(\mathbf x_t, t) \big\rVert^2\right] + \text{constante}.$$
 
 Ces poids sont bien plus grands pour les petits $t$ que pour les grands ; les retirer donne plus d'importance aux débruitages « plus difficiles », disent les auteurs. Le premier terme ne dépend d'aucun paramètre : on l'ignore.
 
@@ -392,9 +392,9 @@ Ces poids sont bien plus grands pour les petits $t$ que pour les grands ; les re
 <details>
 <summary>🕰️ Mise à jour (2026) — paramétrisations et pondérations : ε, x₀ ou la vitesse v, min-SNR (≈ 1 min)</summary>
 
-**En 2018 :** pas de diffusion, donc pas de question. · **Aujourd'hui :** prédire $\boldsymbol{\varepsilon}$ n'est qu'un choix parmi trois, qui contiennent la même information une fois $\mathbf{x}_t$ et $t$ connus : $\boldsymbol{\varepsilon}$, $\mathbf{x}_0$, ou la **vitesse** $\mathbf{v}$ de Salimans et Ho (2022), plus stable en peu de pas ; la pondération **min-SNR** (Hang et coll., 2023) accélère la convergence. · **Faut-il quand même l'apprendre ?** Oui, la prédiction du bruit d'abord : c'est la plus simple, et les autres s'en déduisent. · *Sources :* [Salimans et Ho, arXiv:2202.00512](https://arxiv.org/abs/2202.00512v2) ; [Hang et coll., arXiv:2303.09556](https://arxiv.org/abs/2303.09556v3).
+**En 2018 :** pas de diffusion, donc pas de question. · **Aujourd'hui :** prédire $\boldsymbol{\varepsilon}$ n'est qu'un choix parmi trois, qui contiennent la même information une fois $\mathbf x_t$ et $t$ connus : $\boldsymbol{\varepsilon}$, $\mathbf x_0$, ou la **vitesse** $\mathbf{v}$ de Salimans et Ho (2022), plus stable en peu de pas ; la pondération **min-SNR** (Hang et coll., 2023) accélère la convergence. · **Faut-il quand même l'apprendre ?** Oui, la prédiction du bruit d'abord : c'est la plus simple, et les autres s'en déduisent. · *Sources :* [Salimans et Ho, arXiv:2202.00512](https://arxiv.org/abs/2202.00512v2) ; [Hang et coll., arXiv:2303.09556](https://arxiv.org/abs/2303.09556v3).
 
-La vitesse s'écrit $\mathbf{v} = \sqrt{\bar\alpha_t}\,\boldsymbol{\varepsilon} - \sqrt{1 - \bar\alpha_t}\,\mathbf{x}_0$. Le calcul de $\hat{\mathbf{x}}_0$ divise par $\sqrt{\bar\alpha_t}$, qui tend vers 0 aux grands $t$ : une erreur sur $\boldsymbol{\varepsilon}_\theta$ y devient énorme, d'où l'intérêt de $\mathbf{v}$ en peu de pas. Le choix change la difficulté de la tâche et le poids effectif de chaque pas : min-SNR plafonne le poids des pas très peu bruités. Les modèles récents décalent aussi leurs plannings vers plus de bruit quand la résolution augmente : une grande image garde plus d'information à bruit égal. Sources : [Lin et coll., arXiv:2305.08891](https://arxiv.org/abs/2305.08891v4) ; [Esser et coll., arXiv:2403.03206](https://arxiv.org/abs/2403.03206v1) (§5.3.2, décalage selon la résolution).
+La vitesse s'écrit $\mathbf{v} = \sqrt{\bar\alpha_t} \cdot \boldsymbol{\varepsilon} - \sqrt{1 - \bar\alpha_t} \cdot \mathbf x_0$. Le calcul de $\hat{\mathbf{x}}_ 0$ divise par $\sqrt{\bar\alpha_t}$, qui tend vers 0 aux grands $t$ : une erreur sur $\boldsymbol\varepsilon_\theta$ y devient énorme, d'où l'intérêt de $\mathbf{v}$ en peu de pas. Le choix change la difficulté de la tâche et le poids effectif de chaque pas : min-SNR plafonne le poids des pas très peu bruités. Les modèles récents décalent aussi leurs plannings vers plus de bruit quand la résolution augmente : une grande image garde plus d'information à bruit égal. Sources : [Lin et coll., arXiv:2305.08891](https://arxiv.org/abs/2305.08891v4) ; [Esser et coll., arXiv:2403.03206](https://arxiv.org/abs/2403.03206v1) (§5.3.2, décalage selon la résolution).
 
 </details>
 
@@ -402,7 +402,7 @@ La vitesse s'écrit $\mathbf{v} = \sqrt{\bar\alpha_t}\,\boldsymbol{\varepsilon} 
 
 Les poids d'un réseau de diffusion bougent beaucoup d'un pas d'optimisation à l'autre. Pour générer, on utilise une **moyenne mobile exponentielle des poids** (EMA, ch. 19) : une copie $\theta_{\text{EMA}}$, mise à jour après chaque pas d'optimisation par
 
-$$\theta_{\text{EMA}} \leftarrow \rho\,\theta_{\text{EMA}} + (1 - \rho)\,\theta,$$
+$$\theta_{\text{EMA}} \leftarrow \rho \cdot \theta_{\text{EMA}} + (1 - \rho) \cdot \theta,$$
 
 qui garde la mémoire d'environ $1/(1 - \rho)$ pas. Ho et ses coauteurs prennent $\rho = 0{,}9999$ pour 800 000 pas. Sur quelques milliers de pas de CPU, une telle EMA resterait presque égale aux poids aléatoires du départ : $\rho$ se choisit selon le nombre de pas (📦 B5.23). La copie EMA sert à générer et à évaluer ; le réseau entraîné continue l'optimisation.
 
@@ -431,7 +431,7 @@ Le chemin du bas voit l'image entière en petit, et décide « c'est un 3, la bo
 
 ### Dire au réseau quel est le pas : l'encodage du pas de temps
 
-Le même réseau ne doit pas faire la même chose au pas 10 (retirer un léger grain) et au pas 900 (deviner une forme dans du bruit) : le pas $t$ est une **entrée** (🧠 Q5). Donné tel quel, un nombre de 0 à 999, il marche mal : une seule valeur, d'une échelle sans rapport avec celle des activations. On utilise l'**encodage sinusoïdal** des positions d'un Transformer (B3, 🔁 R1), le pas tenant le rôle de la position : des sinus et cosinus de fréquences géométriquement espacées, les rapides distinguent deux pas voisins, les lentes deux pas lointains ; un petit MLP en fait un **encodage du pas de temps** appris, $\mathbf{e}_t$.
+Le même réseau ne doit pas faire la même chose au pas 10 (retirer un léger grain) et au pas 900 (deviner une forme dans du bruit) : le pas $t$ est une **entrée** (🧠 Q5). Donné tel quel, un nombre de 0 à 999, il marche mal : une seule valeur, d'une échelle sans rapport avec celle des activations. On utilise l'**encodage sinusoïdal** des positions d'un Transformer (B3, 🔁 R1), le pas tenant le rôle de la position : des sinus et cosinus de fréquences géométriquement espacées, les rapides distinguent deux pas voisins, les lentes deux pas lointains ; un petit MLP en fait un **encodage du pas de temps** appris, $\mathbf e_t$.
 
 Ta `positional_encoding(seq_len, d_model)` (B3) calcule la table des $T$ encodages ; il suffit de prendre ses lignes `t`.
 
@@ -444,7 +444,7 @@ Ta `positional_encoding` range sinus et cosinus en alternance (colonnes paires e
 
 ### Un bloc résiduel conditionné par le pas
 
-Dans chaque bloc, $\mathbf{e}_t$ passe par une couche dense qui en tire **un nombre par canal**, ajouté à toute la carte de ce canal : un biais qui dépend de $t$. Le bloc a deux convolutions 3 × 3, cette couche du pas, et deux **group norms** (Y. Wu et K. He, 2018), qui normalisent les canaux par groupes, pour chaque image séparément : contrairement à la batchnorm (ch. 20), elles ignorent les autres images du batch, bruitées à des niveaux très différents. Une group norm a deux paramètres par canal, $\gamma$ et $\beta$.
+Dans chaque bloc, $\mathbf e_t$ passe par une couche dense qui en tire **un nombre par canal**, ajouté à toute la carte de ce canal : un biais qui dépend de $t$. Le bloc a deux convolutions 3 × 3, cette couche du pas, et deux **group norms** (Y. Wu et K. He, 2018), qui normalisent les canaux par groupes, pour chaque image séparément : contrairement à la batchnorm (ch. 20), elles ignorent les autres images du batch, bruitées à des niveaux très différents. Une group norm a deux paramètres par canal, $\gamma$ et $\beta$.
 
 > ✋ **Arrête-toi — compter un petit bloc** — Un bloc `ResBlock(8, 8, t_dim=16)` : deux convolutions 3 × 3 de 8 vers 8 canaux (avec biais), une couche dense du pas de 16 vers 8 (avec biais), deux group norms sur 8 canaux. Combien de paramètres ?
 > Écris ta réponse avant de lire la suite.
@@ -455,7 +455,7 @@ Dans chaque bloc, $\mathbf{e}_t$ passe par une couche dense qui en tire **un nom
 >
 > </details>
 
-Le même compte pour le bloc du U-Net de la figure, `ResBlock(64, 64, t_dim=128)` : deux convolutions $64 \times 64 \times 3 \times 3 + 64 = 36\,928$ chacune, la couche du pas $128 \times 64 + 64 = 8\,256$, deux group norms à $2 \times 64$ paramètres : $82\,368$. Le U-Net complet de la figure en a 740 865. Tu écriras le tien en 📦 B5.21, et une version en MLP pour des points 2D en 📦 B5.19, où l'on **concatène** l'encodage du pas aux deux coordonnées.
+Le même compte pour le bloc du U-Net de la figure, `ResBlock(64, 64, t_dim=128)` : deux convolutions $64 \times 64 \times 3 \times 3 + 64 = 36\ 928$ chacune, la couche du pas $128 \times 64 + 64 = 8\ 256$, deux group norms à $2 \times 64$ paramètres : $82\ 368$. Le U-Net complet de la figure en a 740 865. Tu écriras le tien en 📦 B5.21, et une version en MLP pour des points 2D en 📦 B5.19, où l'on **concatène** l'encodage du pas aux deux coordonnées.
 
 <details>
 <summary>📚 Pour aller plus loin — le bloc en PyTorch, vérifié à 82 368 paramètres (≈ 1 min)</summary>
@@ -494,9 +494,9 @@ Ho et ses coauteurs le disent ainsi : le temps est donné au réseau « par l'en
 
 ### L'algorithme
 
-Pour générer (algorithme 2 de Ho et coll.), on part de $\mathbf{x}_T \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ et l'on répète, pour $t = T, \dots, 1$ :
+Pour générer (algorithme 2 de Ho et coll.), on part de $\mathbf x_T \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ et l'on répète, pour $t = T, \dots, 1$ :
 
-$$\mathbf{x}_{t-1} = \frac{1}{\sqrt{\alpha_t}}\left(\mathbf{x}_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t)\right) + \sigma_t\,\mathbf{z}, \qquad \mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}),$$
+$$\mathbf x_{t-1} = \frac{1}{\sqrt{\alpha_t}}\left(\mathbf x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}} \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, t)\right) + \sigma_t \cdot \mathbf{z}, \qquad \mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}),$$
 
 avec $\mathbf{z} = \mathbf{0}$ au dernier pas ($t = 1$, indice 0) : on ne rajoute pas de bruit à l'image qu'on rend. Ce tirage pas à pas, où chaque état ne dépend que du précédent, s'appelle l'**échantillonnage ancestral** (*ancestral sampling*). C'est `ddpm_step(x_t, t, eps_pred, schedule, rng)` de ta librairie (🔨 B5.17), appelée $T$ fois par le notebook avec la sortie du U-Net.
 
@@ -504,14 +504,14 @@ avec $\mathbf{z} = \mathbf{0}$ au dernier pas ($t = 1$, indice 0) : on ne rajout
 
 ### Un pas à la main
 
-Reprends le planning jouet ($T = 5$), au pas $t = 4$ (indice 3), avec $x_4 = 0{,}3253$ (le pixel de 205.2) et un réseau qui prédit $\varepsilon_\theta = -0{,}4$ (le vrai bruit était $-0{,}5$ : le réseau se trompe un peu). Le réseau en déduit d'abord une estimation du pixel propre : $\hat{x}_0 = (0{,}32533 - 0{,}43174 \times (-0{,}4)) / 0{,}90200 = 0{,}5521$. Les deux coefficients du posterior valent ici 0,40361 (devant $\hat{x}_0$) et 0,59511 (devant $x_4$).
+Reprends le planning jouet ($T = 5$), au pas $t = 4$ (indice 3), avec $x_4 = 0{,}3253$ (le pixel de 205.2) et un réseau qui prédit $\varepsilon_\theta = -0{,}4$ (le vrai bruit était $-0{,}5$ : le réseau se trompe un peu). Le réseau en déduit d'abord une estimation du pixel propre : $\hat x_0 = (0{,}32533 - 0{,}43174 \times (-0{,}4)) / 0{,}90200 = 0{,}5521$. Les deux coefficients du posterior valent ici 0,40361 (devant $\hat x_0$) et 0,59511 (devant $x_4$).
 
-> ✋ **Arrête-toi — où tombe la moyenne ?** — La moyenne du pas est $0{,}40\,\hat{x}_0 + 0{,}60\,x_4$, avec $x_4 = 0{,}33$ et $\hat{x}_0 = 0{,}55$. Tombe-t-elle entre les deux ? Plus près de laquelle ? Donne-la à deux décimales.
+> ✋ **Arrête-toi — où tombe la moyenne ?** — La moyenne du pas est $0{,}40 \cdot \hat x_0 + 0{,}60 \cdot x_4$, avec $x_4 = 0{,}33$ et $\hat x_0 = 0{,}55$. Tombe-t-elle entre les deux ? Plus près de laquelle ? Donne-la à deux décimales.
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> Entre les deux (les poids sont positifs et font 1), plus près de $x_4$, qui pèse 0,60 : $0{,}40 \times 0{,}55 + 0{,}60 \times 0{,}33 = 0{,}22 + 0{,}198 \approx 0{,}42$. Le pas ne saute pas jusqu'à $\hat{x}_0$ : il en fait 40 % du chemin.
+> Entre les deux (les poids sont positifs et font 1), plus près de $x_4$, qui pèse 0,60 : $0{,}40 \times 0{,}55 + 0{,}60 \times 0{,}33 = 0{,}22 + 0{,}198 \approx 0{,}42$. Le pas ne saute pas jusqu'à $\hat x_0$ : il en fait 40 % du chemin.
 >
 > </details>
 
@@ -524,7 +524,7 @@ Reprends le planning jouet ($T = 5$), au pas $t = 4$ (indice 3), avec $x_4 = 0{,
 
 $\beta_4 = 0{,}08$, $1/\sqrt{\alpha_4} = 1/\sqrt{0{,}92} = 1{,}04257$, $\beta_4 / \sqrt{1 - \bar\alpha_4} = 0{,}08 / 0{,}43174 = 0{,}18530$.
 
-1. **Moyenne** : $\mu = 1{,}04257 \times (0{,}32533 - 0{,}18530 \times (-0{,}4)) = 1{,}04257 \times 0{,}39945 = 0{,}4165$ ; par le détour de $\hat{x}_0$, $0{,}40361 \times 0{,}55214 + 0{,}59511 \times 0{,}32533 = 0{,}4165$ aussi.
+1. **Moyenne** : $\mu = 1{,}04257 \times (0{,}32533 - 0{,}18530 \times (-0{,}4)) = 1{,}04257 \times 0{,}39945 = 0{,}4165$ ; par le détour de $\hat x_0$, $0{,}40361 \times 0{,}55214 + 0{,}59511 \times 0{,}32533 = 0{,}4165$ aussi.
 2. **Écart-type** : $\tilde\beta_4 = \frac{1 - 0{,}88435}{1 - 0{,}81360} \times 0{,}08 = 0{,}04964$, donc $\sigma_4 = 0{,}22279$.
 3. **Tirage** : avec $z = 1{,}2$, $x_3 = 0{,}41646 + 0{,}22279 \times 1{,}2 = 0{,}6838$.
 
@@ -532,7 +532,7 @@ $\beta_4 = 0{,}08$, $1/\sqrt{\alpha_4} = 1/\sqrt{0{,}92} = 1{,}04257$, $\beta_4 
 
 Résultat : $\mu = 0{,}4165$, $\sigma_4 = 0{,}2228$ ($\tilde\beta_4 = 0{,}0496$), et avec le tirage $z = 1{,}2$, $x_3 = 0{,}6838$.
 
-Avec le vrai bruit, $\hat{x}_0$ redonnerait exactement $0{,}6$ et la moyenne serait celle du posterior exact, $0{,}4358$. Le chemin par $\hat{\mathbf{x}}_0$ permet d'**écrêter** l'estimation dans $[-1, 1]$ avant de calculer la moyenne (`clip_x0=1.0` de ta librairie, `clip_sample=True` par défaut dans diffusers) : aux grands $t$, une petite erreur sur $\boldsymbol{\varepsilon}_\theta$ donne un $\hat{\mathbf{x}}_0$ hors de la plage des pixels, et l'écrêtage évite qu'elle se propage. Sans écrêtage, les deux chemins donnent la même moyenne ; tes tests le vérifient. ✏️ B5.4 te fait un pas complet avec d'autres nombres.
+Avec le vrai bruit, $\hat x_0$ redonnerait exactement $0{,}6$ et la moyenne serait celle du posterior exact, $0{,}4358$. Le chemin par $\hat{\mathbf{x}}_ 0$ permet d'**écrêter** l'estimation dans $[-1, 1]$ avant de calculer la moyenne (`clip_x0=1.0` de ta librairie, `clip_sample=True` par défaut dans diffusers) : aux grands $t$, une petite erreur sur $\boldsymbol\varepsilon_\theta$ donne un $\hat{\mathbf{x}}_ 0$ hors de la plage des pixels, et l'écrêtage évite qu'elle se propage. Sans écrêtage, les deux chemins donnent la même moyenne ; tes tests le vérifient. ✏️ B5.4 te fait un pas complet avec d'autres nombres.
 
 <details>
 <summary>📚 Pour aller plus loin — le pas en NumPy, par les deux chemins (≈ 1 min)</summary>
@@ -554,7 +554,7 @@ Les deux choix de variance sont les deux extrêmes raisonnables : $\beta_t$ sera
 
 ### Ce que coûte un échantillon
 
-L'échantillonnage DDPM est **lent** : $T$ passes du réseau, l'une après l'autre (chacune dépend de la précédente), soit 1 000 passes là où un GAN ou un VAE n'en font qu'une. Il est **aléatoire** : un $\mathbf{z}$ neuf à chaque pas, si bien que deux générations depuis le même $\mathbf{x}_T$ donnent deux images différentes (🧠 Q7). L'animation le montre en 2D, avec le prédicteur de bruit **exact** d'un mélange de trois gaussiennes (calculable sans réseau, en formule fermée) : depuis les mêmes points de départ, deux séries de tirages mènent à des arrivées différentes.
+L'échantillonnage DDPM est **lent** : $T$ passes du réseau, l'une après l'autre (chacune dépend de la précédente), soit 1 000 passes là où un GAN ou un VAE n'en font qu'une. Il est **aléatoire** : un $\mathbf{z}$ neuf à chaque pas, si bien que deux générations depuis le même $\mathbf x_T$ donnent deux images différentes (🧠 Q7). L'animation le montre en 2D, avec le prédicteur de bruit **exact** d'un mélange de trois gaussiennes (calculable sans réseau, en formule fermée) : depuis les mêmes points de départ, deux séries de tirages mènent à des arrivées différentes.
 
 ![Trajectoires en 2D vers trois gaussiennes, pas après pas : DDPM agité, deux essais par départ qui finissent ailleurs ; DDIM lisse et court, un point par départ](figures/anim_trajectoires.gif)
 
@@ -570,22 +570,22 @@ Sur deux cœurs de CPU, une passe du U-Net de 205.4 sur 64 images prend environ 
 
 ### L'idée de DDIM
 
-J. Song, C. Meng et S. Ermon (2020) remarquent que l'entraînement n'utilise que la forme fermée $q(\mathbf{x}_t \mid \mathbf{x}_0)$, jamais l'enchaînement des pas : d'autres processus ont les mêmes formes fermées, donc **le même réseau**, et se remontent bien plus vite. Leur méthode, **DDIM** (*denoising diffusion implicit models*), fait à chaque pas deux choses :
+J. Song, C. Meng et S. Ermon (2020) remarquent que l'entraînement n'utilise que la forme fermée $q(\mathbf x_t \mid \mathbf x_0)$, jamais l'enchaînement des pas : d'autres processus ont les mêmes formes fermées, donc **le même réseau**, et se remontent bien plus vite. Leur méthode, **DDIM** (*denoising diffusion implicit models*), fait à chaque pas deux choses :
 
-1. estimer l'image propre, $\hat{\mathbf{x}}_0 = (\mathbf{x}_t - \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}_\theta) / \sqrt{\bar\alpha_t}$ ;
+1. estimer l'image propre, $\hat{\mathbf{x}}_ 0 = (\mathbf x_t - \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol\varepsilon_\theta) / \sqrt{\bar\alpha_t}$ ;
 2. la **rebruiter** au niveau d'un pas antérieur $t' < t$, quelconque, en réutilisant le bruit prédit :
 
-$$\mathbf{x}_{t'} = \sqrt{\bar\alpha_{t'}}\,\hat{\mathbf{x}}_0 + \sqrt{1 - \bar\alpha_{t'}}\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t) \qquad (\text{DDIM},\ \eta = 0).$$
+$$\mathbf x_{t'} = \sqrt{\bar\alpha_{t'}} \cdot \hat{\mathbf{x}}_ 0 + \sqrt{1 - \bar\alpha_{t'}} \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, t) \qquad (\text{DDIM},\ \eta = 0).$$
 
-Aucun tirage : à partir du même $\mathbf{x}_T$, on obtient toujours la même image. Et $t'$ peut être très loin de $t$ : on remonte la chaîne par une **sous-séquence de pas**, par exemple 50 indices régulièrement espacés parmi 1 000, sans réentraîner (🧠 Q8). Les auteurs génèrent des images de qualité comparable 10 à 50 fois plus vite.
+Aucun tirage : à partir du même $\mathbf x_T$, on obtient toujours la même image. Et $t'$ peut être très loin de $t$ : on remonte la chaîne par une **sous-séquence de pas**, par exemple 50 indices régulièrement espacés parmi 1 000, sans réentraîner (🧠 Q8). Les auteurs génèrent des images de qualité comparable 10 à 50 fois plus vite.
 
-**Avec le même planning jouet**, du pas 4 (indice 3) au pas 2 (indice 1), avec $\hat{x}_0 = 0{,}5521$ et $\varepsilon_\theta = -0{,}4$ : $x_2 = 0{,}9699 \times 0{,}5521 - 0{,}2433 \times 0{,}4 = 0{,}4382$, en un seul pas au lieu de deux. Pour $t' = 0$ (l'indice $-1$ de ta librairie, où $\bar\alpha = 1$), DDIM rend directement $\hat{x}_0$ ; avec le **vrai** bruit, il retrouve exactement $\mathbf{x}_0$, le test de ta `ddim_step` (🔨 B5.17). ✏️ B5.5 te fait un pas DDIM avec d'autres nombres.
+**Avec le même planning jouet**, du pas 4 (indice 3) au pas 2 (indice 1), avec $\hat x_0 = 0{,}5521$ et $\varepsilon_\theta = -0{,}4$ : $x_2 = 0{,}9699 \times 0{,}5521 - 0{,}2433 \times 0{,}4 = 0{,}4382$, en un seul pas au lieu de deux. Pour $t' = 0$ (l'indice $-1$ de ta librairie, où $\bar\alpha = 1$), DDIM rend directement $\hat x_0$ ; avec le **vrai** bruit, il retrouve exactement $\mathbf x_0$, le test de ta `ddim_step` (🔨 B5.17). ✏️ B5.5 te fait un pas DDIM avec d'autres nombres.
 
 ### Le paramètre η
 
 DDIM a un réglage $\eta$, entre 0 et 1, qui réintroduit du hasard. Le pas général est
 
-$$\mathbf{x}_{t'} = \sqrt{\bar\alpha_{t'}}\,\hat{\mathbf{x}}_0 + \sqrt{1 - \bar\alpha_{t'} - \sigma^2}\,\boldsymbol{\varepsilon}_\theta + \sigma\,\mathbf{z}, \qquad \sigma = \eta\,\sqrt{\frac{1 - \bar\alpha_{t'}}{1 - \bar\alpha_t}}\,\sqrt{1 - \frac{\bar\alpha_t}{\bar\alpha_{t'}}}.$$
+$$\mathbf x_{t'} = \sqrt{\bar\alpha_{t'}} \cdot \hat{\mathbf{x}}_ 0 + \sqrt{1 - \bar\alpha_{t'} - \sigma^2} \cdot \boldsymbol\varepsilon_\theta + \sigma \cdot \mathbf{z}, \qquad \sigma = \eta \cdot \sqrt{\frac{1 - \bar\alpha_{t'}}{1 - \bar\alpha_t}} \cdot \sqrt{1 - \frac{\bar\alpha_t}{\bar\alpha_{t'}}}.$$
 
 Avec $\eta = 0$, on retrouve le pas déterministe. Avec $\eta = 1$ et $t' = t - 1$, $\sigma^2$ vaut exactement $\tilde\beta_t$ et le pas est **exactement** un pas DDPM (sur le planning jouet au pas 4 : $\sigma^2 = 0{,}0496 = \tilde\beta_4$). DDPM et DDIM sont donc les deux bouts d'une même famille. Ta `ddim_step` refuse un $\eta$ hors de $[0, 1]$ et un $t'$ qui n'est pas strictement avant $t$.
 
@@ -604,7 +604,7 @@ DDIM avec $\eta = 0$ suit une trajectoire **continue et déterministe** du bruit
 
 📦 B5.24 compare sur MNIST DDPM à 1 000 pas et DDIM à 50 pas, en qualité et en temps ; 🔬 B5.25 cherche combien de pas DDIM suffisent, avec les deux plannings.
 
-> ⚠️ **Piège classique — une sous-séquence qui ne part pas du dernier indice** — Pour 50 pas parmi 1 000, l'espacement `"leading"` (le défaut de `DDIMScheduler` dans diffusers 0.40) commence à l'indice 980, pas à 999, alors que $\mathbf{x}_T$ est un bruit pur ; `"trailing"` donne 999, 979, …, 19. Construis ta sous-séquence explicitement (`np.linspace(T - 1, 0, n).round().astype(int)`) et affiche-la.
+> ⚠️ **Piège classique — une sous-séquence qui ne part pas du dernier indice** — Pour 50 pas parmi 1 000, l'espacement `"leading"` (le défaut de `DDIMScheduler` dans diffusers 0.40) commence à l'indice 980, pas à 999, alors que $\mathbf x_T$ est un bruit pur ; `"trailing"` donne 999, 979, …, 19. Construis ta sous-séquence explicitement (`np.linspace(T - 1, 0, n).round().astype(int)`) et affiche-la.
 
 ### La distillation
 
@@ -617,7 +617,7 @@ DDIM accélère sans réentraîner ; pour aller plus loin, on **réentraîne** u
 - **modèles de cohérence** (*consistency models*, Y. Song et coll., 2023) : un réseau apprend à envoyer **n'importe quel** point d'une trajectoire directement à son arrivée, ce qui permet de générer en un seul pas ;
 - **distillation adversariale** (A. Sauer et coll., 2023, SDXL Turbo) : on ajoute un discriminateur, comme dans un GAN, pour garder des images nettes en 1 à 4 pas.
 
-L'**inversion DDIM** : comme le chemin DDIM est déterministe, on peut le parcourir **à l'envers**, de $\mathbf{x}_0$ vers $\mathbf{x}_T$, et retrouver un « bruit » qui donne une image réelle donnée, pour la modifier (la rebruiter un peu, puis la débruiter sous une autre condition) ou interpoler entre deux images.
+L'**inversion DDIM** : comme le chemin DDIM est déterministe, on peut le parcourir **à l'envers**, de $\mathbf x_0$ vers $\mathbf x_T$, et retrouver un « bruit » qui donne une image réelle donnée, pour la modifier (la rebruiter un peu, puis la débruiter sous une autre condition) ou interpoler entre deux images.
 
 </details>
 
@@ -629,7 +629,7 @@ L'**inversion DDIM** : comme le chemin DDIM est déterministe, on peut le parcou
 
 ### Donner la classe au réseau
 
-Pour générer « un 7 », on donne au réseau un **label de classe** $c$ en plus de $\mathbf{x}_t$ et $t$ : $\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t, c)$. Le plus simple : une table `nn.Embedding(n_classes + 1, d)` donne un vecteur par classe, qu'on **ajoute** à l'encodage du pas ; la ligne supplémentaire sert à la classe « vide » $\varnothing$, « pas de condition ». Pour un texte, le conditionnement passe par l'**attention croisée** (B3) : les requêtes viennent des pixels, les clés et les valeurs des tokens du prompt.
+Pour générer « un 7 », on donne au réseau un **label de classe** $c$ en plus de $\mathbf x_t$ et $t$ : $\boldsymbol\varepsilon_\theta(\mathbf x_t, t, c)$. Le plus simple : une table `nn.Embedding(n_classes + 1, d)` donne un vecteur par classe, qu'on **ajoute** à l'encodage du pas ; la ligne supplémentaire sert à la classe « vide » $\varnothing$, « pas de condition ». Pour un texte, le conditionnement passe par l'**attention croisée** (B3) : les requêtes viennent des pixels, les clés et les valeurs des tokens du prompt.
 
 Un modèle conditionné génère souvent des 7 hésitants, qui pourraient passer pour des 1. Pour **renforcer** la condition, P. Dhariwal et A. Nichol (2021) proposaient la **guidance par classifieur** : un second réseau, entraîné sur des images bruitées, pousse chaque pas vers la classe.
 
@@ -637,11 +637,11 @@ Un modèle conditionné génère souvent des 7 hésitants, qui pourraient passer
 
 J. Ho et T. Salimans (2022) se passent du classifieur. Pendant l'entraînement, on remplace le label par $\varnothing$ avec une probabilité $p_{\text{uncond}}$ (0,1 ou 0,2 marchent aussi bien l'un que l'autre ; 0,5 est moins bon) : **un seul** réseau apprend à la fois la version conditionnée et la version sans condition. À l'échantillonnage, on fait **deux** prédictions à chaque pas et on les combine :
 
-$$\tilde{\boldsymbol{\varepsilon}} = (1 + w)\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, c) - w\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, \varnothing) = \boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, c) + w\,\big(\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, c) - \boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, \varnothing)\big),$$
+$$\tilde{\boldsymbol{\varepsilon}} = (1 + w) \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, c) - w \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, \varnothing) = \boldsymbol\varepsilon_\theta(\mathbf x_t, c) + w \cdot \big(\boldsymbol\varepsilon_\theta(\mathbf x_t, c) - \boldsymbol\varepsilon_\theta(\mathbf x_t, \varnothing)\big),$$
 
-puis on utilise $\tilde{\boldsymbol{\varepsilon}}$ à la place de $\boldsymbol{\varepsilon}_\theta$ dans le pas DDPM ou DDIM. C'est la **guidance sans classifieur** (*classifier-free guidance*, CFG). L'**échelle de guidance** $w \ge 0$ règle la force : $w = 0$ redonne le modèle conditionné seul ; $w > 0$ **extrapole** dans la direction « ce que la condition change », au-delà du modèle conditionné.
+puis on utilise $\tilde{\boldsymbol{\varepsilon}}$ à la place de $\boldsymbol\varepsilon_\theta$ dans le pas DDPM ou DDIM. C'est la **guidance sans classifieur** (*classifier-free guidance*, CFG). L'**échelle de guidance** $w \ge 0$ règle la force : $w = 0$ redonne le modèle conditionné seul ; $w > 0$ **extrapole** dans la direction « ce que la condition change », au-delà du modèle conditionné.
 
-> ✋ **Arrête-toi — au-delà du modèle conditionné** — Pour un pixel, $\varepsilon_\theta(\mathbf{x}_t, c) = 1{,}0$ et $\varepsilon_\theta(\mathbf{x}_t, \varnothing) = 0{,}4$. Que vaut $\tilde\varepsilon$ pour $w = 2$ ? Est-il entre les deux prédictions ?
+> ✋ **Arrête-toi — au-delà du modèle conditionné** — Pour un pixel, $\varepsilon_\theta(\mathbf x_t, c) = 1{,}0$ et $\varepsilon_\theta(\mathbf x_t, \varnothing) = 0{,}4$. Que vaut $\tilde\varepsilon$ pour $w = 2$ ? Est-il entre les deux prédictions ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -650,12 +650,12 @@ puis on utilise $\tilde{\boldsymbol{\varepsilon}}$ à la place de $\boldsymbol{\
 >
 > </details>
 
-Avec deux valeurs de bruit prédit : $\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, c) = (0{,}4 ;\ -1{,}0)$, $\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, \varnothing) = (0{,}1 ;\ -0{,}6)$ et $w = 0{,}5$ : $\tilde{\boldsymbol{\varepsilon}} = 1{,}5 \times (0{,}4 ;\ -1{,}0) - 0{,}5 \times (0{,}1 ;\ -0{,}6) = (0{,}55 ;\ -1{,}2)$. L'écart entre les deux prédictions, $(0{,}3 ;\ -0{,}4)$, est ajouté une demi-fois de plus. ✏️ B5.1 te fait la combinaison pour trois valeurs de $w$.
+Avec deux valeurs de bruit prédit : $\boldsymbol\varepsilon_\theta(\mathbf x_t, c) = (0{,}4 ;\ -1{,}0)$, $\boldsymbol\varepsilon_\theta(\mathbf x_t, \varnothing) = (0{,}1 ;\ -0{,}6)$ et $w = 0{,}5$ : $\tilde{\boldsymbol{\varepsilon}} = 1{,}5 \times (0{,}4 ;\ -1{,}0) - 0{,}5 \times (0{,}1 ;\ -0{,}6) = (0{,}55 ;\ -1{,}2)$. L'écart entre les deux prédictions, $(0{,}3 ;\ -0{,}4)$, est ajouté une demi-fois de plus. ✏️ B5.1 te fait la combinaison pour trois valeurs de $w$.
 
 <details>
 <summary>Pourquoi ça marche ? Le classifieur implicite (≈ 1 min)</summary>
 
-Le bruit prédit est lié à la direction dans laquelle la densité des données augmente le plus vite (le **score** $\nabla \ln p(\mathbf{x}_t)$, à un facteur $-\sqrt{1 - \bar\alpha_t}$ près). La différence $\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, c) - \boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, \varnothing)$ correspond alors, au même facteur près, au gradient de $\ln p(c \mid \mathbf{x}_t)$, par la règle de Bayes : un classifieur **implicite**, que le modèle contient sans qu'on l'ait entraîné à part. Guider, c'est suivre ce classifieur implicite plus fort que le modèle ne le ferait seul.
+Le bruit prédit est lié à la direction dans laquelle la densité des données augmente le plus vite (le **score** $\nabla \ln p(\mathbf x_t)$, à un facteur $-\sqrt{1 - \bar\alpha_t}$ près). La différence $\boldsymbol\varepsilon_\theta(\mathbf x_t, c) - \boldsymbol\varepsilon_\theta(\mathbf x_t, \varnothing)$ correspond alors, au même facteur près, au gradient de $\ln p(c \mid \mathbf x_t)$, par la règle de Bayes : un classifieur **implicite**, que le modèle contient sans qu'on l'ait entraîné à part. Guider, c'est suivre ce classifieur implicite plus fort que le modèle ne le ferait seul.
 
 </details>
 
@@ -665,7 +665,7 @@ Le bruit prédit est lié à la direction dans laquelle la densité des données
 
 Ho et Salimans le mesurent sur ImageNet : le meilleur FID s'obtient avec une **petite** guidance ($w = 0{,}1$ ou $0{,}3$), le meilleur Inception Score (un classifieur d'ImageNet reconnaît chaque image avec assurance) avec une guidance forte ($w \ge 4$), et entre les deux, plus de guidance donne des échantillons plus fidèles à leur classe et **moins variés** (🧠 Q9). Sur Fashion-MNIST, tu le prédiras en 🔮 B5.26 avant de le mesurer en 📦 B5.27.
 
-> ⚠️ **Piège classique — deux conventions pour l'échelle de guidance** — Dans diffusers et la plupart des interfaces, la guidance s'écrit $\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, \varnothing) + s\,\big(\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, c) - \boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, \varnothing)\big)$, avec `guidance_scale` $= s = 1 + w$ : $s = 1$ est le modèle conditionné sans guidance. Le défaut de Stable Diffusion, $s = 7{,}5$, correspond à $w = 6{,}5$ dans la convention de Ho et Salimans, celle de ce chapitre. Avant de comparer deux chiffres de guidance, vérifie la convention.
+> ⚠️ **Piège classique — deux conventions pour l'échelle de guidance** — Dans diffusers et la plupart des interfaces, la guidance s'écrit $\boldsymbol\varepsilon_\theta(\mathbf x_t, \varnothing) + s \cdot \big(\boldsymbol\varepsilon_\theta(\mathbf x_t, c) - \boldsymbol\varepsilon_\theta(\mathbf x_t, \varnothing)\big)$, avec `guidance_scale` $= s = 1 + w$ : $s = 1$ est le modèle conditionné sans guidance. Le défaut de Stable Diffusion, $s = 7{,}5$, correspond à $w = 6{,}5$ dans la convention de Ho et Salimans, celle de ce chapitre. Avant de comparer deux chiffres de guidance, vérifie la convention.
 
 La guidance a un prix : **deux** passes du réseau par pas (on les fait en un seul batch, en empilant les entrées avec $c$ et avec $\varnothing$), donc un échantillonnage deux fois plus cher.
 
@@ -677,7 +677,7 @@ La guidance a un prix : **deux** passes du réseau par pas (on les fait en un se
 
 On évalue un modèle de diffusion comme le GAN du ch. 27 (🔁 R2) : on calcule des **features** pour des images réelles et générées par un réseau entraîné (l'avant-dernière couche d'Inception v3 pour le FID ; d'un petit classifieur MNIST dans le notebook), on ajuste une gaussienne à chaque nuage, et l'on mesure leur **distance de Fréchet** :
 
-$$d_F^2 = \lVert \boldsymbol{\mu}_r - \boldsymbol{\mu}_g \rVert^2 + \operatorname{Tr}\big(\boldsymbol{\Sigma}_r + \boldsymbol{\Sigma}_g - 2(\boldsymbol{\Sigma}_r \boldsymbol{\Sigma}_g)^{1/2}\big).$$
+$$d_F^2 = \lVert \boldsymbol\mu_r - \boldsymbol\mu_g \rVert^2 + \operatorname{Tr}\big(\boldsymbol\Sigma_r + \boldsymbol\Sigma_g - 2(\boldsymbol\Sigma_r \boldsymbol\Sigma_g)^{1/2}\big).$$
 
 C'est ta `frechet_distance_from_features` du ch. 27, et le code d'évaluation du mini-projet MP6 resservira tel quel (📦 B5.29). Trois règles pour que deux nombres se comparent : **les mêmes features**, **le même nombre d'images** (la distance estimée est biaisée vers le haut quand on a peu d'images, d'où les 50 000 échantillons du FID publié), **le même jeu de référence**. Une distance sur 64 images générées ne se compare qu'à une autre distance sur 64 images.
 
@@ -750,9 +750,9 @@ Dans un DiT, le pas et la classe ne passent plus par un biais ajouté, mais modu
 
 Le **flow matching** (Y. Lipman et coll., 2022) et le **rectified flow** (X. Liu et coll., 2022), sous des formes voisines, simplifient encore le processus direct : au lieu de la chaîne de DDPM, une **ligne droite** entre la donnée et le bruit, parcourue par un temps $s \in [0, 1]$ :
 
-$$\mathbf{x}_s = (1 - s)\,\mathbf{x}_0 + s\,\boldsymbol{\varepsilon}, \qquad \frac{d\mathbf{x}_s}{ds} = \boldsymbol{\varepsilon} - \mathbf{x}_0 = \mathbf{v}.$$
+$$\mathbf x_s = (1 - s) \cdot \mathbf x_0 + s \cdot \boldsymbol{\varepsilon}, \qquad \frac{d\mathbf x_s}{ds} = \boldsymbol{\varepsilon} - \mathbf x_0 = \mathbf{v}.$$
 
-Le réseau apprend la **vitesse** $\mathbf{v}$ de chaque point, par une MSE comme en 205.3 : $\big\lVert (\boldsymbol{\varepsilon} - \mathbf{x}_0) - \mathbf{v}_\theta(\mathbf{x}_s, s) \big\rVert^2$, avec $s$ tiré au hasard. Pour générer, on part d'un bruit pur ($s = 1$) et l'on suit le **champ de vitesses** (*velocity field*) appris jusqu'à $s = 0$, par la méthode d'Euler (encadré replié après le ✋).
+Le réseau apprend la **vitesse** $\mathbf{v}$ de chaque point, par une MSE comme en 205.3 : $\big\lVert (\boldsymbol{\varepsilon} - \mathbf x_0) - \mathbf v_\theta(\mathbf x_s, s) \big\rVert^2$, avec $s$ tiré au hasard. Pour générer, on part d'un bruit pur ($s = 1$) et l'on suit le **champ de vitesses** (*velocity field*) appris jusqu'à $s = 0$, par la méthode d'Euler (encadré replié après le ✋).
 
 > ✋ **Arrête-toi — combien de pas pour une ligne droite ?** — Un point part de $x = 3$ et suit une vitesse **constante** $v = -2$ pendant une durée 1. Combien de pas d'Euler faut-il pour arriver exactement, et où arrive-t-il ?
 > Écris ta réponse avant de lire la suite.
@@ -766,11 +766,11 @@ Le réseau apprend la **vitesse** $\mathbf{v}$ de chaque point, par une MSE comm
 <details>
 <summary>🧮 Rappel maths — la méthode d'Euler (≈ 1 min)</summary>
 
-Pour suivre une trajectoire dont on connaît la vitesse en chaque point, $\frac{dx}{ds} = v(x, s)$, on avance par petits pas en supposant la vitesse constante sur chaque pas : $x(s + h) \approx x(s) + h\,v(x(s), s)$. C'est remplacer la courbe par sa tangente (0B). L'erreur vient de la courbure : sur $\frac{dy}{ds} = y$ avec $y(0) = 1$, la valeur exacte en $s = 1$ est $e \approx 2{,}718$ ; Euler donne $2$ en un pas ($h = 1$), $2{,}25$ en deux, $2{,}441$ en quatre, $2{,}594$ en dix. Si la vitesse est **constante** le long du chemin, un seul pas est exact. Pour remonter le temps (de $s = 1$ vers $s = 0$), on prend $h < 0$, soit $x \leftarrow x - |h|\,v$.
+Pour suivre une trajectoire dont on connaît la vitesse en chaque point, $\frac{dx}{ds} = v(x, s)$, on avance par petits pas en supposant la vitesse constante sur chaque pas : $x(s + h) \approx x(s) + h \cdot v(x(s), s)$. C'est remplacer la courbe par sa tangente (0B). L'erreur vient de la courbure : sur $\frac{dy}{ds} = y$ avec $y(0) = 1$, la valeur exacte en $s = 1$ est $e \approx 2{,}718$ ; Euler donne $2$ en un pas ($h = 1$), $2{,}25$ en deux, $2{,}441$ en quatre, $2{,}594$ en dix. Si la vitesse est **constante** le long du chemin, un seul pas est exact. Pour remonter le temps (de $s = 1$ vers $s = 0$), on prend $h < 0$, soit $x \leftarrow x - |h| \cdot v$.
 
 </details>
 
-Chaque trajectoire de l'entraînement est droite, mais le réseau n'apprend qu'une **moyenne** des vitesses des trajectoires qui passent par un point (le ✋ de 205.1 vaut aussi ici) : le champ appris n'est pas exactement droit ; rectifier, c'est réentraîner sur les couples (bruit, image) du premier modèle pour le redresser. Ne confonds pas cette vitesse avec la « $\mathbf{v}$-prédiction » de Salimans et Ho, une autre combinaison de $\boldsymbol{\varepsilon}$ et de $\mathbf{x}_0$. Stable Diffusion 3 et FLUX sont des transformers de **rectified flow**. Tu compares les deux méthodes en 2D en 🔬 B5.20 (💼 E5).
+Chaque trajectoire de l'entraînement est droite, mais le réseau n'apprend qu'une **moyenne** des vitesses des trajectoires qui passent par un point (le ✋ de 205.1 vaut aussi ici) : le champ appris n'est pas exactement droit ; rectifier, c'est réentraîner sur les couples (bruit, image) du premier modèle pour le redresser. Ne confonds pas cette vitesse avec la « $\mathbf{v}$-prédiction » de Salimans et Ho, une autre combinaison de $\boldsymbol{\varepsilon}$ et de $\mathbf x_0$. Stable Diffusion 3 et FLUX sont des transformers de **rectified flow**. Tu compares les deux méthodes en 2D en 🔬 B5.20 (💼 E5).
 
 <details>
 <summary>📚 Pour aller plus loin — la boucle d'Euler, le lien avec DDIM, le sens du temps (≈ 2 min)</summary>
@@ -781,7 +781,7 @@ for k in range(n_steps, 0, -1):                    # s = k/n_steps -> (k-1)/n_st
     x = x - (1 / n_steps) * v_model(x, k / n_steps)    # one Euler step backwards in s
 ```
 
-Le lien avec ce chapitre est étroit : la ligne droite du flow matching est un planning de bruit particulier (le signal décroît comme $1 - s$, le bruit croît comme $s$, sans préserver la variance) ; connaissant $\mathbf{x}_s$ et $s$, prédire $\mathbf{v}$ revient à prédire $\mathbf{x}_0 = \mathbf{x}_s - s\,\mathbf{v}$ ou $\boldsymbol{\varepsilon} = \mathbf{x}_s + (1 - s)\,\mathbf{v}$, et DDIM avec $\eta = 0$ est lui-même une méthode d'Euler, dans d'autres variables. Attention au sens du temps : Lipman et coll. vont du bruit ($s = 0$) vers la donnée ($s = 1$) ; Stable Diffusion 3, et ce chapitre, de la donnée ($s = 0$) vers le bruit ($s = 1$). SD3 tire $s$ plus souvent au milieu de $[0, 1]$ qu'aux bords, là où la tâche est la plus difficile.
+Le lien avec ce chapitre est étroit : la ligne droite du flow matching est un planning de bruit particulier (le signal décroît comme $1 - s$, le bruit croît comme $s$, sans préserver la variance) ; connaissant $\mathbf x_s$ et $s$, prédire $\mathbf{v}$ revient à prédire $\mathbf x_0 = \mathbf x_s - s \cdot \mathbf{v}$ ou $\boldsymbol{\varepsilon} = \mathbf x_s + (1 - s) \cdot \mathbf{v}$, et DDIM avec $\eta = 0$ est lui-même une méthode d'Euler, dans d'autres variables. Attention au sens du temps : Lipman et coll. vont du bruit ($s = 0$) vers la donnée ($s = 1$) ; Stable Diffusion 3, et ce chapitre, de la donnée ($s = 0$) vers le bruit ($s = 1$). SD3 tire $s$ plus souvent au milieu de $[0, 1]$ qu'aux bords, là où la tâche est la plus difficile.
 
 </details>
 
@@ -792,7 +792,7 @@ Un modèle texte vers image moderne assemble donc un **encodeur de texte**, un *
 <details>
 <summary>🕰️ Mise à jour (2026) — la bibliothèque diffusers, ses défauts, FLUX.2 (≈ 1 min)</summary>
 
-**En 2018 :** Keras 2 seulement ; diffusers n'existe qu'à partir de 2022. · **Aujourd'hui :** diffusers (Hugging Face) fournit les échantillonneurs (`DDPMScheduler`, `DDIMScheduler`, `FlowMatchEulerDiscreteScheduler`…), les réseaux et des pipelines pré-entraînés ; le workbook la fige à 0.40.0 et s'en sert d'oracle pour tester ta `diffusion.py`. Ses défauts : écrêtage de $\hat{\mathbf{x}}_0$ activé, espacement `"leading"` pour DDIM, `guidance_scale` $= 1 + w$. · **Faut-il quand même l'apprendre ?** Oui pour s'en servir en projet, après avoir écrit soi-même les pas. · *Source :* [documentation de diffusers 0.40](https://huggingface.co/docs/diffusers/v0.40.0/en/api/schedulers/ddim).
+**En 2018 :** Keras 2 seulement ; diffusers n'existe qu'à partir de 2022. · **Aujourd'hui :** diffusers (Hugging Face) fournit les échantillonneurs (`DDPMScheduler`, `DDIMScheduler`, `FlowMatchEulerDiscreteScheduler`…), les réseaux et des pipelines pré-entraînés ; le workbook la fige à 0.40.0 et s'en sert d'oracle pour tester ta `diffusion.py`. Ses défauts : écrêtage de $\hat{\mathbf{x}}_ 0$ activé, espacement `"leading"` pour DDIM, `guidance_scale` $= 1 + w$. · **Faut-il quand même l'apprendre ?** Oui pour s'en servir en projet, après avoir écrit soi-même les pas. · *Source :* [documentation de diffusers 0.40](https://huggingface.co/docs/diffusers/v0.40.0/en/api/schedulers/ddim).
 
 diffusers compte plus de quarante échantillonneurs, des réseaux (`UNet2DModel`, des transformers de diffusion) et des pipelines prêts à l'emploi pour des modèles pré-entraînés. La version 0.40.0 (`requirements.txt`) s'installe avec torch 2.11 et transformers 5.21 ; les tests de ta `diffusion.py` qui s'en servent sont ignorés si elle est absente. Ses conventions sont celles de la fiche : indices de 0 à $T - 1$, variance $\tilde\beta_t$ par défaut (`variance_type="fixed_small"`). FLUX.2 utilise comme encodeur de texte un modèle vision-langage de 24 milliards de paramètres ; Qwen-Image-2.0-RL (2026) emprunte le fine-tuning par préférences aux modèles de langue. Sources : [`DDPMScheduler`](https://huggingface.co/docs/diffusers/v0.40.0/en/api/schedulers/ddpm) ; [diffusers sur PyPI](https://pypi.org/project/diffusers/0.40.0/).
 
@@ -824,7 +824,7 @@ Le **code de bonnes pratiques** sur la transparence des contenus générés, pub
 | Mettre $\bar\alpha_t$ là où il faut $\sqrt{\bar\alpha_t}$ | `ab * x0 + (1 - ab) * eps` : la variance n'est plus préservée | coefficients $\sqrt{\bar\alpha_t}$ et $\sqrt{1 - \bar\alpha_t}$, dont les **carrés** font 1 |
 | Laisser les images dans $[0, 1]$ | le bruit et l'écrêtage supposent $[-1, 1]$ : échantillons gris | `x * 2 - 1` avant l'entraînement, `(x + 1) / 2` pour afficher |
 | Ajouter du bruit au dernier pas | `x = mean + sigma * z` aussi à l'indice 0 : images granuleuses | aucun tirage à l'indice 0 |
-| Garder le planning linéaire en raccourcissant la chaîne | `np.linspace(1e-4, 0.02, 200)` : il reste 13 % de la variance de l'image à la fin | multiplier les bornes par $1\,000/T$, ou le planning cosinus ; afficher $\bar\alpha$ au dernier indice |
+| Garder le planning linéaire en raccourcissant la chaîne | `np.linspace(1e-4, 0.02, 200)` : il reste 13 % de la variance de l'image à la fin | multiplier les bornes par $1\ 000/T$, ou le planning cosinus ; afficher $\bar\alpha$ au dernier indice |
 | Oublier de remettre `alpha_bars[t]` en forme | un coefficient de forme `(N,)` aligné sur la largeur de l'image | forme `(N, 1, …, 1)`, avec autant d'axes que `x0` : `(N, 1, 1, 1)` pour des images, `(N, 1)` pour des points 2D |
 | Concaténer au lieu d'additionner, ou l'inverse | une connexion de saut ajoutée, ou une convolution dont `in_channels` oublie la concaténation | concaténation dans le U-Net, et la convolution suivante attend la somme des canaux |
 | Passer le pas brut au réseau | `t` comme un flottant de 0 à 999 | encodage sinusoïdal (ta `positional_encoding`), puis un MLP |
@@ -873,7 +873,7 @@ Le **code de bonnes pratiques** sur la transparence des contenus générés, pub
 
 - J. Ho, A. Jain et P. Abbeel, « [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239v2) », NeurIPS 2020 (📄 B5.11) : la forme fermée, le posterior, la loss simplifiée et les deux algorithmes en une page chacun ; l'annexe B donne tous les réglages.
 - L. Weng, « [What are Diffusion Models?](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) » (2021, mis à jour jusqu'en avril 2024) : toutes les dérivations de ce chapitre, pas à pas, puis DDIM, la guidance, la diffusion latente et la distillation, avec les notations de Ho et coll.
-- C. Luo, « [Understanding Diffusion Models: A Unified Perspective](https://arxiv.org/abs/2208.11970v1) », 2022 : du VAE à la diffusion par l'ELBO, et l'équivalence des prédictions de $\boldsymbol{\varepsilon}$, de $\mathbf{x}_0$ et du score.
+- C. Luo, « [Understanding Diffusion Models: A Unified Perspective](https://arxiv.org/abs/2208.11970v1) », 2022 : du VAE à la diffusion par l'ELBO, et l'équivalence des prédictions de $\boldsymbol{\varepsilon}$, de $\mathbf x_0$ et du score.
 - J. Song, C. Meng et S. Ermon, « [Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502v4) », ICLR 2021, puis J. Ho et T. Salimans, « [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598v1) », 2022 : les deux articles derrière l'échantillonnage rapide et la guidance de ce chapitre.
 - Le [cours de Hugging Face sur la diffusion](https://github.com/huggingface/diffusion-models-class/tree/72bf3dd739da641075dcff0ee54ce28e7a38a8ab) : DDPM avec diffusers, fine-tuning, guidance et Stable Diffusion, en notebooks qui tournent sur Colab.
 

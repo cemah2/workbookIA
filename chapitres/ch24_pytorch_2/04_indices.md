@@ -40,7 +40,7 @@ Une epoch fait $\lceil N/B \rceil$ mises à jour. Le bruit du gradient d'un mini
 </details>
 <details><summary>Indice 3</summary>
 
-a) $50\,000 / 64 = 781{,}25$, arrondi au-dessus : 782 mises à jour (le dernier mini-batch, incomplet, compte aussi). Pour b), le même calcul avec 256 ; pour c), le rapport $\sqrt{400}/\sqrt{16}$ ; pour d), compare le nombre de pas par epoch et leur bruit dans les deux cas ; pour e), relis le troisième mécanisme du §24.2.2 de la fiche (le temps).
+a) $50\ 000 / 64 = 781{,}25$, arrondi au-dessus : 782 mises à jour (le dernier mini-batch, incomplet, compte aussi). Pour b), le même calcul avec 256 ; pour c), le rapport $\sqrt{400}/\sqrt{16}$ ; pour d), compare le nombre de pas par epoch et leur bruit dans les deux cas ; pour e), relis le troisième mécanisme du §24.2.2 de la fiche (le temps).
 
 </details>
 
@@ -166,7 +166,7 @@ La batchnorm normalise chaque canal ; regarde ce qu'elle fait de la moyenne. Les
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le §24.4.4 de la fiche place la batchnorm juste après la convolution, écrite sans activation, puis une couche ReLU : (C). Pour b), demande-toi ce que devient un biais constant après la soustraction de la moyenne ; pour c), écris le rapport $\frac{(H/2)(W/2)(3C)(3C)}{H\,W\,C\,C}$ ; pour d), relis le tableau du §24.4.4 (accuracy et temps par epoch) ; pour e), relis la fin du §24.4.5.
+a) Le §24.4.4 de la fiche place la batchnorm juste après la convolution, écrite sans activation, puis une couche ReLU : (C). Pour b), demande-toi ce que devient un biais constant après la soustraction de la moyenne ; pour c), écris le rapport $\frac{(H/2)(W/2)(3C)(3C)}{H \cdot W \cdot C \cdot C}$ ; pour d), relis le tableau du §24.4.4 (accuracy et temps par epoch) ; pour e), relis la fin du §24.4.5.
 
 </details>
 
@@ -273,7 +273,7 @@ Relis l'encadré sur la température du ch. 22 et la fin du §24.5.11 de la fich
 </details>
 <details><summary>Indice 2</summary>
 
-$\text{softmax}(z/T)_i = e^{z_i/T} / \sum_j e^{z_j/T}$. Divise d'abord les logits par $T$, puis applique la softmax.
+$\text{softmax}(z/T)_ i = e^{z_i/T} / \sum_j e^{z_j/T}$. Divise d'abord les logits par $T$, puis applique la softmax.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -300,7 +300,7 @@ Une grille coûte le produit des nombres de valeurs, fois le nombre de folds. Un
 </details>
 <details><summary>Indice 3</summary>
 
-a) $2^{27} = 134\,217\,728$ combinaisons. Pour b), divise ce nombre de secondes par $3\,600 \times 24 \times 365$ ; pour c), $3 \times (3 \times 3 \times 2)$ ; pour d), multiplie par 70 s, puis convertis en minutes ; pour e), calcule $1 - 0{,}95^{20}$ ; pour f), cherche le plus petit $n$ tel que $0{,}95^n \le 0{,}05$ (prends les logarithmes) ; pour g), refais e) avec $n = 18$.
+a) $2^{27} = 134\ 217\ 728$ combinaisons. Pour b), divise ce nombre de secondes par $3\ 600 \times 24 \times 365$ ; pour c), $3 \times (3 \times 3 \times 2)$ ; pour d), multiplie par 70 s, puis convertis en minutes ; pour e), calcule $1 - 0{,}95^{20}$ ; pour f), cherche le plus petit $n$ tel que $0{,}95^n \le 0{,}05$ (prends les logarithmes) ; pour g), refais e) avec $n = 18$.
 
 </details>
 
@@ -313,7 +313,7 @@ Relis le §24.4.3 de la fiche (paramètres d'une convolution) et la formule de t
 </details>
 <details><summary>Indice 2</summary>
 
-Avec `padding=2` pour un noyau 5 et `padding=1` pour un noyau 3, une convolution de stride 1 garde $H$ et $W$ ; un `MaxPool2d(2)` les divise par 2. Une convolution a $C_{out}(C_{in} k^2 + 1)$ paramètres, une couche dense $(n_{in} + 1)\,n_{out}$ ; dropout, ReLU, pooling et `Flatten` n'en ont aucun.
+Avec `padding=2` pour un noyau 5 et `padding=1` pour un noyau 3, une convolution de stride 1 garde $H$ et $W$ ; un `MaxPool2d(2)` les divise par 2. Une convolution a $C_{out}(C_{in} k^2 + 1)$ paramètres, une couche dense $(n_{in} + 1) \cdot n_{out}$ ; dropout, ReLU, pooling et `Flatten` n'en ont aucun.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -336,7 +336,7 @@ $H_{out}$ et $W_{out}$ sont ceux de la sortie de **la convolution elle-même**, 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $28 \times 28 \times 30 \times 1 \times 5 \times 5 = 588\,000$. Pour b), la seconde convolution travaille sur des cartes $14 \times 14$, avec $C_{in} = 30$, $C_{out} = 16$, $k = 3$ ; pour c), $784 \times 128 + 128 \times 64 + 64 \times 10$ ; pour d), refais a) et b) avec des sorties $14 \times 14$ puis $7 \times 7$, et additionne ; pour e), ajoute c) à chaque version, puis divise ; pour f), compte les valeurs de sortie du pooling ($30 \times 14 \times 14$), fois 3 ; pour g), $147/36$.
+a) $28 \times 28 \times 30 \times 1 \times 5 \times 5 = 588\ 000$. Pour b), la seconde convolution travaille sur des cartes $14 \times 14$, avec $C_{in} = 30$, $C_{out} = 16$, $k = 3$ ; pour c), $784 \times 128 + 128 \times 64 + 64 \times 10$ ; pour d), refais a) et b) avec des sorties $14 \times 14$ puis $7 \times 7$, et additionne ; pour e), ajoute c) à chaque version, puis divise ; pour f), compte les valeurs de sortie du pooling ($30 \times 14 \times 14$), fois 3 ; pour g), $147/36$.
 
 </details>
 
@@ -349,7 +349,7 @@ Relis le §24.5.8 de la fiche et la figure des sorties de `nn.LSTM`.
 </details>
 <details><summary>Indice 2</summary>
 
-`output` : $(N, T, n_{dir} H)$ ; `h_n` et `c_n` : $(n_{couches}\, n_{dir}, N, H)$, quel que soit `batch_first`. Une couche LSTM de PyTorch a $4H(D_{in} + H)$ poids et $2 \times 4H$ biais, où $D_{in}$ est la taille de son entrée ($D$ pour la première couche, $H$ pour les suivantes).
+`output` : $(N, T, n_{dir} H)$ ; `h_n` et `c_n` : $(n_{couches} \cdot n_{dir}, N, H)$, quel que soit `batch_first`. Une couche LSTM de PyTorch a $4H(D_{in} + H)$ poids et $2 \times 4H$ biais, où $D_{in}$ est la taille de son entrée ($D$ pour la première couche, $H$ pour les suivantes).
 
 </details>
 <details><summary>Indice 3</summary>
@@ -372,7 +372,7 @@ Une série de $T$ points donne $T - w$ fenêtres (la dernière fenêtre doit lai
 </details>
 <details><summary>Indice 3</summary>
 
-a) $200 - 13 = 187$ exemples. Pour b), le même calcul avec 20 000 ; pour c), un pas par exemple ; pour d), divise b) par 32 et arrondis au-dessus ; pour e), $100 \times 5$ s, en minutes ; pour f), $28 \times 3\,600$ s divisé par 100 ; pour g), $5 \times$ le rapport des nombres d'exemples a) et b).
+a) $200 - 13 = 187$ exemples. Pour b), le même calcul avec 20 000 ; pour c), un pas par exemple ; pour d), divise b) par 32 et arrondis au-dessus ; pour e), $100 \times 5$ s, en minutes ; pour f), $28 \times 3\ 600$ s divisé par 100 ; pour g), $5 \times$ le rapport des nombres d'exemples a) et b).
 
 </details>
 
@@ -390,7 +390,7 @@ $m$ ne prend que deux valeurs : $\mathbb{E}[m] = 1 - p$ et $\mathbb{E}[m^2] = 1 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\mathbb{E}[\tilde{h}] = \frac{h}{1 - p}\,\mathbb{E}[m] = \frac{h}{1-p}(1 - p) = h$. Pour 2., calcule $\mathbb{E}[\tilde{h}^2] = \frac{h^2}{(1-p)^2}\mathbb{E}[m^2]$ et retranche $h^2$ ; pour 3., calcule l'espérance de $m\,h$ ; pour 4., la linéarité de l'espérance donne la première partie, puis chacun des quatre masques a la probabilité $1/4$ : calcule $z$ dans chaque cas, puis la moyenne des $\text{ReLU}(z)$ ; pour 5., minore $\lVert\mathbf{w} - \mathbf{v}\rVert$ par $\lVert\mathbf{w}\rVert - c$, puis calcule $\lVert\mathbf{w} - \mathbf{w}'\rVert$ ; pour 6., $\lVert\mathbf{w}\rVert = \sqrt{9 + 16 + 144}$, puis applique la formule ; pour la convolution, demande-toi quels poids servent à calculer une même valeur de sortie, et sur quel indice de `weight[o, c, u, v]` ils se repèrent.
+1. $\mathbb{E}[\tilde{h}] = \frac{h}{1 - p} \cdot \mathbb{E}[m] = \frac{h}{1-p}(1 - p) = h$. Pour 2., calcule $\mathbb{E}[\tilde{h}^2] = \frac{h^2}{(1-p)^2}\mathbb{E}[m^2]$ et retranche $h^2$ ; pour 3., calcule l'espérance de $m \cdot h$ ; pour 4., la linéarité de l'espérance donne la première partie, puis chacun des quatre masques a la probabilité $1/4$ : calcule $z$ dans chaque cas, puis la moyenne des $\text{ReLU}(z)$ ; pour 5., minore $\lVert\mathbf{w} - \mathbf{v}\rVert$ par $\lVert\mathbf{w}\rVert - c$, puis calcule $\lVert\mathbf{w} - \mathbf{w}'\rVert$ ; pour 6., $\lVert\mathbf{w}\rVert = \sqrt{9 + 16 + 144}$, puis applique la formule ; pour la convolution, demande-toi quels poids servent à calculer une même valeur de sortie, et sur quel indice de `weight[o, c, u, v]` ils se repèrent.
 
 </details>
 
@@ -408,7 +408,7 @@ Opérations d'un entraînement = MAC par image × 2 × 3 × nombre d'images × n
 </details>
 <details><summary>Indice 3</summary>
 
-a) $25 \times 10^6 \times 2 \times 3 \times 50\,000 \times 20 = 1{,}5 \times 10^{14}$, soit 150 milliers de milliards. Pour b), divise a) par $5 \times 10^{10}$ et convertis en minutes ; pour c), $4 \times 3 \times 3$ fois le nombre de folds ; pour d), multiplie b) par c) et convertis en heures ; pour e), divise a) par $10^{13}$, multiplie par c), convertis ; pour f), divise e) par 2,5 et convertis en minutes ; pour g), 30 entraînements de la durée b).
+a) $25 \times 10^6 \times 2 \times 3 \times 50\ 000 \times 20 = 1{,}5 \times 10^{14}$, soit 150 milliers de milliards. Pour b), divise a) par $5 \times 10^{10}$ et convertis en minutes ; pour c), $4 \times 3 \times 3$ fois le nombre de folds ; pour d), multiplie b) par c) et convertis en heures ; pour e), divise a) par $10^{13}$, multiplie par c), convertis ; pour f), divise e) par 2,5 et convertis en minutes ; pour g), 30 entraînements de la durée b).
 
 </details>
 
@@ -590,7 +590,7 @@ def summary_11(history):
             # "final_gap": val_loss - train_loss at index -1 ; "final_val_acc" ; "sec_per_epoch": np.median(...)
             }
 ```
-Pour les notes : compte les pas d'une epoch, $\lceil 6\,000 / B \rceil$, pour chaque taille de batch.
+Pour les notes : compte les pas d'une epoch, $\lceil 6\ 000 / B \rceil$, pour chaque taille de batch.
 
 </details>
 

@@ -20,20 +20,20 @@
 
 ## 1. Une matrice est une transformation
 
-> ✋ **Arrête-toi — un quart de tour** — Sans calcul : où la matrice $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ envoie-t-elle $\mathbf{e}_1 = (1, 0)$ et $\mathbf{e}_2 = (0, 1)$, et que fait-elle au plan ?
+> ✋ **Arrête-toi — un quart de tour** — Sans calcul : où la matrice $\begin{pmatrix} 0 & -1 \cr 1 & 0 \end{pmatrix}$ envoie-t-elle $\mathbf e_1 = (1, 0)$ et $\mathbf e_2 = (0, 1)$, et que fait-elle au plan ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $\mathbf{e}_1 \mapsto (0, 1)$ (la première colonne) et $\mathbf{e}_2 \mapsto (-1, 0)$ (la deuxième) : c'est une rotation d'un quart de tour dans le sens direct. Les longueurs et les aires ne changent pas (le déterminant vaut 1).
+> $\mathbf e_1 \mapsto (0, 1)$ (la première colonne) et $\mathbf e_2 \mapsto (-1, 0)$ (la deuxième) : c'est une rotation d'un quart de tour dans le sens direct. Les longueurs et les aires ne changent pas (le déterminant vaut 1).
 >
 > </details>
 
 En 0B, tu as appris à calculer $\mathbf{A}\mathbf{x}$ ligne par ligne : chaque coordonnée de la sortie est un produit scalaire. Il y a une autre lecture, plus utile pour comprendre, **colonne par colonne** :
 
-$$\mathbf{A}\mathbf{x} = x_1\,\mathbf{A}_{:,1} + x_2\,\mathbf{A}_{:,2} + \dots + x_p\,\mathbf{A}_{:,p}.$$
+$$\mathbf{A}\mathbf{x} = x_1 \cdot \mathbf A_{:,1} + x_2 \cdot \mathbf A_{:,2} + \dots + x_p \cdot \mathbf A_{:,p}.$$
 
-La sortie est un mélange des colonnes de $\mathbf{A}$, dosé par les coordonnées de $\mathbf{x}$. En particulier, $\mathbf{A}\mathbf{e}_1$ est la première colonne : **les colonnes d'une matrice sont les images des axes**. Une fois que tu sais où vont les axes, tu sais où va tout le plan, parce que la transformation est **linéaire** : elle respecte les sommes et les multiplications par un nombre. La grille reste une grille (des droites parallèles et régulièrement espacées), l'origine ne bouge pas.
+La sortie est un mélange des colonnes de $\mathbf{A}$, dosé par les coordonnées de $\mathbf{x}$. En particulier, $\mathbf{A}\mathbf e_1$ est la première colonne : **les colonnes d'une matrice sont les images des axes**. Une fois que tu sais où vont les axes, tu sais où va tout le plan, parce que la transformation est **linéaire** : elle respecte les sommes et les multiplications par un nombre. La grille reste une grille (des droites parallèles et régulièrement espacées), l'origine ne bouge pas.
 
 ![À gauche, la grille, e₁, e₂ et le carré unité ; à droite, après A, la grille penchée, A e₁ = (1,5 ; 0,3), A e₂ = (0,8 ; 1,1) et le carré devenu un parallélogramme d'aire 1,41](figures/alg_transformation.png)
 
@@ -51,24 +51,24 @@ Trois conséquences, que tu réutiliseras sans cesse.
 
 ## 2. Valeurs propres : les directions qui ne tournent pas
 
-> ✋ **Arrête-toi — dix fois la même matrice** — La matrice diagonale $\begin{pmatrix} 3 & 0 \\ 0 & 0{,}5 \end{pmatrix}$ est appliquée dix fois au vecteur $(1, 1)$. Que devient-il, à peu près ?
+> ✋ **Arrête-toi — dix fois la même matrice** — La matrice diagonale $\begin{pmatrix} 3 & 0 \cr 0 & 0{,}5 \end{pmatrix}$ est appliquée dix fois au vecteur $(1, 1)$. Que devient-il, à peu près ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $(3^{10}, 0{,}5^{10}) \approx (59\,049 ; 0{,}001)$ : la première coordonnée explose, la seconde s'éteint. Le vecteur pointe presque exactement le long de $\mathbf{e}_1$, la direction de la plus grande valeur propre.
+> $(3^{10}, 0{,}5^{10}) \approx (59\ 049 ; 0{,}001)$ : la première coordonnée explose, la seconde s'éteint. Le vecteur pointe presque exactement le long de $\mathbf e_1$, la direction de la plus grande valeur propre.
 >
 > </details>
 
 La plupart des vecteurs changent de direction quand on leur applique une matrice. Certains, non : ils restent sur leur droite et sont seulement étirés, rétrécis ou retournés. Ce sont les **vecteurs propres** (*eigenvectors*), et le facteur d'étirement est la **valeur propre** (*eigenvalue*) :
 
-$$\mathbf{A}\mathbf{v} = \lambda\,\mathbf{v}.$$
+$$\mathbf{A}\mathbf{v} = \lambda \cdot \mathbf{v}.$$
 
 ![À gauche, douze points du cercle unité et leurs images par une matrice symétrique : les points gris tournent, ceux des deux droites propres sont étirés par 1,80 ou rétrécis par 0,50 ; à droite, la même matrice appliquée dix fois à un vecteur : sa direction se cale sur celle de la plus grande valeur propre](figures/alg_valeurs_propres.png)
 
 *À regarder : à gauche, les flèches grises changent de direction, la bleue et l'orange restent sur leur droite ; à droite, dès le deuxième ou troisième pas, le vecteur a presque oublié d'où il partait.*
 
-**Pourquoi c'est si utile : appliquer une matrice plusieurs fois.** Décompose un vecteur sur les vecteurs propres, $\mathbf{x} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2$. Alors $\mathbf{A}^k\mathbf{x} = c_1\lambda_1^k\mathbf{v}_1 + c_2\lambda_2^k\mathbf{v}_2$ : chaque composante est multipliée par sa valeur propre à la puissance $k$. La plus grande $|\lambda|$ finit toujours par gagner. Trois régimes :
+**Pourquoi c'est si utile : appliquer une matrice plusieurs fois.** Décompose un vecteur sur les vecteurs propres, $\mathbf{x} = c_1\mathbf v_1 + c_2\mathbf v_2$. Alors $\mathbf{A}^k\mathbf{x} = c_1\lambda_1^k\mathbf v_1 + c_2\lambda_2^k\mathbf v_2$ : chaque composante est multipliée par sa valeur propre à la puissance $k$. La plus grande $|\lambda|$ finit toujours par gagner. Trois régimes :
 
 - $|\lambda_1| > 1$ : la norme **explose**, comme $\lambda_1^k$ ;
 - $|\lambda_1| < 1$ : tout **s'éteint** vers zéro ;
@@ -95,21 +95,21 @@ C'est le mécanisme du gradient qui s'évanouit ou explose dans un réseau récu
 
 Toute matrice, carrée ou non, symétrique ou non, se décompose en trois gestes simples. C'est la **décomposition en valeurs singulières** (SVD) :
 
-$$\mathbf{A} = \mathbf{U}\,\boldsymbol{\Sigma}\,\mathbf{V}^\top.$$
+$$\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top.$$
 
-- $\mathbf{V}^\top$ **tourne** (ou retourne) : ses lignes $\mathbf{v}_1, \mathbf{v}_2, \dots$ sont des directions orthogonales de l'entrée ;
+- $\mathbf{V}^\top$ **tourne** (ou retourne) : ses lignes $\mathbf v_1, \mathbf v_2, \dots$ sont des directions orthogonales de l'entrée ;
 - $\boldsymbol{\Sigma}$ **étire** le long des axes, par les **valeurs singulières** $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ ;
-- $\mathbf{U}$ **tourne** à nouveau, vers les directions $\mathbf{u}_1, \mathbf{u}_2, \dots$ de la sortie.
+- $\mathbf{U}$ **tourne** à nouveau, vers les directions $\mathbf u_1, \mathbf u_2, \dots$ de la sortie.
 
 ![Quatre panneaux : le cercle unité avec v₁ et v₂ ; après Vᵀ, une rotation qui amène v₁ et v₂ sur les axes ; après Σ, une ellipse alignée sur les axes de demi-axes 1,91 et 0,74 ; après U, l'ellipse tournée, qui est l'image du cercle par A](figures/alg_svd.png)
 
-*À regarder : seul le troisième panneau change les longueurs ; les deux autres ne font que tourner. La flèche bleue, $\mathbf{v}_1$, finit sur le grand axe : c'est la direction de l'entrée que $\mathbf{A}$ étire le plus.*
+*À regarder : seul le troisième panneau change les longueurs ; les deux autres ne font que tourner. La flèche bleue,* $\mathbf v_1$*, finit sur le grand axe : c'est la direction de l'entrée que* $\mathbf{A}$ *étire le plus.*
 
 Ce que la SVD te donne, en une ligne chacun :
 
-- **L'étirement maximal** : $\lVert \mathbf{A}\mathbf{x} \rVert \le \sigma_1 \lVert \mathbf{x} \rVert$, avec égalité pour $\mathbf{x} = \mathbf{v}_1$. On appelle $\sigma_1$ la **norme spectrale** de $\mathbf{A}$ : le pire cas de ce que la matrice fait à une longueur.
-- **L'étirement minimal** : $\sigma_{\min}$, atteint en $\mathbf{v}_{\min}$. S'il vaut 0, une direction est écrasée.
-- **Le lien avec les valeurs propres** : les $\sigma_i^2$ sont les valeurs propres de $\mathbf{A}^\top\mathbf{A}$, et les $\mathbf{v}_i$ ses vecteurs propres. Pour une matrice symétrique à valeurs propres positives, valeurs singulières et valeurs propres coïncident.
+- **L'étirement maximal** : $\lVert \mathbf{A}\mathbf{x} \rVert \le \sigma_1 \lVert \mathbf{x} \rVert$, avec égalité pour $\mathbf{x} = \mathbf v_1$. On appelle $\sigma_1$ la **norme spectrale** de $\mathbf{A}$ : le pire cas de ce que la matrice fait à une longueur.
+- **L'étirement minimal** : $\sigma_{\min}$, atteint en $\mathbf v_{\min}$. S'il vaut 0, une direction est écrasée.
+- **Le lien avec les valeurs propres** : les $\sigma_i^2$ sont les valeurs propres de $\mathbf{A}^\top\mathbf{A}$, et les $\mathbf v_i$ ses vecteurs propres. Pour une matrice symétrique à valeurs propres positives, valeurs singulières et valeurs propres coïncident.
 - **Le déterminant** : $|\det \mathbf{A}| = \sigma_1 \sigma_2 \cdots$, le produit des étirements.
 
 En NumPy : `U, s, Vt = np.linalg.svd(A)` rend les valeurs singulières déjà triées, et `np.linalg.norm(A, 2)` donne directement $\sigma_1$.
@@ -118,7 +118,7 @@ En NumPy : `U, s, Vt = np.linalg.svd(A)` rend les valeurs singulières déjà tr
 
 ## 4. Rang et conditionnement
 
-> ✋ **Arrête-toi — une matrice qui tient sur deux lignes** — Une matrice $1\,000 \times 1\,000$ s'écrit $\mathbf{u}\,\mathbf{v}^\top$, un vecteur colonne fois un vecteur ligne. Quel est son rang, et combien de nombres suffisent pour la stocker ?
+> ✋ **Arrête-toi — une matrice qui tient sur deux lignes** — Une matrice $1\ 000 \times 1\ 000$ s'écrit $\mathbf{u}\mathbf{v}^\top$, un vecteur colonne fois un vecteur ligne. Quel est son rang, et combien de nombres suffisent pour la stocker ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -129,7 +129,7 @@ En NumPy : `U, s, Vt = np.linalg.svd(A)` rend les valeurs singulières déjà tr
 
 **Le rang** est le nombre de valeurs singulières non nulles : la dimension de ce qui sort de la matrice. Une matrice de rang 1 écrase tout le plan sur une droite ; ce qui a été écrasé ne revient pas, aucune inverse ne le retrouvera. En pratique, les valeurs singulières sont rarement exactement nulles, mais elles décroissent souvent vite : la matrice est **presque** de rang faible.
 
-**L'approximation de rang faible** (théorème d'Eckart et Young) : garder les $k$ premiers termes de la SVD, $\mathbf{A}_k = \sum_{i \le k} \sigma_i \mathbf{u}_i \mathbf{v}_i^\top$, donne la meilleure matrice de rang $k$ au sens des moindres carrés. Une matrice $m \times n$ de rang $k$ se stocke avec $k(m + n)$ nombres au lieu de $mn$. C'est l'idée commune à la PCA, à la SVD tronquée des embeddings de mots (B2) et à LoRA (section 5).
+**L'approximation de rang faible** (théorème d'Eckart et Young) : garder les $k$ premiers termes de la SVD, $\mathbf A_k = \sum_{i \le k} \sigma_i \mathbf u_i \mathbf v_i^\top$, donne la meilleure matrice de rang $k$ au sens des moindres carrés. Une matrice $m \times n$ de rang $k$ se stocke avec $k(m + n)$ nombres au lieu de $mn$. C'est l'idée commune à la PCA, à la SVD tronquée des embeddings de mots (B2) et à LoRA (section 5).
 
 **Le conditionnement** est le rapport $\kappa = \sigma_{\max} / \sigma_{\min}$. Il dit à quel point la matrice traite différemment les directions. Un $\kappa$ proche de 1 : toutes les directions sont étirées pareil, une quasi-rotation. Un grand $\kappa$ : la matrice fait du cercle une aiguille, et l'inverser amplifie le bruit. Si tu résous $\mathbf{A}\mathbf{x} = \mathbf{b}$ avec un $\mathbf{b}$ bruité, l'erreur relative sur $\mathbf{x}$ peut atteindre $\kappa$ fois celle de $\mathbf{b}$.
 
@@ -145,16 +145,16 @@ Tu as déjà croisé ces deux idées : une régression linéaire sur des feature
 
 ### 5.1 · La PCA (ch. 12)
 
-> ✋ **Arrête-toi — la part de la première composante** — Un nuage de points en 2D a pour matrice de covariance $\begin{pmatrix} 4 & 0 \\ 0 & 1 \end{pmatrix}$. Quelle part de la variance la première composante principale garde-t-elle ?
+> ✋ **Arrête-toi — la part de la première composante** — Un nuage de points en 2D a pour matrice de covariance $\begin{pmatrix} 4 & 0 \cr 0 & 1 \end{pmatrix}$. Quelle part de la variance la première composante principale garde-t-elle ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> Les valeurs propres sont 4 et 1 ; la première composante (l'axe horizontal) garde $4 / (4 + 1) = 80\,\%$ de la variance.
+> Les valeurs propres sont 4 et 1 ; la première composante (l'axe horizontal) garde $4 / (4 + 1) = 80$ % de la variance.
 >
 > </details>
 
-La PCA cherche les directions où les données centrées varient le plus. Ce sont les vecteurs propres de la matrice de covariance $\boldsymbol{\Sigma}$, symétrique : section 2. Et ce sont aussi les lignes de $\mathbf{V}^\top$ dans la SVD des données centrées $\mathbf{X}_c$ : section 3, avec $\lambda_j = s_j^2 / (n - 1)$. Garder $k$ composantes, c'est l'approximation de rang $k$ de la section 4. Le ch. 12 (§12.7) le démontre et `mylearn` le code ; retiens l'image : le nuage est une ellipse, la PCA trouve ses axes et garde les plus longs.
+La PCA cherche les directions où les données centrées varient le plus. Ce sont les vecteurs propres de la matrice de covariance $\boldsymbol{\Sigma}$, symétrique : section 2. Et ce sont aussi les lignes de $\mathbf{V}^\top$ dans la SVD des données centrées $\mathbf X_c$ : section 3, avec $\lambda_j = s_j^2 / (n - 1)$. Garder $k$ composantes, c'est l'approximation de rang $k$ de la section 4. Le ch. 12 (§12.7) le démontre et `mylearn` le code ; retiens l'image : le nuage est une ellipse, la PCA trouve ses axes et garde les plus longs.
 
 ### 5.2 · L'initialisation et l'explosion des gradients (ch. 16 à 18)
 
@@ -167,13 +167,13 @@ La PCA cherche les directions où les données centrées varient le plus. Ce son
 >
 > </details>
 
-Sans activation, un réseau profond calcule $\mathbf{W}_L \cdots \mathbf{W}_2 \mathbf{W}_1 \mathbf{x}$, un produit de matrices. La section 3 donne la borne : $\lVert \mathbf{W}_L \cdots \mathbf{W}_1 \mathbf{x} \rVert \le \sigma_1(\mathbf{W}_L) \cdots \sigma_1(\mathbf{W}_1) \lVert \mathbf{x} \rVert$, un produit de $L$ facteurs. La passe arrière fait la même chose dans l'autre sens : le gradient traverse les matrices transposées $\mathbf{W}_\ell^\top$ (ch. 18), multipliées par les dérivées des activations (ch. 17). Un facteur un peu supérieur à 1 par couche fait exploser le gradient, un facteur un peu inférieur l'éteint, comme les puissances de valeurs propres de la section 2.
+Sans activation, un réseau profond calcule $\mathbf W_L \cdots \mathbf W_2 \mathbf W_1 \mathbf{x}$, un produit de matrices. La section 3 donne la borne : $\lVert \mathbf W_L \cdots \mathbf W_1 \mathbf{x} \rVert \le \sigma_1(\mathbf W_L) \cdots \sigma_1(\mathbf W_1) \lVert \mathbf{x} \rVert$, un produit de $L$ facteurs. La passe arrière fait la même chose dans l'autre sens : le gradient traverse les matrices transposées $\mathbf W_\ell^\top$ (ch. 18), multipliées par les dérivées des activations (ch. 17). Un facteur un peu supérieur à 1 par couche fait exploser le gradient, un facteur un peu inférieur l'éteint, comme les puissances de valeurs propres de la section 2.
 
 ![La norme d'un vecteur à travers 30 couches linéaires aléatoires de 64 neurones, en échelle log : avec des poids × 0,8 elle tombe vers 10⁻³, avec l'échelle de Xavier elle reste près de 1, avec des poids × 1,25 elle monte vers 500](figures/alg_produit_couches.png)
 
 *À regarder : trois droites, en échelle logarithmique. Le facteur par couche, élevé à la puissance 30, décide de tout.*
 
-Pour une matrice aléatoire, la norme spectrale $\sigma_1$ est le **pire cas** ; ce qui compte en moyenne est le facteur typique $\sqrt{n_{in}\,\mathrm{Var}(w)}$, que les initialisations de LeCun, Glorot et He (ch. 16) fixent à 1, en tenant compte de l'activation. On peut aussi initialiser avec des matrices **orthogonales**, dont toutes les valeurs singulières valent exactement 1. Pendant l'entraînement, le clipping du gradient (ch. 22) et la normalisation (ch. 20) gardent les facteurs sous contrôle.
+Pour une matrice aléatoire, la norme spectrale $\sigma_1$ est le **pire cas** ; ce qui compte en moyenne est le facteur typique $\sqrt{n_{in}\ \mathrm{Var}(w)}$, que les initialisations de LeCun, Glorot et He (ch. 16) fixent à 1, en tenant compte de l'activation. On peut aussi initialiser avec des matrices **orthogonales**, dont toutes les valeurs singulières valent exactement 1. Pendant l'entraînement, le clipping du gradient (ch. 22) et la normalisation (ch. 20) gardent les facteurs sous contrôle.
 
 ### 5.3 · La normalisation spectrale (ch. 27)
 
@@ -190,12 +190,12 @@ Le discriminateur d'un GAN doit rester « doux » : si sa sortie change brutalem
 
 ### 5.4 · LoRA, une mise à jour de rang faible (B4)
 
-> ✋ **Arrête-toi — le prix d'un rang 8** — Une matrice de poids est de forme $4\,096 \times 4\,096$. LoRA apprend sa mise à jour sous la forme $\mathbf{B}\mathbf{A}$, avec $\mathbf{B}$ de forme $4\,096 \times 8$ et $\mathbf{A}$ de forme $8 \times 4\,096$. Combien de paramètres, contre combien pour une mise à jour complète ?
+> ✋ **Arrête-toi — le prix d'un rang 8** — Une matrice de poids est de forme $4\ 096 \times 4\ 096$. LoRA apprend sa mise à jour sous la forme $\mathbf{B}\mathbf{A}$, avec $\mathbf{B}$ de forme $4\ 096 \times 8$ et $\mathbf{A}$ de forme $8 \times 4\ 096$. Combien de paramètres, contre combien pour une mise à jour complète ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $8 \times (4\,096 + 4\,096) = 65\,536$, contre $4\,096^2 \approx 16{,}8$ millions : 256 fois moins (0,4 %).
+> $8 \times (4\ 096 + 4\ 096) = 65\ 536$, contre $4\ 096^2 \approx 16{,}8$ millions : 256 fois moins (0,4 %).
 >
 > </details>
 
@@ -203,20 +203,20 @@ Le fine-tuning complet d'un LLM met à jour toutes ses matrices : des milliards 
 
 ### 5.5 · L'attention, un produit de matrices (B3)
 
-> ✋ **Arrête-toi — la forme des scores** — Les requêtes $\mathbf{Q}$ et les clés $\mathbf{K}$ d'une tête ont la forme $(n, d_k)$, avec $n = 1\,000$ tokens et $d_k = 64$. Quelle est la forme de $\mathbf{Q}\mathbf{K}^\top$, et quel est son rang au plus ?
+> ✋ **Arrête-toi — la forme des scores** — Les requêtes $\mathbf{Q}$ et les clés $\mathbf{K}$ d'une tête ont la forme $(n, d_k)$, avec $n = 1\ 000$ tokens et $d_k = 64$. Quelle est la forme de $\mathbf{Q}\mathbf{K}^\top$, et quel est son rang au plus ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $(1\,000, 1\,000)$, un score par paire de tokens ; son rang est au plus $64$ : c'est le produit d'une matrice à 64 colonnes par une matrice à 64 lignes.
+> $(1\ 000, 1\ 000)$, un score par paire de tokens ; son rang est au plus $64$ : c'est le produit d'une matrice à 64 colonnes par une matrice à 64 lignes.
 >
 > </details>
 
 Une tête d'attention (B3, §203.2) n'est qu'une suite de produits de matrices, avec une softmax au milieu :
 
-$$\operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\!\Big(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\Big)\,\mathbf{V}, \qquad \mathbf{Q} = \mathbf{X}\mathbf{W}_Q,\ \mathbf{K} = \mathbf{X}\mathbf{W}_K,\ \mathbf{V} = \mathbf{X}\mathbf{W}_V.$$
+$$\operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\Big(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\Big)\mathbf{V}, \qquad \mathbf{Q} = \mathbf{X}\mathbf W_Q,\ \mathbf{K} = \mathbf{X}\mathbf W_K,\ \mathbf{V} = \mathbf{X}\mathbf W_V.$$
 
-Les quatre images s'y lisent. **Transformation** : $\mathbf{W}_Q$ et $\mathbf{W}_K$ projettent chaque token dans un petit espace de dimension $d_k$ où « se ressembler » veut dire « avoir un grand produit scalaire ». **Rang** : la matrice des scores $\mathbf{X}\mathbf{W}_Q\mathbf{W}_K^\top\mathbf{X}^\top$ est de rang au plus $d_k$, ce qui limite ce qu'une seule tête peut exprimer et justifie d'en mettre plusieurs. **Produit** : la sortie est une moyenne pondérée des lignes de $\mathbf{V}$, une matrice de poids fois une matrice de valeurs. **Coût** : $\mathbf{Q}\mathbf{K}^\top$ demande $n^2 d_k$ multiplications, d'où le coût quadratique en la longueur du contexte (B3, §203.10). Les matrices $\mathbf{W}_Q$, $\mathbf{W}_K$, $\mathbf{W}_V$, $\mathbf{W}_O$ sont aussi celles que LoRA cible le plus souvent.
+Les quatre images s'y lisent. **Transformation** : $\mathbf W_Q$ et $\mathbf W_K$ projettent chaque token dans un petit espace de dimension $d_k$ où « se ressembler » veut dire « avoir un grand produit scalaire ». **Rang** : la matrice des scores $\mathbf{X}\mathbf W_Q\mathbf W_K^\top\mathbf{X}^\top$ est de rang au plus $d_k$, ce qui limite ce qu'une seule tête peut exprimer et justifie d'en mettre plusieurs. **Produit** : la sortie est une moyenne pondérée des lignes de $\mathbf{V}$, une matrice de poids fois une matrice de valeurs. **Coût** : $\mathbf{Q}\mathbf{K}^\top$ demande $n^2 d_k$ multiplications, d'où le coût quadratique en la longueur du contexte (B3, §203.10). Les matrices $\mathbf W_Q$, $\mathbf W_K$, $\mathbf W_V$, $\mathbf W_O$ sont aussi celles que LoRA cible le plus souvent.
 
 ## Pour aller plus loin
 

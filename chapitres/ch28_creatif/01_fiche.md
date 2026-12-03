@@ -67,7 +67,7 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés et les 
 
 1. Un réseau pré-entraîné **gelé** sert d'instrument de mesure, et l'on modifie les **pixels** de l'image d'entrée par gradient ; les poids ne bougent jamais.
 2. Les **hooks** de PyTorch récupèrent en une passe les activations de plusieurs couches.
-3. **Visualiser un filtre** : partir d'un bruit et faire monter la moyenne des carrés de sa carte, $a(\mathbf{x})$, par $\mathbf{x} \leftarrow \mathbf{x} + \eta\,\nabla_{\mathbf{x}}\, a(\mathbf{x})$ ; pour une **couche**, on additionne ses filtres.
+3. **Visualiser un filtre** : partir d'un bruit et faire monter la moyenne des carrés de sa carte, $a(\mathbf{x})$, par $\mathbf{x} \leftarrow \mathbf{x} + \eta \cdot \nabla_{\mathbf{x}} a(\mathbf{x})$ ; pour une **couche**, on additionne ses filtres.
 4. Les premières couches cherchent des traits et des textures fines, les couches profondes des motifs plus grands : la hiérarchie du ch. 21, rendue visible.
 5. Le **deep dream** part d'une **photo** et fait monter plusieurs couches : le réseau amplifie ce qu'il croit voir, l'écho de ses données (des yeux, des chiens).
 6. Le **transfert de style** cherche une image $\mathbf{x}$ qui a le contenu d'une photo et le style d'un tableau : il **minimise** $L = \alpha L_c + \beta L_s + \lambda L_{TV}$.
@@ -123,7 +123,7 @@ On choisit un **filtre cible**. On part d'une image de bruit, on la passe dans l
 $$a(\mathbf{x}) = \frac{1}{HW}\sum_{h, w} A_{c, h, w}(\mathbf{x})^2 .$$
 
 Après la ReLU, les activations sont déjà positives : le carré ne sert pas à les rendre positives, il change l'objectif (la moyenne simple marche aussi). On rétropropage **jusqu'aux pixels**, sans toucher aux poids, et l'on fait un pas de **montée de gradient** :
-$$\mathbf{x} \leftarrow \mathbf{x} + \eta\, \nabla_{\mathbf{x}}\, a(\mathbf{x}).$$
+$$\mathbf{x} \leftarrow \mathbf{x} + \eta \cdot \nabla_{\mathbf{x}} a(\mathbf{x}).$$
 Après quelques centaines de pas, l'image montre « ce que cherche » le filtre. Un optimiseur minimise toujours : on écrit la montée comme la descente de $-a(\mathbf{x})$.
 
 > 🧮 **Rappel outil — dériver par rapport à une image en PyTorch** — L'image devient le paramètre : `x = torch.rand(1, 3, H, W, requires_grad=True)`, et l'optimiseur ne reçoit qu'elle, `torch.optim.Adam([x], lr=0.05)`. Le réseau est gelé (`p.requires_grad_(False)` pour chaque poids) et en mode `model.eval()`. À chaque pas : `loss = -a`, `opt.zero_grad()`, `loss.backward()`, `opt.step()`. Deux détails : le réseau attend des images **normalisées** comme à son entraînement (on optimise l'image en $[0, 1]$ et l'on normalise dans la passe avant, `model((x - mean) / std)`) ; et les pixels restent dans la plage valide (`with torch.no_grad(): x.clamp_(0, 1)` après chaque pas).
@@ -158,8 +158,8 @@ On prend une couche de $C$ filtres et ses cartes de $H \times W$. Pour chaque **
 > </details>
 
 Rangés dans un tableau $C \times C$, ces nombres forment la **matrice de Gram** de la couche. Avec les cartes mises à plat en lignes ($F \in \mathbb{R}^{C \times HW}$), c'est un simple produit matriciel, que l'on normalise :
-$$G_{ij} = \frac{1}{CHW}\sum_{k=1}^{HW} F_{ik}\, F_{jk}, \qquad G = \frac{1}{CHW}\, F F^\top .$$
-Exemple : deux filtres, deux positions, $F = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$. Alors $F F^\top = \begin{pmatrix} 10 & 2 \\ 2 & 4 \end{pmatrix}$ et, avec $CHW = 4$, $G = \begin{pmatrix} 2{,}5 & 0{,}5 \\ 0{,}5 & 1 \end{pmatrix}$ : les filtres 1 et 2 ne s'activent ensemble qu'à la seconde position, d'où un petit $G_{12}$.
+$$G_{ij} = \frac{1}{CHW}\sum_{k=1}^{HW} F_{ik} \cdot F_{jk}, \qquad G = \frac{1}{CHW} \cdot F F^\top .$$
+Exemple : deux filtres, deux positions, $F = \begin{pmatrix} 3 & 1 \cr 0 & 2 \end{pmatrix}$. Alors $F F^\top = \begin{pmatrix} 10 & 2 \cr 2 & 4 \end{pmatrix}$ et, avec $CHW = 4$, $G = \begin{pmatrix} 2{,}5 & 0{,}5 \cr 0{,}5 & 1 \end{pmatrix}$ : les filtres 1 et 2 ne s'activent ensemble qu'à la seconde position, d'où un petit $G_{12}$.
 
 ![Trois cartes d'activation, les mêmes avec les positions mélangées, et leur matrice de Gram commune](figures/gram.png)
 
@@ -167,12 +167,12 @@ Exemple : deux filtres, deux positions, $F = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end
 
 Ce que la matrice de Gram **garde** : l'énergie de chaque filtre (la diagonale $G_{ii}$, proportionnelle à la moyenne de ses carrés) et la tendance de chaque paire à s'allumer ensemble. Ce qu'elle **oublie** : **où** cela se passe ; mélanger les positions (de la même façon pour tous les filtres) ne la change pas (∂ 28.3). C'est ce qu'on attend du style : des touches courtes et colorées partout sur la toile, quelle que soit la scène. Y. Li et coll. (2017) l'ont formalisé : égaler les matrices de Gram revient à rapprocher les **distributions** des features des deux images (une MMD, *maximum mean discrepancy*), chaque position étant un échantillon.
 
-> 🧮 **Rappel maths — matrice de Gram, symétrie et taille** — $(F F^\top)_{ij}$ est le produit scalaire des lignes $i$ et $j$ de $F$ : la matrice est **symétrique**, de diagonale positive ou nulle. Sa taille, $C \times C$, ne dépend que du **nombre de filtres** : on compare une photo et un tableau de tailles différentes. Sans la division par $CHW$, un coefficient croît avec la taille des cartes, et la loss de style change d'échelle d'une couche à l'autre. En PyTorch : `G = F @ F.T / (C * H * W)` avec `F = A.reshape(C, H * W)` (📦 28.18).
+> 🧮 **Rappel maths — matrice de Gram, symétrie et taille** — $(F F^\top)_ {ij}$ est le produit scalaire des lignes $i$ et $j$ de $F$ : la matrice est **symétrique**, de diagonale positive ou nulle. Sa taille, $C \times C$, ne dépend que du **nombre de filtres** : on compare une photo et un tableau de tailles différentes. Sans la division par $CHW$, un coefficient croît avec la taille des cartes, et la loss de style change d'échelle d'une couche à l'autre. En PyTorch : `G = F @ F.T / (C * H * W)` avec `F = A.reshape(C, H * W)` (📦 28.18).
 
 ### 28.4.2 · Vue d'ensemble
 
 Comme pour la visualisation, on part d'un bruit (ou de la photo) et l'on modifie les pixels de $\mathbf{x}$ par gradient ; mais cette fois on **minimise**. Les cibles se calculent une fois pour toutes, avant la boucle : les activations de $\mathbf{c}$ aux couches de contenu, les matrices de Gram de $\mathbf{s}$ aux couches de style. À chaque pas, une seule image passe dans le réseau, $\mathbf{x}$, et l'on calcule
-$$L(\mathbf{x}) = \alpha\, L_c(\mathbf{x}) + \beta\, L_s(\mathbf{x}) + \lambda\, L_{TV}(\mathbf{x}),$$
+$$L(\mathbf{x}) = \alpha \cdot L_c(\mathbf{x}) + \beta \cdot L_s(\mathbf{x}) + \lambda \cdot L_{TV}(\mathbf{x}),$$
 un compromis entre ressembler à la photo par le contenu, au tableau par le style, et rester lisse.
 
 ![Les trois images et les trois losses du transfert de style : la photo, le tableau et l'image générée passent dans le même réseau gelé ; on compare activations et matrices de Gram, et la rétropropagation revient aux pixels de l'image générée](figures/transfert_style.png)
@@ -206,10 +206,10 @@ $$L_c(\mathbf{x}) = \sum_{\ell \in \mathcal{C}} \bigl\lVert F^\ell(\mathbf{x}) -
 ### 28.4.4 · La loss de style ⏩
 
 On garde la matrice de Gram de la référence de style à chaque couche de style $\mathcal{S}$. À chaque pas, on calcule celles de $\mathbf{x}$ aux mêmes couches, et l'on additionne les écarts au carré, avec un poids $w_\ell$ par couche :
-$$L_s(\mathbf{x}) = \sum_{\ell \in \mathcal{S}} w_\ell\, \bigl\lVert G^\ell(\mathbf{x}) - G^\ell(\mathbf{s}) \bigr\rVert_F^2 .$$
+$$L_s(\mathbf{x}) = \sum_{\ell \in \mathcal{S}} w_\ell\thinspace \bigl\lVert G^\ell(\mathbf{x}) - G^\ell(\mathbf{s}) \bigr\rVert_F^2 .$$
 Le style d'une couche précoce donne des taches de couleur ; plus on additionne de couches profondes, plus les textures gagnent en échelle, chaque couche captant des motifs de la taille de son champ récepteur. Gatys et coll. prennent la première convolution de chacun des cinq blocs, avec $w_\ell = \frac{1}{5}$.
 
-> 🧮 **Rappel maths — la norme de Frobenius et son gradient** — $\lVert M \rVert_F^2 = \sum_{i,j} M_{ij}^2$, la norme euclidienne de tous les coefficients mis bout à bout (c'est aussi $\operatorname{Tr}(M^\top M)$) : la loss de style est une somme de carrés. Pour $S$ symétrique, la règle de la chaîne sur des sommes indexées (ch. 18) donne $\frac{\partial}{\partial F}\lVert F F^\top - S \rVert_F^2 = 4\,(F F^\top - S)\, F$ (∂ 28.5). Le gradient est nul quand les matrices de Gram coïncident, et il est **proportionnel à $F$** : une couche entièrement éteinte ne reçoit aucun gradient de style. C'est pourquoi on part d'un bruit ou de la photo, qui allument beaucoup de filtres, plutôt que d'une image uniforme.
+> 🧮 **Rappel maths — la norme de Frobenius et son gradient** — $\lVert M \rVert_F^2 = \sum_{i,j} M_{ij}^2$, la norme euclidienne de tous les coefficients mis bout à bout (c'est aussi $\operatorname{Tr}(M^\top M)$) : la loss de style est une somme de carrés. Pour $S$ symétrique, la règle de la chaîne sur des sommes indexées (ch. 18) donne $\frac{\partial}{\partial F}\lVert F F^\top - S \rVert_F^2 = 4 \cdot (F F^\top - S) \cdot F$ (∂ 28.5). Le gradient est nul quand les matrices de Gram coïncident, et il est **proportionnel à $F$** : une couche entièrement éteinte ne reçoit aucun gradient de style. C'est pourquoi on part d'un bruit ou de la photo, qui allument beaucoup de filtres, plutôt que d'une image uniforme.
 
 ### 28.4.5 · Réaliser le transfert ⏩
 
@@ -267,7 +267,7 @@ Un **modèle mot à mot** (deux couches de LSTM, par exemple, ch. 22) reçoit un
 
 ![La distribution du mot suivant à trois températures, et le top-p](figures/decodage.png)
 
-*À regarder : mêmes logits, trois températures ; à $T = 2$ les mots rares remontent, et le top-p (barres grises écartées) coupe la queue avant de tirer.*
+*À regarder : mêmes logits, trois températures ; à* $T = 2$ *les mots rares remontent, et le top-p (barres grises écartées) coupe la queue avant de tirer.*
 
 La manipulation du début de la partie D du notebook fait varier ces trois curseurs sur *Le Tour du monde en quatre-vingts jours* ; l'atelier y entraîne un LSTM (📦 28.27) et mesure les répétitions de chaque stratégie (🔬 28.28).
 
@@ -330,7 +330,7 @@ La manipulation du début de la partie D du notebook fait varier ces trois curse
 <summary>📚 Pour aller plus loin — le deep dream en détail (≈ 2 min)</summary>
 
 Le deep dream fait monter, sur une photo, une somme pondérée des activations de plusieurs couches :
-$$L_{\text{dream}}(\mathbf{x}) = \sum_\ell w_\ell\, \frac{\lVert A^\ell(\mathbf{x}) \rVert^2}{C_\ell H_\ell W_\ell}.$$
+$$L_{\text{dream}}(\mathbf{x}) = \sum_\ell w_\ell \cdot \frac{\lVert A^\ell(\mathbf{x}) \rVert^2}{C_\ell H_\ell W_\ell}.$$
 Les poids $w_\ell$ sont des hyperparamètres, choisis à l'essai. La version de Google ajoute trois ingrédients. Un gradient **normalisé** à chaque pas (divisé par sa valeur absolue moyenne), pour que le pas ne dépende pas de l'échelle des activations, très différente d'une couche à l'autre. Des **décalages** aléatoires (le *jitter* du §28.2.2). Et surtout des **octaves** : on rêve d'abord sur une version réduite de la photo, on agrandit le résultat, on y réinjecte les détails perdus à la réduction, et l'on continue ; les grandes structures naissent à petite échelle, les détails à grande échelle. Le masque peut aussi appliquer des couches différentes à des régions différentes (🔬 28.17). Un masque appliqué au gradient laisse quand même des motifs déborder au bord de la zone : chaque pixel modifié change les activations de tous les neurones dont le champ récepteur le contient.
 
 </details>

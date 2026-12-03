@@ -587,8 +587,8 @@ COMMON_CONTRACT = ("**Contrat commun** (les docstrings, plus ces précisions que
                    "rend un **nouveau** tableau `float64` de la forme de `z` (un tableau de dimension 0, ou un "
                    "`np.float64`, pour un nombre seul), jamais une vue de `z`, qu'elle laisse intact ; une liste "
                    "d'entiers est acceptée ; aucune fonction n'émet de `RuntimeWarning` (débordement, valeur "
-                   "invalide, division par zéro) ni ne rend de valeur infinie pour des entrées entre $-1\\,000$ et "
-                   "$1\\,000$ ; chaque dérivée prend la **pré-activation** `z` et vaut, aux points anguleux, la "
+                   "invalide, division par zéro) ni ne rend de valeur infinie pour des entrées entre $-1\\ 000$ et "
+                   "$1\\ 000$ ; chaque dérivée prend la **pré-activation** `z` et vaut, aux points anguleux, la "
                    "valeur de PyTorch.")
 
 
@@ -807,9 +807,9 @@ Dans tes notes : quelle est la plus petite valeur strictement positive que rend 
        mylearn="nn/activations.py",
        body=mylearn_howto() + "\n\n" + COMMON_CONTRACT + r"""
 
-Écris `elu`, `silu` et `gelu`, leurs dérivées, et `get_activation`. **Contrat** propre à ces fonctions : $\mathrm{ELU}'(0) = \alpha$ (PyTorch) ; `gelu` et `gelu_derivative` acceptent `approximate="none"` (la formule exacte, $z\,\Phi(z)$) ou `approximate="tanh"` (l'approximation de la fiche), et lèvent `ValueError` pour toute autre valeur, `None` compris ; `get_activation(name)` ignore la casse, connaît l'alias `"swish"` de `"silu"`, rend un couple fait des fonctions **du module elles-mêmes** (`get_activation("relu")` est `(relu, relu_derivative)`), et lève `ValueError` pour un nom inconnu, avec un message qui donne les dix noms valides.
+Écris `elu`, `silu` et `gelu`, leurs dérivées, et `get_activation`. **Contrat** propre à ces fonctions : $\mathrm{ELU}'(0) = \alpha$ (PyTorch) ; `gelu` et `gelu_derivative` acceptent `approximate="none"` (la formule exacte, $z \cdot \Phi(z)$) ou `approximate="tanh"` (l'approximation de la fiche), et lèvent `ValueError` pour toute autre valeur, `None` compris ; `get_activation(name)` ignore la casse, connaît l'alias `"swish"` de `"silu"`, rend un couple fait des fonctions **du module elles-mêmes** (`get_activation("relu")` est `(relu, relu_derivative)`), et lève `ValueError` pour un nom inconnu, avec un message qui donne les dix noms valides.
 
-La vérification essaie les exemples de la docstring, compare `gelu` à $z\,\Phi(z)$ calculé avec `scipy.special.erf`, essaie des noms et une approximation inconnus, puis lance les tests (`-k "(elu or silu or gelu or get_activation) and not relu"`).
+La vérification essaie les exemples de la docstring, compare `gelu` à $z \cdot \Phi(z)$ calculé avec `scipy.special.erf`, essaie des noms et une approximation inconnus, puis lance les tests (`-k "(elu or silu or gelu or get_activation) and not relu"`).
 
 Dans tes notes : pourquoi `get_activation("softmax")` doit-il lever une erreur, alors que ta librairie a une fonction `softmax` ?""",
        check=RELOAD + CHECK_14, solution=ref_check(CHECK_14, "17.14"),
@@ -988,7 +988,7 @@ PART_B = Part("B", "La softmax",
        tracks="R, M, C", mylearn="nn/activations.py",
        body=mylearn_howto() + r"""
 
-Écris `softmax` et `log_softmax`. **Contrat** (les docstrings, plus ces précisions que vérifient les tests) : les deux fonctions rendent un nouveau tableau `float64` de la forme de `z`, laissent `z` intact, et lèvent `ValueError` pour un nombre seul (0 dimension) ; `axis` désigne l'axe des classes (par défaut le dernier), et n'importe quel axe d'un tableau 1-D, 2-D ou 3-D doit marcher ; les probabilités sont positives et somment à 1 le long de `axis` ; aucun avertissement ni `nan` pour des logits de l'ordre de $\pm 1\,000$ (`softmax`) ou de $10^4$ (`log_softmax`, qui ne calcule jamais `log(0)`).
+Écris `softmax` et `log_softmax`. **Contrat** (les docstrings, plus ces précisions que vérifient les tests) : les deux fonctions rendent un nouveau tableau `float64` de la forme de `z`, laissent `z` intact, et lèvent `ValueError` pour un nombre seul (0 dimension) ; `axis` désigne l'axe des classes (par défaut le dernier), et n'importe quel axe d'un tableau 1-D, 2-D ou 3-D doit marcher ; les probabilités sont positives et somment à 1 le long de `axis` ; aucun avertissement ni `nan` pour des logits de l'ordre de $\pm 1\ 000$ (`softmax`) ou de $10^4$ (`log_softmax`, qui ne calcule jamais `log(0)`).
 
 La vérification essaie les exemples de la docstring et des logits énormes, compare tes fonctions à `scipy.special.softmax` et `log_softmax` sur un batch le long des deux axes, essaie un nombre seul, puis lance les tests (`-k "softmax and not derivative"`).
 
@@ -1006,13 +1006,13 @@ Dans tes notes : la softmax de `[-1000, -1001, -1003]` sans soustraction du maxi
        mylearn="nn/activations.py",
        body=mylearn_howto() + r"""
 
-Écris `softmax_derivative`. **Contrat** : pour des logits de forme `(K,)`, la fonction rend la matrice `(K, K)` de case `[i, j]` $= \partial p_i / \partial z_j = p_i(\delta_{ij} - p_j)$ ; pour un batch `(n, K)`, un tableau `(n, K, K)`, une matrice par exemple ; `ValueError` pour toute autre dimension ; aucun avertissement pour des logits de l'ordre de $\pm 1\,000$ ; `z` reste intact.
+Écris `softmax_derivative`. **Contrat** : pour des logits de forme `(K,)`, la fonction rend la matrice `(K, K)` de case `[i, j]` $= \partial p_i / \partial z_j = p_i(\delta_{ij} - p_j)$ ; pour un batch `(n, K)`, un tableau `(n, K, K)`, une matrice par exemple ; `ValueError` pour toute autre dimension ; aucun avertissement pour des logits de l'ordre de $\pm 1\ 000$ ; `z` reste intact.
 
 La vérification essaie les exemples de la docstring, compare ta Jacobienne à des différences centrées de `scipy.special.softmax` sur un batch de 5 exemples, vérifie la symétrie et les lignes de somme nulle, puis lance les tests (`-k softmax_derivative`).
 
 Dans tes notes : combien de nombres contient le résultat pour un batch de 64 exemples et un vocabulaire de 50 000 tokens ? Pourquoi aucune bibliothèque ne forme ce tableau pendant l'entraînement ?""",
        check=RELOAD + CHECK_16, solution=ref_check(CHECK_16, "17.16"),
-       note="$64 \\times 50\\,000^2 = 1{,}6 \\times 10^{11}$ nombres, soit 640 Go en `float32` : impossible. La "
+       note="$64 \\times 50\\ 000^2 = 1{,}6 \\times 10^{11}$ nombres, soit 640 Go en `float32` : impossible. La "
             "rétropropagation n'a besoin que du produit d'un vecteur par la Jacobienne, $\\mathbf{g}\\mathbf{J} = "
             "\\mathbf{p} \\odot (\\mathbf{g} - (\\mathbf{g}\\cdot\\mathbf{p}))$, en $O(K)$ opérations par exemple (∂ 17.7) ; "
             "avec la cross-entropy, il se simplifie même en $\\mathbf{p} - \\mathbf{y}$."),
@@ -1606,7 +1606,7 @@ PART_D = Part("D", "Tester et défier",
     Ex("17.22", "🛠️", 2, 25, "Une batterie de tests paramétrés pour toutes les activations",
        "écrire des tests pytest paramétrés et des tests de propriétés qui attrapent cinq bugs différents dans une famille de fonctions.",
        "Ex 17.14 · 0A (`pytest.mark.parametrize`, `wb.run_pytest`) · fiche, section sur le choix et les tests", tracks="C",
-       body=r"""La fonction `act_ok(name)` (fournie) rend le couple `(f, f′)` de quatre activations, `"relu"`, `"sigmoid"`, `"tanh"` et `"softplus"`, avec le contrat de ta librairie : chaque fonction rend un nouveau tableau `float64`, laisse son entrée intacte, reste finie sans avertissement pour $|z| \le 1\,000$, chaque dérivée vaut la pente de sa fonction, et $\mathrm{ReLU}'(0) = 0$ comme dans PyTorch. Écris une **batterie de tests** pytest pour une fonction `act(name)` qui a ce contrat : au moins un test doit être **paramétré** (`@pytest.mark.parametrize`, par exemple sur les quatre noms), et tu peux tester des **propriétés** (une fonction croissante, une dérivée égale à la pente numérique) plutôt que des valeurs.
+       body=r"""La fonction `act_ok(name)` (fournie) rend le couple `(f, f′)` de quatre activations, `"relu"`, `"sigmoid"`, `"tanh"` et `"softplus"`, avec le contrat de ta librairie : chaque fonction rend un nouveau tableau `float64`, laisse son entrée intacte, reste finie sans avertissement pour $|z| \le 1\ 000$, chaque dérivée vaut la pente de sa fonction, et $\mathrm{ReLU}'(0) = 0$ comme dans PyTorch. Écris une **batterie de tests** pytest pour une fonction `act(name)` qui a ce contrat : au moins un test doit être **paramétré** (`@pytest.mark.parametrize`, par exemple sur les quatre noms), et tu peux tester des **propriétés** (une fonction croissante, une dérivée égale à la pente numérique) plutôt que des valeurs.
 
 Range tes tests dans la liste `my_tests_22`. Comme en 16.21, la vérification lance vraiment pytest : tes tests doivent **passer** sur `act_ok` et **échouer** sur chacune des cinq versions buggées fournies, `act_bug_1` à `act_bug_5` (lis-les : que fait chacune de travers ?). Tes tests ne peuvent utiliser que `act`, `np`, `math` et `pytest`. Cet exercice se corrige avec `05_solutions.md`.
 
@@ -1615,7 +1615,7 @@ Dans tes notes : pour chaque version buggée, le test qui l'attrape. Lesquelles 
        note="Une batterie de cinq tests suffit, dont quatre paramétrés : la pente numérique (attrape `act_bug_3`, la "
             "dérivée de tanh prise en sa sortie) ; une fonction croissante (attrape `act_bug_2`, qui rend $\\sigma(-z)$ : "
             "ses valeurs restent dans $]0, 1[$ et vérifient même $\\sigma(-z) = 1 - \\sigma(z)$, seule la monotonie ou une "
-            "comparaison à un oracle la trahit) ; des valeurs finies pour $\\pm 1\\,000$ (attrape `act_bug_4`, la softplus "
+            "comparaison à un oracle la trahit) ; des valeurs finies pour $\\pm 1\\ 000$ (attrape `act_bug_4`, la softplus "
             "naïve, qui vaut `inf` en 1 000) ; une entrée intacte (attrape `act_bug_5`, qui retourne $z$ en place pour "
             "« économiser » une copie) ; et la convention en 0 (attrape `act_bug_1`, $\\mathrm{ReLU}'(0) = 1$, que la "
             "pente numérique ne peut pas voir). En trois points ordinaires, `act_bug_1`, `act_bug_4` et `act_bug_5` passent "
@@ -1710,7 +1710,7 @@ def objectives_cell() -> list:
                "**Rappel express.** $\\mathrm{ReLU}(z) = \\max(0, z)$, $\\mathrm{ReLU}'(0) = 0$ (PyTorch) ; "
                "$\\sigma(z) = 1/(1 + e^{-z})$, $\\sigma' = \\sigma(1 - \\sigma)$ ; $\\tanh' = 1 - \\tanh^2$ ; "
                "$\\mathrm{softplus}(z) = \\log(1 + e^z)$, $\\mathrm{softplus}' = \\sigma$ ; $\\mathrm{ELU}(z) = \\alpha(e^z - 1)$ "
-               "pour $z \\le 0$ ; $\\mathrm{SiLU}(z) = z\\,\\sigma(z)$ ; $\\mathrm{GELU}(z) = z\\,\\Phi(z)$, "
+               "pour $z \\le 0$ ; $\\mathrm{SiLU}(z) = z \\cdot \\sigma(z)$ ; $\\mathrm{GELU}(z) = z \\cdot \\Phi(z)$, "
                "$\\Phi(z) = \\frac{1}{2}(1 + \\mathrm{erf}(z/\\sqrt{2}))$ ; $p_i = e^{z_i}/\\sum_j e^{z_j}$, "
                "$\\partial p_i/\\partial z_j = p_i(\\delta_{ij} - p_j)$ ; $\\log\\sum_j e^{z_j} = m + \\log\\sum_j e^{z_j - m}$. "
                "En NumPy : `np.exp(-np.abs(z))`, `np.log1p`, `np.expm1`, `np.where` (qui calcule les deux branches), "
@@ -1884,7 +1884,7 @@ KINKS_MD = ("### 🎛️ Combien de coudes ? (manipulation, rien à écrire)\n\n
             "sortie de $n$ neurones (et pourquoi parfois moins), puis coche `no_activation` et fais varier $n$. "
             "Touche **un** réglage à la fois.\n\n"
             "*Regarde les numéros : un neurone ajouté, un pli de plus, à un endroit qui ne dépend que de ses deux "
-            "poids ; sans activation, une droite, quel que soit $n$.*")
+            "poids ; sans activation, une droite, quel que soit* $n$.")
 KINKS_CODE = r'''def draw_kinks(ax, n_neurons=3, seed=0, no_activation=False):
     """Output of a 1-n-1 ReLU network with random weights; each kink is labelled with the neuron that makes it."""
     rng = np.random.default_rng(1788 + seed)
@@ -1923,7 +1923,7 @@ TEMPERATURE_MD = ("### 🎛️ Tourne le bouton de la température (manipulation
                   "tirages du mot suivant avec ce réglage. Ici, seule la température compte : laisse les curseurs "
                   "`top-k` et `top-p` à leur valeur de départ (tout garder), ils serviront au ch. 24.\n\n"
                   "*Regarde l'ordre des barres : il ne change jamais ; seules leurs hauteurs vont de l'argmax "
-                  "($T \\to 0$) à l'uniforme ($T \\to \\infty$).*")
+                  "(*$T \\to 0$*) à l'uniforme (*$T \\to \\infty$).")
 TEMPERATURE_CODE = r'''LOGITS = [2.0, 1.0, 0.5, -1.0]
 WORDS = ["chat", "chien", "oiseau", "poisson"]
 _ = wbw.decoding_explorer(LOGITS, WORDS, T=1.0, vary="T", grid={"T": [0.2, 1.0, 5.0]},

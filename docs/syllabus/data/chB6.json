@@ -98,13 +98,13 @@
   "AI Act : niveaux de risque"
  ],
  "formulas": [
-  "$\\phi_i = \\sum_{S \\subseteq F \\setminus \\{i\\}} \\frac{|S|!\\,(M - |S| - 1)!}{M!}\\left[v(S \\cup \\{i\\}) - v(S)\\right]$",
-  "$v(S) = \\mathbb{E}_{\\mathbf{b} \\sim \\text{fond}}\\left[f(\\mathbf{x}_S, \\mathbf{b}_{\\bar{S}})\\right]$ ; efficacité : $\\sum_i \\phi_i = f(\\mathbf{x}) - \\mathbb{E}[f(\\mathbf{b})]$",
-  "modèle linéaire : $\\phi_i = w_i\\,(x_i - \\mathbb{E}[x_i])$",
-  "$\\operatorname{IG}_i(\\mathbf{x}) = (x_i - x'_i)\\int_0^1 \\frac{\\partial f}{\\partial x_i}\\left(\\mathbf{x}' + \\alpha(\\mathbf{x} - \\mathbf{x}')\\right) d\\alpha$",
-  "$\\alpha_c = \\frac{1}{HW}\\sum_{i,j} \\frac{\\partial y^{k}}{\\partial A^{c}_{ij}}$, $L_{\\text{Grad-CAM}} = \\operatorname{ReLU}\\left(\\sum_c \\alpha_c A^c\\right)$",
+  "$\\phi_i = \\sum_{S \\subseteq F \\setminus \\lbrace i\\rbrace} \\frac{|S|! \\cdot (M - |S| - 1)!}{M!}\\left[v(S \\cup \\lbrace i\\rbrace) - v(S)\\right]$",
+  "$v(S) = \\mathbb E_{\\mathbf{b} \\sim \\text{fond}}\\left[f(\\mathbf x_S, \\mathbf b_{\\bar{S}})\\right]$ ; efficacité : $\\sum_i \\phi_i = f(\\mathbf{x}) - \\mathbb{E}[f(\\mathbf{b})]$",
+  "modèle linéaire : $\\phi_i = w_i \\cdot (x_i - \\mathbb{E}[x_i])$",
+  "$\\operatorname{IG}_ i(\\mathbf{x}) = (x_i - x'_ i)\\int_0^1 \\frac{\\partial f}{\\partial x_i}\\left(\\mathbf{x}' + \\alpha(\\mathbf{x} - \\mathbf{x}')\\right) d\\alpha$",
+  "$\\alpha_c = \\frac{1}{HW}\\sum_{i,j} \\frac{\\partial y^{k}}{\\partial A^{c}_ {ij}}$, $L_{\\text{Grad-CAM}} = \\operatorname{ReLU}\\left(\\sum_c \\alpha_c A^c\\right)$",
   "$\\Delta_{\\text{DP}} = \\max_g P(\\hat{y} = 1 \\mid g) - \\min_g P(\\hat{y} = 1 \\mid g)$",
-  "$\\Delta_{\\text{EO}} = \\max\\left(\\max_g \\operatorname{TPR}_g - \\min_g \\operatorname{TPR}_g,\\ \\max_g \\operatorname{FPR}_g - \\min_g \\operatorname{FPR}_g\\right)$",
+  "$\\Delta_{\\text{EO}} = \\max\\left(\\max_g \\operatorname{TPR}_ g - \\min_g \\operatorname{TPR}_ g,\\ \\max_g \\operatorname{FPR}_ g - \\min_g \\operatorname{FPR}_ g\\right)$",
   "$\\operatorname{FPR} = \\frac{p}{1 - p}\\cdot\\frac{1 - \\operatorname{PPV}}{\\operatorname{PPV}}\\cdot(1 - \\operatorname{FNR})$ (relation de Chouldechova, $p$ = taux de base)"
  ],
  "examples": [
@@ -270,7 +270,7 @@
   {
    "topic": "dataset Adult",
    "book": "—",
-   "today": "recensement de 1994, seuil de 50 000 $ non indexé ; remplaçants ACS via folktables (non installé)",
+   "today": "recensement de 1994, seuil de 50 000 dollars non indexé ; remplaçants ACS via folktables (non installé)",
    "keep": "oui, avec ses limites",
    "verify": "Ding et coll. (2021)"
   }

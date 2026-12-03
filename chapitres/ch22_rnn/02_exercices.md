@@ -187,7 +187,7 @@ Dans ta copie : pourquoi prendre une fenêtre tous les 3 caractères plutôt qu'
 **Objectif :** calculer à la main les états successifs d'une cellule RNN, et voir que l'ordre des entrées compte.
 **Prérequis :** ch. 17 (tanh) · 0B (règle de la chaîne, puissances) · fiche §22.3.1, §22.4 · **Parcours :** R, M
 
-Une cellule à une seule valeur d'état : $h_t = \tanh(u\,x_t + w\,h_{t-1} + b)$, avec une sortie $y_t = v\,h_t$, et $u = 1$, $w = 0{,}5$, $b = 0$, $v = 2$, $h_0 = 0$. On lui donne la séquence $x = (2,\ 0,\ -1)$. Réponds avec 4 décimales.
+Une cellule à une seule valeur d'état : $h_t = \tanh(u \cdot x_t + w \cdot h_{t-1} + b)$, avec une sortie $y_t = v \cdot h_t$, et $u = 1$, $w = 0{,}5$, $b = 0$, $v = 2$, $h_0 = 0$. On lui donne la séquence $x = (2,\ 0,\ -1)$. Réponds avec 4 décimales.
 
 a) $h_1$.
 b) $h_2$.
@@ -230,7 +230,7 @@ g) On ajoute $+20$ au biais de la porte d'oubli et $-20$ à celui de la porte d'
 h) Pour le pas de a) à f), la dérivée $\partial c_t / \partial c_{t-1}$ le long du seul chemin direct (les portes et le candidat traités comme des constantes).
 i) La forme de `weight_ih_l0` de `nn.LSTM(input_size=1, hidden_size=1)` (entre guillemets).
 
-Dans ta copie : que devient la mémoire après 30 pas identiques à celui de g), et après 30 pas identiques à celui de a) à f) si l'on ne garde que le terme $f_t\,c_{t-1}$ ? Lequel des deux réglages permet de transporter une information loin ?
+Dans ta copie : que devient la mémoire après 30 pas identiques à celui de g), et après 30 pas identiques à celui de a) à f) si l'on ne garde que le terme $f_t \cdot c_{t-1}$ ? Lequel des deux réglages permet de transporter une information loin ?
 
 ### Ex 22.5 — Softmax avec température à la main ✏️ ★ ⏱️ 10 min
 **Objectif :** calculer l'effet de la température sur la distribution du caractère suivant.
@@ -252,13 +252,13 @@ Dans ta copie : pourquoi un générateur qui prend toujours le caractère le plu
 **Objectif :** démontrer que le gradient d'un RNN est un produit de facteurs, et en déduire quand il disparaît ou explose.
 **Prérequis :** ch. 18 (règle de la chaîne) · Ex 22.2 · 0B (suites géométriques) · fiche §22.6 · **Parcours :** M
 
-On prend une cellule scalaire $h_k = \tanh(a_k)$, $a_k = w\,h_{k-1} + u\,x_k + b$, et une loss $L$ qui ne dépend que de $h_T$. Rédige dans ta copie.
+On prend une cellule scalaire $h_k = \tanh(a_k)$, $a_k = w \cdot h_{k-1} + u \cdot x_k + b$, et une loss $L$ qui ne dépend que de $h_T$. Rédige dans ta copie.
 
-1. Montre que $\dfrac{\partial h_k}{\partial h_{k-1}} = w\,(1 - h_k^2)$.
-2. En déduire, pour $t < T$, que $\dfrac{\partial h_T}{\partial h_t} = \displaystyle\prod_{k=t+1}^{T} w\,(1 - h_k^2)$, puis $\dfrac{\partial L}{\partial x_t}$ en fonction de $\dfrac{\partial L}{\partial h_T}$.
+1. Montre que $\dfrac{\partial h_k}{\partial h_{k-1}} = w \cdot (1 - h_k^2)$.
+2. En déduire, pour $t < T$, que $\dfrac{\partial h_T}{\partial h_t} = \displaystyle\prod_{k=t+1}^{T} w \cdot (1 - h_k^2)$, puis $\dfrac{\partial L}{\partial x_t}$ en fonction de $\dfrac{\partial L}{\partial h_T}$.
 3. Montre que $\left|\dfrac{\partial h_T}{\partial h_t}\right| \le |w|^{T - t}$. Conclus quand $|w| < 1$. Donne une borne pour $w = 0{,}9$ et $T - t = 50$.
 4. Avec $|w| > 1$, la borne de 3. ne dit plus rien. Montre que si les $h_k$ restent proches de 0, le produit vaut environ $|w|^{T-t}$, et calcule cette valeur pour $w = 1{,}5$ et $T - t = 20$. Pourquoi l'explosion est-elle souvent suivie d'une saturation, puis d'une disparition ?
-5. Cas vectoriel : avec $h_k = \tanh(x_k W_{ih} + h_{k-1} W_{hh} + b)$, les états en lignes, admets que la jacobienne d'un pas est $J_k = \operatorname{diag}(1 - h_k^2)\,W_{hh}^\top$. En utilisant $\lVert A B \rVert \le \lVert A \rVert\,\lVert B \rVert$ et $\lVert \operatorname{diag}(1 - h_k^2) \rVert \le 1$ (la norme spectrale, la plus grande valeur singulière), montre que $\lVert \partial h_T / \partial h_t \rVert \le \sigma_{\max}(W_{hh})^{T - t}$. Que conclure si $\sigma_{\max}(W_{hh}) < 1$ ?
+5. Cas vectoriel : avec $h_k = \tanh(x_k W_{ih} + h_{k-1} W_{hh} + b)$, les états en lignes, admets que la jacobienne d'un pas est $J_k = \operatorname{diag}(1 - h_k^2) \cdot W_{hh}^\top$. En utilisant $\lVert A B \rVert \le \lVert A \rVert\thinspace\lVert B \rVert$ et $\lVert \operatorname{diag}(1 - h_k^2) \rVert \le 1$ (la norme spectrale, la plus grande valeur singulière), montre que $\lVert \partial h_T / \partial h_t \rVert \le \sigma_{\max}(W_{hh})^{T - t}$. Que conclure si $\sigma_{\max}(W_{hh}) < 1$ ?
 6. Le poids $w$ est partagé par tous les pas. Écris $\dfrac{\partial L}{\partial w}$ comme une somme de $T$ termes, en notant $\delta_k = \dfrac{\partial L}{\partial h_k}$. Explique pourquoi, quand le gradient s'évanouit, cette somme est dominée par les pas proches de $T$, et ce que cela veut dire pour les dépendances lointaines.
 7. On lit parfois que le gradient disparaît parce que tanh, composée avec elle-même, s'aplatit. Montre que la fonction $\tanh \circ \tanh \circ \dots \circ \tanh$ ($n$ fois) a une pente égale à 1 en 0, quel que soit $n$. Qu'est-ce que cela dit de cette explication ?
 

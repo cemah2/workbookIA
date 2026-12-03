@@ -130,11 +130,11 @@ d) En quoi choisir $k$ d'après l'inertie ressemble-t-il à juger un modèle sur
 ### 8.R2 — Ch. 5 : un pas de descente de gradient à la main 🔁 ★ ⏱️ 5 min
 *Ch. 5 (§5.3, descente de gradient) · parcours R, M*
 
-Un modèle à un seul paramètre $w$ prédit $\hat{y} = w\,x$. Sur un exemple $x = 2$, $y = 3$, la loss vaut $L(w) = (w\,x - y)^2$. On part de $w_0 = 0{,}5$ avec un learning rate $\eta = 0{,}05$. Donne chaque valeur avec 2 décimales au plus.
+Un modèle à un seul paramètre $w$ prédit $\hat{y} = w \cdot x$. Sur un exemple $x = 2$, $y = 3$, la loss vaut $L(w) = (w \cdot x - y)^2$. On part de $w_0 = 0{,}5$ avec un learning rate $\eta = 0{,}05$. Donne chaque valeur avec 2 décimales au plus.
 
 a) La loss $L(w_0)$.
-b) La dérivée $L'(w_0) = 2x\,(w_0 x - y)$.
-c) Le nouveau paramètre $w_1 = w_0 - \eta\,L'(w_0)$.
+b) La dérivée $L'(w_0) = 2x \cdot (w_0 x - y)$.
+c) Le nouveau paramètre $w_1 = w_0 - \eta \cdot L'(w_0)$.
 d) La loss $L(w_1)$.
 e) Dans la boucle du §8.2, quel rôle joue ce calcul ? (dans ta copie)
 
@@ -143,8 +143,8 @@ e) Dans la boucle du §8.2, quel rôle joue ce calcul ? (dans ta copie)
 
 Un modèle donne, pour chaque transaction bancaire, une probabilité calibrée d'être frauduleuse. Bloquer à tort une transaction honnête (un faux positif) coûte 2 ; laisser passer une fraude (un faux négatif) coûte 8.
 
-a) Le seuil de moindre coût $t^*$ (2 décimales).
-b) Vrai ou faux : passer du seuil 0,5 au seuil $t^*$ ne peut pas faire baisser le recall.
+a) Le seuil de moindre coût $t^\ast$ (2 décimales).
+b) Vrai ou faux : passer du seuil 0,5 au seuil $t^\ast$ ne peut pas faire baisser le recall.
 c) Quand on règle ce seuil d'après les données (en traçant le coût moyen selon le seuil, par exemple), sur quel jeu le fait-on ? (A) l'entraînement ; (B) la validation ; (C) le test ; (D) peu importe, ce n'est pas un hyperparamètre.
 d) Pourquoi ce seuil, choisi sur le test, rendrait-il le score de test optimiste ? (dans ta copie)
 
@@ -176,7 +176,7 @@ j) Pourquoi la proportion de Chinstrap dans le test d'un découpage **non** stra
 **Objectif :** prévoir le coût en entraînements d'une recherche d'hyperparamètres selon le protocole de validation.
 **Prérequis :** fiche §8.4, §8.5 (encadré sur la validation croisée imbriquée) · **Parcours :** M
 
-On cherche le meilleur réglage d'un réseau parmi toutes les combinaisons de : learning rate dans $\{0{,}001 ;\ 0{,}01 ;\ 0{,}1\}$, taille de mini-batch dans $\{16, 32, 64, 128\}$, nombre de couches dans $\{1, 2\}$.
+On cherche le meilleur réglage d'un réseau parmi toutes les combinaisons de : learning rate dans $\lbrace 0{,}001 ;\ 0{,}01 ;\ 0{,}1\rbrace$, taille de mini-batch dans $\lbrace 16, 32, 64, 128\rbrace$, nombre de couches dans $\lbrace 1, 2\rbrace$.
 
 a) Combien de réglages différents faut-il essayer ?
 b) Avec un jeu de validation unique, combien d'entraînements faut-il pour noter tous les réglages ?
@@ -203,7 +203,7 @@ f) Un modèle prédit si un client résiliera son abonnement le mois prochain. P
 **Objectif :** chiffrer l'incertitude d'une accuracy mesurée et dimensionner un jeu de test.
 **Prérequis :** ch. 2 (loi de Bernoulli, intervalle de confiance) · ch. 3 (accuracy) · fiche §8.3 (encadré sur l'erreur type) · **Parcours :** M
 
-Un modèle B obtient une accuracy de 0,92 sur un jeu de test de 250 exemples. On utilise $\mathrm{SE} = \sqrt{\hat{p}(1-\hat{p})/n}$ et l'intervalle à 95 % $\hat{p} \pm 1{,}96\,\mathrm{SE}$.
+Un modèle B obtient une accuracy de 0,92 sur un jeu de test de 250 exemples. On utilise $\mathrm{SE} = \sqrt{\hat{p}(1-\hat{p})/n}$ et l'intervalle à 95 % $\hat{p} \pm 1{,}96\ \mathrm{SE}$.
 
 a) L'erreur type (4 décimales).
 b) La demi-largeur de l'intervalle à 95 % (3 décimales).

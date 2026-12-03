@@ -38,7 +38,7 @@ Vrai ou faux ?
 1. Combien de termes compte $\sum_{i=3}^{7} x_i$ ?
 2. Que vaut $\prod_{k=1}^{3} k$ ?
 3. $\sum_{i=1}^{n} 2 x_i = 2 \sum_{i=1}^{n} x_i$ : vrai ou faux ?
-4. Dans $\bar{x}_w = \frac{\sum_i w_i x_i}{\sum_i w_i}$, que devient la formule si tous les poids $w_i$ valent 1 ?
+4. Dans $\bar x_w = \frac{\sum_i w_i x_i}{\sum_i w_i}$, que devient la formule si tous les poids $w_i$ valent 1 ?
 5. Dans $z = \sum_i w_i x_i + b$, que représentent les $w_i$ et $b$ pour un neurone ?
 
 ### 0B.Q4 — Suite géométrique : elle fond ou elle explose ? 🧠 ⏱️ 3 min
@@ -83,7 +83,7 @@ Associe chaque description à une fonction parmi : $2x - 1$, $x^2 - 4$, $e^x$, $
 *Fiche §101.3 · parcours R, M*
 
 1. Le produit scalaire de deux vecteurs est-il un nombre ou un vecteur ? Et leur produit de Hadamard ?
-2. Que vaut $\|(6, 8)\|$ ?
+2. Que vaut $\Vert(6, 8)\Vert$ ?
 3. Deux vecteurs de produit scalaire nul sont… ?
 4. Si l'on multiplie $\mathbf{a}$ par 10, que devient $\cos(\mathbf{a}, \mathbf{b})$ ?
 5. Quelle est la similarité cosinus d'un vecteur non nul avec lui-même ?
@@ -211,7 +211,7 @@ Avec $\mathbf{x} = (x_1, x_2, x_3, x_4) = (2, -1, 4, 3)$ :
 | e | $\sum_{i=1}^{4} x_i^2$ |
 | f | $\sum_{i=1}^{4} (3x_i + 1)$ (sers-toi de $\sum_i x_i$) |
 | g | $\sum_{i=1}^{100} 5$ |
-| h | $\sum_{i=2}^{4} i\,x_i$ (attention aux bornes) |
+| h | $\sum_{i=2}^{4} i \cdot x_i$ (attention aux bornes) |
 
 ### Ex 0B.4 — Moyenne pondérée, somme pondérée et moyenne mobile à la main ✏️ ★ ⏱️ 15 min
 **Objectif :** calculer moyenne, moyenne pondérée, somme pondérée d'un neurone et moyenne mobile.
@@ -229,7 +229,7 @@ Avec $\mathbf{x} = (x_1, x_2, x_3, x_4) = (2, -1, 4, 3)$ :
 **Objectif :** lister et compter les éléments d'unions, d'intersections et de complémentaires.
 **Prérequis :** fiche §101.1.6 · **Parcours :** M
 
-Dans $\Omega = \{1, 2, \dots, 12\}$, soient $A$ les multiples de 2, $B$ les multiples de 3 et $C = \{1, 2, 3\}$.
+Dans $\Omega = \lbrace 1, 2, \dots, 12\rbrace$, soient $A$ les multiples de 2, $B$ les multiples de 3 et $C = \lbrace 1, 2, 3\rbrace$.
 
 | | Question |
 |---|---|
@@ -277,27 +277,27 @@ On donne $\cos\frac{\pi}{4} = \frac{\sqrt{2}}{2} \approx 0{,}707$, et on rappell
 **Objectif :** calculer sommes, normes et distances de vecteurs, et voir l'effet des unités.
 **Prérequis :** fiche §101.3.1, §101.3.2 · **Fil rouge :** Penguins · **Parcours :** R, M
 
-Deux manchots, décrits par (longueur du bec, longueur de la nageoire) en mm : $\mathbf{p}_1 = (40 ; 190)$ et $\mathbf{p}_2 = (48 ; 196)$. Et $\mathbf{u} = (3, -4)$.
+Deux manchots, décrits par (longueur du bec, longueur de la nageoire) en mm : $\mathbf p_1 = (40 ; 190)$ et $\mathbf p_2 = (48 ; 196)$. Et $\mathbf{u} = (3, -4)$.
 
 | | Question |
 |---|---|
-| a | $\mathbf{p}_1 + \mathbf{p}_2$ |
-| b | Le « manchot moyen » $\frac{1}{2}(\mathbf{p}_1 + \mathbf{p}_2)$. |
+| a | $\mathbf p_1 + \mathbf p_2$ |
+| b | Le « manchot moyen » $\frac{1}{2}(\mathbf p_1 + \mathbf p_2)$. |
 | c, d, e | $\lVert \mathbf{u} \rVert_2$, $\lVert \mathbf{u} \rVert_1$ et $\lVert \mathbf{u} \rVert_\infty$. |
-| f | La distance entre $\mathbf{p}_1$ et $\mathbf{p}_2$. |
-| g | La même distance si la nageoire est mesurée en **cm** : $\mathbf{p}_1 = (40 ; 19)$, $\mathbf{p}_2 = (48 ; 19{,}6)$ (2 décimales). Qu'est-ce qui a changé ? |
+| f | La distance entre $\mathbf p_1$ et $\mathbf p_2$. |
+| g | La même distance si la nageoire est mesurée en **cm** : $\mathbf p_1 = (40 ; 19)$, $\mathbf p_2 = (48 ; 19{,}6)$ (2 décimales). Qu'est-ce qui a changé ? |
 | h | Le vecteur unitaire de même direction que $\mathbf{u}$. |
 
 ### Ex 0B.9 — Transposée et produit matrice-vecteur : deux lectures ✏️ ★ ⏱️ 15 min
 **Objectif :** transposer une matrice et calculer un produit matrice-vecteur, par lignes et par colonnes.
 **Prérequis :** 0B.R2, Ex 0B.8 · fiche §101.4.1, §101.4.2 · **Parcours :** R, M
 
-$$\mathbf{A} = \begin{pmatrix} 2 & 0 & 1 \\ -1 & 3 & 2 \end{pmatrix} \qquad \mathbf{v} = (1, 2, -1) \qquad \mathbf{X} = \begin{pmatrix} 1 & 2 \\ 3 & 0 \\ 0 & -1 \end{pmatrix} \qquad \mathbf{w} = (0{,}5 ; 2)$$
+$$\mathbf{A} = \begin{pmatrix} 2 & 0 & 1 \cr -1 & 3 & 2 \end{pmatrix} \qquad \mathbf{v} = (1, 2, -1) \qquad \mathbf{X} = \begin{pmatrix} 1 & 2 \cr 3 & 0 \cr 0 & -1 \end{pmatrix} \qquad \mathbf{w} = (0{,}5 ; 2)$$
 
 | | Question |
 |---|---|
 | a | La forme de $\mathbf{A}^\top$. |
-| b | L'élément $(\mathbf{A}^\top)_{31}$ (ligne 3, colonne 1, indices mathématiques). |
+| b | L'élément $(\mathbf{A}^\top)_ {31}$ (ligne 3, colonne 1, indices mathématiques). |
 | c | $\mathbf{A}\mathbf{v}$, calculé ligne par ligne ; puis refais-le comme combinaison des colonnes de $\mathbf{A}$. |
 | d | $\mathbf{A}^\top\mathbf{t}$ avec $\mathbf{t} = (1, -1)$. |
 | e | Le produit $\mathbf{A}\mathbf{s}$ avec $\mathbf{s} = (1, 2)$ est-il défini ? (`True` ou `False`) |
@@ -369,8 +369,8 @@ On lance deux dés équilibrés (36 issues équiprobables). Réponses à 3 déci
 **Prérequis :** Ex 0B.3, Ex 0B.13 · fiche §101.1.5 · **Parcours :** M
 
 Soit $q \neq 1$ et $S_n = \sum_{k=0}^{n-1} q^k = 1 + q + q^2 + \dots + q^{n-1}$.
-1. Écris $q\,S_n$ en développant, terme par terme.
-2. Calcule $S_n - q\,S_n$ : quels termes se simplifient ? Déduis-en $S_n = \frac{1 - q^n}{1 - q}$.
+1. Écris $q \cdot S_n$ en développant, terme par terme.
+2. Calcule $S_n - q \cdot S_n$ : quels termes se simplifient ? Déduis-en $S_n = \frac{1 - q^n}{1 - q}$.
 3. Vérifie la formule pour $q = 2$ et $n = 4$ en additionnant directement.
 4. On suppose $|q| < 1$ : que devient $q^n$ quand $n$ grandit ? Déduis-en $\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}$.
 5. Application : combien vaut $0{,}999\ldots = 0{,}9 + 0{,}09 + 0{,}009 + \dots$ ? (écris-la comme $0{,}9 \sum_{k=0}^{\infty} 0{,}1^k$)
@@ -400,7 +400,7 @@ Sans calculatrice pour a à e.
 1. Soit $y = \log_2 x$, c'est-à-dire $2^y = x$. Prends le logarithme népérien des deux membres et déduis-en $\log_2 x = \frac{\ln x}{\ln 2}$.
 2. Généralise : montre que $\log_b x = \frac{\ln x}{\ln b}$ pour toute base $b > 0$, $b \neq 1$.
 3. Montre que $\log_2 x = \log_2 10 \times \log_{10} x$.
-4. Une quantité d'information vaut $I$ nats, c'est-à-dire $I = \ln\frac{1}{p}$ pour un événement de probabilité $p$ ; la même quantité en bits vaut $\log_2\frac{1}{p}$. Montre que la valeur en bits est égale à $\frac{I}{\ln 2} \approx 1{,}443\,I$.
+4. Une quantité d'information vaut $I$ nats, c'est-à-dire $I = \ln\frac{1}{p}$ pour un événement de probabilité $p$ ; la même quantité en bits vaut $\log_2\frac{1}{p}$. Montre que la valeur en bits est égale à $\frac{I}{\ln 2} \approx 1{,}443 \cdot I$.
 5. Application : un événement de probabilité $\frac{1}{8}$ apporte combien de bits ? Combien de nats (2 décimales) ?
 
 ### Ex 0B.17 — Sigmoïde et tanh : valeurs, limites, symétries ✏️ ★★ ⏱️ 15 min
@@ -442,7 +442,7 @@ Avec $\mathbf{a} = (1, 2, 2)$, $\mathbf{b} = (2, 0, -1)$, $\mathbf{c} = (2, 4, 4
 **Objectif :** relier distance et produit scalaire par un calcul algébrique.
 **Prérequis :** Ex 0B.18 · fiche §101.3.2, §101.3.3 · **Parcours :** M
 
-1. En partant de $\lVert \mathbf{x} \rVert^2 = \mathbf{x} \cdot \mathbf{x}$ et des propriétés du produit scalaire, montre que $\lVert \mathbf{a} - \mathbf{b} \rVert^2 = \lVert \mathbf{a} \rVert^2 + \lVert \mathbf{b} \rVert^2 - 2\,\mathbf{a} \cdot \mathbf{b}$.
+1. En partant de $\lVert \mathbf{x} \rVert^2 = \mathbf{x} \cdot \mathbf{x}$ et des propriétés du produit scalaire, montre que $\lVert \mathbf{a} - \mathbf{b} \rVert^2 = \lVert \mathbf{a} \rVert^2 + \lVert \mathbf{b} \rVert^2 - 2 \cdot \mathbf{a} \cdot \mathbf{b}$.
 2. Vérifie la formule sur $\mathbf{a} = (1, 2, 2)$ et $\mathbf{b} = (2, 0, -1)$ (0B.18).
 3. Déduis-en que si $\mathbf{a}$ et $\mathbf{b}$ sont **unitaires**, $\lVert \mathbf{a} - \mathbf{b} \rVert^2 = 2 - 2\cos(\mathbf{a}, \mathbf{b})$ : pour des vecteurs normalisés, chercher le plus proche voisin revient à chercher la plus grande similarité cosinus.
 4. Quel théorème du collège retrouves-tu quand $\mathbf{a} \cdot \mathbf{b} = 0$ ?
@@ -451,15 +451,15 @@ Avec $\mathbf{a} = (1, 2, 2)$, $\mathbf{b} = (2, 0, -1)$, $\mathbf{c} = (2, 4, 4
 **Objectif :** vérifier la compatibilité des formes et calculer des produits matriciels à la main.
 **Prérequis :** Ex 0B.9 · fiche §101.4.3 · **Parcours :** R, M
 
-$$\mathbf{A} = \begin{pmatrix} 1 & 2 \\ 0 & -1 \\ 3 & 1 \end{pmatrix} \qquad \mathbf{B} = \begin{pmatrix} 2 & 1 & 0 \\ 1 & -1 & 4 \end{pmatrix} \qquad \mathbf{C} = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix}$$
+$$\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 0 & -1 \cr 3 & 1 \end{pmatrix} \qquad \mathbf{B} = \begin{pmatrix} 2 & 1 & 0 \cr 1 & -1 & 4 \end{pmatrix} \qquad \mathbf{C} = \begin{pmatrix} 1 & 1 \cr 2 & 0 \end{pmatrix}$$
 
 | | Question |
 |---|---|
 | a | La forme de $\mathbf{A}\mathbf{B}$. |
 | b | La forme de $\mathbf{B}\mathbf{A}$. |
 | c | $\mathbf{B}\mathbf{A}$ |
-| d | $(\mathbf{A}\mathbf{B})_{11}$ (indices mathématiques), sans calculer tout $\mathbf{A}\mathbf{B}$. |
-| e | $(\mathbf{A}\mathbf{B})_{32}$ |
+| d | $(\mathbf{A}\mathbf{B})_ {11}$ (indices mathématiques), sans calculer tout $\mathbf{A}\mathbf{B}$. |
+| e | $(\mathbf{A}\mathbf{B})_ {32}$ |
 | f | $\mathbf{C}\mathbf{A}$ est-il défini ? (`True` ou `False`) |
 | g | $\mathbf{A}\mathbf{C}$ |
 | h | Le nombre de multiplications nécessaires pour calculer $\mathbf{A}\mathbf{B}$ entièrement. |
@@ -468,16 +468,16 @@ $$\mathbf{A} = \begin{pmatrix} 1 & 2 \\ 0 & -1 \\ 3 & 1 \end{pmatrix} \qquad \ma
 **Objectif :** calculer un déterminant et un inverse $2 \times 2$, et résoudre un système linéaire.
 **Prérequis :** Ex 0B.20 · fiche §101.4.4 · **Parcours :** M
 
-Soit $\mathbf{M} = \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix}$.
+Soit $\mathbf{M} = \begin{pmatrix} 3 & 1 \cr 4 & 2 \end{pmatrix}$.
 
 | | Question |
 |---|---|
 | a | Le déterminant de $\mathbf{M}$. |
 | b | $\mathbf{M}^{-1}$ ; vérifie que $\mathbf{M}\mathbf{M}^{-1} = \mathbf{I}$. |
 | c | La solution $(x, y)$ du système $3x + y = 5$, $4x + 2y = 6$. |
-| d | $\begin{pmatrix} 2 & 4 \\ 1 & 2 \end{pmatrix}$ est-elle inversible ? (`True` ou `False`) |
-| e | La valeur de $k$ pour laquelle $\begin{pmatrix} 1 & k \\ 2 & 6 \end{pmatrix}$ n'est pas inversible. |
-| f | L'inverse de $\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}$. |
+| d | $\begin{pmatrix} 2 & 4 \cr 1 & 2 \end{pmatrix}$ est-elle inversible ? (`True` ou `False`) |
+| e | La valeur de $k$ pour laquelle $\begin{pmatrix} 1 & k \cr 2 & 6 \end{pmatrix}$ n'est pas inversible. |
+| f | L'inverse de $\begin{pmatrix} 2 & 0 \cr 0 & 5 \end{pmatrix}$. |
 
 ### Ex 0B.22 — Dériver avec les règles : somme, produit, quotient, exp, ln ✏️ ★★ ⏱️ 25 min
 **Objectif :** dériver avec le tableau des dérivées usuelles et les règles du produit et du quotient.
@@ -489,7 +489,7 @@ Pour chaque fonction, écris la dérivée dans ta copie, puis donne sa **valeur*
 |---|---|---|
 | a | $f(x) = 4x^3 - 2x + 7$ | $x = 1$ |
 | b | $g(x) = \sqrt{x} + \frac{1}{x}$ | $x = 4$ (4 décimales) |
-| c | $h(x) = x^2\,e^x$ | $x = 1$ |
+| c | $h(x) = x^2 \cdot e^x$ | $x = 1$ |
 | d | $k(x) = x \ln x$ | $x = e$ |
 | e | $q(x) = \frac{x + 1}{x - 1}$ | $x = 3$ |
 | f | $r(x) = \frac{e^x}{x}$ | $x = 1$ |
@@ -558,7 +558,7 @@ On lance deux dés équilibrés. $A$ = « le premier dé est pair », $B$ = « l
 | e | $P(C)$ |
 | f | $P(A \cap C)$ |
 | g | $A$ et $C$ sont-ils indépendants ? (`True` ou `False`) |
-| h | L'écart $P(A \cap C) - P(A)\,P(C)$ (3 décimales). |
+| h | L'écart $P(A \cap C) - P(A) \cdot P(C)$ (3 décimales). |
 
 ### Ex 0B.27 — Espérance et variance d'une variable discrète ✏️ ★★ ⏱️ 20 min
 **Objectif :** calculer espérance, variance et écart-type d'une variable discrète, et utiliser leurs propriétés.
@@ -585,9 +585,9 @@ Le nombre $X$ de messages reçus en une minute suit la loi :
 **Prérequis :** Ex 0B.27 · fiche §101.7.3, §101.7.4 · **Parcours :** M
 
 $X$ prend les valeurs $x_1, \dots, x_K$ avec les probabilités $p_1, \dots, p_K$ (et $\sum_k p_k = 1$) ; $a$ et $b$ sont deux nombres ; on note $\mu = \mathbb{E}[X]$.
-1. À partir de $\mathbb{E}[aX + b] = \sum_k (a x_k + b)\,p_k$, montre que $\mathbb{E}[aX + b] = a\,\mu + b$.
-2. Développe $(x_k - \mu)^2$ et montre que $\mathrm{Var}(X) = \sum_k (x_k - \mu)^2\,p_k = \mathbb{E}[X^2] - \mu^2$.
-3. Montre que $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$ (commence par calculer $(aX + b) - \mathbb{E}[aX + b]$).
+1. À partir de $\mathbb{E}[aX + b] = \sum_k (a x_k + b) \cdot p_k$, montre que $\mathbb{E}[aX + b] = a \cdot \mu + b$.
+2. Développe $(x_k - \mu)^2$ et montre que $\mathrm{Var}(X) = \sum_k (x_k - \mu)^2 \cdot p_k = \mathbb{E}[X^2] - \mu^2$.
+3. Montre que $\mathrm{Var}(aX + b) = a^2\ \mathrm{Var}(X)$ (commence par calculer $(aX + b) - \mathbb{E}[aX + b]$).
 4. Vérifie les trois résultats sur la loi de 0B.27.
 5. Explique pourquoi une variance est toujours positive ou nulle (regarde sa définition), puis déduis-en, avec la question 2, que $\mathbb{E}[X^2] \geq \mathbb{E}[X]^2$.
 
@@ -597,13 +597,13 @@ $X$ prend les valeurs $x_1, \dots, x_K$ avec les probabilités $p_1, \dots, p_K$
 **Objectif :** calculer une dérivée par la somme sur les chemins d'un graphe de calcul, comme le fait la rétropropagation.
 **Prérequis :** Ex 0B.23, Ex 0B.25 · fiche §101.6.4, §101.6.2 · **Parcours :** M
 
-**Partie A.** Soit $z = u^2 + u\,v$, avec $u = 2x$ et $v = x^2$.
+**Partie A.** Soit $z = u^2 + u \cdot v$, avec $u = 2x$ et $v = x^2$.
 1. Dessine le graphe de calcul ($x \to u$, $x \to v$, $u \to z$, $v \to z$) et écris la dérivée locale sur chaque arête.
 2. Calcule $\frac{dz}{dx}$ par la somme sur les chemins, puis sa valeur en $x = 1$.
 3. Vérifie en exprimant d'abord $z$ en fonction de $x$ seul, puis en dérivant.
 
-**Partie B.** Un modèle $\hat{y} = w\,x + b$ est évalué sur **deux** exemples, $(x_1, y_1) = (1, 3)$ et $(x_2, y_2) = (2, 4)$, avec la loss $L = (\hat{y}_1 - y_1)^2 + (\hat{y}_2 - y_2)^2$.
-1. Dessine le graphe : $w$ et $b$ influencent $L$ par **deux** chemins chacun, à travers $\hat{y}_1$ et $\hat{y}_2$.
+**Partie B.** Un modèle $\hat{y} = w \cdot x + b$ est évalué sur **deux** exemples, $(x_1, y_1) = (1, 3)$ et $(x_2, y_2) = (2, 4)$, avec la loss $L = (\hat y_1 - y_1)^2 + (\hat y_2 - y_2)^2$.
+1. Dessine le graphe : $w$ et $b$ influencent $L$ par **deux** chemins chacun, à travers $\hat y_1$ et $\hat y_2$.
 2. Écris $\frac{\partial L}{\partial w}$ et $\frac{\partial L}{\partial b}$ comme des sommes sur les chemins.
 3. Calcule-les en $w = 1$, $b = 0$.
 4. Fais un pas de descente de gradient avec $\eta = 0{,}1$ : quels sont les nouveaux $w$ et $b$, et la loss a-t-elle baissé ?
@@ -617,8 +617,8 @@ $X$ prend les valeurs $x_1, \dots, x_K$ avec les probabilités $p_1, \dots, p_K$
 **Objectif :** estimer le coût de produits matriciels et l'effet de l'ordre des calculs.
 **Prérequis :** Ex 0B.20 · fiche §101.4.3, §101.1.1 · **Fil rouge :** MNIST · **Parcours :** M
 
-Ordres de grandeur seulement (une puissance de 10 suffit). Rappel : un produit $(m, n) \times (n, p)$ coûte $m\,n\,p$ multiplications.
-1. Une couche dense reçoit tout MNIST d'un coup : $\mathbf{X}$ de forme $(60\,000, 784)$ et $\mathbf{W}$ de forme $(784, 128)$. Combien de multiplications pour $\mathbf{X}\mathbf{W}$ ?
+Ordres de grandeur seulement (une puissance de 10 suffit). Rappel : un produit $(m, n) \times (n, p)$ coûte $m \cdot n \cdot p$ multiplications.
+1. Une couche dense reçoit tout MNIST d'un coup : $\mathbf{X}$ de forme $(60\ 000, 784)$ et $\mathbf{W}$ de forme $(784, 128)$. Combien de multiplications pour $\mathbf{X}\mathbf{W}$ ?
 2. Une boucle Python fait environ $10^7$ multiplications par seconde ; une bibliothèque optimisée sur un processeur récent, environ $10^{10}$ à $10^{11}$ ; un GPU, plus de $10^{13}$. Combien de temps prend le calcul de la question 1 dans chaque cas ?
 3. $\mathbf{A}$, $\mathbf{B}$ et $\mathbf{C}$ sont des matrices $1000 \times 1000$ et $\mathbf{v}$ un vecteur de dimension 1000. Combien de multiplications pour calculer $((\mathbf{A}\mathbf{B})\mathbf{C})\mathbf{v}$ (de gauche à droite) ? Et $\mathbf{A}(\mathbf{B}(\mathbf{C}\mathbf{v}))$ (de droite à gauche) ?
 4. Le résultat est-il le même ? Lequel choisir, et combien de fois plus rapide est-il, environ ?
@@ -652,7 +652,7 @@ Dans ta copie de `06_mes_reponses.md` (section 0B.32), écris en LaTeX :
 1. la moyenne $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$ ;
 2. la somme pondérée d'un neurone, avec des vecteurs en gras : $z = \mathbf{w} \cdot \mathbf{x} + b$ ;
 3. la sigmoïde ;
-4. un pas de descente de gradient $\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$ ;
+4. un pas de descente de gradient $\mathbf{x} \leftarrow \mathbf{x} - \eta \cdot \nabla f(\mathbf{x})$ ;
 5. la matrice $\mathbf{M}$ de 0B.21.
 
 Vérifie le rendu : aperçu Markdown de VS Code, cellule Markdown de Jupyter ou de Colab, ou page GitHub de ton dépôt une fois le fichier poussé. ⚠️ Dans un tableau Markdown, remplace `|x|` par `\lvert x \rvert` : la barre verticale y sépare les colonnes.

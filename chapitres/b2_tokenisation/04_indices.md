@@ -166,7 +166,7 @@ Chaque identifiant lit une ligne de $d$ nombres : la forme de sortie ajoute l'ax
 </details>
 <details><summary>Indice 3</summary>
 
-a) **`"(8, 20, 64)"`** : on ajoute l'axe de l'embedding à la forme $(8, 20)$ des identifiants. Pour b), calcule $5\,000 \times 32$. Pour c), relis la formule $\mathbf{x}_{\text{one-hot}}^\top \mathbf{E}$. Pour d), que dit le paragraphe sous l'exemple d'une ligne lue deux fois ? Pour e), sans momentum ni weight decay, qu'est-ce qui pourrait changer une ligne jamais lue ?
+a) **`"(8, 20, 64)"`** : on ajoute l'axe de l'embedding à la forme $(8, 20)$ des identifiants. Pour b), calcule $5\ 000 \times 32$. Pour c), relis la formule $\mathbf x_{\text{one-hot}}^\top \mathbf{E}$. Pour d), que dit le paragraphe sous l'exemple d'une ligne lue deux fois ? Pour e), sans momentum ni weight decay, qu'est-ce qui pourrait changer une ligne jamais lue ?
 
 </details>
 
@@ -179,12 +179,12 @@ Relis « L'hypothèse distributionnelle », l'encadré 🧮 sur la PMI et la par
 </details>
 <details><summary>Indice 2</summary>
 
-« Contextes semblables » ne veut pas dire « voisins l'un de l'autre » : « thé » et « café » partagent leurs voisins (« boire », « tasse »), sans forcément se suivre. Pour c), $p(w, c) = \#(w, c)/N$, $p(w) = \#(w)/N$, $p(c) = \#(c)/N$.
+« Contextes semblables » ne veut pas dire « voisins l'un de l'autre » : « thé » et « café » partagent leurs voisins (« boire », « tasse »), sans forcément se suivre. Pour c), $p(w, c) = \sharp(w, c)/N$, $p(w) = \sharp(w)/N$, $p(c) = \sharp(c)/N$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **B** : des contextes semblables. Pour b), relis le sens du signe de la PMI. Pour c), calcule $\frac{6/1\,000}{(30/1\,000)(200/1\,000)}$, puis son logarithme. Pour d), relis la définition de CBOW à la fin de la partie word2vec. Pour e), calcule $1 - \sqrt{t/f}$ pour un mot fréquent et pour un mot rare : lequel est jeté le plus souvent ?
+a) **B** : des contextes semblables. Pour b), relis le sens du signe de la PMI. Pour c), calcule $\frac{6/1\ 000}{(30/1\ 000)(200/1\ 000)}$, puis son logarithme. Pour d), relis la définition de CBOW à la fin de la partie word2vec. Pour e), calcule $1 - \sqrt{t/f}$ pour un mot fréquent et pour un mot rare : lequel est jeté le plus souvent ?
 
 </details>
 
@@ -278,7 +278,7 @@ $H = -\sum_i p_i \log_2 p_i$. Avec des probabilités puissances de 2, Huffman do
 </details>
 <details><summary>Indice 3</summary>
 
-a) $H = \frac{1}{2} \times 1 + \frac{1}{4} \times 2 + 2 \times \frac{1}{8} \times 3 =$ **1,75** bit. Pour b), calcule $-\log_2 \frac{1}{2}$. Pour c), relis la phrase du §202.3 qui compare Huffman et BPE. Pour d), l'entropie est-elle un plancher ou un plafond de la longueur moyenne ? Pour e), calcule $\frac{4\,000}{1\,000 \times 8}$.
+a) $H = \frac{1}{2} \times 1 + \frac{1}{4} \times 2 + 2 \times \frac{1}{8} \times 3 =$ **1,75** bit. Pour b), calcule $-\log_2 \frac{1}{2}$. Pour c), relis la phrase du §202.3 qui compare Huffman et BPE. Pour d), l'entropie est-elle un plancher ou un plafond de la longueur moyenne ? Pour e), calcule $\frac{4\ 000}{1\ 000 \times 8}$.
 
 </details>
 
@@ -318,7 +318,7 @@ Calcule d'abord $\mathbf{q}$ composante par composante, et sa norme. Puis, pour 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\mathbf{q} = (0{,}6 ;\ 1 ;\ 0{,}9) - (0{,}1 ;\ 1 ;\ 0{,}9) + (0{,}1 ;\ -1 ;\ 0{,}9) = (0{,}6 ;\ -1 ;\ 0{,}9)$, et $\mathbf{q} \cdot \mathbf{v}_{\text{reine}} = 0{,}48 + 0{,}5 + 0{,}81 =$ **1,79**. Pour b), divise par $\lVert\mathbf{q}\rVert \times \lVert\mathbf{v}_{\text{reine}}\rVert$. Pour c), même calcul avec femme. Pour d) et e), calcule les sept cosinus et prends le plus grand, sans puis avec l'exclusion. Pour f), compare les produits scalaires bruts des mots restants. Pour g), refais d) et e) avec $\mathbf{v} / \lVert\mathbf{v}\rVert$ pour chaque mot.
+a) $\mathbf{q} = (0{,}6 ;\ 1 ;\ 0{,}9) - (0{,}1 ;\ 1 ;\ 0{,}9) + (0{,}1 ;\ -1 ;\ 0{,}9) = (0{,}6 ;\ -1 ;\ 0{,}9)$, et $\mathbf{q} \cdot \mathbf v_{\text{reine}} = 0{,}48 + 0{,}5 + 0{,}81 =$ **1,79**. Pour b), divise par $\lVert\mathbf{q}\rVert \times \lVert\mathbf v_{\text{reine}}\rVert$. Pour c), même calcul avec femme. Pour d) et e), calcule les sept cosinus et prends le plus grand, sans puis avec l'exclusion. Pour f), compare les produits scalaires bruts des mots restants. Pour g), refais d) et e) avec $\mathbf{v} / \lVert\mathbf{v}\rVert$ pour chaque mot.
 
 </details>
 
@@ -367,7 +367,7 @@ Relis « Une couche dense sur un one-hot, c'est une lecture de table » et le gr
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathbf{X}$ a une ligne par position et une colonne par token ; la ligne $t$ de $\mathbf{X}\mathbf{E}$ est la ligne de $\mathbf{E}$ du token lu en $t$. Le gradient de $\mathbf{w} \cdot \mathbf{e}_t$ par rapport à $\mathbf{e}_t$ est $\mathbf{w}$, et il s'ajoute à la ligne lue ; une ligne lue deux fois reçoit la somme. Un pas de SGD : $\mathbf{E} \leftarrow \mathbf{E} - \eta\,\partial L/\partial \mathbf{E}$.
+$\mathbf{X}$ a une ligne par position et une colonne par token ; la ligne $t$ de $\mathbf{X}\mathbf{E}$ est la ligne de $\mathbf{E}$ du token lu en $t$. Le gradient de $\mathbf{w} \cdot \mathbf e_t$ par rapport à $\mathbf e_t$ est $\mathbf{w}$, et il s'ajoute à la ligne lue ; une ligne lue deux fois reçoit la somme. Un pas de SGD : $\mathbf{E} \leftarrow \mathbf{E} - \eta \cdot \partial L/\partial \mathbf{E}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -390,7 +390,7 @@ Relis « La matrice de co-occurrences », l'encadré 🧮 sur la PMI et son exem
 </details>
 <details><summary>Indice 3</summary>
 
-a) Les couples (le, chat) aux positions 0-1 et 3-4, et (chat, le) aux positions 4-5 : $\mathbf{C}[0, 2] =$ **3**. Pour b), compte les couples voisins et double. Pour c), calcule $\log \frac{\#(\text{chat}, \text{le}) \times N}{\#(\text{chat}) \times \#(\text{le})}$ avec les sommes de la ligne et de la colonne. Pour d), même calcul pour (court, le). Pour e), élève chacune des quatre sommes de colonnes à la puissance 0,75, puis divise celle de « le » par leur total. Pour f), remplace $p(\text{le})$ par $p_\alpha(\text{le})$ dans la PMI de c). Pour g), refais f) dans l'autre sens, PPMI(le, chat). Pour h), refais d) avec $p_\alpha(\text{le})$.
+a) Les couples (le, chat) aux positions 0-1 et 3-4, et (chat, le) aux positions 4-5 : $\mathbf{C}[0, 2] =$ **3**. Pour b), compte les couples voisins et double. Pour c), calcule $\log \frac{\sharp(\text{chat}, \text{le}) \times N}{\sharp(\text{chat}) \times \sharp(\text{le})}$ avec les sommes de la ligne et de la colonne. Pour d), même calcul pour (court, le). Pour e), élève chacune des quatre sommes de colonnes à la puissance 0,75, puis divise celle de « le » par leur total. Pour f), remplace $p(\text{le})$ par $p_\alpha(\text{le})$ dans la PMI de c). Pour g), refais f) dans l'autre sens, PPMI(le, chat). Pour h), refais d) avec $p_\alpha(\text{le})$.
 
 </details>
 
@@ -403,12 +403,12 @@ Relis la loss du skip-gram, son ✋ et son exemple chiffré replié (§202.8), l
 </details>
 <details><summary>Indice 2</summary>
 
-Pour 1, dérive $\sigma(s) = (1 + e^{-s})^{-1}$, puis écris $1 - \sigma(s)$ avec le même dénominateur. Pour 2, chaque terme dépend d'un vecteur par un seul score : $\frac{\partial L}{\partial \mathbf{u}} = \frac{dL}{ds}\,\frac{\partial s}{\partial \mathbf{u}}$, avec $\frac{\partial (\mathbf{u}^\top \mathbf{v})}{\partial \mathbf{u}} = \mathbf{v}$ et $\frac{\partial (\mathbf{u}^\top \mathbf{v})}{\partial \mathbf{v}} = \mathbf{u}$. Pour 6, $\frac{d}{dx}\log \sigma(x) = 1 - \sigma(x)$ et $\frac{d}{dx}\log \sigma(-x) = -\sigma(x)$, puis $\frac{\sigma(x)}{1 - \sigma(x)} = e^x$.
+Pour 1, dérive $\sigma(s) = (1 + e^{-s})^{-1}$, puis écris $1 - \sigma(s)$ avec le même dénominateur. Pour 2, chaque terme dépend d'un vecteur par un seul score : $\frac{\partial L}{\partial \mathbf{u}} = \frac{dL}{ds} \cdot \frac{\partial s}{\partial \mathbf{u}}$, avec $\frac{\partial (\mathbf{u}^\top \mathbf{v})}{\partial \mathbf{u}} = \mathbf{v}$ et $\frac{\partial (\mathbf{u}^\top \mathbf{v})}{\partial \mathbf{v}} = \mathbf{u}$. Pour 6, $\frac{d}{dx}\log \sigma(x) = 1 - \sigma(x)$ et $\frac{d}{dx}\log \sigma(-x) = -\sigma(x)$, puis $\frac{\sigma(x)}{1 - \sigma(x)} = e^x$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\sigma'(s) = \frac{e^{-s}}{(1 + e^{-s})^2} = \sigma(s)\,\frac{e^{-s}}{1 + e^{-s}} = \sigma(s)(1 - \sigma(s))$, et $1 - \sigma(s) = \frac{e^{-s}}{1 + e^{-s}} = \frac{1}{e^{s} + 1} = \sigma(-s)$ ; dérive ensuite $-\log \sigma(s)$ en $-\frac{\sigma'(s)}{\sigma(s)}$. Pour 2, multiplie chacune de ces dérivées par $\mathbf{v}_w$ (pour les contextes) ou par le vecteur de contexte (pour $\mathbf{v}_w$), et additionne pour $\mathbf{v}_w$. Pour 4, calcule les scores $\mathbf{u}^\top \mathbf{v}_w$, puis $\sigma$ de chacun, et garde-les sans arrondir jusqu'à $L$. Pour 6, écris $\ell'(x) = -\#(w, c)(1 - \sigma(x)) + \frac{K\,\#(w)\,\#(c)}{N}\,\sigma(x)$, annule-le, et isole $e^x$.
+1. $\sigma'(s) = \frac{e^{-s}}{(1 + e^{-s})^2} = \sigma(s) \cdot \frac{e^{-s}}{1 + e^{-s}} = \sigma(s)(1 - \sigma(s))$, et $1 - \sigma(s) = \frac{e^{-s}}{1 + e^{-s}} = \frac{1}{e^{s} + 1} = \sigma(-s)$ ; dérive ensuite $-\log \sigma(s)$ en $-\frac{\sigma'(s)}{\sigma(s)}$. Pour 2, multiplie chacune de ces dérivées par $\mathbf v_w$ (pour les contextes) ou par le vecteur de contexte (pour $\mathbf v_w$), et additionne pour $\mathbf v_w$. Pour 4, calcule les scores $\mathbf{u}^\top \mathbf v_w$, puis $\sigma$ de chacun, et garde-les sans arrondir jusqu'à $L$. Pour 6, écris $\ell'(x) = -\sharp(w, c)(1 - \sigma(x)) + \frac{K\thinspace\sharp(w)\thinspace\sharp(c)}{N} \cdot \sigma(x)$, annule-le, et isole $e^x$.
 
 </details>
 
@@ -426,7 +426,7 @@ Tokens = mots × fertilité ; pages = mots / 250. Pour un appel, écris l'inéqu
 </details>
 <details><summary>Indice 3</summary>
 
-1. En anglais : $8\,192 / 1{,}3 \approx 6\,300$ mots, soit environ 25 pages ; refais le calcul avec 1,6 pour le français. Pour 2, multiplie 90 000 mots par 1,3, puis $90\,000 \times 1{,}15$ mots par 1,6. Pour 3, résous $300 + x + 1{,}415\,x \le 8\,192$, puis divise les tokens d'entrée par $x$ et arrondis au-dessus. Pour 4, sépare l'entrée (roman et instructions) et la sortie, au prix de chaque modèle. Pour 5, échange les rôles des deux langues. Pour 6, refais 2 et 4 avec 2,2, puis divise les tokens de sortie par 40.
+1. En anglais : $8\ 192 / 1{,}3 \approx 6\ 300$ mots, soit environ 25 pages ; refais le calcul avec 1,6 pour le français. Pour 2, multiplie 90 000 mots par 1,3, puis $90\ 000 \times 1{,}15$ mots par 1,6. Pour 3, résous $300 + x + 1{,}415 \cdot x \le 8\ 192$, puis divise les tokens d'entrée par $x$ et arrondis au-dessus. Pour 4, sépare l'entrée (roman et instructions) et la sortie, au prix de chaque modèle. Pour 5, échange les rôles des deux langues. Pour 6, refais 2 et 4 avec 2,2, puis divise les tokens de sortie par 40.
 
 </details>
 
@@ -444,7 +444,7 @@ Une table a $V \times d$ paramètres. Avec des poids liés, la matrice de sortie
 </details>
 <details><summary>Indice 3</summary>
 
-a) $50\,257 \times 768 =$ **38 597 376**. Pour b), divise par 124 439 808 et multiplie par 100. Pour c), multiplie a) par 4 octets, divise par $10^6$. Pour d), calcule $128\,256 \times 4\,096$. Pour e), double d), puis rapporte-le à 8 030 261 248. Pour f), calcule $128\,256 \times 2\,048$ et rapporte-le à 1 235 814 400. Pour g), multiplie d) par 2 octets et compare à $10^9$.
+a) $50\ 257 \times 768 =$ **38 597 376**. Pour b), divise par 124 439 808 et multiplie par 100. Pour c), multiplie a) par 4 octets, divise par $10^6$. Pour d), calcule $128\ 256 \times 4\ 096$. Pour e), double d), puis rapporte-le à 8 030 261 248. Pour f), calcule $128\ 256 \times 2\ 048$ et rapporte-le à 1 235 814 400. Pour g), multiplie d) par 2 octets et compare à $10^9$.
 
 </details>
 

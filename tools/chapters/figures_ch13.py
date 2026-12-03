@@ -269,7 +269,7 @@ def fig_nb_1d() -> None:
     ax = axes[0]
     for c in range(2):
         ax.plot(xs, model.class_prior_[c] * dens[:, c], color=C[c], lw=2,
-                label=f"classe {c} : $P({c})\\,\\mathcal{{N}}(x;\\ \\mu_{c}, \\sigma_{c}^2)$, "
+                label=f"classe {c} : $P({c}) \\cdot \\mathcal{{N}}(x;\\ \\mu_{c}, \\sigma_{c}^2)$, "
                       f"μ = {fr(model.theta_[c, 0], 2)}, σ = {fr(np.sqrt(model.var_[c, 0]), 2)}")
         ax.plot(X[y == c, 0], np.full((y == c).sum(), -0.008 - 0.012 * c), "|", color=C[c], ms=7, alpha=0.6)
     ax.set_ylabel("densité × prior")
@@ -296,7 +296,7 @@ def fig_sigmoid() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.8))
     ax = axes[0]
     ax.plot(z, s, color=C[0], lw=2, label="$\\sigma(z) = 1 / (1 + e^{-z})$")
-    ax.plot(z, s * (1 - s), color=C[1], lw=1.6, ls="--", label="$\\sigma'(z) = \\sigma(z)\\,(1 - \\sigma(z))$")
+    ax.plot(z, s * (1 - s), color=C[1], lw=1.6, ls="--", label="$\\sigma'(z) = \\sigma(z) \\cdot (1 - \\sigma(z))$")
     ax.axhline(0.5, color=GREY, lw=0.8, ls=":")
     ax.axvline(0, color=GREY, lw=0.8, ls=":")
     ax.set_xlabel("score $z = \\mathbf{w} \\cdot \\mathbf{x} + b$")

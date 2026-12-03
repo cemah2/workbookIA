@@ -56,8 +56,8 @@ f) **[0,3]** $p = (0{,}75 ; 0{,}25)$ : $H = -0{,}75 \log_2 0{,}75 - 0{,}25 \log_
 
 a) **[0,3]** Sur les mesures brutes, la masse écrase le bec : distances à $Q$ d'environ 200 ($P_1$), 100 ($P_2$), 500 ($P_3$), 600 ($P_4$) et 650 ($P_5$), les becs n'ajoutant que quelques centièmes. Les trois plus proches : **[2, 1, 3]**.
 b) **[0,2]** Chinstrap, Adélie, Adélie : **Adélie**.
-c) **[0,3]** $z_{\text{masse}} = \frac{3\,800 - 4\,210}{220} \approx -1{,}864$ et $z_{\text{bec}} = \frac{46 - 45}{4} = 0{,}25$ : **[−1,864 ; 0,25]**.
-d) **[0,3]** Les cinq manchots standardisés : $P_1\,(-0{,}955 ; -0{,}75)$, $P_2\,(-1{,}409 ; 0{,}75)$, $P_3\,(0{,}409 ; -1{,}5)$, $P_4\,(0{,}864 ; 0{,}25)$, $P_5\,(1{,}091 ; 1{,}25)$. Distances à $Q$ : 1,351 ; **0,676** ; 2,868 ; 2,727 ; 3,119. Les trois plus proches : **[2, 1, 4]**.
+c) **[0,3]** $z_{\text{masse}} = \frac{3\ 800 - 4\ 210}{220} \approx -1{,}864$ et $z_{\text{bec}} = \frac{46 - 45}{4} = 0{,}25$ : **[−1,864 ; 0,25]**.
+d) **[0,3]** Les cinq manchots standardisés : $P_1 \cdot (-0{,}955 ; -0{,}75)$, $P_2 \cdot (-1{,}409 ; 0{,}75)$, $P_3 \cdot (0{,}409 ; -1{,}5)$, $P_4 \cdot (0{,}864 ; 0{,}25)$, $P_5 \cdot (1{,}091 ; 1{,}25)$. Distances à $Q$ : 1,351 ; **0,676** ; 2,868 ; 2,727 ; 3,119. Les trois plus proches : **[2, 1, 4]**.
 e) **[0,2]** Chinstrap, Adélie, Chinstrap : **Chinstrap**.
 f) **[0,2]** Une distance euclidienne additionne des différences dans des unités différentes : une centaine de grammes pèse des dizaines de fois plus que quelques millimètres, et la masse décide seule (0,1). Après standardisation, chaque mesure compte en écarts-types, et le bec, qui sépare les deux espèces, retrouve son poids. On standardise $Q$ avec la moyenne et l'écart-type **de l'entraînement**, ceux qui ont servi à placer les manchots connus : un exemple seul n'a pas d'écart-type, et réapprendre sur les données nouvelles serait une fuite (0,1).
 
@@ -135,7 +135,7 @@ def min_cost_threshold(proba, y_true, cost_fn, cost_fp, thresholds):
 Barème : a) les faux négatifs et les faux positifs comptés (0,15), pondérés par leurs coûts, un `int` renvoyé (0,15) ; b) la règle `proba >= t` (0,1), le coût de chaque seuil (0,15), le premier minimum (0,1), un couple renvoyé, les arguments non modifiés (0,15).
 
 c) **[0,3]** **[0,23 ; 173]**.
-d) **[0,3]** Pour un exemple de probabilité $p$ (calibrée), décider « 1 » coûte en moyenne $(1 - p)\,C_{FP}$ (une fausse alerte s'il est négatif), décider « 0 » coûte $p\,C_{FN}$ (un oubli s'il est positif) (0,15). On décide « 1 » dès que $p\,C_{FN} \ge (1 - p)\,C_{FP}$, soit $p \ge \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{1}{6} \approx$ **0,1667** (0,15).
+d) **[0,3]** Pour un exemple de probabilité $p$ (calibrée), décider « 1 » coûte en moyenne $(1 - p) \cdot C_{FP}$ (une fausse alerte s'il est négatif), décider « 0 » coûte $p \cdot C_{FN}$ (un oubli s'il est positif) (0,15). On décide « 1 » dès que $p \cdot C_{FN} \ge (1 - p) \cdot C_{FP}$, soit $p \ge \frac{C_{FP}}{C_{FP} + C_{FN}} = \frac{1}{6} \approx$ **0,1667** (0,15).
 e) **[0,3]** **[163 ; 231]** : au seuil de c), le test coûte 30 % de moins qu'au seuil 0,5.
 f) **[0,3]** Le seuil de c) est mesuré sur 600 exemples : la courbe du coût est plate et bruitée près de son minimum (176 à 0,22, 178 à 0,17, 181 à 0,16), et le minimum tombe là où le hasard de ces 600 exemples l'a mis (0,15). Le seuil théorique ne dépend que des coûts, mais suppose des probabilités **calibrées**. Ici, les deux se valent sur le test (165 au seuil 0,17, 163 au seuil 0,23) : on déploie le seuil théorique si la calibration a été vérifiée (une courbe de fiabilité), sinon un seuil choisi par validation croisée, moins bruité qu'un seul découpage (`TunedThresholdClassifierCV`) ; dans tous les cas, loin de 0,5 (0,15).
 
@@ -207,14 +207,14 @@ Chaque affirmation : **[0,1]** pour le verdict ; **[0,15]** pour une justificati
 
 ## CP3.13 — Variance d'une moyenne de modèles corrélés ∂ · 1,5 point
 
-a) **[0,5]** $\operatorname{Var}\big(\frac{1}{M}\sum_m h_m\big) = \frac{1}{M^2}\operatorname{Var}\big(\sum_m h_m\big)$ (0,1). La double somme $\sum_m \sum_{m'} \operatorname{Cov}(h_m, h_{m'})$ contient $M$ termes avec $m = m'$, qui valent $\operatorname{Var}(h_m) = \sigma^2$, et $M(M - 1)$ termes avec $m \ne m'$, qui valent $\rho\,\sigma^2$ (0,2). Donc
-$$\operatorname{Var}\Big(\frac{1}{M}\sum_m h_m\Big) = \frac{M\sigma^2 + M(M - 1)\rho\,\sigma^2}{M^2} = \frac{\sigma^2}{M} + \frac{(M - 1)\rho\,\sigma^2}{M} = \rho\,\sigma^2 + \frac{1 - \rho}{M}\,\sigma^2 \quad (0{,}2).$$
+a) **[0,5]** $\operatorname{Var}\big(\frac{1}{M}\sum_m h_m\big) = \frac{1}{M^2}\operatorname{Var}\big(\sum_m h_m\big)$ (0,1). La double somme $\sum_m \sum_{m'} \operatorname{Cov}(h_m, h_{m'})$ contient $M$ termes avec $m = m'$, qui valent $\operatorname{Var}(h_m) = \sigma^2$, et $M(M - 1)$ termes avec $m \ne m'$, qui valent $\rho \cdot \sigma^2$ (0,2). Donc
+$$\operatorname{Var}\Big(\frac{1}{M}\sum_m h_m\Big) = \frac{M\sigma^2 + M(M - 1)\rho \cdot \sigma^2}{M^2} = \frac{\sigma^2}{M} + \frac{(M - 1)\rho \cdot \sigma^2}{M} = \rho \cdot \sigma^2 + \frac{1 - \rho}{M} \cdot \sigma^2 \quad (0{,}2).$$
 
 b) **[0,2]** $0{,}25 \times 4 + \frac{0{,}75 \times 4}{10} = 1 + 0{,}3 =$ **1,3**.
-c) **[0,2]** Le second terme tend vers 0 : la limite vaut $\rho\,\sigma^2 =$ **1**.
+c) **[0,2]** Le second terme tend vers 0 : la limite vaut $\rho \cdot \sigma^2 =$ **1**.
 d) **[0,2]** $1 + \frac{3}{M} \le 1{,}08 \iff M \ge 37{,}5$ : **38** arbres ($M = 37$ donne 1,081).
 e) **[0,2]** Limite $0{,}1 \times 5 = 0{,}5$ ; pour $M = 30$ : $0{,}5 + \frac{0{,}9 \times 5}{30} = 0{,}5 + 0{,}15 = 0{,}65$ : **[0,5 ; 0,65]**.
-f) **[0,2]** Avec 30 arbres, la forêt : 0,65 contre $1 + \frac{3}{30} = 1{,}1$ pour le bagging (0,1). Ajouter des arbres ne fait descendre la variance que jusqu'au plancher $\rho\,\sigma^2$ : pour aller plus bas, il faut des arbres **moins corrélés**, quitte à ce que chacun soit un peu plus variable. C'est ce que fait la forêt en tirant les features à chaque nœud (0,1).
+f) **[0,2]** Avec 30 arbres, la forêt : 0,65 contre $1 + \frac{3}{30} = 1{,}1$ pour le bagging (0,1). Ajouter des arbres ne fait descendre la variance que jusqu'au plancher $\rho \cdot \sigma^2$ : pour aller plus bas, il faut des arbres **moins corrélés**, quitte à ce que chacun soit un peu plus variable. C'est ce que fait la forêt en tirant les features à chaque nœud (0,1).
 
 **Erreurs fréquentes** : en a), oublier les termes croisés (on retrouve $\sigma^2/M$, la variance de modèles indépendants) ou en compter $M^2$ ; en b), $\sigma^2/M = 0{,}4$ ; en c), croire que la variance tend vers 0 ; en d), répondre 37 en arrondissant 37,5 au plus proche.
 **Remédiation** : fiche du ch. 14, encadré 🧮 sur la variance d'une moyenne de modèles corrélés ; 14.13, 14.16, 14.5.

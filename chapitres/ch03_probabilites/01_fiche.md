@@ -74,7 +74,7 @@ $P(A)$ est la probabilité de l'événement $A$ ; $P(A \mid B)$ se lit « A sach
 
 1. Si chaque point d'un mur a la même chance d'être touché, la probabilité de toucher une région est le **rapport de son aire à celle du mur** ; en lançant beaucoup de fléchettes, les comptages **estiment** ces rapports.
 2. $P(A \mid B)$ est la probabilité de $A$ quand on sait déjà que $B$ s'est produit : on ne regarde plus que $B$. En général, $P(A \mid B) \neq P(B \mid A)$.
-3. La **probabilité jointe** $P(A, B)$ ($A$ et $B$ à la fois) suit la **règle du produit** : $P(A, B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)$.
+3. La **probabilité jointe** $P(A, B)$ ($A$ et $B$ à la fois) suit la **règle du produit** : $P(A, B) = P(A \mid B) \cdot P(B) = P(B \mid A) \cdot P(A)$.
 4. Dans une **table de contingence**, les totaux des lignes et des colonnes (les marges) donnent les **probabilités marginales**.
 5. Pour juger un classifieur à deux classes, on range ses prédictions face à la **vérité terrain** dans une **matrice de confusion** : vrais positifs, faux positifs, faux négatifs, vrais négatifs.
 6. **Accuracy** (*exactitude*) : la part de bonnes réponses. **Precision** (*précision*, un mot ambigu en français) : la part de vrais positifs parmi les positifs annoncés. **Recall** (*rappel* ou *sensibilité*) : la part des positifs retrouvés.
@@ -142,7 +142,7 @@ où $A \cap B$ est la partie commune aux deux taches (0B) et $P(A, B)$ sa probab
 
 > ⚠️ **Piège classique — confondre $P(A \mid B)$ et $P(B \mid A)$** — « Ce test repère 99 % des malades » donne $P(\text{positif} \mid \text{malade})$. Le patient, lui, veut connaître $P(\text{malade} \mid \text{positif})$ ; ces deux nombres peuvent être très différents (§3.8, et ch. 4 pour passer de l'un à l'autre). Réflexe : écris toujours ta question avec le mot « sachant ».
 
-**Indépendance.** $A$ et $B$ sont **indépendants** si $P(A, B) = P(A)\,P(B)$, ce qui revient (quand $P(B) > 0$) à $P(A \mid B) = P(A)$ : savoir que $B$ s'est produit ne change rien à la probabilité de $A$ (0B). La soif et le fait de boire de l'eau ne sont pas indépendants, puisqu'on a plus souvent soif quand on boit. Le sexe et l'espèce des manchots le sont presque (§3.6). Tu le vérifieras à la souris dans le notebook, avec deux disques qu'on déplace (après 3.13).
+**Indépendance.** $A$ et $B$ sont **indépendants** si $P(A, B) = P(A) \cdot P(B)$, ce qui revient (quand $P(B) > 0$) à $P(A \mid B) = P(A)$ : savoir que $B$ s'est produit ne change rien à la probabilité de $A$ (0B). La soif et le fait de boire de l'eau ne sont pas indépendants, puisqu'on a plus souvent soif quand on boit. Le sexe et l'espèce des manchots le sont presque (§3.6). Tu le vérifieras à la souris dans le notebook, avec deux disques qu'on déplace (après 3.13).
 
 ## 3.5 · Probabilité jointe
 
@@ -153,17 +153,17 @@ Sur le mur, $P(A, B)$ garde le même numérateur que $P(A \mid B)$, la partie co
 >
 > <details><summary>Réponse</summary>
 >
-> 300 e-mails ont un lien, dont 20 %, soit 60, sont des spams : $P(\text{lien}, \text{spam}) = 0{,}06$. Tu viens d'appliquer la règle du produit : $P(\text{spam} \mid \text{lien})\,P(\text{lien}) = 0{,}2 \times 0{,}3$.
+> 300 e-mails ont un lien, dont 20 %, soit 60, sont des spams : $P(\text{lien}, \text{spam}) = 0{,}06$. Tu viens d'appliquer la règle du produit : $P(\text{spam} \mid \text{lien}) \cdot P(\text{lien}) = 0{,}2 \times 0{,}3$.
 >
 > </details>
 
 En multipliant par $P(B)$ la définition de $P(A \mid B)$, on obtient la **règle du produit** (*product rule*) :
 
-$$P(A, B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A).$$
+$$P(A, B) = P(A \mid B) \cdot P(B) = P(B \mid A) \cdot P(A).$$
 
 Elle se lit comme un chemin en deux étapes : pour tomber dans $A$ et $B$, il faut d'abord tomber dans $B$, puis, parmi les fléchettes de $B$, tomber aussi dans $A$ (l'exercice ∂ 3.4 en fait une vraie démonstration).
 
-Trois conséquences utiles : $P(A, B) = P(B, A)$ ; $P(A, B) \le P(A)$ et $P(A, B) \le P(B)$, car la partie commune est plus petite que chaque tache ; et si $A$ et $B$ sont indépendants, $P(A, B) = P(A)\,P(B)$. L'exercice 3.3 fait tourner tout cela chez un glacier (vanille ou chocolat, cornet ou pot).
+Trois conséquences utiles : $P(A, B) = P(B, A)$ ; $P(A, B) \le P(A)$ et $P(A, B) \le P(B)$, car la partie commune est plus petite que chaque tache ; et si $A$ et $B$ sont indépendants, $P(A, B) = P(A) \cdot P(B)$. L'exercice 3.3 fait tourner tout cela chez un glacier (vanille ou chocolat, cornet ou pot).
 
 ## 3.6 · Probabilité marginale et tables de contingence
 
@@ -181,7 +181,7 @@ Quand on observe deux variables catégorielles sur les mêmes individus, on rang
 
 Chaque marge est la somme des probabilités jointes de sa ligne ou de sa colonne : $P(\text{femelle}) = P(\text{femelle}, \text{Adélie}) + P(\text{femelle}, \text{Chinstrap}) + P(\text{femelle}, \text{Gentoo})$. En général, si une variable $B$ (l'espèce) prend les valeurs $b$, et
 
-$$P(A) = \sum_b P(A, B = b) = \sum_b P(A \mid B = b)\,P(B = b),$$
+$$P(A) = \sum_b P(A, B = b) = \sum_b P(A \mid B = b) \cdot P(B = b),$$
 
 la **formule des probabilités totales** (*law of total probability*, ∂ 3.4). Les probabilités jointes de toute la table somment à 1, comme les probabilités marginales d'une même variable : chaque manchot est compté une fois et une seule. Ici, $P(\text{femelle} \mid \text{Gentoo}) \approx 0{,}487$ est très proche de $P(\text{femelle}) \approx 0{,}495$ : connaître l'espèce ne change presque rien à la probabilité d'être une femelle. Le sexe et l'espèce sont presque **indépendants** (et, en effet, $0{,}495 \times 0{,}357 \approx 0{,}177$, très proche de 0,174). Tu feras le même examen pour l'espèce et l'île en 3.14.
 
@@ -325,10 +325,10 @@ Toutes les mesures qu'on peut tirer des quatre cases, à consulter plutôt qu'à
 |---|---|---|---|
 | spécificité (*specificity*) | taux de vrais négatifs (*true negative rate*, TNR) | $\frac{TN}{TN + FP}$ | $\frac{36}{38} \approx 0{,}947$ |
 | NPV | valeur prédictive négative (VPN ; *negative predictive value*) | $\frac{TN}{TN + FN}$ | $\frac{36}{40} = 0{,}9$ |
-| FPR | taux de faux positifs (*false positive rate*, *fall-out*), $1 - $ spécificité | $\frac{FP}{FP + TN}$ | $\frac{2}{38} \approx 0{,}053$ |
-| FNR | taux de faux négatifs (*false negative rate*, *miss rate*), $1 - $ recall | $\frac{FN}{FN + TP}$ | $\frac{4}{12} \approx 0{,}333$ |
-| FDR | taux de fausses découvertes (*false discovery rate*), $1 - $ precision | $\frac{FP}{FP + TP}$ | $\frac{2}{10} = 0{,}2$ |
-| FOR | taux de fausses omissions (*false omission rate*), $1 - $ NPV | $\frac{FN}{FN + TN}$ | $\frac{4}{40} = 0{,}1$ |
+| FPR | taux de faux positifs (*false positive rate*, *fall-out*), $1 -$ spécificité | $\frac{FP}{FP + TN}$ | $\frac{2}{38} \approx 0{,}053$ |
+| FNR | taux de faux négatifs (*false negative rate*, *miss rate*), $1 -$ recall | $\frac{FN}{FN + TP}$ | $\frac{4}{12} \approx 0{,}333$ |
+| FDR | taux de fausses découvertes (*false discovery rate*), $1 -$ precision | $\frac{FP}{FP + TP}$ | $\frac{2}{10} = 0{,}2$ |
+| FOR | taux de fausses omissions (*false omission rate*), $1 -$ NPV | $\frac{FN}{FN + TN}$ | $\frac{4}{40} = 0{,}1$ |
 | prévalence (*prevalence*) | part de positifs dans les données | $\frac{TP + FN}{n}$ | $\frac{12}{50} = 0{,}24$ |
 | balanced accuracy | accuracy équilibrée | $\frac{\text{recall} + \text{spécificité}}{2}$ | $\approx 0{,}807$ |
 | MCC | coefficient de corrélation de Matthews (*Matthews correlation coefficient*) | $\frac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP + FP)(TP + FN)(TN + FP)(TN + FN)}}$ | $\approx 0{,}656$ |
@@ -379,7 +379,7 @@ Une frontière déjà fixée, c'est un seul seuil, une seule matrice. Aujourd'hu
 
 Le **F1** combine precision et recall par une **moyenne harmonique** :
 
-$$F_1 = \frac{2PR}{P + R} = \frac{2\,TP}{2\,TP + FP + FN}.$$
+$$F_1 = \frac{2PR}{P + R} = \frac{2 \cdot TP}{2 \cdot TP + FP + FN}.$$
 
 Filtre anti-spam : $\frac{2 \times 8}{16 + 2 + 4} = \frac{16}{22} \approx 0{,}727$. D'après la seconde forme, $F_1$ vaut 0 quand aucun positif n'est trouvé (TP = 0), et 1 seulement sans aucune erreur (FP = FN = 0).
 
@@ -391,7 +391,7 @@ Filtre anti-spam : $\frac{2 \times 8}{16 + 2 + 4} = \frac{16}{22} \approx 0{,}72
 
 Le **F-beta** généralise le F1 en donnant plus de poids au recall ($\beta > 1$) ou à la precision ($\beta < 1$) :
 
-$$F_\beta = \frac{(1 + \beta^2)\,P R}{\beta^2 P + R} = \frac{(1 + \beta^2)\,TP}{(1 + \beta^2)\,TP + \beta^2 FN + FP}.$$
+$$F_\beta = \frac{(1 + \beta^2) \cdot P R}{\beta^2 P + R} = \frac{(1 + \beta^2) \cdot TP}{(1 + \beta^2) \cdot TP + \beta^2 FN + FP}.$$
 
 Avec $\beta = 2$, chaque faux négatif pèse 4 fois plus qu'un faux positif au dénominateur. Filtre anti-spam : $F_2 \approx 0{,}690$ et $F_{0,5} \approx 0{,}769$ ; le filtre est meilleur en precision qu'en recall.
 
@@ -464,8 +464,8 @@ La méthode la plus sûre est l'**arbre des fréquences naturelles** (*natural f
 | **total** | 670 | 9 330 | 10 000 |
 
 - Precision : $P(\text{malade} \mid \text{positif}) = \frac{180}{670} \approx 0{,}27$. Près de **trois positifs sur quatre sont sains**.
-- NPV : $P(\text{sain} \mid \text{négatif}) = \frac{9\,310}{9\,330} \approx 0{,}998$. Un résultat négatif rassure beaucoup.
-- Accuracy : $\frac{180 + 9\,310}{10\,000} \approx 0{,}95$, un chiffre flatteur qui ne répond pas à la question du patient.
+- NPV : $P(\text{sain} \mid \text{négatif}) = \frac{9\ 310}{9\ 330} \approx 0{,}998$. Un résultat négatif rassure beaucoup.
+- Accuracy : $\frac{180 + 9\ 310}{10\ 000} \approx 0{,}95$, un chiffre flatteur qui ne répond pas à la question du patient.
 
 Plus la maladie est rare, plus les faux positifs l'emportent, même avec un bon test. La figure montre la precision du même test quand la prévalence change.
 
@@ -536,7 +536,7 @@ array([inf, 0.9, 0.8, 0.7, 0.4, 0.3, 0.1])
 
 La courbe **precision-recall** (PR) place, pour chaque seuil, le recall en abscisse et la precision en ordonnée. Un classifieur au hasard y donne une droite horizontale à la hauteur de la **prévalence** : sa precision vaut la part de positifs. L'aire sous cette courbe se résume par l'**average precision** (AP), une somme en escalier :
 
-$$\text{AP} = \sum_j (R_j - R_{j-1})\,P_j,$$
+$$\text{AP} = \sum_j (R_j - R_{j-1}) \cdot P_j,$$
 
 où $P_j$ et $R_j$ sont la precision et le recall au $j$-ième seuil (du plus haut au plus bas) et $R_0 = 0$. Chaque gain de recall est multiplié par la precision atteinte à ce moment-là. (La documentation de scikit-learn et la docstring de `mylearn` notent cet indice $n$ ; la fiche garde $n$ pour le nombre d'échantillons.)
 
@@ -641,7 +641,7 @@ Un prévisionniste qui annonce chaque jour la fréquence moyenne de la pluie, 30
 
 **Le livre, corrigé.**
 
-> ⚠️ **Le livre, corrigé — l'indépendance, définie précisément** — §3.4 : le livre évoque l'indépendance en passant, dans une phrase informelle. La définition de 0B est plus précise : $A$ et $B$ sont **indépendants** si $P(A, B) = P(A)\,P(B)$, ce qui revient (quand $P(B) > 0$) à $P(A \mid B) = P(A)$ (§3.4 de la fiche).
+> ⚠️ **Le livre, corrigé — l'indépendance, définie précisément** — §3.4 : le livre évoque l'indépendance en passant, dans une phrase informelle. La définition de 0B est plus précise : $A$ et $B$ sont **indépendants** si $P(A, B) = P(A) \cdot P(B)$, ce qui revient (quand $P(B) > 0$) à $P(A \mid B) = P(A)$ (§3.4 de la fiche).
 
 > ⚠️ **Le livre, corrigé — deux phrases sur la spécificité (§3.8)** — Au §3.8, le livre commente deux fois la spécificité de son test (son taux de vrais négatifs, 0,98) avec des phrases qui ne la décrivent pas. La première traduit ce 0,98 par « quand le test dit « non malade », il a raison 98 fois sur 100 ». La seconde tire une spécificité « presque égale à 1 » de l'unique malade déclaré négatif. Relis la définition de la spécificité (§3.7.9) : quelles cases de la matrice entrent dans son calcul ? L'exercice 3.7 (k à m) te fait trouver quelle mesure ces phrases décrivent vraiment (⚠️ « un taux n'est pas une valeur prédictive » de la §3.8).
 

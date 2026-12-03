@@ -65,12 +65,12 @@
   "le gradient boosting en pratique : early stopping intégré, catégorielles natives, importances par gain et par permutation, valeurs SHAP, budget de calcul"
  ],
  "formulas": [
-  "$\\hat{y}(\\mathbf{x}) = \\arg\\max_k \\sum_m w_m\\,\\mathbb{1}[h_m(\\mathbf{x}) = k]$",
+  "$\\hat{y}(\\mathbf{x}) = \\arg\\max_k \\sum_m w_m \\cdot \\mathbb{1}[h_m(\\mathbf{x}) = k]$",
   "$P(\\text{majorité fausse}) = \\sum_{j > M/2} \\binom{M}{j} (1-q)^j q^{M-j}$",
   "$P(\\text{jamais tiré}) = (1 - \\tfrac1n)^n \\xrightarrow[n\\to\\infty]{} e^{-1} \\approx 0{,}368$",
-  "$\\varepsilon_m = \\frac{\\sum_i w_i\\,\\mathbb{1}[h_m(\\mathbf{x}_i) \\ne y_i]}{\\sum_i w_i}$, $\\alpha_m = \\eta\\left(\\ln\\frac{1-\\varepsilon_m}{\\varepsilon_m} + \\ln(K-1)\\right)$",
-  "$w_i \\leftarrow w_i\\,e^{\\alpha_m \\mathbb{1}[h_m(\\mathbf{x}_i) \\ne y_i]}$ puis normalisation",
-  "$F_0 = \\bar{y}$, $r_i = y_i - F_{m-1}(\\mathbf{x}_i) = -\\frac{\\partial}{\\partial F}\\tfrac12(y_i - F)^2$, $F_m = F_{m-1} + \\eta\\,h_m$"
+  "$\\varepsilon_m = \\frac{\\sum_i w_i \\cdot \\mathbb{1}[h_m(\\mathbf x_i) \\ne y_i]}{\\sum_i w_i}$, $\\alpha_m = \\eta\\left(\\ln\\frac{1-\\varepsilon_m}{\\varepsilon_m} + \\ln(K-1)\\right)$",
+  "$w_i \\leftarrow w_i \\cdot e^{\\alpha_m \\mathbb{1}[h_m(\\mathbf x_i) \\ne y_i]}$ puis normalisation",
+  "$F_0 = \\bar{y}$, $r_i = y_i - F_{m-1}(\\mathbf x_i) = -\\frac{\\partial}{\\partial F}\\tfrac12(y_i - F)^2$, $F_m = F_{m-1} + \\eta \\cdot h_m$"
  ],
  "examples": [
   "triple redondance des ordinateurs d'Apollo (livre §14.1) → 🔬 14.13",

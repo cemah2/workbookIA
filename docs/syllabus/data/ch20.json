@@ -133,11 +133,11 @@
  "formulas": [
   "dropout inversé : $\\tilde{\\mathbf{a}} = \\mathbf{a}\\odot\\mathbf{m}/(1-p)$, $m_i \\sim \\mathrm{Bernoulli}(1-p)$, $\\mathbb{E}[\\tilde{\\mathbf{a}}] = \\mathbf{a}$",
   "batchnorm : $\\hat x = \\frac{x - \\mu_B}{\\sqrt{\\sigma_B^2 + \\epsilon}}$, $y = \\gamma\\hat x + \\beta$",
-  "statistiques glissantes (PyTorch) : $\\mu_{run} \\leftarrow (1-m)\\,\\mu_{run} + m\\,\\mu_B$, $m = 0{,}1$, variance non biaisée",
+  "statistiques glissantes (PyTorch) : $\\mu_{run} \\leftarrow (1-m) \\cdot \\mu_{run} + m \\cdot \\mu_B$, $m = 0{,}1$, variance non biaisée",
   "layer norm : même formule, statistiques sur les features de chaque exemple",
-  "pénalité L2 : $L + \\frac{\\lambda}{2}\\sum\\|\\mathbf{W}\\|^2 \\Rightarrow \\nabla_{\\mathbf{W}} \\mathrel{+}= \\lambda\\mathbf{W}$",
+  "pénalité L2 : $L + \\frac{\\lambda}{2}\\sum\\Vert\\mathbf{W}\\Vert^2 \\Rightarrow \\nabla_{\\mathbf{W}} \\mathrel{+}= \\lambda\\mathbf{W}$",
   "résiduel : $\\mathbf{y} = \\mathbf{x} + F(\\mathbf{x})$, $\\frac{\\partial \\mathbf{y}}{\\partial \\mathbf{x}} = I + \\frac{\\partial F}{\\partial \\mathbf{x}}$",
-  "paramètres d'une convolution $k \\times k$ : $(k^2 C_{in} + 1)\\,C_{out}$ (aperçu du ch. 21)",
+  "paramètres d'une convolution $k \\times k$ : $(k^2 C_{in} + 1) \\cdot C_{out}$ (aperçu du ch. 21)",
   "pooling $k\\times k$ de pas $k$ : $H \\times W \\rightarrow \\lfloor H/k\\rfloor \\times \\lfloor W/k \\rfloor$"
  ],
  "examples": [

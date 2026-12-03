@@ -179,7 +179,7 @@ Pour chaque réglage, demande-toi **quand** il agit : pendant que l'arbre pousse
 </details>
 <details><summary>Indice 2</summary>
 
-Relis les deux paragraphes du §13.5.3 : « arrêter plus tôt » et « faire pousser puis couper ». `ccp_alpha` vient de la formule $R_\alpha(T) = R(T) + \alpha\,\lvert T \rvert$.
+Relis les deux paragraphes du §13.5.3 : « arrêter plus tôt » et « faire pousser puis couper ». `ccp_alpha` vient de la formule $R_\alpha(T) = R(T) + \alpha \cdot \lvert T \rvert$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -242,7 +242,7 @@ C − A vaut $(2, 100)$ et C − B $(-18, 50)$, en mm et en g. Après standardis
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\sqrt{2^2 + 100^2} = \sqrt{10\,004} \approx 100{,}02$. Calcule b) de la même façon et compare pour c). d) Divise : $2/14$ et $100/800$, puis la racine de la somme des carrés. e) Fais le même calcul pour C − B avec $18/14$ et $50/800$, et compare. f) Relis la règle d'or du ch. 12 : où s'apprennent les paramètres d'un scaler ?
+a) $\sqrt{2^2 + 100^2} = \sqrt{10\ 004} \approx 100{,}02$. Calcule b) de la même façon et compare pour c). d) Divise : $2/14$ et $100/800$, puis la racine de la somme des carrés. e) Fais le même calcul pour C − B avec $18/14$ et $50/800$, et compare. f) Relis la règle d'or du ch. 12 : où s'apprennent les paramètres d'un scaler ?
 
 </details>
 
@@ -344,17 +344,17 @@ a) Dix valeurs distinctes, neuf intervalles : 9 seuils. b) 6 Adélie et 4 Papou 
 
 <details><summary>Indice 1</summary>
 
-Calcule $f(\mathbf{x}_i) = 0{,}5\,(x_1 + x_2) - 2$ pour les six points : tout le reste s'en déduit.
+Calcule $f(\mathbf x_i) = 0{,}5 \cdot (x_1 + x_2) - 2$ pour les six points : tout le reste s'en déduit.
 
 </details>
 <details><summary>Indice 2</summary>
 
-La distance à la frontière est $\lvert f \rvert / \lVert \mathbf{w} \rVert$. Un vecteur de support d'un SVM à marge dure vérifie $y_i f(\mathbf{x}_i) = 1$. Pour i), relis l'encadré 🧮 sur la distance : que devient le rapport $\lvert f \rvert / \lVert \mathbf{w} \rVert$ quand on multiplie tout par 2 ?
+La distance à la frontière est $\lvert f \rvert / \lVert \mathbf{w} \rVert$. Un vecteur de support d'un SVM à marge dure vérifie $y_i f(\mathbf x_i) = 1$. Pour i), relis l'encadré 🧮 sur la distance : que devient le rapport $\lvert f \rvert / \lVert \mathbf{w} \rVert$ quand on multiplie tout par 2 ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\lVert \mathbf{w} \rVert = \sqrt{0{,}25 + 0{,}25}$. b) $0{,}5 \times 9 - 2$. c) Divise b) par a). d) Le $y_i f(\mathbf{x}_i)$ du point 0 vaut $0{,}5 \times 6 - 2 = 1$ ; calcule les cinq autres (attention au signe de $y_i$ pour les points 3 à 5) et prends le minimum. e) Garde les points où $y_i f = 1$. f) $2/\lVert \mathbf{w} \rVert$. g) Le signe de $f(2, 3)$. h) Compare $\lvert f(2, 3) \rvert$ à 1. i) Le numérateur et le dénominateur sont multipliés par le même nombre. j) Le point 1 est-il un vecteur de support ?
+a) $\lVert \mathbf{w} \rVert = \sqrt{0{,}25 + 0{,}25}$. b) $0{,}5 \times 9 - 2$. c) Divise b) par a). d) Le $y_i f(\mathbf x_i)$ du point 0 vaut $0{,}5 \times 6 - 2 = 1$ ; calcule les cinq autres (attention au signe de $y_i$ pour les points 3 à 5) et prends le minimum. e) Garde les points où $y_i f = 1$. f) $2/\lVert \mathbf{w} \rVert$. g) Le signe de $f(2, 3)$. h) Compare $\lvert f(2, 3) \rvert$ à 1. i) Le numérateur et le dénominateur sont multipliés par le même nombre. j) Le point 1 est-il un vecteur de support ?
 
 </details>
 
@@ -380,7 +380,7 @@ a) $1 \times 3 + 2 \times 1$. b) Le carré de a). c) $\sqrt 2 \times 1 \times 2$
 
 <details><summary>Indice 1</summary>
 
-Avec le lissage de Laplace, chaque compte gagne 1 et chaque total gagne $\alpha\,p = 4$ : $\hat\theta = (N + 1)/54$.
+Avec le lissage de Laplace, chaque compte gagne 1 et chaque total gagne $\alpha \cdot p = 4$ : $\hat\theta = (N + 1)/54$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -408,7 +408,7 @@ La log-probabilité jointe d'une espèce additionne le log de son prior et les d
 </details>
 <details><summary>Indice 3</summary>
 
-a) La moyenne de 210, 215, 220, 225. b) Les écarts valent $-7{,}5$, $-2{,}5$, $2{,}5$, $7{,}5$ : moyenne de leurs carrés. c) $-\frac12 \log(2\pi \times 42{,}25) - \frac{15^2}{2 \times 42{,}25}$ : évalue. d) Même chose avec un écart de 12. e) et f) Mêmes calculs avec $\sigma^2 = 1{,}44$ et $1$. g) $\log 0{,}55 + $ c) $+$ e). h) $\log 0{,}45 + $ d) $+$ f). i) Formule de l'indice 2. j) Recommence g) à i) sans les termes du bec. k) Relis ce que suppose le produit des densités.
+a) La moyenne de 210, 215, 220, 225. b) Les écarts valent $-7{,}5$, $-2{,}5$, $2{,}5$, $7{,}5$ : moyenne de leurs carrés. c) $-\frac12 \log(2\pi \times 42{,}25) - \frac{15^2}{2 \times 42{,}25}$ : évalue. d) Même chose avec un écart de 12. e) et f) Mêmes calculs avec $\sigma^2 = 1{,}44$ et $1$. g) $\log 0{,}55 +$ c) $+$ e). h) $\log 0{,}45 +$ d) $+$ f). i) Formule de l'indice 2. j) Recommence g) à i) sans les termes du bec. k) Relis ce que suppose le produit des densités.
 
 </details>
 
@@ -421,12 +421,12 @@ Tout repose sur 1. et 2. : dérive $\sigma(z) = (1 + e^{-z})^{-1}$ comme une pui
 </details>
 <details><summary>Indice 2</summary>
 
-1. $\sigma'(z) = \frac{e^{-z}}{(1 + e^{-z})^2}$ ; écris $\frac{e^{-z}}{1 + e^{-z}} = 1 - \sigma(z)$. 2. $\frac{d}{dz}\log \hat p = 1 - \hat p$ et $\frac{d}{dz}\log(1 - \hat p) = -\hat p$. 3. $\partial z / \partial w_j = x_j$ et $\partial z / \partial b = 1$. 4. Écris la somme sur $i$ de $(\hat p_i - y_i)\,x_{ij}$ comme un produit matriciel. 7. Pour un exemple bien classé par $(\mathbf{w}_0, b_0)$, que devient $z_i$ quand on multiplie tout par $t$, et vers quoi tend $\hat p_i$ ?
+1. $\sigma'(z) = \frac{e^{-z}}{(1 + e^{-z})^2}$ ; écris $\frac{e^{-z}}{1 + e^{-z}} = 1 - \sigma(z)$. 2. $\frac{d}{dz}\log \hat p = 1 - \hat p$ et $\frac{d}{dz}\log(1 - \hat p) = -\hat p$. 3. $\partial z / \partial w_j = x_j$ et $\partial z / \partial b = 1$. 4. Écris la somme sur $i$ de $(\hat p_i - y_i) \cdot x_{ij}$ comme un produit matriciel. 7. Pour un exemple bien classé par $(\mathbf w_0, b_0)$, que devient $z_i$ quand on multiplie tout par $t$, et vers quoi tend $\hat p_i$ ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\sigma'(z) = \frac{1}{1 + e^{-z}} \times \frac{e^{-z}}{1 + e^{-z}}$ : reconnais les deux facteurs ; pour $1 - \sigma(z) = \sigma(-z)$, multiplie numérateur et dénominateur de $\frac{e^{-z}}{1 + e^{-z}}$ par $e^{z}$. 2. $\frac{d\ell}{dz} = -[y(1 - \hat p) - (1 - y)\hat p]$ : développe. 3. Règle de la chaîne : $\frac{\partial \ell}{\partial w_j} = \frac{d\ell}{dz}\,\frac{\partial z}{\partial w_j}$. 4. La $j$-ième coordonnée de $\mathbf{X}^\top \mathbf{v}$ est $\sum_i x_{ij} v_i$. 5. Dérive $\frac{\alpha}{2}\sum_j w_j^2$ par rapport à $w_j$. 6. Dérive $\hat p - y$ par rapport à $z$, avec 1. 7. Pour $y_i = 1$, $z_i \to +\infty$ et $\ell_i \to 0$ ; pour $y_i = 0$ ? Conclus sur l'infimum et le minimum. 8. Pour le perceptron, $\hat y \in \{0, 1\}$ : que vaut $y - \hat y$ pour un exemple bien classé ? Et $y - \hat p$ ?
+1. $\sigma'(z) = \frac{1}{1 + e^{-z}} \times \frac{e^{-z}}{1 + e^{-z}}$ : reconnais les deux facteurs ; pour $1 - \sigma(z) = \sigma(-z)$, multiplie numérateur et dénominateur de $\frac{e^{-z}}{1 + e^{-z}}$ par $e^{z}$. 2. $\frac{d\ell}{dz} = -[y(1 - \hat p) - (1 - y)\hat p]$ : développe. 3. Règle de la chaîne : $\frac{\partial \ell}{\partial w_j} = \frac{d\ell}{dz} \cdot \frac{\partial z}{\partial w_j}$. 4. La $j$-ième coordonnée de $\mathbf{X}^\top \mathbf{v}$ est $\sum_i x_{ij} v_i$. 5. Dérive $\frac{\alpha}{2}\sum_j w_j^2$ par rapport à $w_j$. 6. Dérive $\hat p - y$ par rapport à $z$, avec 1. 7. Pour $y_i = 1$, $z_i \to +\infty$ et $\ell_i \to 0$ ; pour $y_i = 0$ ? Conclus sur l'infimum et le minimum. 8. Pour le perceptron, $\hat y \in \lbrace 0, 1\rbrace$ : que vaut $y - \hat y$ pour un exemple bien classé ? Et $y - \hat p$ ?
 
 </details>
 
@@ -439,12 +439,12 @@ Relis l'encadré 🧮 sur la mémoire et le temps d'un kNN (§13.3) : $n \times 
 </details>
 <details><summary>Indice 2</summary>
 
-$n = 60\,000$ et $p = 784$. Pour e), multiplie le nombre d'opérations d'une requête par 10 000, puis divise par $10^{10}$. Pour f) et g), une matrice $a \times b$ de `float64` occupe $8ab$ octets. Pour h), $10 \times 784$ poids et 10 biais.
+$n = 60\ 000$ et $p = 784$. Pour e), multiplie le nombre d'opérations d'une requête par 10 000, puis divise par $10^{10}$. Pour f) et g), une matrice $a \times b$ de `float64` occupe $8ab$ octets. Pour h), $10 \times 784$ poids et 10 biais.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $60\,000 \times 784$. b) Multiplie a) par 8, puis divise par $10^6$. c) Même chose avec 1 octet. d) $3 \times$ a). e) $10\,000 \times$ d) $/ 10^{10}$. f) $10\,000 \times 60\,000 \times 8$ octets, en Go. g) $500 \times 60\,000 \times 8$ octets, en Mo. h) $10 \times 785$. i) b) en octets divisé par $8 \times$ h). j) $60\,000 \times 50 \times 8$ octets.
+a) $60\ 000 \times 784$. b) Multiplie a) par 8, puis divise par $10^6$. c) Même chose avec 1 octet. d) $3 \times$ a). e) $10\ 000 \times$ d) $/ 10^{10}$. f) $10\ 000 \times 60\ 000 \times 8$ octets, en Go. g) $500 \times 60\ 000 \times 8$ octets, en Mo. h) $10 \times 785$. i) b) en octets divisé par $8 \times$ h). j) $60\ 000 \times 50 \times 8$ octets.
 
 </details>
 
@@ -631,7 +631,7 @@ erased_13 = ...    # the first k whose prediction at [ISLAND_13] is 0
 
 <details><summary>Indice 1</summary>
 
-`pairwise_distances` : convertis en tableaux de flottants, vérifie les dimensions (`ndim`, `shape[1]`) et l'absence de `NaN` (`np.isnan(...).any()`), puis `diff = A[:, None, :] - B[None, :, :]` (forme `(n_a, n_b, d)`) et une réduction sur le dernier axe. Calcule bien la **différence** de chaque paire : l'identité $\lVert\mathbf{a}\rVert^2 - 2\,\mathbf{a}\cdot\mathbf{b} + \lVert\mathbf{b}\rVert^2$, plus rapide (🛠️ 13.34 la mesure), perd en précision : loin de l'origine, un point n'y est plus à distance 0 de lui-même (l'écart dépasse $10^{-9}$, ou la racine d'un nombre négatif donne `nan`). `fit` ne calcule rien : il vérifie et range des copies (`np.array(X, dtype=float)` copie). `kneighbors` trie les distances de chaque ligne.
+`pairwise_distances` : convertis en tableaux de flottants, vérifie les dimensions (`ndim`, `shape[1]`) et l'absence de `NaN` (`np.isnan(...).any()`), puis `diff = A[:, None, :] - B[None, :, :]` (forme `(n_a, n_b, d)`) et une réduction sur le dernier axe. Calcule bien la **différence** de chaque paire : l'identité $\lVert\mathbf{a}\rVert^2 - 2 \cdot \mathbf{a}\cdot\mathbf{b} + \lVert\mathbf{b}\rVert^2$, plus rapide (🛠️ 13.34 la mesure), perd en précision : loin de l'origine, un point n'y est plus à distance 0 de lui-même (l'écart dépasse $10^{-9}$, ou la racine d'un nombre négatif donne `nan`). `fit` ne calcule rien : il vérifie et range des copies (`np.array(X, dtype=float)` copie). `kneighbors` trie les distances de chaque ligne.
 
 </details>
 <details><summary>Indice 2</summary>

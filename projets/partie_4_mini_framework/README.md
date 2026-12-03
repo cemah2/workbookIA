@@ -31,7 +31,7 @@ Les formes d'une couche dense, à l'aller et au retour (le cheat-sheet du ch. 18
 
 ![Une couche dense pour n = 6 exemples, 4 entrées, 3 neurones, chaque bloc dessiné à l'échelle : à l'aller X (6, 4) @ W (4, 3) + b = Z (6, 3) ; au retour dW = Xᵀ (4, 6) @ Δ (6, 3), db = 1ᵀ @ Δ, dX = Δ @ Wᵀ (3, 4)](../../chapitres/ch18_backprop/figures/formes_retropropagation.png)
 
-*À regarder : chaque gradient a exactement la forme de son tableau ; `Dense.backward` range $d\mathbf{W} = \mathbf{X}^\top\boldsymbol{\Delta}$ et $d\mathbf{b}$ dans la couche, et rend $d\mathbf{X} = \boldsymbol{\Delta}\mathbf{W}^\top$ à la couche d'avant.*
+*À regarder : chaque gradient a exactement la forme de son tableau ; `Dense.backward` range* $d\mathbf{W} = \mathbf{X}^\top\boldsymbol{\Delta}$ *et* $d\mathbf{b}$ *dans la couche, et rend* $d\mathbf{X} = \boldsymbol{\Delta}\mathbf{W}^\top$ *à la couche d'avant.*
 
 **Ta librairie, minifw, PyTorch.** Le tableau du §20.9 de la fiche du ch. 20, avec la colonne de ce projet : chaque ligne est une pièce que tu as déjà écrite, que `minifw` emballe, et que PyTorch fait à ta place.
 

@@ -125,7 +125,7 @@ Relis le tableau du §20.4.5 à 20.4.7 de la fiche, et la formule du nombre de p
 </details>
 <details><summary>Indice 2</summary>
 
-$(k^2 C_{in} + 1)\,C_{out}$ paramètres. Un pooling $k \times k$ à blocs disjoints divise la largeur par $k$ (partie entière). Un filtre $3 \times 3$ déborde d'un pixel de chaque côté de l'image.
+$(k^2 C_{in} + 1) \cdot C_{out}$ paramètres. Un pooling $k \times k$ à blocs disjoints divise la largeur par $k$ (partie entière). Un filtre $3 \times 3$ déborde d'un pixel de chaque côté de l'image.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -255,7 +255,7 @@ Relis, au ch. 17, la softmax stable et la dérivée de la sigmoïde, puis l'enca
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathrm{log\_softmax}(\mathbf{z})_k = z_k - \log\sum_j e^{z_j}$, et $\log\sum_j e^{z_j} = z_{\max} + \log\sum_j e^{z_j - z_{\max}}$. Calculer d'abord la softmax puis son logarithme ferait apparaître $e^{-1000}$, qui vaut 0 en `float32`. Pour c) : $\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$, une formule **en $z$** qui s'écrit avec la sortie $a = \sigma(z)$.
+$\mathrm{log\_softmax}(\mathbf{z})_ k = z_k - \log\sum_j e^{z_j}$, et $\log\sum_j e^{z_j} = z_{\max} + \log\sum_j e^{z_j - z_{\max}}$. Calculer d'abord la softmax puis son logarithme ferait apparaître $e^{-1000}$, qui vaut 0 en `float32`. Pour c) : $\sigma'(z) = \sigma(z) \cdot (1 - \sigma(z))$, une formule **en $z$** qui s'écrit avec la sortie $a = \sigma(z)$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -354,7 +354,7 @@ Une feature = une colonne. Pour normaliser, la variance divise par 4 ; pour la s
 </details>
 <details><summary>Indice 3</summary>
 
-a) $(1 + 3 + 5 + 7)/4 = 4$. Pour c), les écarts à la moyenne sont $-3, -1, 1, 3$ ; pour d), fais de même avec la colonne 2 ; pour e) et f), applique $\hat x = (x - \mu)/\sigma$ puis $y = \gamma\hat x + \beta$ ; pour g), que vaut la moyenne des $\hat x$ ? Pour h) à j), applique la mise à jour ; pour k), $\gamma_1\,(4 - \mu^{\text{run}}_1)/\sqrt{\sigma^{2,\text{run}}_1} + \beta_1$.
+a) $(1 + 3 + 5 + 7)/4 = 4$. Pour c), les écarts à la moyenne sont $-3, -1, 1, 3$ ; pour d), fais de même avec la colonne 2 ; pour e) et f), applique $\hat x = (x - \mu)/\sigma$ puis $y = \gamma\hat x + \beta$ ; pour g), que vaut la moyenne des $\hat x$ ? Pour h) à j), applique la mise à jour ; pour k), $\gamma_1 \cdot (4 - \mu^{\text{run}}_ 1)/\sqrt{\sigma^{2,\text{run}}_ 1} + \beta_1$.
 
 </details>
 
@@ -367,12 +367,12 @@ Revois au ch. 2 l'espérance et la variance d'une variable de Bernoulli, puis re
 </details>
 <details><summary>Indice 2</summary>
 
-1. $m^2 = m$ pour une variable qui vaut 0 ou 1. 2. Un masque est une suite de $n$ bits. 3. Linéarité de l'espérance. 4. Pose $w' = (1 - p)\,w$ et compare les deux calculs, en entraînement puis au test. 5. Énumère les quatre masques, chacun de probabilité $\frac14$ ; l'inégalité porte sur les fonctions convexes.
+1. $m^2 = m$ pour une variable qui vaut 0 ou 1. 2. Un masque est une suite de $n$ bits. 3. Linéarité de l'espérance. 4. Pose $w' = (1 - p) \cdot w$ et compare les deux calculs, en entraînement puis au test. 5. Énumère les quatre masques, chacun de probabilité $\frac14$ ; l'inégalité porte sur les fonctions convexes.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\mathbb{E}[m] = 1 - p$, donc $\mathbb{E}[\tilde a] = a\,(1 - p)/(1 - p)$ ; pour la variance, calcule $\mathbb{E}[\tilde a^2] = a^2\,\mathbb{E}[m^2]/(1 - p)^2$ puis retire $a^2$. 2. $2^n$ masques ; pour $n = 100$, utilise $2^{10} \approx 10^3$. 3. $\mathbb{E}[z] = \sum_i w_i a_i\,\mathbb{E}[m_i]$. 4. En entraînement, $\sum_i w'_i a_i m_i/(1 - p) = \sum_i w_i a_i m_i$ : les deux réseaux calculent la même chose ; regarde ensuite ce que chacun utilise au test. 5. Les quatre valeurs de $z$ sont $0$, $1$, $-1$ et $0$ ; compare la moyenne de $h(z)$ à $h$ de la moyenne, et pense à l'inégalité de Jensen.
+1. $\mathbb{E}[m] = 1 - p$, donc $\mathbb{E}[\tilde a] = a \cdot (1 - p)/(1 - p)$ ; pour la variance, calcule $\mathbb{E}[\tilde a^2] = a^2 \cdot \mathbb{E}[m^2]/(1 - p)^2$ puis retire $a^2$. 2. $2^n$ masques ; pour $n = 100$, utilise $2^{10} \approx 10^3$. 3. $\mathbb{E}[z] = \sum_i w_i a_i \cdot \mathbb{E}[m_i]$. 4. En entraînement, $\sum_i w'_ i a_i m_i/(1 - p) = \sum_i w_i a_i m_i$ : les deux réseaux calculent la même chose ; regarde ensuite ce que chacun utilise au test. 5. Les quatre valeurs de $z$ sont $0$, $1$, $-1$ et $0$ ; compare la moyenne de $h(z)$ à $h$ de la moyenne, et pense à l'inégalité de Jensen.
 
 </details>
 
@@ -390,7 +390,7 @@ Le zero-padding de 1 garde la taille à chaque convolution ; chaque pooling divi
 </details>
 <details><summary>Indice 3</summary>
 
-a) $224/2^5 = 7$. Pour b), $(9 \times 3 + 1) \times 64$ ; pour c), fais un tableau à 13 lignes $(9\,C_{in} + 1)\,C_{out}$ et additionne (la deuxième ligne est $(9 \times 64 + 1) \times 64 = 36\,928$) ; pour d), $25\,088 \times 4\,096 + 4\,096$ ; pour e), ajoute les deux autres couches denses ; pour f), divise les paramètres des trois couches denses par le total, puis multiplie par 100 ; pour g), multiplie le total par 4 octets et divise par $10^6$ ; pour h), compare ton résultat de g) et 527,8 : quelle unité donne le plus petit nombre ?
+a) $224/2^5 = 7$. Pour b), $(9 \times 3 + 1) \times 64$ ; pour c), fais un tableau à 13 lignes $(9 \cdot C_{in} + 1) \cdot C_{out}$ et additionne (la deuxième ligne est $(9 \times 64 + 1) \times 64 = 36\ 928$) ; pour d), $25\ 088 \times 4\ 096 + 4\ 096$ ; pour e), ajoute les deux autres couches denses ; pour f), divise les paramètres des trois couches denses par le total, puis multiplie par 100 ; pour g), multiplie le total par 4 octets et divise par $10^6$ ; pour h), compare ton résultat de g) et 527,8 : quelle unité donne le plus petit nombre ?
 
 </details>
 
@@ -421,12 +421,12 @@ Relis la rétropropagation à travers une somme et un produit (ch. 18), puis les
 </details>
 <details><summary>Indice 2</summary>
 
-1. $y_i$ dépend de $\beta$ et $\gamma$ directement. 2. $\sum_i(x_i - \mu) = 0$. 3. Chaque $x_j$ agit sur $\hat x_i$ par trois chemins : directement, par $\mu$ et par $\sigma^2$ (donc par $s$). 4. Règle de la chaîne : $\partial L/\partial x_j = \sum_i g_i\,\gamma\,\partial\hat x_i/\partial x_j$. 5. Utilise la question 2. 6. $\mu$ et $\sigma^2$ ne dépendent plus de $x$. 7. Que vaut $\sigma^2$ pour une seule valeur ? 8. Une seule feature par canal.
+1. $y_i$ dépend de $\beta$ et $\gamma$ directement. 2. $\sum_i(x_i - \mu) = 0$. 3. Chaque $x_j$ agit sur $\hat x_i$ par trois chemins : directement, par $\mu$ et par $\sigma^2$ (donc par $s$). 4. Règle de la chaîne : $\partial L/\partial x_j = \sum_i g_i \cdot \gamma \cdot \partial\hat x_i/\partial x_j$. 5. Utilise la question 2. 6. $\mu$ et $\sigma^2$ ne dépendent plus de $x$. 7. Que vaut $\sigma^2$ pour une seule valeur ? 8. Une seule feature par canal.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\partial y_i/\partial\beta = 1$ et $\partial y_i/\partial\gamma = \hat x_i$. 3. $\partial\mu/\partial x_j = 1/m$ ; $\partial\sigma^2/\partial x_j = \frac2m(x_j - \mu)$, le terme en $\partial\mu/\partial x_j$ étant multiplié par $\sum_i(x_i - \mu) = 0$ ; avec $\partial s/\partial x_j = -\frac12(\sigma^2 + \epsilon)^{-3/2}\,\partial\sigma^2/\partial x_j$, montre que $\partial\hat x_i/\partial x_j = s\,(\delta_{ij} - \frac1m - \frac1m\hat x_i\hat x_j)$. 4. Remplace dans la somme et sépare les trois termes. 5. Somme sur $j$ en utilisant $\sum_j \hat x_j = 0$, puis $\sum_j \hat x_j^2$. 6. Il ne reste que le chemin direct. 7. $\hat x = 0$ quelle que soit l'entrée. 8. Les sommes portent sur $n$, $h$ et $w$.
+1. $\partial y_i/\partial\beta = 1$ et $\partial y_i/\partial\gamma = \hat x_i$. 3. $\partial\mu/\partial x_j = 1/m$ ; $\partial\sigma^2/\partial x_j = \frac2m(x_j - \mu)$, le terme en $\partial\mu/\partial x_j$ étant multiplié par $\sum_i(x_i - \mu) = 0$ ; avec $\partial s/\partial x_j = -\frac12(\sigma^2 + \epsilon)^{-3/2} \cdot \partial\sigma^2/\partial x_j$, montre que $\partial\hat x_i/\partial x_j = s \cdot (\delta_{ij} - \frac1m - \frac1m\hat x_i\hat x_j)$. 4. Remplace dans la somme et sépare les trois termes. 5. Somme sur $j$ en utilisant $\sum_j \hat x_j = 0$, puis $\sum_j \hat x_j^2$. 6. Il ne reste que le chemin direct. 7. $\hat x = 0$ quelle que soit l'entrée. 8. Les sommes portent sur $n$, $h$ et $w$.
 
 </details>
 
@@ -444,7 +444,7 @@ Coût total = coût par image × nombre d'images × nombre d'epochs. Durée = co
 </details>
 <details><summary>Indice 3</summary>
 
-a) $3 \times 15{,}5 = 46{,}5$ milliards par image. Pour b), multiplie par $1{,}28 \times 10^6$ et par 74, puis divise par $10^{18}$ ; pour c) et d), divise par le débit puis par 86 400 ; pour e), $4 \times 4 \times 138\,357\,544$ octets, divisés par $10^9$.
+a) $3 \times 15{,}5 = 46{,}5$ milliards par image. Pour b), multiplie par $1{,}28 \times 10^6$ et par 74, puis divise par $10^{18}$ ; pour c) et d), divise par le débit puis par 86 400 ; pour e), $4 \times 4 \times 138\ 357\ 544$ octets, divisés par $10^9$.
 
 </details>
 
@@ -843,7 +843,7 @@ Relis le §20.4.4 de la fiche, tes calculs de ✏️ 20.4 et ta preuve ∂ 20.8 
 </details>
 <details><summary>Indice 2</summary>
 
-Une fonction privée choisit les axes des statistiques : `(0,)` pour un `x` 2-D, `(0, 2, 3)` pour un 4-D (sinon `ValueError`) ; une autre remet un vecteur de taille `C` à la forme diffusable `(1, C)` ou `(1, C, 1, 1)`. Vérifie toutes les formes avant de calculer. En entraînement : `mean` et `var` (biaisée) sur ces axes, `x_hat`, puis `running_mean *= 1 - momentum` et `running_mean += momentum * mean` (en place), de même pour la variance, avec le facteur $\frac{m}{m-1}$. Garde dans le cache (un dictionnaire, par exemple) `x_hat`, `1 / sqrt(var + eps)`, une copie de `gamma`, les axes, $m$ et le mode. La passe arrière : en entraînement, la formule de ∂ 20.8 ; en évaluation, les statistiques glissantes sont des constantes, d'où $dx = \gamma\,g/\sqrt{\sigma^{2,\text{run}} + \epsilon}$ ; `dgamma` et `dbeta` se calculent de la même façon dans les deux modes.
+Une fonction privée choisit les axes des statistiques : `(0,)` pour un `x` 2-D, `(0, 2, 3)` pour un 4-D (sinon `ValueError`) ; une autre remet un vecteur de taille `C` à la forme diffusable `(1, C)` ou `(1, C, 1, 1)`. Vérifie toutes les formes avant de calculer. En entraînement : `mean` et `var` (biaisée) sur ces axes, `x_hat`, puis `running_mean *= 1 - momentum` et `running_mean += momentum * mean` (en place), de même pour la variance, avec le facteur $\frac{m}{m-1}$. Garde dans le cache (un dictionnaire, par exemple) `x_hat`, `1 / sqrt(var + eps)`, une copie de `gamma`, les axes, $m$ et le mode. La passe arrière : en entraînement, la formule de ∂ 20.8 ; en évaluation, les statistiques glissantes sont des constantes, d'où $dx = \gamma \cdot g/\sqrt{\sigma^{2,\text{run}} + \epsilon}$ ; `dgamma` et `dbeta` se calculent de la même façon dans les deux modes.
 
 </details>
 <details><summary>Indice 3</summary>

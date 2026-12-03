@@ -392,13 +392,13 @@ PART_A = Part("A", "Dériver sur ordinateur : le pas h et les cycles solaires",
 - applique la formule demandée : elle marche telle quelle sur un tableau de points, pourvu que `f` accepte les tableaux (comme `np.sin`) ;
 - pour un `x` scalaire (`np.ndim(x) == 0`), renvoie un `float` Python ; sinon (un tableau ou une liste), convertis d'abord `x` avec `np.asarray(x, dtype=float)`, et renvoie un tableau de flottants de la même forme.
 
-Vérifications sur $f(x) = x\,e^{-x}$ (`f_11`), au point $x = 0{,}2$. La cellule de vérification appelle tes fonctions :
+Vérifications sur $f(x) = x \cdot e^{-x}$ (`f_11`), au point $x = 0{,}2$. La cellule de vérification appelle tes fonctions :
 a) la pente **centrée**, avec $h = 0{,}01$ ;
 b) la pente **avant**, avec le même pas $h = 0{,}01$ ;
 c) la dérivée seconde, avec le pas par défaut ;
 puis deux contrôles d'erreurs et les tests des deux fonctions.
 
-Dans tes notes : la dérivée exacte est $f'(x) = (1 - x)\,e^{-x}$. Compare-lui a) et b) : de combien chacune s'en écarte-t-elle, avec le même pas ? Même question pour c), avec $f''(x) = (x - 2)\,e^{-x}$.""",
+Dans tes notes : la dérivée exacte est $f'(x) = (1 - x) \cdot e^{-x}$. Compare-lui a) et b) : de combien chacune s'en écarte-t-elle, avec le même pas ? Même question pour c), avec $f''(x) = (x - 2) \cdot e^{-x}$.""",
        given=r'''def f_11(x):
     """x e^(-x): works on numbers and on NumPy arrays."""
     return x * np.exp(-x)
@@ -435,7 +435,7 @@ wb.record("5.11b", forward_11, decimals=4, mistakes={"c'est la différence ARRI�
 wb.record("5.11c", curvature_11, decimals=4, mistakes={"c'est la pente : on demande la dérivée seconde, (f(x + h) − 2 f(x) + f(x − h)) / h²": slope_11,
                                                         "tu as divisé par 2h² : la différence seconde se divise par h²": curvature_11 / 2})''',
        note="Avec le même pas $h = 0{,}01$, la pente centrée s'écarte de la dérivée exacte d'environ $3{,}8 \\times "
-            "10^{-5}$, la pente avant d'environ $7{,}3 \\times 10^{-3}$, presque exactement $\\frac{h}{2}\\,|f''(0{,}2)| "
+            "10^{-5}$, la pente avant d'environ $7{,}3 \\times 10^{-3}$, presque exactement $\\frac{h}{2}\\thinspace|f''(0{,}2)| "
             "\\approx 0{,}005 \\times 1{,}47$ : à pas égal, la différence centrée est environ 200 fois plus précise "
             "(erreur en $h^2$ contre $h$, ∂ 5.6). Avec son pas par défaut, $10^{-5}$, elle est même juste à "
             "$4 \\times 10^{-11}$ près. La dérivée seconde, avec "
@@ -717,17 +717,17 @@ PART_B = Part("B", "Le gradient : le calculer, le déboguer, le lire sur une car
        tracks="R, M, C", mylearn="calculus.py",
        body=MYLEARN_SHORT + r"""
 
-Écris `numerical_gradient(f, x, h=1e-5)` (lis sa docstring) : pour chaque position $i$ de `x`, la différence centrée $\frac{f(\mathbf{x} + h\,\mathbf{e}_i) - f(\mathbf{x} - h\,\mathbf{e}_i)}{2h}$, où $\mathbf{e}_i$ vaut 1 à la position $i$ et 0 ailleurs.
+Écris `numerical_gradient(f, x, h=1e-5)` (lis sa docstring) : pour chaque position $i$ de `x`, la différence centrée $\frac{f(\mathbf{x} + h \cdot \mathbf e_i) - f(\mathbf{x} - h \cdot \mathbf e_i)}{2h}$, où $\mathbf e_i$ vaut 1 à la position $i$ et 0 ailleurs.
 - Travaille sur une **copie en flottants** : `point = np.array(x, dtype=float)` (contrairement à `np.asarray`, `np.array` copie toujours). Le tableau de l'appelant ne doit jamais changer, pas même pendant les appels à `f`.
 - `x` peut avoir n'importe quelle forme : une matrice de poids, par exemple. `point.reshape(-1)` en donne une vue à plat (modifier la vue modifie `point`), et `np.zeros_like(point)` prépare un gradient de la même forme.
 - Pour chaque position : garde l'ancienne valeur, pose `ancienne + h`, évalue `f`, pose `ancienne - h`, évalue `f`, puis **remets l'ancienne valeur** telle quelle (ne la recalcule pas : `+ h`, `- 2 * h` puis `+ h` ne redonnent pas toujours exactement le même nombre).
 
 La cellule de vérification appelle ta fonction :
 a) le gradient de la fonction de Rosenbrock (`rosenbrock`, $a = 1$, $b = 100$) au point $(-0{,}5 ;\ 0{,}5)$ ; elle le compare au gradient exact, `rosenbrock_gradient` ;
-b) le gradient de la loss $L(\mathbf{W}) = \sum_i \big((\mathbf{W}\mathbf{v})_i - t_i\big)^2$ (`loss_15`) par rapport à la **matrice** $\mathbf{W}$, au point `W_15` (une matrice 2 × 3) ;
+b) le gradient de la loss $L(\mathbf{W}) = \sum_i \big((\mathbf{W}\mathbf{v})_ i - t_i\big)^2$ (`loss_15`) par rapport à la **matrice** $\mathbf{W}$, au point `W_15` (une matrice 2 × 3) ;
 puis le contrôle que `W_15` n'a pas changé, et les tests de `numerical_gradient`.
 
-Dans tes notes : combien d'appels à `loss_15` a-t-il fallu pour b) ? Vérifie b) à la main avec la formule $\nabla_{\mathbf{W}} L = 2\,(\mathbf{W}\mathbf{v} - \mathbf{t})\,\mathbf{v}^\top$ (0B).""",
+Dans tes notes : combien d'appels à `loss_15` a-t-il fallu pour b) ? Vérifie b) à la main avec la formule $\nabla_{\mathbf{W}} L = 2 \cdot (\mathbf{W}\mathbf{v} - \mathbf{t})\mathbf{v}^\top$ (0B).""",
        given=r'''W_15 = np.array([[1.0, 0.0, -1.0],
                  [0.5, 2.0, 0.0]])
 V_15 = np.array([1.0, 2.0, 3.0])
@@ -763,7 +763,7 @@ wb.record("5.15b", grad_W_15, decimals=4, mistakes={"tu as divisé par h au lieu
        note="Il faut deux évaluations par coordonnée : 4 pour a), 12 pour b), et $2n$ pour $n$ paramètres (🧮 5.9). Le "
             "gradient de b) a la forme de $\\mathbf{W}$ : chaque poids reçoit sa dérivée partielle. À la main, "
             "$\\mathbf{W}\\mathbf{v} = (-2 ;\\ 4{,}5)$, donc $\\mathbf{W}\\mathbf{v} - \\mathbf{t} = (-2 ;\\ 3{,}5)$ et "
-            "$2\\,(\\mathbf{W}\\mathbf{v} - \\mathbf{t})\\,\\mathbf{v}^\\top$ redonne exactement b). En $(-0{,}5 ;\\ 0{,}5)$, la "
+            "$2 \\cdot (\\mathbf{W}\\mathbf{v} - \\mathbf{t})\\mathbf{v}^\\top$ redonne exactement b). En $(-0{,}5 ;\\ 0{,}5)$, la "
             "pente de Rosenbrock est déjà forte : la vallée $y = x^2$ passe juste en dessous, en $y = 0{,}25$."),
 
     Ex("5.16", "🐛", 2, 20, "Le gradient qui abîme son entrée",
@@ -1003,10 +1003,10 @@ PART_C = Part("C", "Descendre : le learning rate, les points selles, autograd",
 Écris `gradient_descent(grad, x0, lr=0.01, n_steps=100, tol=None, maximize=False)` (lis sa docstring) :
 - lève une `ValueError` si `lr <= 0`, si `n_steps < 0`, ou si `tol` est donné et négatif ;
 - pars d'une copie en flottants de `x0`, et range chaque point visité dans une liste (des **copies** : `x.copy()`) ;
-- à chaque pas : évalue le gradient au point courant ; si `tol` est donné et que la norme euclidienne de ce gradient (`np.linalg.norm`, sur toutes ses composantes) est **strictement** inférieure à `tol`, arrête-toi sans bouger ; sinon, fais le pas $\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$, ou $\mathbf{x} + \eta\,\nabla f(\mathbf{x})$ si `maximize` ;
+- à chaque pas : évalue le gradient au point courant ; si `tol` est donné et que la norme euclidienne de ce gradient (`np.linalg.norm`, sur toutes ses composantes) est **strictement** inférieure à `tol`, arrête-toi sans bouger ; sinon, fais le pas $\mathbf{x} \leftarrow \mathbf{x} - \eta \cdot \nabla f(\mathbf{x})$, ou $\mathbf{x} + \eta \cdot \nabla f(\mathbf{x})$ si `maximize` ;
 - renvoie le dernier point et le tableau du chemin (`np.array` de la liste), de forme `(nombre de pas faits + 1, *x0.shape)`.
 
-Vérifications sur deux fonctions dont les gradients sont fournis : $q(\mathbf{v}) = (v_0 + 1)^2 + 4\,(v_1 - 0{,}5)^2$, de minimum $(-1 ;\ 0{,}5)$, et $m(\mathbf{v}) = -(v_0 - 1)^2 - 2\,(v_1 + 2)^2$, de maximum $(1 ;\ -2)$. La cellule de vérification appelle ta fonction :
+Vérifications sur deux fonctions dont les gradients sont fournis : $q(\mathbf{v}) = (v_0 + 1)^2 + 4 \cdot (v_1 - 0{,}5)^2$, de minimum $(-1 ;\ 0{,}5)$, et $m(\mathbf{v}) = -(v_0 - 1)^2 - 2 \cdot (v_1 + 2)^2$, de maximum $(1 ;\ -2)$. La cellule de vérification appelle ta fonction :
 a) le point atteint sur $q$ depuis $(1, 1)$, avec `lr=0.1` et 15 pas ;
 b) le nombre de pas faits sur $q$ depuis $(1, 1)$, avec `lr=0.1`, `n_steps=1000` et `tol=1e-3` ;
 c) le point atteint en **montant** $m$ depuis $(0, 0)$, avec `lr=0.2` et 3 pas ;
@@ -1052,13 +1052,13 @@ wb.record("5.18b", n_done_18, mistakes={"ta descente fait un pas de trop : teste
                                         "tol n'est pas pris en compte : avant chaque pas, arrête-toi si la norme du gradient est < tol": 1000})
 wb.record("5.18c", top_18, decimals=4, mistakes={"tu es descendu : avec maximize=True, on AJOUTE lr × gradient": mylearn.calculus.gradient_descent(grad_m_18, [0.0, 0.0], lr=0.2, n_steps=3)[0]})''',
        after=[("md", "**🎛️ Manipulation (fournie, rien à écrire)** : le learning rate sur le plus simple des bols, "
-                     "$L = \\tfrac{a}{2}\\,x^2$ avec $a = 2$ (donc $L = x^2$ et $L' = 2x$). Curseurs $\\eta$ et "
+                     "$L = \\tfrac{a}{2} \\cdot x^2$ avec $a = 2$ (donc $L = x^2$ et $L' = 2x$). Curseurs $\\eta$ et "
                      "$x_0$, bouton « ▶ un pas » : chaque pas multiplie l'écart au minimum par $1 - \\eta a$, écrit "
                      "en haut avec le verdict. Cherche les deux frontières : celle où la bille cesse de glisser et "
                      "se met à sauter d'un côté à l'autre, et celle où elle s'envole. Sans curseurs (notebook "
                      "exécuté, GitHub), quatre valeurs de $\\eta$ côte à côte."),
               ("code", "from wb import widgets as wbw\n\nwbw.lr_explorer(\"1d\", a=2.0)\nplt.show()"),
-              ("md", "**🎛️ La même chose dans une vallée**, $x^2 + 10\\,y^2$, dix fois plus courbée selon $y$ que "
+              ("md", "**🎛️ La même chose dans une vallée**, $x^2 + 10 \\cdot y^2$, dix fois plus courbée selon $y$ que "
                      "selon $x$ : deux facteurs, $1 - 2\\eta$ et $1 - 20\\eta$, mais un seul $\\eta$ pour les "
                      "deux. Monte $\\eta$ doucement : à partir de quelle valeur la trajectoire zigzague-t-elle en "
                      "$y$ ? à partir de laquelle s'envole-t-elle ? et pendant ce temps, que fait $x$ ? C'est "
@@ -1075,7 +1075,7 @@ wb.record("5.18c", top_18, decimals=4, mistakes={"tu es descendu : avec maximize
        "mesurer l'effet du learning rate sur une surface dont les deux directions n'ont pas la même courbure.",
        "Ex 5.18 · Ex 1.17 · ✏️ 5.3 · fiche §5.4 (un learning rate pour plusieurs courbures)", thread="synthétique",
        tracks="C",
-       body=r"""Le bol $b(\mathbf{v}) = v_0^2 + 10\,v_1^2$ est dix fois plus courbé selon $v_1$ que selon $v_0$. Avec ta fonction `gradient_descent`, descends-le depuis $(2, 1)$, 50 pas, avec chacun des learning rates de `LRS_19` : 0,01 ; 0,05 ; 0,09 ; 0,1 et 0,11.
+       body=r"""Le bol $b(\mathbf{v}) = v_0^2 + 10 \cdot v_1^2$ est dix fois plus courbé selon $v_1$ que selon $v_0$. Avec ta fonction `gradient_descent`, descends-le depuis $(2, 1)$, 50 pas, avec chacun des learning rates de `LRS_19` : 0,01 ; 0,05 ; 0,09 ; 0,1 et 0,11.
 
 Écris `distances_19(lr)` : la distance au minimum $(0, 0)$ de chacun des 51 points du chemin, départ compris (un tableau de 51 nombres ; `np.linalg.norm(..., axis=1)`). La vérification contrôle tes distances avec la formule exacte (à chaque pas, $v_0$ est multiplié par $1 - 2\eta$ et $v_1$ par $1 - 20\eta$, ✏️ 5.3), puis trace les distances pas à pas, en échelle logarithmique, et les cinq trajectoires sur la carte du bol.
 
@@ -1154,7 +1154,7 @@ wb.record("5.20c", prediction_5_20c, mistakes={"trop tôt : près du point selle
                                "⏳ Ex 5.20 : écris d'abord tes trois prédictions, puis relance cette cellule.",
                                measured=MEASURED_20)),
               ("md", "Près du point selle, $|y|$ est petit et $y^3$ est négligeable devant $y$ : un pas fait alors "
-                     "$y \\leftarrow y - \\eta\\,(y^3 - y) \\approx (1 + \\eta)\\,y = 1{,}1\\,y$.\n\n"
+                     "$y \\leftarrow y - \\eta \\cdot (y^3 - y) \\approx (1 + \\eta) \\cdot y = 1{,}1 \\cdot y$.\n\n"
                      "d) `extra_steps_5_20d` : avec ce facteur, combien de pas de plus faut-il pour que $|y|$ dépasse "
                      "0,5 quand le départ est $10^{-12}$ au lieu de $10^{-6}$, un million de fois plus près de l'axe ? "
                      "(un entier, arrondi au plus proche ; compare-le ensuite à l'expérience)"),
@@ -1454,7 +1454,7 @@ print("after 3,000 steps:", end_22, "f =", rosenbrock(end_22), "· after 1 step:
        "`@pytest.mark.parametrize`.",
        "Ex 5.15 · 0A.62 (pytest, parametrize) · Ex 4.23", thread="—", tracks="C",
        body=r"""Pour une fonction numérique, on ne connaît pas toujours la valeur exacte attendue ; on connaît en revanche des **propriétés** qu'elle doit respecter sur beaucoup d'entrées. C'est l'idée des **tests de propriétés** : un même test, répété sur plusieurs entrées avec `@pytest.mark.parametrize` (0A.62). Pour un gradient numérique, par exemple :
-- sur une forme quadratique $f(\mathbf{x}) = \mathbf{x}^\top A\,\mathbf{x} + \mathbf{b}^\top\mathbf{x}$, le gradient exact est $(A + A^\top)\,\mathbf{x} + \mathbf{b}$ (0B), et la différence centrée le retrouve aux arrondis près ; on peut le vérifier en dimension 1, 2, 5…, avec des $A$, $\mathbf{b}$ et $\mathbf{x}$ tirés au hasard avec une graine ;
+- sur une forme quadratique $f(\mathbf{x}) = \mathbf{x}^\top A \cdot \mathbf{x} + \mathbf{b}^\top\mathbf{x}$, le gradient exact est $(A + A^\top) \cdot \mathbf{x} + \mathbf{b}$ (0B), et la différence centrée le retrouve aux arrondis près ; on peut le vérifier en dimension 1, 2, 5…, avec des $A$, $\mathbf{b}$ et $\mathbf{x}$ tirés au hasard avec une graine ;
 - un point écrit en entiers donne le même gradient que le même point écrit en flottants ;
 - le gradient a la forme du point, même quand le point est une matrice.
 
@@ -1494,7 +1494,7 @@ my_tests_23 = [test_matches_the_gradient_of_a_quadratic_form, test_an_integer_po
                test_the_gradient_of_a_matrix_has_its_shape]
 ''' + CHECK_23,
        note="Chaque propriété attrape un bug. La forme quadratique, avec une tolérance de $10^{-6}$, attrape la "
-            "différence avant (bug 1) : son erreur, environ $h\\,A_{ii}$, vaut quelques $10^{-5}$, alors que la "
+            "différence avant (bug 1) : son erreur, environ $h \\cdot A_{ii}$, vaut quelques $10^{-5}$, alors que la "
             "différence centrée est exacte sur un polynôme de degré 2, aux arrondis près (∂ 5.6). Le point entier "
             "attrape le bug 2 (les décalages de $h$ sont tronqués), à condition de choisir un point où la vraie dérivée "
             "n'est pas nulle : en $(0, 0)$, les décalages tronqués donnent un gradient nul qui peut être juste par "
@@ -1512,11 +1512,11 @@ my_tests_23 = [test_matches_the_gradient_of_a_quadratic_form, test_an_integer_po
 
 Écris `classify_critical_point(f, x, h=1e-3, tol=1e-6, grad_tol=1e-4)` (lis sa docstring) :
 - `x` doit être à une dimension, sinon `ValueError` ; si la norme de `numerical_gradient(f, x)` (ta fonction de 5.15, avec son pas par défaut) dépasse `grad_tol`, `x` n'est pas un point critique : `ValueError` ;
-- les directions $\mathbf{d}$ : les axes $\mathbf{e}_i$, puis les diagonales $\mathbf{e}_i + \mathbf{e}_j$ et $\mathbf{e}_i - \mathbf{e}_j$ pour $i < j$ (`np.eye(n)` donne les $\mathbf{e}_i$) ;
+- les directions $\mathbf{d}$ : les axes $\mathbf e_i$, puis les diagonales $\mathbf e_i + \mathbf e_j$ et $\mathbf e_i - \mathbf e_j$ pour $i < j$ (`np.eye(n)` donne les $\mathbf e_i$) ;
 - dans chaque direction, la différence seconde $D_\mathbf{d} = \frac{f(\mathbf{x} + h\mathbf{d}) - 2f(\mathbf{x}) + f(\mathbf{x} - h\mathbf{d})}{h^2}$ ; une valeur telle que $|D_\mathbf{d}| \le$ `tol` compte comme nulle ;
 - renvoie `"minimum"` si toutes les $D_\mathbf{d}$ sont $>$ `tol`, `"maximum"` si toutes sont $<$ `-tol`, `"saddle"` s'il y en a des deux signes, et `"flat"` sinon (on ne peut pas conclure).
 
-Vérifications sur $h(\mathbf{v}) = v_0^4 + v_1^4 - 4\,v_0 v_1$ (`h_24`, dont les points critiques sont $(0, 0)$, $(1, 1)$ et $(-1, -1)$) et sur $k(\mathbf{v}) = v_0^3 + v_1^2$ (`k_24`). La cellule de vérification appelle ta fonction :
+Vérifications sur $h(\mathbf{v}) = v_0^4 + v_1^4 - 4 \cdot v_0 v_1$ (`h_24`, dont les points critiques sont $(0, 0)$, $(1, 1)$ et $(-1, -1)$) et sur $k(\mathbf{v}) = v_0^3 + v_1^2$ (`k_24`). La cellule de vérification appelle ta fonction :
 a) en $(0, 0)$, pour $h$ ;
 b) en $(1, 1)$, pour $h$ ;
 c) en $(0, 0)$, pour $k$ ;
@@ -1554,7 +1554,7 @@ wb.record("5.24d", error_24, mistakes={"(1, 0) n'est pas un point critique (le g
        note="En $(0, 0)$, $h$ vaut $v^4$ le long de chaque axe : la différence seconde y est minuscule ($2 \\times (10^{-3})^2 = 2 "
             "\\times 10^{-6}$ avec le pas par défaut `h=1e-3`, juste au-dessus de `tol`). Ce sont les diagonales qui tranchent : "
             "le long de $v_0 = v_1$, $h \\approx -4t^2$ descend ; le long de $v_0 = -v_1$, $h \\approx 4t^2$ monte : "
-            "c'est une selle. En $(1, 1)$, la matrice des dérivées secondes $\\begin{pmatrix} 12 & -4 \\\\ -4 & 12 "
+            "c'est une selle. En $(1, 1)$, la matrice des dérivées secondes $\\begin{pmatrix} 12 & -4 \\cr -4 & 12 "
             "\\end{pmatrix}$ a deux valeurs propres positives (8 et 16) : un minimum. En $(0, 0)$, $k$ monte "
             "dans la direction $v_1$, mais vaut $v_0^3$ le long de l'axe $v_0$ : la différence seconde y est nulle, "
             "et la fonction répond « plat », c'est-à-dire « je ne peux pas conclure ». À raison : $k(-0{,}1 ;\\ 0) = "
@@ -1609,11 +1609,11 @@ with wb.attempt("5.25"):
             "l'endroit où elle retombe dans la vallée change beaucoup avec $\\eta$. Avec 0,00194, elle atterrit "
             "presque sur $(1, 1)$ en 6 pas ; avec 0,0019, vers $(0{,}4 ;\\ 0{,}6)$, et il lui reste toute la vallée "
             "à parcourir. Avec 0,002, la goutte atteint $(1, 1)$, mais n'y reste pas : une oscillation en travers de "
-            "la vallée grandit, jusqu'à $4 \\times 10^{-3}$. Au fond de la vallée, la matrice des dérivées secondes $\\begin{pmatrix} 802 & -400 \\\\ -400 "
+            "la vallée grandit, jusqu'à $4 \\times 10^{-3}$. Au fond de la vallée, la matrice des dérivées secondes $\\begin{pmatrix} 802 & -400 \\cr -400 "
             "& 200 \\end{pmatrix}$ a pour valeurs propres environ 1 001,6 (en travers) et 0,4 (le long du fond) : "
-            "comme sur le bol de 5.19, l'oscillation en travers ne s'amortit que si $\\eta \\times 1\\,001{,}6 < 2$, "
+            "comme sur le bol de 5.19, l'oscillation en travers ne s'amortit que si $\\eta \\times 1 \\times 001{,}6 < 2$, "
             "soit $\\eta < 0{,}001997$. Juste au-dessus, elle grandit si lentement que 10 000 pas ne le montrent pas ; "
-            "à 0,002, elle se voit déjà. Le long du fond, chaque pas ne multiplie l'écart que par $1 - 0{,}4\\,\\eta "
+            "à 0,002, elle se voit déjà. Le long du fond, chaque pas ne multiplie l'écart que par $1 - 0{,}4 \\cdot \\eta "
             "\\approx 0{,}9992$ : d'où les milliers de pas. Un programme en deux phases réussit aussi : (0,002 ; 5 000), "
             "puis (0,0019 ; 1 000), qui amortit l'oscillation. C'est l'idée des programmes de learning rate "
             "(*schedules*) et des optimiseurs adaptatifs du ch. 19 : la vallée de Rosenbrock y reviendra."),
@@ -1660,7 +1660,7 @@ def objectives_cell() -> list:
                "$\\frac{f(x + h) - f(x)}{h}$ (erreur en $h$) ; dérivée seconde $\\frac{f(x + h) - 2f(x) + f(x - h)}{h^2}$ ; "
                "gradient $\\nabla f = \\left(\\frac{\\partial f}{\\partial x_1}, \\ldots, \\frac{\\partial f}{\\partial "
                "x_n}\\right)$, perpendiculaire aux lignes de niveau, vers la plus grande montée ; descente "
-               "$\\mathbf{x} \\leftarrow \\mathbf{x} - \\eta\\,\\nabla f(\\mathbf{x})$. En Python : `np.array(x, "
+               "$\\mathbf{x} \\leftarrow \\mathbf{x} - \\eta \\cdot \\nabla f(\\mathbf{x})$. En Python : `np.array(x, "
                "dtype=float)` (une copie), `np.linalg.norm`, `np.meshgrid`, `ax.contour`, `ax.quiver`, "
                "`torch.tensor(..., requires_grad=True)` et `.backward()`.")]
 

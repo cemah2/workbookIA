@@ -1676,7 +1676,7 @@ WIDGET_GUIDANCE_MD = ("#### 🎛️ Manipulation : l'échelle de guidance w (rie
                       "graine que la tienne), DDIM 20 pas : pour chaque classe, les **mêmes** 16 bruits de départ à "
                       "$w = 0, 1, 3$ et 7. Le titre donne, sur les 160 images de chaque $w$, la part reconnue comme la "
                       "classe demandée et la diversité des features (celle des vraies images en repère), et la formule "
-                      "avec ton $w$. La cellule attend tes prédictions de 🔮 B5.26. *Fais monter $w$ sur une classe : "
+                      "avec ton $w$. La cellule attend tes prédictions de 🔮 B5.26. *Fais monter* $w$ *sur une classe : "
                       "les vêtements deviennent plus nets et plus typiques, puis se ressemblent tous ; c'est le prix "
                       "de la guidance.*")
 

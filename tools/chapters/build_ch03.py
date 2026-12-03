@@ -466,7 +466,7 @@ PART_A = Part("A", "Probabilités par les aires et par les tables",
 
 Pour que tout le monde obtienne les mêmes nombres, tire les points **exactement** ainsi : `points = 2 * rng.random((n, 2))` (une ligne par fléchette, colonnes $x$ et $y$), avec le générateur `rng` indiqué.
 
-a) `pi_hat_12` : avec `rng = np.random.default_rng(3)` et $n = 10\,000$ fléchettes, l'estimation $\hat{\pi} = 4 \times$ (part des fléchettes tombées dans le disque) (3 décimales).
+a) `pi_hat_12` : avec `rng = np.random.default_rng(3)` et $n = 10\ 000$ fléchettes, l'estimation $\hat{\pi} = 4 \times$ (part des fléchettes tombées dans le disque) (3 décimales).
 
 Écris ensuite `estimate_pi(n, rng)`, qui fait la même chose pour $n$ fléchettes et renvoie un `float`. La vérification contrôle qu'elle redonne la bonne réponse de a) avec la graine 3, et qu'avec un million de fléchettes elle tombe à moins de 0,01 de $\pi$.
 
@@ -569,7 +569,7 @@ wb.record("3.13c", prediction_3_13c, decimals=2, mistakes={"c'est le rapport des
                      "le rayon de $A$ et la distance entre les centres se règlent ($B$ garde son rayon de 1 m). "
                      "Regarde les cinq nombres : $P(A, B)$ est le même pour les deux conditionnelles, seul le "
                      "**dénominateur** change ; cherche un réglage où $P(A \\mid B) = P(B \\mid A)$, puis un "
-                     "réglage où les deux disques sont **indépendants** ($P(A, B) = P(A)\\,P(B)$ : il existe, "
+                     "réglage où les deux disques sont **indépendants** ($P(A, B) = P(A) \\cdot P(B)$ : il existe, "
                      "sans que les disques soient disjoints)."),
               ("code", WIDGET_DISCS)],
        note="$P(A \\mid B) = \\frac{\\text{aire}(A \\cap B)}{\\text{aire}(B)}$ et $P(B \\mid A) = "
@@ -578,7 +578,7 @@ wb.record("3.13c", prediction_3_13c, decimals=2, mistakes={"c'est le rapport des
             "que soit la partie commune. Avec des fléchettes, le rapport des deux estimations vaut exactement "
             "(fléchettes dans A) / (fléchettes dans B) : le nombre de fléchettes dans la partie commune se simplifie. "
             "Les deux conditionnelles sont égales seulement si $P(A) = P(B)$ (ou si les disques ne se touchent pas : "
-            "0 = 0). C'est la règle du produit, $P(A \\mid B)\\,P(B) = P(B \\mid A)\\,P(A)$, que le ch. 4 transforme "
+            "0 = 0). C'est la règle du produit, $P(A \\mid B) \\cdot P(B) = P(B \\mid A) \\cdot P(A)$, que le ch. 4 transforme "
             "en règle de Bayes."),
 
     Ex("3.14", "📦", 2, 20, "Penguins : espèce × île avec pd.crosstab",
@@ -638,7 +638,7 @@ wb.record("3.14g", normalize_14, mistakes={"avec \"columns\", chaque COLONNE som
        note="Les deux variables sont très loin de l'indépendance : les Chinstrap ne vivent (dans ces données) que sur "
             "Dream, les Gentoo que sur Biscoe, et seuls les Adélie sont sur les trois îles. Une case nulle suffit "
             "à le voir : si les variables étaient indépendantes, $P(\\text{Gentoo}, \\text{Dream})$ vaudrait "
-            "$P(\\text{Gentoo})\\,P(\\text{Dream}) > 0$. Conséquence pour le ML : l'île est une feature très "
+            "$P(\\text{Gentoo}) \\cdot P(\\text{Dream}) > 0$. Conséquence pour le ML : l'île est une feature très "
             "informative… mais dangereuse, car elle décrit l'échantillonnage (où l'équipe a compté) plutôt que les "
             "manchots eux-mêmes. Un modèle qui s'en servirait se tromperait sur des Gentoo observés ailleurs."),
 ])
@@ -769,7 +769,7 @@ wb.record("3.15c", gentoo_as_chinstrap, mistakes={"c'est l'inverse, les Chinstra
 Écris `accuracy`, `precision`, `recall`, `fbeta` et `f1` pour le cas **binaire** (`average="binary"`, la valeur par défaut) ; les autres valeurs d'`average` viendront en 3.25 : d'ici là, fais-leur lever une `NotImplementedError`. Relis les docstrings :
 - la classe positive est `pos_label`. En binaire, il y a au plus deux labels, cherchés dans `y_true` **et** dans `y_pred` ; s'il y en a deux, `pos_label` doit en faire partie (sinon `ValueError`) ;
 - `zero_division` est la valeur renvoyée quand un dénominateur est nul : aucune prédiction positive (precision), aucun positif réel (recall), $TP + FN + FP = 0$ (F-beta) ;
-- $F_\beta = \frac{(1 + \beta^2)\,TP}{(1 + \beta^2)\,TP + \beta^2\,FN + FP}$ (fiche §3.7.11) ; `ValueError` si $\beta \le 0$, et `f1` appelle `fbeta` avec $\beta = 1$.
+- $F_\beta = \frac{(1 + \beta^2) \cdot TP}{(1 + \beta^2) \cdot TP + \beta^2 \cdot FN + FP}$ (fiche §3.7.11) ; `ValueError` si $\beta \le 0$, et `f1` appelle `fbeta` avec $\beta = 1$.
 
 Compte TP, FP et FN dans **une** fonction d'aide que les quatre mesures partagent : moins de code, moins de bugs.
 
@@ -1068,7 +1068,7 @@ PART_C = Part("C", "Seuil, prévalence et outils de scikit-learn",
               "Dans l'ordre : (1) monte $t$ : la precision monte, le recall baisse ; (2) le point ne fait que "
               "**glisser sur** la courbe ROC : la courbe, c'est l'ensemble des seuils ; (3) baisse la prévalence de "
               "10 % à 1 % : la courbe ROC ne bouge pas, la precision et la courbe PR s'écrasent ; (4) mets "
-              "$C_{FN} = 10$ : le seuil de moindre coût $t^*$ (l'étoile) descend. Sans curseurs (notebook lu sur "
+              "$C_{FN} = 10$ : le seuil de moindre coût $t^\\ast$ (l'étoile) descend. Sans curseurs (notebook lu sur "
               "GitHub ou exécuté en bloc), la cellule affiche trois seuils côte à côte.",
               given=WIDGET_THRESHOLD, exercises=[
     Ex("3.20", "🔬", 2, 25, "Un seuil sur la nageoire : precision et recall en balance",
@@ -1133,7 +1133,7 @@ wb.record("3.20c", best_cost_t, mistakes={"on prédit Gentoo quand flipper >= t 
                                            "un FN coûte 10 et un FP coûte 1, pas l'inverse": int(table_20.loc[(table_20["fn"] + 10 * table_20["fp"]).idxmin(), "threshold"])})''',
        after=[("md", "🎛️ **À manipuler** (cellule fournie, non notée) : le même widget, avec tes vraies données : le "
                      "score est la nageoire, la classe positive « Gentoo ». Retrouve ton tableau : glisse $t$ et lis "
-                     "precision et recall ; mets $C_{FN} = 10$ et regarde où se pose l'étoile $t^*$ ; puis baisse "
+                     "precision et recall ; mets $C_{FN} = 10$ et regarde où se pose l'étoile $t^\\ast$ ; puis baisse "
                      "la prévalence à 5 % : les Gentoo deviennent rares, et la precision du même seuil s'effondre."),
               ("code", WIDGET_FLIPPER)],
        note="Au seuil 205 mm, un seul Gentoo est manqué, mais 11 manchots d'autres espèces sont pris pour des "
@@ -1154,9 +1154,9 @@ wb.record("3.20c", best_cost_t, mistakes={"on prédit Gentoo quand flipper >= t 
 1. `sick = rng.random(n) < prevalence` ;
 2. puis `u = rng.random(n)` : une personne est positive si `u < sensitivity` quand elle est malade, si `u < 1 - specificity` quand elle est saine (`np.where`).
 
-a) `precision_21` : la precision mesurée sur $n = 100\,000$ personnes, avec `rng = np.random.default_rng(21)` (4 décimales) ; par exemple avec ta fonction `classification_rates` de 3.19 (convertis d'abord les booléens en 0/1 avec `.astype(int)`), ou directement en comptant ;
+a) `precision_21` : la precision mesurée sur $n = 100\ 000$ personnes, avec `rng = np.random.default_rng(21)` (4 décimales) ; par exemple avec ta fonction `classification_rates` de 3.19 (convertis d'abord les booléens en 0/1 avec `.astype(int)`), ou directement en comptant ;
 b) écris `theoretical_precision(prevalence, sensitivity, specificity)`, la precision attendue (fréquences naturelles, fiche §3.8), puis `theory_21` : ses valeurs pour une prévalence de 0,1 % et de 10 % (liste, 3 décimales) ;
-c) `half_21` : la prévalence pour laquelle la precision vaut exactement 0,5 (4 décimales) : un positif a alors autant de chances d'être malade que sain. Résous l'équation à la main (écris : vrais positifs = faux positifs, soit $0{,}99\,p = 0{,}02\,(1 - p)$), ou cherche-la sur une grille de prévalences (un pas d'au plus 0,000 01, et la prévalence dont la precision est la plus proche de 0,5) ;
+c) `half_21` : la prévalence pour laquelle la precision vaut exactement 0,5 (4 décimales) : un positif a alors autant de chances d'être malade que sain. Résous l'équation à la main (écris : vrais positifs = faux positifs, soit $0{,}99 \cdot p = 0{,}02 \cdot (1 - p)$), ou cherche-la sur une grille de prévalences (un pas d'au plus 0,000 01, et la prévalence dont la precision est la plus proche de 0,5) ;
 d) `double_21` : juste après le premier test (avec le même générateur, sans le recréer), fais passer un **second** test indépendant, de mêmes caractéristiques, à toute la population : `u2 = rng.random(n)`, puis la même règle qu'au point 2. Quelle est la precision parmi les personnes positives **aux deux** tests (3 décimales) ?
 
 La vérification trace la precision théorique en fonction de la prévalence, avec ton point simulé. Dans tes notes : pourquoi un second test change-t-il autant la precision ? (Le ch. 4, règle de Bayes, y reviendra.)""",
@@ -1822,10 +1822,10 @@ def objectives_cell() -> list:
                "- Choisir une mesure et un seuil selon le coût des erreurs et la prévalence.\n"
                "- Évaluer des scores sur tous les seuils (courbes ROC et precision-recall) et vérifier des "
                "probabilités (calibration).\n\n"
-               "**Rappel express.** $P(A \\mid B) = \\frac{P(A, B)}{P(B)}$ ; $P(A, B) = P(A \\mid B)\\,P(B)$ ; "
+               "**Rappel express.** $P(A \\mid B) = \\frac{P(A, B)}{P(B)}$ ; $P(A, B) = P(A \\mid B) \\cdot P(B)$ ; "
                "matrice de confusion de scikit-learn pour des labels 0/1 : `[[TN, FP], [FN, TP]]` ; "
                "accuracy $= \\frac{TP + TN}{n}$ ; precision $= \\frac{TP}{TP + FP}$ ; recall $= \\frac{TP}{TP + FN}$ ; "
-               "spécificité $= \\frac{TN}{TN + FP}$ ; $F_1 = \\frac{2\\,TP}{2\\,TP + FP + FN}$. En Python : "
+               "spécificité $= \\frac{TN}{TN + FP}$ ; $F_1 = \\frac{2 \\cdot TP}{2 \\cdot TP + FP + FN}$. En Python : "
                "`pd.crosstab`, `sklearn.metrics.confusion_matrix`, `classification_report`, `roc_curve`, "
                "`precision_recall_curve`.")]
 

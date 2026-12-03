@@ -120,7 +120,7 @@ EX_22 = Ex("B6.22", "🔬", 3, 40, "Test de santé d'Adebayo : randomiser les po
 
 La cellule donnée choisit 16 images de test que le CNN classe bien (`X_22`, `T_22`) et `NAMES_22`, les parties du CNN qui ont des poids, de la sortie vers l'entrée (`wbx.cascade_layers`). La vérification essaie `randomize_22` sur deux parties du CNN (une copie, le générateur, le gel, les parties changées et les autres intactes, la graine) et sur un bloc du ResNet (ses batchnorms restent), puis compare `sanity_22` à un calcul direct sur le gradient du logit de 4 images, dans les deux modes, et l'essaie sur une carte constante. L'expérience (≈ 25 s) mesure quatre cartes du CNN, pour la vraie classe : Grad-CAM du dernier bloc convolutif (`features[19]`, la ReLU qui suit la dernière convolution, 8 × 8), les gradients intégrés (20 intervalles, valeurs absolues sommées sur les canaux), le gradient (la saillance de B6.19) et un **contrôle** qui ne regarde pas le modèle, les bords de l'image (un filtre de Sobel) ; en cascade et une partie à la fois, pour trois graines des poids aléatoires ; puis le Grad-CAM de `layer4` du ResNet, en cascade, sur les 16 images de B6.20. Elle trace la médiane et les quartiles des corrélations (16 images × 3 graines) et affiche un tableau, avec l'étendue des médianes d'une graine à l'autre et le nombre de cartes constantes.
 
-Dans tes notes : quelles cartes changent quand on randomise, lesquelles non, et dès quelle partie ? Que montre le contrôle, et pourquoi le mettre ? Les gradients intégrés gardent-ils une part de l'image elle-même (pense au facteur $x_i - x'_i$) ? Que veut dire une carte de Grad-CAM qui devient constante ? La dispersion d'une image à l'autre et d'une graine à l'autre change-t-elle tes conclusions ? Qu'est-ce qu'un test réussi prouve, et qu'est-ce qu'il ne prouve pas (🧠 Q9) ?""",
+Dans tes notes : quelles cartes changent quand on randomise, lesquelles non, et dès quelle partie ? Que montre le contrôle, et pourquoi le mettre ? Les gradients intégrés gardent-ils une part de l'image elle-même (pense au facteur $x_i - x'_ i$) ? Que veut dire une carte de Grad-CAM qui devient constante ? La dispersion d'une image à l'autre et d'une graine à l'autre change-t-elle tes conclusions ? Qu'est-ce qu'un test réussi prouve, et qu'est-ce qu'il ne prouve pas (🧠 Q9) ?""",
            given=C2.GIVEN_22, todo=C2.TODO_22, check=C2.CHECK_22, solution=C2.SOLUTION_22 + "\n\n\n" + C2.CHECK_22,
            after=[("code", C2.EXPERIMENT_22)])
 
@@ -128,7 +128,7 @@ PART_B.exercises += [EX_21, EX_22]
 
 # ---------------------------------------------------------------------------------------------------------------------
 PART_C = Part("C", "Équité : auditer, corriger, documenter",
-              "Au MP3, tu as prédit un revenu de plus de 50 000 $ sur *Adult* avec un pipeline sans fuite, audité ses erreurs "
+              "Au MP3, tu as prédit un revenu de plus de 50 000 dollars sur *Adult* avec un pipeline sans fuite, audité ses erreurs "
               "par sexe et par âge, et mesuré sur les folds le retrait de `sex`. Ici, tu écris d'abord les indicateurs de "
               "ta librairie (B6.23), tu refais l'audit **avec des intervalles** (B6.24), tu lis un tableau d'audit (B6.25), "
               "tu prédis ce que change le retrait de `sex` (B6.26), tu essaies trois corrections et tu chiffres leur coût "
@@ -259,7 +259,7 @@ EX_27 = Ex("B6.27", "🔬", 3, 50, "Atténuer : retrait des variables de substit
            "coût en accuracy.",
            "Ex B6.24, B6.26 · fiche §206.10 (« Trois moments pour agir », « Le prix à payer »)", tracks="R, C",
            body=r"""Trois familles de corrections (206.10), essayées sur le même modèle, et leur coût. **Contrat** :
-- `reweigh_27(groups, y)` rend le poids $w(g, y) = P(g)\,P(y) / P(g, y)$ de chaque exemple (Kamiran et Calders), les probabilités estimées par les proportions dans ces données ;
+- `reweigh_27(groups, y)` rend le poids $w(g, y) = P(g) \cdot P(y) / P(g, y)$ de chaque exemple (Kamiran et Calders), les probabilités estimées par les proportions dans ces données ;
 - `tpr_thresholds_27(scores, y, groups, target_tpr)` rend `{groupe: seuil}` (les groupes de `np.unique`) : pour chaque groupe, le quantile `1 - target_tpr` des scores de ses **positifs** (`np.quantile`, comme dans 206.10), pour que son TPR vaille à peu près `target_tpr` sur ces données ;
 - `decide_27(scores, groups, thresholds)` rend les décisions 0/1 (des entiers) : 1 quand le score atteint le seuil du groupe de l'exemple (`>=`).
 

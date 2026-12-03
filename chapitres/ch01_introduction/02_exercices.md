@@ -130,7 +130,7 @@ Deux notions de 0B et une de 0A, revues avec les yeux du ch. 1. Réponds sur pap
 *Chapitre 0B (0B.8, 101.3.2) · fiche §1.2.2 · parcours R, M*
 
 Trois manchots, décrits par (longueur du bec en mm ; épaisseur du bec en mm ; nageoire en mm ; masse en g) :
-$\mathbf{p} = (39{,}1 ;\ 18{,}7 ;\ 181 ;\ 3\,750)$ (un Adélie), $\mathbf{a} = (39{,}5 ;\ 17{,}4 ;\ 186 ;\ 3\,800)$ (un autre Adélie), $\mathbf{c} = (52{,}7 ;\ 19{,}8 ;\ 197 ;\ 3\,725)$ (un Chinstrap).
+$\mathbf{p} = (39{,}1 ;\ 18{,}7 ;\ 181 ;\ 3\ 750)$ (un Adélie), $\mathbf{a} = (39{,}5 ;\ 17{,}4 ;\ 186 ;\ 3\ 800)$ (un autre Adélie), $\mathbf{c} = (52{,}7 ;\ 19{,}8 ;\ 197 ;\ 3\ 725)$ (un Chinstrap).
 1. Calcule les distances $\lVert \mathbf{p} - \mathbf{a} \rVert$ et $\lVert \mathbf{p} - \mathbf{c} \rVert$ (1 décimale).
 2. Lequel des deux est le plus proche de $\mathbf{p}$ ? Est-ce surprenant ?
 3. Recalcule les deux distances **sans la masse** (3 composantes).
@@ -272,7 +272,7 @@ Pour lire le tableau, il faut une définition que Galton donne à peine : la tai
 1. Quelles données Galton a-t-il rassemblées ? Combien d'enfants adultes, et combien de couples de parents ? (Compare le nombre annoncé dans le texte avec le total du tableau I.)
 2. Pourquoi multiplie-t-il la taille des femmes par 1,08 ?
 3. Galton constate que l'écart d'un enfant à la moyenne vaut en moyenne les **deux tiers** de l'écart de ses parents (mi-parent). La moyenne de sa population est de 68¼ pouces (1 pouce = 2,54 cm). Quelle taille moyenne prévoir pour les enfants de parents de taille mi-parentale 72 pouces ? Et pour 64,5 pouces ? Donne les deux réponses en pouces (valeur exacte), puis en centimètres (1 décimale).
-4. Écris cette règle sous la forme d'une droite $\hat{y} = w\,x + b$, où $x$ est la taille mi-parentale et $\hat{y}$ la taille prévue pour l'enfant : que valent $w$ et $b$ ?
+4. Écris cette règle sous la forme d'une droite $\hat{y} = w \cdot x + b$, où $x$ est la taille mi-parentale et $\hat{y}$ la taille prévue pour l'enfant : que valent $w$ et $b$ ?
 5. Si les enfants des parents très grands sont plus petits qu'eux, la population finit-elle par avoir partout la même taille ? Explique pourquoi non (pense aux enfants de parents moyens).
 6. Galton est aussi l'inventeur du mot « eugénisme » (1883). Pourquoi faut-il lire un article scientifique ancien, et les usages faits de ses résultats, avec un regard critique ? Quel parallèle avec les datasets d'aujourd'hui ?
 

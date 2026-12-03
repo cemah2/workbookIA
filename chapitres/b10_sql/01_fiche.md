@@ -202,7 +202,7 @@ Une **jointure** met côte à côte les lignes de deux tables qui se corresponde
 
 Le nombre de lignes se calcule clé par clé : si la clé $k$ apparaît $n_A(k)$ fois à gauche et $n_B(k)$ fois à droite, la jointure interne donne
 
-$$\text{lignes}(A \bowtie B) = \sum_k n_A(k)\, n_B(k), \qquad \text{lignes}(A ⟕ B) = \sum_k n_A(k)\,\max\big(n_B(k), 1\big).$$
+$$\text{lignes}(A \bowtie B) = \sum_k n_A(k) \cdot n_B(k), \qquad \text{lignes}(A ⟕ B) = \sum_k n_A(k) \cdot \max\big(n_B(k), 1\big).$$
 
 > ✋ **Arrête-toi — deux jointures d'un coup** — Un client a 4 commandes et 3 tickets. Tu joins `customers`, `orders` et `events` sur `customer_id`, puis tu fais `COUNT(*)` par client. Combien obtiens-tu pour lui ?
 > Écris ta réponse avant de lire la suite.
@@ -345,7 +345,7 @@ Fais en SQL ce qui **réduit** les données (filtrer, joindre, agréger) : la ba
 
 Un modèle de **churn** répond, à une date $t$, à la question : « ce client actif va-t-il partir ? ». Dans le notebook, un client est **actif** à $t$ s'il a acheté dans les 90 jours d'avant, et il **part** (`churned = 1`) s'il n'achète rien dans les 60 jours d'après. Le label lit donc l'**avenir** de $t$ ; les features, elles, ne doivent lire que son **passé** :
 
-$$\text{features : } [\,t - w,\ t\,) \qquad\qquad \text{label : } [\,t,\ t + h\,)$$
+$$\text{features : } [\thinspace t - w,\ t\thinspace) \qquad\qquad \text{label : } [\thinspace t,\ t + h\thinspace)$$
 
 avec $w$ = 90 jours et $h$ = 60 jours. Une feature calculée ainsi est **point-in-time** (« au moment donné ») : c'est la valeur qu'aurait vue le modèle s'il avait tourné ce jour-là. Pour avoir assez d'exemples, on prend plusieurs dates (des **instantanés** mensuels) : un même client apparaît une fois par date où il est actif, avec les features de cette date-là.
 
@@ -416,7 +416,7 @@ CREATE INDEX idx_orders_customer ON orders (customer_id);
 >
 > <details><summary>Réponse</summary>
 >
-> Environ 3 : $200^2 = 40\,000$ ne suffit pas, $200^3 = 8\,000\,000$ suffit. La profondeur grandit comme $\log_f N$, d'où sa vitesse.
+> Environ 3 : $200^2 = 40\ 000$ ne suffit pas, $200^3 = 8\ 000\ 000$ suffit. La profondeur grandit comme $\log_f N$, d'où sa vitesse.
 >
 > </details>
 
@@ -439,7 +439,7 @@ On les retire avec `SELECT DISTINCT` sur les colonnes qui comptent, ou en gardan
 2. **Le top-k par groupe** : `ROW_NUMBER() OVER (PARTITION BY groupe ORDER BY mesure DESC, id)` dans une CTE, puis `WHERE rn <= k` ; `RANK` si les ex æquo doivent tous passer.
 3. **La rétention par cohorte** : la **cohorte** d'un client est le mois de son inscription ; sa rétention au mois $k$ est la part des clients de la cohorte encore actifs $k$ mois plus tard,
 
-$$\text{rétention}(c, k) = \frac{\#\{\text{clients de la cohorte } c \text{ actifs au mois } k\}}{\#\{\text{clients de la cohorte } c\}}.$$
+$$\text{rétention}(c, k) = \frac{\sharp\lbrace\text{clients de la cohorte } c \text{ actifs au mois } k\rbrace}{\sharp\lbrace\text{clients de la cohorte } c\rbrace}.$$
 
 Le mois d'écart se calcule sur l'année et le mois (`12 × année + mois`), jamais en divisant des jours par 30. Lue en heatmap (cohortes en lignes, mois en colonnes), elle dit si les clients récents restent mieux que les anciens.
 

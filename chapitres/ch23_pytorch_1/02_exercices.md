@@ -284,7 +284,7 @@ Dans ta copie : pourquoi la patience de 3 rate-t-elle l'amélioration de l'epoch
 **Objectif :** traduire un planning de learning rate de Keras en PyTorch, et calculer le learning rate des plannings courants.
 **Prérequis :** ch. 19 (plannings) · fiche §23.10.2 · **Parcours :** M
 
-Dans cet exercice, les epochs sont comptées **à partir de 0** : pendant l'epoch $e$, le planning a reçu $e$ appels à `scheduler.step()`. `LambdaLR(optimizer, lr_lambda)` donne le learning rate $\eta_e = \eta_0 \cdot \lambda(e)$, où $\eta_0$ est le learning rate donné à la création de l'optimiseur. Un planning classique de Keras, linéaire avec plancher, s'écrit $\lambda(e) = \max(0{,}1 ;\ 1 - 0{,}01\,e)$ avec $\eta_0 = 1$.
+Dans cet exercice, les epochs sont comptées **à partir de 0** : pendant l'epoch $e$, le planning a reçu $e$ appels à `scheduler.step()`. `LambdaLR(optimizer, lr_lambda)` donne le learning rate $\eta_e = \eta_0 \cdot \lambda(e)$, où $\eta_0$ est le learning rate donné à la création de l'optimiseur. Un planning classique de Keras, linéaire avec plancher, s'écrit $\lambda(e) = \max(0{,}1 ;\ 1 - 0{,}01 \cdot e)$ avec $\eta_0 = 1$.
 
 a) Le learning rate pendant l'epoch 25.
 b) La première epoch où il vaut 0,1.
@@ -300,7 +300,7 @@ Dans ta copie : que se passerait-il si l'on appelait `scheduler.step()` après *
 **Objectif :** estimer le coût de calcul d'une epoch et la taille d'un checkpoint à partir du nombre de paramètres.
 **Prérequis :** Ex 23.3 · fiche §23.3.5, §23.9.1, encadré « combien de calculs par epoch ? » · **Fil rouge :** Fashion-MNIST · **Parcours :** M
 
-Le MLP de référence a $P = 623\,290$ paramètres et s'entraîne sur $N = 60\,000$ images. On compte $6 P N$ opérations par epoch (passe avant et passe arrière).
+Le MLP de référence a $P = 623\ 290$ paramètres et s'entraîne sur $N = 60\ 000$ images. On compte $6 P N$ opérations par epoch (passe avant et passe arrière).
 
 a) Le nombre d'opérations d'une epoch, en milliards, à 1 décimale.
 b) Sa durée, en secondes, sur un CPU qui en fait 50 milliards par seconde, à 1 décimale.

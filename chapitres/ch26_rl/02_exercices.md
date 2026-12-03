@@ -168,7 +168,7 @@ e) Le retour actualisé du coup 4 avec $\gamma = 0{,}9$, à 2 décimales.
 f) Le retour actualisé du coup 1 avec $\gamma = 0$.
 g) Vrai ou faux : avec $\gamma = 1$ et des récompenses toutes positives ou nulles, le retour ne peut que diminuer (ou rester égal) d'un coup au suivant.
 
-Dans ta copie : vérifie d) en calculant les retours à rebours, $G_t = r_t + \gamma\,G_{t+1}$, du coup 6 au coup 1.
+Dans ta copie : vérifie d) en calculant les retours à rebours, $G_t = r_t + \gamma \cdot G_{t+1}$, du coup 6 au coup 1.
 
 ### Ex 26.2 — Taille des tables : de Flippers au Go ✏️ ★ ⏱️ 10 min
 **Objectif :** compter les états et les cases d'une table Q, et voir quand une table devient impossible.
@@ -267,9 +267,9 @@ Réponds dans ta copie.
 
 Un MDP à deux états non terminaux, $A$ et $B$, et un état terminal $T$. Dans $A$, l'action « rester » rapporte 0 et laisse en $A$ ; l'action « aller » rapporte 0 et mène en $B$. Dans $B$, l'action « finir » rapporte 1 et mène en $T$ ; l'action « jouer » rapporte 2 (quelle que soit l'issue) et mène en $T$ avec la probabilité $\frac{1}{2}$, en $A$ avec la probabilité $\frac{1}{2}$. On prend $\gamma = 0{,}9$. Réponds dans ta copie.
 
-1. Écris l'équation d'optimalité de Bellman pour chacune des quatre valeurs $Q^*(A, \text{rester})$, $Q^*(A, \text{aller})$, $Q^*(B, \text{finir})$, $Q^*(B, \text{jouer})$.
+1. Écris l'équation d'optimalité de Bellman pour chacune des quatre valeurs $Q^\ast(A, \text{rester})$, $Q^\ast(A, \text{aller})$, $Q^\ast(B, \text{finir})$, $Q^\ast(B, \text{jouer})$.
 2. On suppose que la politique optimale joue « aller » dans $A$ et « jouer » dans $B$. Résous le système et calcule les quatre valeurs. Vérifie que cette politique est bien gloutonne pour ces valeurs.
-3. On écrit $\mathcal{T}$ la mise à jour de Bellman, qui transforme une table $Q$ en la table des seconds membres. Montre que, pour deux tables $Q_1$ et $Q_2$, $\max |\mathcal{T}Q_1 - \mathcal{T}Q_2| \le \gamma \max |Q_1 - Q_2|$ (utilise $|\max_a x_a - \max_a y_a| \le \max_a |x_a - y_a|$). Pourquoi cela garantit-il qu'en répétant $\mathcal{T}$ à partir de n'importe quelle table, on converge vers une seule table, $Q^*$ ?
+3. On écrit $\mathcal{T}$ la mise à jour de Bellman, qui transforme une table $Q$ en la table des seconds membres. Montre que, pour deux tables $Q_1$ et $Q_2$, $\max |\mathcal{T}Q_1 - \mathcal{T}Q_2| \le \gamma \max |Q_1 - Q_2|$ (utilise $|\max_a x_a - \max_a y_a| \le \max_a |x_a - y_a|$). Pourquoi cela garantit-il qu'en répétant $\mathcal{T}$ à partir de n'importe quelle table, on converge vers une seule table, $Q^\ast$ ?
 4. Le Q-learning ne connaît pas les probabilités de transition. Explique comment sa cible $r + \gamma \max_{a'} Q(s', a')$ est un **échantillon** du second membre, et pourquoi un $\alpha$ constant proche de 1 empêche de faire la moyenne de ces échantillons dans l'action « jouer ».
 
 ### Ex 26.9 — Mémoire d'une table Q : morpion 4×4, 5×5 et Go 🧮 ★★ ⏱️ 15 min

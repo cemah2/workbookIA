@@ -295,7 +295,7 @@ Relis le §23.5.1 de la fiche, sa formule de l'indice plat et sa figure.
 </details>
 <details><summary>Indice 2</summary>
 
-`reshape` ne déplace rien : l'élément d'indice $(i, j)$ d'une forme $(D_1, D_2)$ est celui de position $i\,D_2 + j$ dans la liste, et pour $(D_1, D_2, D_3)$, la position $i\,D_2 D_3 + j\,D_3 + k$. Pour d), fais le chemin inverse : divise la position de Q par $D_2 D_3$, puis le reste par $D_3$. Pour f), `a.T[i, j]` vaut `a[j, i]`.
+`reshape` ne déplace rien : l'élément d'indice $(i, j)$ d'une forme $(D_1, D_2)$ est celui de position $i \cdot D_2 + j$ dans la liste, et pour $(D_1, D_2, D_3)$, la position $i \cdot D_2 D_3 + j \cdot D_3 + k$. Pour d), fais le chemin inverse : divise la position de Q par $D_2 D_3$, puis le reste par $D_3$. Pour f), `a.T[i, j]` vaut `a[j, i]`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -331,12 +331,12 @@ Relis le §23.6.2 de la fiche et son encadré ✋ sur les paramètres d'une couc
 </details>
 <details><summary>Indice 2</summary>
 
-Une couche `Linear(n_in, n_out)` a $(n_{in} + 1)\,n_{out}$ paramètres. Additionne couche par couche ; `Flatten` et `ReLU` n'en ont pas.
+Une couche `Linear(n_in, n_out)` a $(n_{in} + 1) \cdot n_{out}$ paramètres. Additionne couche par couche ; `Flatten` et `ReLU` n'en ont pas.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $(784 + 1) \times 784 = 615\,440$. Pour b), applique la formule à 784 entrées et 10 neurones ; pour c), additionne ; pour d), divise a) par c) ; pour e) et f), refais le compte de chaque couche avec les nouvelles tailles ; pour g), demande-toi ce qu'il y aurait à apprendre dans un aplatissement.
+a) $(784 + 1) \times 784 = 615\ 440$. Pour b), applique la formule à 784 entrées et 10 neurones ; pour c), additionne ; pour d), divise a) par c) ; pour e) et f), refais le compte de chaque couche avec les nouvelles tailles ; pour g), demande-toi ce qu'il y aurait à apprendre dans un aplatissement.
 
 </details>
 
@@ -349,7 +349,7 @@ Relis les §23.5.7 et §23.6.3 de la fiche, et la formule $L = -z_y + \ln \sum_j
 </details>
 <details><summary>Indice 2</summary>
 
-Calcule $e^{1}$, $e^{2}$ et $e^{0}$ une fois pour toutes, et leur somme. Avec une cible en probabilités $\mathbf{q}$, la loss est $-\sum_j q_j \ln \operatorname{softmax}(\mathbf{z})_j$. Pour e), recommence le calcul avec les trois probabilités de a) **à la place** des logits. Pour g), toutes les classes ont la même probabilité.
+Calcule $e^{1}$, $e^{2}$ et $e^{0}$ une fois pour toutes, et leur somme. Avec une cible en probabilités $\mathbf{q}$, la loss est $-\sum_j q_j \ln \operatorname{softmax}(\mathbf{z})_ j$. Pour e), recommence le calcul avec les trois probabilités de a) **à la place** des logits. Pour g), toutes les classes ont la même probabilité.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -367,12 +367,12 @@ Relis le §23.7 de la fiche et sa formule du nombre de mini-batches.
 </details>
 <details><summary>Indice 2</summary>
 
-Le train fait $60\,000 - 6\,000 = 54\,000$ images. Sans `drop_last`, on arrondit $N / B$ **au-dessus** ; avec, **en dessous**. Le dernier mini-batch contient le reste de la division. Chaque mini-batch donne une mise à jour.
+Le train fait $60\ 000 - 6\ 000 = 54\ 000$ images. Sans `drop_last`, on arrondit $N / B$ **au-dessus** ; avec, **en dessous**. Le dernier mini-batch contient le reste de la division. Chaque mini-batch donne une mise à jour.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $54\,000 / 256 = 210{,}9$, arrondi au-dessus : 211. Pour b), arrondis en dessous ; pour c), retire de 54 000 les images des mini-batches complets (ta réponse à b) fois 256) ; pour d), multiplie a) par le nombre d'epochs ; pour e) et f), refais a) avec les nouveaux $N$ et $B$ ; pour g), multiplie b) par la taille d'un mini-batch.
+a) $54\ 000 / 256 = 210{,}9$, arrondi au-dessus : 211. Pour b), arrondis en dessous ; pour c), retire de 54 000 les images des mini-batches complets (ta réponse à b) fois 256) ; pour d), multiplie a) par le nombre d'epochs ; pour e) et f), refais a) avec les nouveaux $N$ et $B$ ; pour g), multiplie b) par la taille d'un mini-batch.
 
 </details>
 
@@ -403,12 +403,12 @@ Relis le §23.10.2 de la fiche, sa figure, et la formule $\eta_e = \eta_0 \cdot 
 </details>
 <details><summary>Indice 2</summary>
 
-`LambdaLR` multiplie : le learning rate est toujours $\eta_0$ fois ta fonction. Pour d), cherche $\lambda$ telle que $0{,}05 \cdot \lambda(e)$ redonne $\max(0{,}1 ;\ 1 - 0{,}01\,e)$. `StepLR` multiplie par $\gamma$ une fois toutes les `step_size` epochs : pendant l'epoch $e$, il l'a fait $\lfloor e / 30 \rfloor$ fois.
+`LambdaLR` multiplie : le learning rate est toujours $\eta_0$ fois ta fonction. Pour d), cherche $\lambda$ telle que $0{,}05 \cdot \lambda(e)$ redonne $\max(0{,}1 ;\ 1 - 0{,}01 \cdot e)$. `StepLR` multiplie par $\gamma$ une fois toutes les `step_size` epochs : pendant l'epoch $e$, il l'a fait $\lfloor e / 30 \rfloor$ fois.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $1 \times \max(0{,}1 ;\ 1 - 0{,}25) = 0{,}75$. Pour b), résous $1 - 0{,}01\,e \le 0{,}1$ ; pour c), multiplie $\lambda(50)$ par $0{,}01$ ; pour d), divise le learning rate voulu à l'epoch 0 par $0{,}05$ ; pour e), calcule $0{,}1 \times 0{,}1^{\lfloor 65/30 \rfloor}$ ; pour f), $\cos(\pi/4) = \sqrt{2}/2$ ; pour g), compte les epochs de b) à 99.
+a) $1 \times \max(0{,}1 ;\ 1 - 0{,}25) = 0{,}75$. Pour b), résous $1 - 0{,}01 \cdot e \le 0{,}1$ ; pour c), multiplie $\lambda(50)$ par $0{,}01$ ; pour d), divise le learning rate voulu à l'epoch 0 par $0{,}05$ ; pour e), calcule $0{,}1 \times 0{,}1^{\lfloor 65/30 \rfloor}$ ; pour f), $\cos(\pi/4) = \sqrt{2}/2$ ; pour g), compte les epochs de b) à 99.
 
 </details>
 
@@ -426,7 +426,7 @@ $6PN$ avec $P \approx 6{,}2 \times 10^5$ et $N = 6 \times 10^4$ donne quelques $
 </details>
 <details><summary>Indice 3</summary>
 
-a) $6 \times 623\,290 \times 60\,000 = 2{,}24 \times 10^{11}$, soit 224,4 milliards. Pour b), divise a) par $5 \times 10^{10}$ ; pour c), multiplie $P$ par 4 octets ; pour d), trois tenseurs de la taille des poids ; pour e), utilise la durée non arrondie de b). Dans ta copie, pense au chargement des mini-batches, à l'évaluation de la validation et aux opérations qui ne sont pas des produits de matrices.
+a) $6 \times 623\ 290 \times 60\ 000 = 2{,}24 \times 10^{11}$, soit 224,4 milliards. Pour b), divise a) par $5 \times 10^{10}$ ; pour c), multiplie $P$ par 4 octets ; pour d), trois tenseurs de la taille des poids ; pour e), utilise la durée non arrondie de b). Dans ta copie, pense au chargement des mini-batches, à l'évaluation de la validation et aux opérations qui ne sont pas des produits de matrices.
 
 </details>
 

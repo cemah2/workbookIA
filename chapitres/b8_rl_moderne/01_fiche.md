@@ -71,7 +71,7 @@ Les codes de la fiche ont été exécutés le 5 novembre 2026 avec les versions 
 1. Un état continu n'entre dans une table qu'au prix d'un découpage grossier : un **réseau** $Q_\theta(s, \cdot)$ rend une valeur par action et **généralise** aux états voisins.
 2. Approximation, amorçage et off-policy réunis forment la **triade mortelle** : l'apprentissage peut diverger. **DQN** le stabilise par une **mémoire de rejeu** et un **réseau cible** figé.
 3. Le max d'estimations bruitées **surestime** ; **Double DQN** choisit l'action avec le réseau en ligne et la **note** avec le réseau cible.
-4. Le **gradient de politique** ajuste directement $\pi_\theta(a \mid s)$ : $\nabla J = \mathbb{E}[\sum_t \nabla \log \pi_\theta(a_t \mid s_t)\,(G_t - b(s_t))]$ (l'**astuce de la log-dérivée**) ; REINFORCE en est l'algorithme le plus simple.
+4. Le **gradient de politique** ajuste directement $\pi_\theta(a \mid s)$ : $\nabla J = \mathbb{E}[\sum_t \nabla \log \pi_\theta(a_t \mid s_t) \cdot (G_t - b(s_t))]$ (l'**astuce de la log-dérivée**) ; REINFORCE en est l'algorithme le plus simple.
 5. Une **baseline** $b(s)$ ne change pas l'espérance du gradient mais peut beaucoup en réduire la **variance**.
 6. Un **acteur-critique** apprend aussi $V(s)$ ; l'**avantage** $\hat A_t$ dit si l'action a fait mieux que prévu ; **GAE** le calcule comme une somme d'erreurs TD pondérées par $(\gamma\lambda)^l$.
 7. **PPO** réutilise un rollout grâce au **ratio** $\rho_t = \pi_\theta / \pi_{\text{old}}$ et à un **objectif clippé** qui cesse de pousser une probabilité déjà assez déplacée.
@@ -83,7 +83,7 @@ Les codes de la fiche ont été exécutés le 5 novembre 2026 avec les versions 
 
 *Regarde la courbe pendant que le chariot joue : à 20 000 pas, l'agent tient des centaines de pas, irrégulièrement ; à 100 000, les 500 à chaque épisode. Ton PPO fera de même (📦 B8.20). — [version fixe](figures/anim_progres_cartpole.png) · [pas à pas](figures/anim_progres_cartpole_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
-> 📐 **Conventions de la fiche** — On garde les notations du ch. 26 ($s$, $a$, $r$, $s'$, $\gamma$, le retour $G_t$). $\theta$ : les poids du réseau entraîné (réseau Q ou politique $\pi_\theta$), $\bar\theta$ ceux du réseau cible ; $d \in \{0, 1\}$ vaut 1 quand $s'$ termine **vraiment** l'épisode. L'angle du mât s'écrit $\vartheta$, pour ne pas le confondre avec $\theta$.
+> 📐 **Conventions de la fiche** — On garde les notations du ch. 26 ($s$, $a$, $r$, $s'$, $\gamma$, le retour $G_t$). $\theta$ : les poids du réseau entraîné (réseau Q ou politique $\pi_\theta$), $\bar\theta$ ceux du réseau cible ; $d \in \lbrace 0, 1\rbrace$ vaut 1 quand $s'$ termine **vraiment** l'épisode. L'angle du mât s'écrit $\vartheta$, pour ne pas le confondre avec $\theta$.
 
 <details>
 <summary>📐 Les autres notations, et les lettres qui changent de sens (≈ 1 min)</summary>
@@ -145,7 +145,7 @@ Deux repères chiffrés, mesurés pour cette fiche. Une politique **aléatoire**
 >
 > <details><summary>Réponse</summary>
 >
-> $8^4 \times 2 = 8\,192$ valeurs. Avec 20 variables, $8^{20} \times 2 \approx 2{,}3 \times 10^{18}$ : aucune mémoire ne la tient, et l'agent ne visiterait jamais la plupart des cases.
+> $8^4 \times 2 = 8\ 192$ valeurs. Avec 20 variables, $8^{20} \times 2 \approx 2{,}3 \times 10^{18}$ : aucune mémoire ne la tient, et l'agent ne visiterait jamais la plupart des cases.
 >
 > </details>
 
@@ -160,7 +160,7 @@ L'**approximation de fonction** (*function approximation*) remplace la table par
 
 La mise à jour du Q-learning devient une **régression** : pour une transition $(s, a, r, s')$, on calcule la cible
 
-$$y = r + \gamma\,(1 - d)\max_{a'} Q(s', a'),$$
+$$y = r + \gamma \cdot (1 - d)\max_{a'} Q(s', a'),$$
 
 puis on fait un pas de descente de gradient sur une loss qui rapproche $Q_\theta(s, a)$ de $y$ (le carré de l'écart, ou la loss de Huber de 208.2). Une subtilité change tout : la cible dépend elle-même des poids. On la traite comme une **constante** pendant le calcul du gradient (dans PyTorch, sous `torch.no_grad()`, ou avec `.detach()`). Dériver aussi à travers la cible donnerait une autre méthode, qui apprend mal ; la version standard s'appelle une méthode de **semi-gradient**.
 
@@ -181,7 +181,7 @@ Le **DQN** (*deep Q-network*) de DeepMind (V. Mnih et coll., [2013](https://arxi
 
 - La **mémoire de rejeu** (*replay buffer*, ch. 26) garde les dernières transitions $(s, a, r, s', d)$, jusqu'à sa capacité ; chaque mise à jour tire au hasard un **mini-batch** de $B$ transitions. Les transitions d'un mini-batch ne se suivent plus, et chacune sert plusieurs fois. Ta `ReplayBuffer` de `rl.py` (🔨 26.31) sert telle quelle (`obs_shape=(4,)`, `obs_dtype="float32"`) ; elle ne stocke que `terminated`, c'est voulu (ci-dessous).
 - Le **réseau cible** (*target network*) $Q_{\bar\theta}$ est une copie figée du réseau en ligne $Q_\theta$, qui calcule les cibles :
-$$y = r + \gamma\,(1 - d)\max_{a'} Q_{\bar\theta}(s', a').$$
+$$y = r + \gamma \cdot (1 - d)\max_{a'} Q_{\bar\theta}(s', a').$$
 On recopie $\bar\theta \leftarrow \theta$ toutes les $C$ mises à jour (10 000 dans l'article de 2015) ; entre deux copies, la cible ne bouge plus quand $\theta$ change. (Une variante, « douce », recopie un peu à chaque pas : $\bar\theta \leftarrow \tau\theta + (1 - \tau)\bar\theta$.)
 
 ![La boucle du DQN : environnement, réseau en ligne, mémoire de rejeu, mini-batch, réseau cible, loss et copie périodique des poids](figures/boucle_dqn.png)
@@ -243,7 +243,7 @@ La **loss de Huber** (ch. 9) est quadratique près de 0 et linéaire au-delà d'
 <summary>🧮 Rappel maths — la loss de Huber, et les deux fonctions de PyTorch (≈ 1 min)</summary>
 
 > 🧮 **Rappel maths — la loss de Huber** — Tu l'as vue au ch. 9 comme une régression robuste. Pour un écart $x = Q_\theta(s, a) - y$ et un seuil $\delta > 0$ :
-> $$\ell_\delta(x) = \begin{cases} \tfrac{1}{2}x^2 & \text{si } |x| \le \delta,\\ \delta\left(|x| - \tfrac{\delta}{2}\right) & \text{sinon,}\end{cases} \qquad \ell'_\delta(x) = \begin{cases} x & \text{si } |x| \le \delta,\\ \delta\,\operatorname{signe}(x) & \text{sinon.}\end{cases}$$
+> $$\ell_\delta(x) = \begin{cases} \tfrac{1}{2}x^2 & \text{si } |x| \le \delta,\cr \delta\left(|x| - \tfrac{\delta}{2}\right) & \text{sinon,}\end{cases} \qquad \ell'_ \delta(x) = \begin{cases} x & \text{si } |x| \le \delta,\cr \delta\ \operatorname{signe}(x) & \text{sinon.}\end{cases}$$
 > Quadratique près de 0, linéaire au-delà : le **gradient est borné** par $\delta$. En RL, les cibles amorcées sont bruitées et parfois très fausses au début ; avec l'erreur quadratique, une seule cible aberrante donne un pas énorme. C'est ce que faisait l'article de 2015 en « écrêtant l'erreur entre −1 et 1 » : la loss de Huber avec $\delta = 1$. **Attention aux deux fonctions de PyTorch** : `F.huber_loss(pred, y, delta=δ)` calcule $\ell_\delta$ ; `F.smooth_l1_loss(pred, y, beta=β)` calcule $\ell_\beta / \beta$. Elles coïncident pour $\delta = \beta = 1$, pas ailleurs : pour $x = 3$ et un seuil de 2, la première vaut 4,0 (gradient 2), la seconde 2,0 (gradient 1) ; pour $x = 0{,}5$, 0,125 contre 0,0625. Stable-Baselines3 utilise `smooth_l1_loss` (donc $\delta = 1$) ; `dqn.py` de CleanRL, l'erreur quadratique.
 
 </details>
@@ -279,7 +279,7 @@ Le max d'estimations **bruitées** est biaisé vers le haut : c'est la **suresti
 
 Le remède du **double estimateur** : choisir l'action avec un jeu d'estimations et lire sa valeur avec un **autre**, au bruit indépendant. Le bruit qui a fait gagner une action n'est alors plus celui qu'on lit. **Double DQN** dispose déjà de deux réseaux : le réseau en ligne **choisit**, le réseau cible **note** :
 
-$$y^{\text{Double}} = r + \gamma\,(1 - d)\,Q_{\bar\theta}\!\left(s', \arg\max_{a'} Q_\theta(s', a')\right).$$
+$$y^{\text{Double}} = r + \gamma \cdot (1 - d) \cdot Q_{\bar\theta}\left(s', \arg\max_{a'} Q_\theta(s', a')\right).$$
 
 > ✋ **Arrête-toi — qui choisit, qui note** — $r = 0$, $\gamma = 0{,}5$ ; le réseau cible donne $Q_{\bar\theta}(s', \cdot) = (1{,}0 ;\ 2{,}4)$, le réseau en ligne $Q_\theta(s', \cdot) = (3{,}0 ;\ 0{,}5)$. Que valent la cible de DQN et celle de Double DQN ?
 > Écris ta réponse avant de lire la suite.
@@ -319,23 +319,23 @@ Le DQN de 2015 a appris 49 jeux Atari avec la **même** architecture et les mêm
 
 Les méthodes **par valeur** (Q-learning, DQN) apprennent $Q$ et en déduisent la politique par un `argmax`. Les méthodes **par gradient de politique** (*policy gradient*, ch. 26) apprennent directement une **politique paramétrée** (*parameterized policy*) $\pi_\theta(a \mid s)$ : un réseau qui reçoit l'état et rend une **loi de probabilité** sur les actions. Pour des actions discrètes, le réseau rend des logits $\mathbf{z}$, et
 
-$$\pi_\theta(\cdot \mid s) = \operatorname{softmax}(\mathbf{z}_\theta(s)).$$
+$$\pi_\theta(\cdot \mid s) = \operatorname{softmax}(\mathbf z_\theta(s)).$$
 
 On **tire** l'action dans cette loi (`torch.distributions.Categorical(logits=z).sample()`) : l'exploration est intégrée à la politique, sans ε. Trois raisons de préférer cette famille :
 - les **actions continues** (un couple moteur) : un `argmax` sur une infinité d'actions n'a pas de sens, une politique gaussienne si ;
 - les **politiques aléatoires** : au pierre-feuille-ciseaux, la meilleure joue au hasard, ce qu'aucune politique gloutonne n'exprime ;
 - des **changements progressifs** : un petit pas sur $\theta$ change un peu les probabilités, alors qu'un `argmax` bascule.
 
-L'objectif est le retour espéré quand on suit la politique : $J(\theta) = \mathbb{E}_{\pi_\theta}[G_0]$. On le **maximise** par montée de gradient. La difficulté : $\theta$ change la **loi** des épisodes (quelles actions sont tirées, donc quels états visités), et l'on ne sait pas dériver l'environnement.
+L'objectif est le retour espéré quand on suit la politique : $J(\theta) = \mathbb E_{\pi_\theta}[G_0]$. On le **maximise** par montée de gradient. La difficulté : $\theta$ change la **loi** des épisodes (quelles actions sont tirées, donc quels états visités), et l'on ne sait pas dériver l'environnement.
 
 > 🧮 **Rappel maths — l'astuce de la log-dérivée** — L'**astuce de la log-dérivée** (*log-derivative trick*) tient en une identité. Soit $p_\theta(x)$ une loi qui dépend d'un paramètre, et $f(x)$ une fonction qui n'en dépend pas. Alors
-> $$\nabla_\theta\, \mathbb{E}_{x \sim p_\theta}[f(x)] = \mathbb{E}_{x \sim p_\theta}\big[f(x)\,\nabla_\theta \log p_\theta(x)\big].$$
-> L'intérêt est énorme : le membre de droite est une **espérance**, qu'on estime en tirant des $x$ et en faisant la moyenne de $f(x)\,\nabla \log p_\theta(x)$, **sans jamais dériver $f$** (ici, l'environnement et sa récompense). L'espérance de $\nabla \log p_\theta(x)$ (la **fonction score**) est nulle, ce qui servira pour la baseline ; ∂ B8.7 refait le raisonnement pour une politique.
+> $$\nabla_\theta  \mathbb E_{x \sim p_\theta}[f(x)] = \mathbb E_{x \sim p_\theta}\big[f(x) \cdot \nabla_\theta \log p_\theta(x)\big].$$
+> L'intérêt est énorme : le membre de droite est une **espérance**, qu'on estime en tirant des $x$ et en faisant la moyenne de $f(x) \cdot \nabla \log p_\theta(x)$, **sans jamais dériver $f$** (ici, l'environnement et sa récompense). L'espérance de $\nabla \log p_\theta(x)$ (la **fonction score**) est nulle, ce qui servira pour la baseline ; ∂ B8.7 refait le raisonnement pour une politique.
 
 <details>
 <summary>La preuve en une ligne, un exemple sur une pièce, et la fonction score (≈ 1 min)</summary>
 
-> Pour une loi discrète, c'est une ligne : $\nabla \sum_x p_\theta(x) f(x) = \sum_x f(x) \nabla p_\theta(x)$, et $\nabla p = p\,\nabla \log p$ (la dérivée du logarithme, 0B : $(\ln u)' = u'/u$). L'intérêt est énorme : le membre de droite est une **espérance**, qu'on estime en tirant des $x$ et en faisant la moyenne de $f(x)\,\nabla \log p_\theta(x)$, **sans jamais dériver $f$** (ici, l'environnement et sa récompense). Exemple : une pièce truquée avec $p_\theta(\text{pile}) = \theta$, et un gain $f = 1$ pour pile, 0 pour face. $\mathbb{E}[f] = \theta$, de dérivée 1 ; l'astuce donne $\theta \times 1 \times \frac{1}{\theta} + (1 - \theta) \times 0 \times \frac{-1}{1-\theta} = 1$. Les statisticiens appellent $\nabla \log p_\theta(x)$ la **fonction score** (*score function*) ; son espérance est nulle, ce qui servira pour la baseline. ∂ B8.7 refait le raisonnement pour une politique.
+> Pour une loi discrète, c'est une ligne : $\nabla \sum_x p_\theta(x) f(x) = \sum_x f(x) \nabla p_\theta(x)$, et $\nabla p = p \cdot \nabla \log p$ (la dérivée du logarithme, 0B : $(\ln u)' = u'/u$). L'intérêt est énorme : le membre de droite est une **espérance**, qu'on estime en tirant des $x$ et en faisant la moyenne de $f(x) \cdot \nabla \log p_\theta(x)$, **sans jamais dériver $f$** (ici, l'environnement et sa récompense). Exemple : une pièce truquée avec $p_\theta(\text{pile}) = \theta$, et un gain $f = 1$ pour pile, 0 pour face. $\mathbb{E}[f] = \theta$, de dérivée 1 ; l'astuce donne $\theta \times 1 \times \frac{1}{\theta} + (1 - \theta) \times 0 \times \frac{-1}{1-\theta} = 1$. Les statisticiens appellent $\nabla \log p_\theta(x)$ la **fonction score** (*score function*) ; son espérance est nulle, ce qui servira pour la baseline. ∂ B8.7 refait le raisonnement pour une politique.
 
 </details>
 
@@ -343,15 +343,15 @@ L'objectif est le retour espéré quand on suit la politique : $J(\theta) = \mat
 
 Appliquée aux épisodes, l'astuce donne le **théorème du gradient de politique** (sous la forme qu'on implémente) :
 
-$$\nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta}\left[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\,\big(G_t - b(s_t)\big)\right].$$
+$$\nabla_\theta J(\theta) = \mathbb E_{\pi_\theta}\left[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t) \cdot \big(G_t - b(s_t)\big)\right].$$
 
 Lis-le comme une règle de vote : chaque action jouée pousse sa propre probabilité vers le haut, **proportionnellement** à ce qu'elle a rapporté ensuite ($G_t$, le retour **à partir** du pas $t$ : une action ne peut pas être créditée des récompenses reçues avant elle) moins une référence $b(s_t)$. La probabilité de l'environnement (les transitions) a disparu de la formule : seul $\log \pi_\theta$ se dérive.
 
 Pour une politique softmax, la dérivée du log se calcule à la main :
 
-$$\nabla_{\mathbf{z}} \log \operatorname{softmax}(\mathbf{z})_a = \mathbf{e}_a - \operatorname{softmax}(\mathbf{z}),$$
+$$\nabla_{\mathbf{z}} \log \operatorname{softmax}(\mathbf{z})_ a = \mathbf e_a - \operatorname{softmax}(\mathbf{z}),$$
 
-où $\mathbf{e}_a$ vaut 1 en position $a$ et 0 ailleurs (c'est l'opposé du gradient de la cross-entropy par rapport aux logits, ch. 18). Avec deux actions et les logits $(0{,}3 ;\ -0{,}2)$, la politique vaut $(0{,}6225 ;\ 0{,}3775)$ ; si l'action 1 a été jouée, le gradient de son log vaut $(-0{,}6225 ;\ 0{,}6225)$ : monter le logit de l'action jouée, baisser l'autre (l'autograd le confirme, code replié).
+où $\mathbf e_a$ vaut 1 en position $a$ et 0 ailleurs (c'est l'opposé du gradient de la cross-entropy par rapport aux logits, ch. 18). Avec deux actions et les logits $(0{,}3 ;\ -0{,}2)$, la politique vaut $(0{,}6225 ;\ 0{,}3775)$ ; si l'action 1 a été jouée, le gradient de son log vaut $(-0{,}6225 ;\ 0{,}6225)$ : monter le logit de l'action jouée, baisser l'autre (l'autograd le confirme, code replié).
 
 <details>
 <summary>Le code : la même dérivée par l'autograd</summary>
@@ -369,7 +369,7 @@ print(torch.softmax(z, dim=0).detach(), z.grad)   # tensor([0.6225, 0.3775]) ten
 L'algorithme le plus simple qui suit ce gradient s'appelle **REINFORCE** (R. J. Williams, « [Simple statistical gradient-following algorithms for connectionist reinforcement learning](https://doi.org/10.1007/BF00992696) », *Machine Learning* 8, 1992) :
 1. jouer un épisode entier avec $\pi_\theta$, en gardant les $\log \pi_\theta(a_t \mid s_t)$ ;
 2. calculer les retours $G_t$ de chaque pas (ta fonction `returns_to_go` de `rl.py`) ;
-3. faire un pas de gradient sur la loss $L(\theta) = -\frac{1}{T}\sum_t \log \pi_\theta(a_t \mid s_t)\,(G_t - b)$, dont le gradient est l'opposé de l'estimation ci-dessus, à un facteur $1/T$ près (on **minimise** $L$, donc on monte $J$).
+3. faire un pas de gradient sur la loss $L(\theta) = -\frac{1}{T}\sum_t \log \pi_\theta(a_t \mid s_t) \cdot (G_t - b)$, dont le gradient est l'opposé de l'estimation ci-dessus, à un facteur $1/T$ près (on **minimise** $L$, donc on monte $J$).
 
 <details>
 <summary>Le code : une mise à jour de REINFORCE, et l'origine du nom</summary>
@@ -419,7 +419,7 @@ Un jouet le montre. Un bandit à deux bras (ch. 11) donne une récompense gaussi
 
 En pratique, la baseline est soit une **moyenne** des retours récents (le plus simple), soit un **réseau de valeur** $V_w(s)$ appris en même temps (208.4). Une autre astuce répandue **normalise** les retours de chaque épisode ou de chaque batch (moins leur moyenne, divisés par leur écart-type) : elle centre comme une baseline et fixe en plus l'échelle des pas. Laquelle de ces trois variantes apprend le plus vite sur CartPole ? 🔮 B8.16 te le fait prédire, et 📦 B8.17 le mesure, avec la variance du gradient.
 
-Une dernière pièce, que PPO reprendra : le **bonus d'entropie** (*entropy bonus*). L'entropie de la politique (ch. 6) mesure son hasard : $\ln 2 \approx 0{,}693$ pour deux actions équiprobables, 0,325 pour $(0{,}9 ;\ 0{,}1)$, 0,056 pour $(0{,}99 ;\ 0{,}01)$. Ajouter $-c\,H(\pi_\theta(\cdot \mid s))$ à la loss (avec un petit $c$, 0,01 typiquement) retient la politique de devenir déterministe trop tôt, avant d'avoir trouvé les bonnes actions.
+Une dernière pièce, que PPO reprendra : le **bonus d'entropie** (*entropy bonus*). L'entropie de la politique (ch. 6) mesure son hasard : $\ln 2 \approx 0{,}693$ pour deux actions équiprobables, 0,325 pour $(0{,}9 ;\ 0{,}1)$, 0,056 pour $(0{,}99 ;\ 0{,}01)$. Ajouter $-c \cdot H(\pi_\theta(\cdot \mid s))$ à la loss (avec un petit $c$, 0,01 typiquement) retient la politique de devenir déterministe trop tôt, avant d'avoir trouvé les bonnes actions.
 
 <details>
 <summary>🔗 Lien avec les ch. 11 et 26 : le « gradient bandit » est déjà REINFORCE</summary>
@@ -446,7 +446,7 @@ dit de combien elle fait mieux (ou moins bien) que la moyenne des actions de la 
 
 L'**erreur TD** du ch. 26, écrite avec le critique,
 
-$$\delta_t = r_t + \gamma\,V(s_{t+1}) - V(s_t),$$
+$$\delta_t = r_t + \gamma \cdot V(s_{t+1}) - V(s_t),$$
 
 compare ce qui s'est passé en un pas à ce que le critique prévoyait. C'est une estimation de **faible variance** (un seul pas de hasard) mais **biaisée** dès que le critique se trompe. À l'autre extrême, $G_t - V(s_t)$ ne dépend du critique que par la baseline, qui ne biaise pas ; mais il porte le hasard de tout le reste de l'épisode : **forte variance**. Entre les deux, les estimations sur $k$ pas, $r_t + \gamma r_{t+1} + \dots + \gamma^k V(s_{t+k}) - V(s_t)$.
 
@@ -454,7 +454,7 @@ compare ce qui s'est passé en un pas à ce que le critique prévoyait. C'est un
 
 L'estimation **GAE** (*generalized advantage estimation*, J. Schulman et coll., 2015, publiée à ICLR 2016) prend une moyenne pondérée de toutes ces estimations, qui se simplifie en une somme d'erreurs TD :
 
-$$\hat A_t = \sum_{l \ge 0} (\gamma\lambda)^l\,\delta_{t+l} = \delta_t + \gamma\lambda\,\hat A_{t+1}.$$
+$$\hat A_t = \sum_{l \ge 0} (\gamma\lambda)^l \cdot \delta_{t+l} = \delta_t + \gamma\lambda \cdot \hat A_{t+1}.$$
 
 - $\lambda = 0$ : $\hat A_t = \delta_t$, l'erreur TD d'un pas (faible variance, biais du critique) ;
 - $\lambda = 1$ : la somme télescopique redonne $G_t - V(s_t)$ (sans biais du critique, forte variance) ;
@@ -496,7 +496,7 @@ Dans la récursion, deux drapeaux jouent deux rôles **différents**, et c'est l
 - `terminated` (le mât est tombé) : l'état suivant n'a pas d'avenir, on n'amorce **pas** : $\delta_t = r_t - V(s_t)$ ;
 - `truncated` (500 pas atteints) : l'état suivant avait un avenir, on **amorce** sur la valeur de la **vraie dernière observation**, mais la récursion s'arrête quand même, car le pas suivant du rollout appartient à un nouvel épisode.
 
-La docstring de `compute_gae` l'écrit ainsi : $\delta_t = r_t + \gamma\,(1 - \text{terminated}_t)\,V(s_{t+1}) - V(s_t)$ et $\hat A_t = \delta_t + \gamma\lambda\,(1 - \text{done}_t)\,\hat A_{t+1}$, avec $\text{done}_t$ = terminé **ou** tronqué. D'où l'argument `next_values` : la valeur de l'observation qui **suit** chaque pas, que ce pas soit le dernier d'un épisode tronqué ou non. Dans l'exemple, un épisode coupé au pas 2 (le critique estimant la dernière observation à 0,7) donnerait $\delta_2 = 1 + 0{,}9 \times 0{,}7 - 0{,}8 = 0{,}83$ au lieu de 0,2.
+La docstring de `compute_gae` l'écrit ainsi : $\delta_t = r_t + \gamma \cdot (1 - \text{terminated}_ t) \cdot V(s_{t+1}) - V(s_t)$ et $\hat A_t = \delta_t + \gamma\lambda \cdot (1 - \text{done}_ t) \cdot \hat A_{t+1}$, avec $\text{done}_ t$ = terminé **ou** tronqué. D'où l'argument `next_values` : la valeur de l'observation qui **suit** chaque pas, que ce pas soit le dernier d'un épisode tronqué ou non. Dans l'exemple, un épisode coupé au pas 2 (le critique estimant la dernière observation à 0,7) donnerait $\delta_2 = 1 + 0{,}9 \times 0{,}7 - 0{,}8 = 0{,}83$ au lieu de 0,2.
 
 <details>
 <summary>⚠️ Piège classique — la troncature dans les implémentations de référence (CleanRL n'amorce pas aux limites de temps)</summary>
@@ -539,7 +539,7 @@ Un gradient de politique est **on-policy** : les données valent pour la politiq
 
 $$\rho_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\text{old}}(a_t \mid s_t)},$$
 
-qui vaut 1 au départ. L'**objectif de substitution** (*surrogate objective*) $\mathbb{E}_t[\rho_t \hat A_t]$ a le même gradient que le gradient de politique en $\rho = 1$ (c'est l'astuce de la log-dérivée à l'envers) ; mais le maximiser sans garde-fou pousse $\rho$ très loin de 1, là où l'estimation ne vaut plus rien. En pratique, on garde les log-probabilités et l'on calcule $\rho_t = \exp(\log\pi_\theta - \log\pi_{\text{old}})$, plus stable qu'une division.
+qui vaut 1 au départ. L'**objectif de substitution** (*surrogate objective*) $\mathbb E_t[\rho_t \hat A_t]$ a le même gradient que le gradient de politique en $\rho = 1$ (c'est l'astuce de la log-dérivée à l'envers) ; mais le maximiser sans garde-fou pousse $\rho$ très loin de 1, là où l'estimation ne vaut plus rien. En pratique, on garde les log-probabilités et l'on calcule $\rho_t = \exp(\log\pi_\theta - \log\pi_{\text{old}})$, plus stable qu'une division.
 
 <details>
 <summary>Avant PPO : la région de confiance de TRPO</summary>
@@ -552,14 +552,14 @@ qui vaut 1 au départ. L'**objectif de substitution** (*surrogate objective*) $\
 
 **PPO** (*Proximal Policy Optimization*, J. Schulman, F. Wolski, P. Dhariwal, A. Radford et O. Klimov, 2017, [arXiv:1707.06347v2](https://arxiv.org/abs/1707.06347v2)) remplace la contrainte par un **objectif clippé** (*clipped objective*), du premier ordre, qu'Adam optimise directement :
 
-$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t\left[\min\big(\rho_t \hat A_t,\ \operatorname{clip}(\rho_t, 1 - \varepsilon, 1 + \varepsilon)\,\hat A_t\big)\right],$$
+$$L^{\text{CLIP}}(\theta) = \mathbb E_t\left[\min\big(\rho_t \hat A_t,\ \operatorname{clip}(\rho_t, 1 - \varepsilon, 1 + \varepsilon) \cdot \hat A_t\big)\right],$$
 
 > ✋ **Arrête-toi — le gradient est-il nul ?** — Une transition a un ratio $\rho = 1{,}3$, avec $\varepsilon = 0{,}2$. Si son avantage est positif, le terme min de $L^{\text{CLIP}}$ a-t-il encore un gradient par rapport à $\rho$ ? Et si son avantage est négatif ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $A > 0$ : $1{,}3 > 1{,}2$, le terme clippé ($1{,}2\,A$) est le plus petit et ne dépend plus de $\rho$ : gradient **nul**. $A < 0$ : $1{,}3\,A < 1{,}2\,A$, le terme non clippé reste le minimum : le gradient existe et fait **redescendre** $\rho$.
+> $A > 0$ : $1{,}3 > 1{,}2$, le terme clippé ($1{,}2 \cdot A$) est le plus petit et ne dépend plus de $\rho$ : gradient **nul**. $A < 0$ : $1{,}3 \cdot A < 1{,}2 \cdot A$, le terme non clippé reste le minimum : le gradient existe et fait **redescendre** $\rho$.
 >
 > </details>
 
@@ -597,7 +597,7 @@ Première transition : avantage négatif, ratio déjà sous $0{,}8$ : le terme c
 
 En pratique, la loss d'un mini-batch combine trois termes (l'équation 9 de l'article, écrite ici comme une loss à minimiser) :
 
-$$L = -L^{\text{CLIP}} + c_1\,L^{V} - c_2\,\mathbb{E}_t\big[H(\pi_\theta(\cdot \mid s_t))\big],$$
+$$L = -L^{\text{CLIP}} + c_1 \cdot L^{V} - c_2 \cdot \mathbb E_t\big[H(\pi_\theta(\cdot \mid s_t))\big],$$
 
 où $L^{V}$ est l'erreur quadratique du critique sur les retours de GAE (souvent multipliée par 1/2), $c_1 = 0{,}5$ et $c_2 = 0{,}01$ dans CleanRL, et $H$ l'entropie de la politique (le bonus d'entropie de 208.3). Une itération de PPO :
 1. **collecter** un rollout de $T$ pas dans chacun des $N$ environnements avec $\pi_{\text{old}}$, en gardant observations, actions, $\log\pi_{\text{old}}$, valeurs, récompenses, `terminated` et `truncated` ;
@@ -828,7 +828,7 @@ Le ch. 26 a posé le vocabulaire : l'état est le prompt et le début de répons
 
 ![Les tokens d'une réponse apparaissent un à un avec leur pénalité KL, la récompense tombe à la fin ; puis DPO compare deux réponses](figures/anim_llm_politique.gif)
 
-*Regarde quand arrive $r_\phi$ : seulement à la fin, alors que la pénalité KL tombe token par token ; sous DPO, plus de récompense du tout, seulement deux réponses et leurs écarts à la référence (valeurs inventées pour l'image). — [version fixe](figures/anim_llm_politique.png) · [pas à pas](figures/anim_llm_politique_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
+*Regarde quand arrive* $r_\phi$ *: seulement à la fin, alors que la pénalité KL tombe token par token ; sous DPO, plus de récompense du tout, seulement deux réponses et leurs écarts à la référence (valeurs inventées pour l'image). — [version fixe](figures/anim_llm_politique.png) · [pas à pas](figures/anim_llm_politique_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ### Le modèle de récompense de Bradley-Terry
 
@@ -862,7 +862,7 @@ Des personnes comparaient des extraits de vidéos d'un agent (jeux Atari, robots
 
 Le **RLHF** d'InstructGPT (L. Ouyang et coll., 2022) enchaîne trois étapes : SFT sur des démonstrations, modèle de récompense sur des comparaisons, puis PPO pour maximiser
 
-$$\max_\pi\ \mathbb{E}_{x,\,y \sim \pi}\big[r_\phi(x, y)\big] - \beta\,\mathrm{KL}\big(\pi \,\|\, \pi_{\text{ref}}\big),$$
+$$\max_\pi\ \mathbb E_{x,\thinspace y \sim \pi}\big[r_\phi(x, y)\big] - \beta\ \mathrm{KL}\big(\pi \parallel \pi_{\text{ref}}\big),$$
 
 où $\pi_{\text{ref}}$ est le modèle SFT figé. La **pénalité KL** (*KL penalty*, ch. 6 et 25) est la laisse : le modèle de récompense n'a vu que des réponses proches de celles du modèle SFT ; loin d'elles, ses notes ne valent plus rien, et la politique trouverait vite des réponses que $r_\phi$ adore à tort. En pratique, InstructGPT retranche à chaque token $\beta \log(\pi(y_t \mid \cdot) / \pi_{\text{ref}}(y_t \mid \cdot))$, avec $\beta = 0{,}02$.
 
@@ -881,7 +881,7 @@ Quelques faits de l'article : une quarantaine d'annotateurs recrutés comme pres
 
 ### DPO : la récompense est cachée dans la politique
 
-L'objectif du RLHF a une solution exacte : la meilleure politique est $\pi^*(y \mid x) \propto \pi_{\text{ref}}(y \mid x)\,\exp(r(x, y)/\beta)$. En retournant la formule, chaque politique définit une récompense **implicite**, $r(x, y) = \beta \log \frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta\log Z(x)$, où $Z(x)$ ne dépend que du prompt. Dans Bradley-Terry, seule la **différence** de deux récompenses pour le même prompt compte : $Z(x)$ s'en va. R. Rafailov et coll. (2023) en tirent la loss de **DPO** (*Direct Preference Optimization*, leur équation 7) :
+L'objectif du RLHF a une solution exacte : la meilleure politique est $\pi^\ast(y \mid x) \propto \pi_{\text{ref}}(y \mid x) \cdot \exp(r(x, y)/\beta)$. En retournant la formule, chaque politique définit une récompense **implicite**, $r(x, y) = \beta \log \frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta\log Z(x)$, où $Z(x)$ ne dépend que du prompt. Dans Bradley-Terry, seule la **différence** de deux récompenses pour le même prompt compte : $Z(x)$ s'en va. R. Rafailov et coll. (2023) en tirent la loss de **DPO** (*Direct Preference Optimization*, leur équation 7) :
 
 $$L_{\text{DPO}} = -\log\sigma\left(\beta \log\frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log\frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\right).$$
 

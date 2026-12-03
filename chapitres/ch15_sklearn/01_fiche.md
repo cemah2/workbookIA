@@ -193,7 +193,7 @@ Tu as écrit le k-means (ch. 7), la PCA (ch. 12) et les ensembles (ch. 14) : dan
 | forêt aléatoire (ch. 14) | `sklearn.ensemble.RandomForestClassifier` | `n_estimators`, `max_features`, `oob_score` | `estimators_`, `feature_importances_`, `oob_score_` |
 | AdaBoost (ch. 14) | `sklearn.ensemble.AdaBoostClassifier` | `estimator` (une souche par défaut, `DecisionTreeClassifier(max_depth=1)`), `n_estimators` | `estimators_`, `estimator_weights_` |
 
-> ⚠️ **Piège classique — choisir $k$ par l'inertie** — L'inertie $\sum_i \lVert \mathbf{x}_i - \boldsymbol{\mu}_{c(i)} \rVert^2$ baisse (en général) quand $k$ augmente : la plus petite ne choisit rien. On cherche un coude, on compare la silhouette moyenne (`silhouette_score`), ou l'on part du besoin métier. Et k-means suppose des groupes ronds : sur des cercles emboîtés, il coupe chaque cercle en deux, là où DBSCAN et le clustering hiérarchique en liaison simple (`AgglomerativeClustering(linkage="single")`) les retrouvent (figure).
+> ⚠️ **Piège classique — choisir $k$ par l'inertie** — L'inertie $\sum_i \lVert \mathbf x_i - \boldsymbol\mu_{c(i)} \rVert^2$ baisse (en général) quand $k$ augmente : la plus petite ne choisit rien. On cherche un coude, on compare la silhouette moyenne (`silhouette_score`), ou l'on part du besoin métier. Et k-means suppose des groupes ronds : sur des cercles emboîtés, il coupe chaque cercle en deux, là où DBSCAN et le clustering hiérarchique en liaison simple (`AgglomerativeClustering(linkage="single")`) les retrouvent (figure).
 
 ![Deux cercles emboîtés : KMeans les coupe en moitiés, DBSCAN et le clustering hiérarchique en liaison simple les retrouvent](figures/clustering.png)
 
@@ -228,7 +228,7 @@ Sur l'entraînement, chaque feature arrive exactement dans $[0, 1]$ ; des donné
 *À regarder : en (b), les ronds bleus remplissent le carré tireté, les triangles orange en sortent à gauche et à droite.*
 
 > 🧮 **Rappel maths — la mise à l'échelle min-max et son inverse** — Pour une feature de minimum $m$ et de maximum $M$ sur l'entraînement,
-> $$x' = \frac{x - m}{M - m}, \qquad x = m + (M - m)\, x'.$$
+> $$x' = \frac{x - m}{M - m}, \qquad x = m + (M - m) \cdot x'.$$
 > Les deux formules sont **affines** (une multiplication et une addition) : elles transforment une droite en une droite, et l'on peut donc ramener une droite dans l'espace d'origine en ramenant **deux** de ses points. *Mini-exemple :* une feature de 2 à 6 à l'entraînement ; une valeur de test de 0 devient $(0 - 2)/4 = -0{,}5$, et la valeur transformée 0,4 redevient $2 + 4 \times 0{,}4 = 3{,}6$.
 
 **Les sorties.** `transform` renvoie un tableau NumPy, même pour un DataFrame : on perd le nom des colonnes. `set_output(transform="pandas")` (1.2) lui fait rendre un DataFrame ; `get_feature_names_out()` donne le nom des colonnes produites.
@@ -272,7 +272,7 @@ La **recherche en grille** essaie toutes les combinaisons des valeurs choisies ;
 >
 > <details><summary>Réponse</summary>
 >
-> $5^3 = 125$ candidats, $\times 5$ folds $= 625$ entraînements (626 avec le réentraînement final), $\times 2$ min $\approx 1\,250$ min, soit près de **21 h**. Un quatrième hyperparamètre à cinq valeurs : quatre jours.
+> $5^3 = 125$ candidats, $\times 5$ folds $= 625$ entraînements (626 avec le réentraînement final), $\times 2$ min $\approx 1\ 250$ min, soit près de **21 h**. Un quatrième hyperparamètre à cinq valeurs : quatre jours.
 >
 > </details>
 
@@ -288,7 +288,7 @@ La **recherche en grille** essaie toutes les combinaisons des valeurs choisies ;
 
 > 🧮 **Rappel maths — la probabilité qu'au moins un essai soit bon** — Chaque essai au hasard tombe dans la meilleure part $q$ de l'espace avec la probabilité $q$, indépendamment des autres. La probabilité qu'**aucun** des $n_{\text{iter}}$ essais n'y tombe vaut $(1 - q)^{n_{\text{iter}}}$, donc
 > $$P(\text{au moins un essai dans le meilleur } q) = 1 - (1 - q)^{n_{\text{iter}}}, \qquad n_{\text{iter}} \ge \frac{\ln(1 - P)}{\ln(1 - q)} \ \text{ pour atteindre } P.$$
-> *Mini-exemple :* avec $q = 10\,\%$ et 20 essais, $1 - 0{,}9^{20} \approx 0{,}878$ ; pour atteindre 90 %, il faut au moins $\ln 0{,}1 / \ln 0{,}9 \approx 21{,}9$, soit 22 essais. Ce calcul suppose que la « bonne zone » occupe vraiment une part $q$ de l'espace **tel qu'on l'échantillonne** : d'où l'importance de choisir les bonnes distributions (une échelle logarithmique pour une régularisation, §15.9.4).
+> *Mini-exemple :* avec $q = 10$ % et 20 essais, $1 - 0{,}9^{20} \approx 0{,}878$ ; pour atteindre 90 %, il faut au moins $\ln 0{,}1 / \ln 0{,}9 \approx 21{,}9$, soit 22 essais. Ce calcul suppose que la « bonne zone » occupe vraiment une part $q$ de l'espace **tel qu'on l'échantillonne** : d'où l'importance de choisir les bonnes distributions (une échelle logarithmique pour une régularisation, §15.9.4).
 
 ### 15.9.3 · La recherche en grille ⏩
 
@@ -341,7 +341,7 @@ search = RandomizedSearchCV(model, param_distributions={"alpha": loguniform(1e-3
 *À regarder : le degré 2 suffit à fermer la frontière autour du petit cercle ; le degré 8 invente des îlots là où il n'y a aucun point.*
 
 > 🧮 **Rappel maths — combien de features polynomiales ?** — Avec $p$ features, les **monômes** de degré au plus $d$ sont les produits $x_1^{a_1} x_2^{a_2} \cdots x_p^{a_p}$ avec $a_1 + \dots + a_p \le d$ (les $a_j$ entiers positifs ou nuls ; l'ordre des facteurs ne compte pas). Leur nombre, constante comprise, est
-> $$\binom{p + d}{d} = \frac{(p + d)!}{p!\,d!}.$$
+> $$\binom{p + d}{d} = \frac{(p + d)!}{p! \cdot d!}.$$
 > L'idée : un monôme, c'est une façon de répartir au plus $d$ « unités de degré » entre $p$ variables ; on ajoute une variable fictive qui reçoit le reste, pour un total d'exactement $d$, et l'on choisit la place des $d$ unités parmi $p + d$ cases (des étoiles et des barres). `PolynomialFeatures` les produit **tous** par défaut (`include_bias=True` garde la constante 1) ; `interaction_only=True` ne garde que les produits de variables **différentes**. *Mini-exemple :* avec $p = 3$ features $(x, y, z)$ et $d = 2$, $\binom{5}{2} = 10$ monômes : $1$, $x$, $y$, $z$, $x^2$, $y^2$, $z^2$, $xy$, $xz$, $yz$ ; `get_feature_names_out()` les nomme.
 
 **Construire le pipeline.** On donne au `Pipeline` une liste de couples `(nom, objet)` ; `make_pipeline` choisit les noms à ta place (le nom de la classe en minuscules : `"polynomialfeatures"`, `"ridgeclassifier"`).
@@ -480,7 +480,7 @@ Ce qu'il faut savoir :
 >
 > <details><summary>Réponse</summary>
 >
-> Décider « positif » coûte $1 \times (1 - p)$ en moyenne, décider « négatif » $4\,p$ : « positif » dès que $4p > 1 - p$, soit $p > 1/5 = 0{,}2$. En général, $p > C_{FP}/(C_{FP} + C_{FN})$.
+> Décider « positif » coûte $1 \times (1 - p)$ en moyenne, décider « négatif » $4 \cdot p$ : « positif » dès que $4p > 1 - p$, soit $p > 1/5 = 0{,}2$. En général, $p > C_{FP}/(C_{FP} + C_{FN})$.
 >
 > </details>
 
@@ -488,7 +488,7 @@ Le seuil est un **hyperparamètre de décision**, à choisir sur une validation 
 
 **La calibration.** Un `predict_proba` est **calibré** si, parmi les exemples auxquels il donne 0,8, environ 80 % sont vraiment positifs (ch. 3). La régression logistique l'est souvent à peu près ; un `SVC`, un Naïve Bayes ou une forêt beaucoup moins. `CalibratedClassifierCV(model, method="sigmoid")` (Platt : une régression logistique sur les scores) ou `"isotonic"` (grands datasets) les recalibre par validation croisée ; `CalibrationDisplay` trace la courbe. Calibrer ne change presque pas le classement des exemples (l'AUC), mais rend les probabilités utilisables pour décider d'un seuil ou calculer un coût moyen.
 
-**Les classes déséquilibrées.** Avec 1 % de positifs, prédire toujours « négatif » donne 99 % d'accuracy : l'accuracy ne dit plus rien. On mesure plutôt le recall, la precision, la *balanced accuracy* ou l'aire sous la courbe precision-recall (`average_precision_score`, ch. 3). Trois leviers : **repondérer** les erreurs (`class_weight="balanced"`, qui donne à la classe $c$ le poids $n / (K\, n_c)$, avec $n_c$ ses exemples et $K$ le nombre de classes) ; **rééchantillonner** l'entraînement (sous-échantillonner la classe fréquente, ou suréchantillonner la rare) ; **déplacer le seuil**. Dans les trois cas, on garde des folds **stratifiés**, et l'on ne rééchantillonne que l'entraînement de chaque fold, jamais la validation ni le test. 📦 15.26 compare ces leviers.
+**Les classes déséquilibrées.** Avec 1 % de positifs, prédire toujours « négatif » donne 99 % d'accuracy : l'accuracy ne dit plus rien. On mesure plutôt le recall, la precision, la *balanced accuracy* ou l'aire sous la courbe precision-recall (`average_precision_score`, ch. 3). Trois leviers : **repondérer** les erreurs (`class_weight="balanced"`, qui donne à la classe $c$ le poids $n / (K \cdot n_c)$, avec $n_c$ ses exemples et $K$ le nombre de classes) ; **rééchantillonner** l'entraînement (sous-échantillonner la classe fréquente, ou suréchantillonner la rare) ; **déplacer le seuil**. Dans les trois cas, on garde des folds **stratifiés**, et l'on ne rééchantillonne que l'entraînement de chaque fold, jamais la validation ni le test. 📦 15.26 compare ces leviers.
 
 ## 15.15 · Sauvegarder un modèle et ses versions ⏩
 

@@ -118,6 +118,16 @@ FICHE_VISIBLE_WORDS_MAX = 9000   # budget of a converted sheet (AMÉLIORATIONS �
 _DETAILS = re.compile(r"<details\b.*?</details>", re.S | re.I)
 # V10: the navigation added after « [version fixe](…) » of an animation is a link, not reading: not counted
 _ANIM_NAV = re.compile(r" · \[pas à pas\]\([^)\s]*\)(?: · (?:à ton rythme|au ralenti)[^·*\n]*?\(cellule 🎞️\))?")
+# V12: a formula is counted the same whatever its spacing: the spaces of ``w \cdot x``, ``3\ 800``, ``\mathbf x_i``,
+# ``\log p`` (explicit multiplication, GitHub-safe forms, BIBLE §6) do not separate words
+_MATH = re.compile(r"\$\$.+?\$\$|\$[^$\n]+?\$", re.S)
+
+
+def _glue_formula(match: re.Match) -> str:
+    formula = re.sub(r"\s*\\cdot\s*", r"\\cdot", match.group(0))
+    formula = re.sub(r"(?<=\d)\\ (?=\d{3})", "", formula)
+    formula = re.sub(r"(\\(?:mathbf|boldsymbol|hat|bar|tilde|vec|mathcal|log|ln|exp|Vert|lbrace|parallel|sharp|ast)) (?=\w)", r"\1", formula)
+    return re.sub(r"_ ", "_", formula)
 
 
 def fiche_words(text: str) -> dict[str, int]:
@@ -127,9 +137,11 @@ def fiche_words(text: str) -> dict[str, int]:
     Glassner ») and the answers of the ✋ boxes are not read by everyone: the reading time and the budget of
     9 000 words (AMÉLIORATIONS §2.5) count the visible words only. ``tests/infra/test_fiche_conventions.py`` uses
     this same counter. The links « · [pas à pas](…) · à ton rythme dans le notebook (cellule 🎞️) » that follow the
-    « version fixe » of an animation (V10) are navigation, not counted.
+    « version fixe » of an animation (V10) are navigation, not counted. The spaces that the explicit multiplication
+    and the GitHub-safe forms of a formula add (``w \\cdot x``, ``3\\ 800``, ``\\mathbf x_i``, V12) do not count either.
     """
     text = _ANIM_NAV.sub("", text)
+    text = _MATH.sub(_glue_formula, text)
     total = len(text.split())
     visible = len(_DETAILS.sub(" ", text).split())
     return {"visible": visible, "folded": total - visible, "total": total}

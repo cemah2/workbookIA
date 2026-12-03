@@ -88,9 +88,9 @@
   ],
   "formulas": [
     "$\\mathrm{F1} = \\frac{2PR}{P + R}$ avec $P = \\frac{c}{|\\hat{y}|}$, $R = \\frac{c}{|y|}$, $c = \\sum_t \\min(n_{\\hat{y}}(t), n_y(t))$ (F1 de tokens)",
-    "$\\kappa = \\frac{p_o - p_e}{1 - p_e}$, $p_e = \\sum_k p_{a}(k)\\, p_{b}(k)$ (kappa de Cohen)",
+    "$\\kappa = \\frac{p_o - p_e}{1 - p_e}$, $p_e = \\sum_k p_{a}(k) \\cdot p_{b}(k)$ (kappa de Cohen)",
     "$\\kappa_w = 1 - \\frac{\\sum_{i,j} w_{ij} O_{ij}}{\\sum_{i,j} w_{ij} E_{ij}}$, $w_{ij} = (i - j)^2$ (kappa quadratique)",
-    "$\\text{chevauchement}_n(x) = \\frac{\\#\\{n\\text{-grammes de } x \\text{ présents dans le corpus}\\}}{\\#\\{n\\text{-grammes de } x\\}}$",
+    "$\\text{chevauchement}_ n(x) = \\frac{\\sharp\\lbrace n\\text{-grammes de } x \\text{ présents dans le corpus}\\rbrace}{\\sharp\\lbrace n\\text{-grammes de } x\\rbrace}$",
     "$\\text{KV cache} = 2 \\times L \\times n_{kv} \\times d_{tête} \\times T \\times \\text{octets}$ (par séquence)",
     "$\\text{débit} = \\frac{n}{\\text{durée}}$ ; latence d'un batch statique $\\approx$ attente du remplissage + durée du batch"
   ],

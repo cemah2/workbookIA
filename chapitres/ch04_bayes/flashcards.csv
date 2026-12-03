@@ -1,7 +1,7 @@
 front;back;tags
-Écris la règle de Bayes et nomme ses quatre termes.;\(P(H \mid O) = \frac{P(O \mid H)\,P(H)}{P(O)}\) : <b>posterior</b> = <b>vraisemblance</b> × <b>prior</b> / <b>évidence</b>.;dlwb::ch04::regle dlwb::cle
-Démontre la règle de Bayes à partir de la règle du produit.;\(P(O \mid H)\,P(H) = P(H, O) = P(H \mid O)\,P(O)\), puis diviser par \(P(O) > 0\).;dlwb::ch04::regle dlwb::cle
-Avec K hypothèses, comment calcule-t-on l'évidence \(P(O)\) ?;Probabilités totales : \(P(O) = \sum_i P(O \mid H_i)\,P(H_i)\), une probabilité jointe par hypothèse.;dlwb::ch04::evidence
+Écris la règle de Bayes et nomme ses quatre termes.;\(P(H \mid O) = \frac{P(O \mid H) \cdot P(H)}{P(O)}\) : <b>posterior</b> = <b>vraisemblance</b> × <b>prior</b> / <b>évidence</b>.;dlwb::ch04::regle dlwb::cle
+Démontre la règle de Bayes à partir de la règle du produit.;\(P(O \mid H) \cdot P(H) = P(H, O) = P(H \mid O) \cdot P(O)\), puis diviser par \(P(O) > 0\).;dlwb::ch04::regle dlwb::cle
+Avec K hypothèses, comment calcule-t-on l'évidence \(P(O)\) ?;Probabilités totales : \(P(O) = \sum_i P(O \mid H_i) \cdot P(H_i)\), une probabilité jointe par hypothèse.;dlwb::ch04::evidence
 Les vraisemblances \(P(O \mid H_1), \ldots, P(O \mid H_K)\) doivent-elles sommer à 1 ?;Non : même observation, hypothèses différentes. Priors et posteriors somment à 1, pas les vraisemblances.;dlwb::ch04::vraisemblance dlwb::cle
 « Expliquez-moi la règle de Bayes avec un test médical. » (recruteur);"La precision est un posterior : sensibilité × prévalence, divisé par la probabilité totale d'un positif ; peu de malades, donc beaucoup de faux positifs.";dlwb::ch04::test dlwb::entretien dlwb::cle
 Calcule : pièce équilibrée ou pièce de biais 0,8 (prior 0,5 chacune), un lancer donne face. \(P(\text{truquée} \mid \text{face})\) ?;\(\frac{0{,}5 \times 0{,}8}{0{,}5 \times 0{,}5 + 0{,}5 \times 0{,}8} = \frac{0{,}40}{0{,}65} \approx 0{,}615\).;dlwb::ch04::regle dlwb::ch04::calcule

@@ -100,13 +100,13 @@
   "erreur du procureur (inverser la condition)"
  ],
  "formulas": [
-  "$P(H \\mid O) = \\frac{P(O \\mid H)\\,P(H)}{P(O)}$ (posterior = vraisemblance × prior / évidence)",
-  "$P(O) = \\sum_i P(O \\mid H_i)\\,P(H_i)$",
+  "$P(H \\mid O) = \\frac{P(O \\mid H) \\cdot P(H)}{P(O)}$ (posterior = vraisemblance × prior / évidence)",
+  "$P(O) = \\sum_i P(O \\mid H_i) \\cdot P(H_i)$",
   "$P(\\text{équilibrée} \\mid \\text{face}) = \\frac{\\frac12 \\cdot \\frac12}{\\frac12 \\cdot \\frac12 + \\frac23 \\cdot \\frac12} = \\frac37$",
   "$P(H_i \\mid o_1, \\dots, o_T) \\propto P(H_i)\\prod_{t=1}^{T} P(o_t \\mid H_i)$ (observations indépendantes sachant l'hypothèse)",
   "$\\log P(\\theta \\mid \\text{données}) = \\log P(\\theta) + h\\log\\theta + t\\log(1 - \\theta) + \\text{cste}$",
   "prior uniforme ⇒ $P(\\theta \\mid h, t) \\propto \\theta^{h}(1 - \\theta)^{t}$, loi $\\mathrm{Beta}(h + 1, t + 1)$",
-  "$\\hat{\\theta}_{\\text{MAP}} = \\arg\\max_\\theta P(\\theta \\mid \\text{données})$"
+  "$\\hat\\theta_{\\text{MAP}} = \\arg\\max_\\theta P(\\theta \\mid \\text{données})$"
  ],
  "examples": [
   "hauteur de la montagne et longueur du crayon (livre §4.2) → 🧠 Q2, Q3",

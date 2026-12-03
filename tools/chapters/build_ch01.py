@@ -640,12 +640,12 @@ wb.record("1.15c", worst_species, mistakes={"regarde les LIGNES du tableau (les 
        "coder une boucle d'entraînement complète (prédire, mesurer l'erreur, corriger) pour une droite.",
        "0B (fonction affine, loss, 101.5.3) · Rappel 1.R3 · fiche §1.2.2",
        thread="synthétique", tracks="R, M, C",
-       body=r"""Les points `(x_line, y_line)` suivent à peu près une droite. Le modèle est une droite $\hat{y} = w\,x + b$ : ses deux **paramètres** sont $w$ et $b$. Pour l'entraîner, on part de $w = b = 0$, puis on montre les 50 échantillons **un par un, dans l'ordre** ; pour chacun, on fait l'étape de la figure 1.8 du livre :
-1. **prédire** $\hat{y} = w\,x + b$ ;
+       body=r"""Les points `(x_line, y_line)` suivent à peu près une droite. Le modèle est une droite $\hat{y} = w \cdot x + b$ : ses deux **paramètres** sont $w$ et $b$. Pour l'entraîner, on part de $w = b = 0$, puis on montre les 50 échantillons **un par un, dans l'ordre** ; pour chacun, on fait l'étape de la figure 1.8 du livre :
+1. **prédire** $\hat{y} = w \cdot x + b$ ;
 2. **comparer** : l'erreur est $y - \hat{y}$ ;
 3. **corriger** les paramètres, avec la règle (admise ici, justifiée aux ch. 5 et 19) :
-$$w \leftarrow w + \eta\,(y - \hat{y})\,x \qquad b \leftarrow b + \eta\,(y - \hat{y})$$
-où $\eta$ est le **learning rate**. Un passage complet sur les 50 échantillons est une **epoch**. Pour suivre l'entraînement, on calcule après chaque epoch la **loss** : l'erreur quadratique moyenne $L = \frac{1}{n}\sum_i (\hat{y}_i - y_i)^2$ sur tous les échantillons (0B, 101.1.3).
+$$w \leftarrow w + \eta \cdot (y - \hat{y}) \cdot x \qquad b \leftarrow b + \eta \cdot (y - \hat{y})$$
+où $\eta$ est le **learning rate**. Un passage complet sur les 50 échantillons est une **epoch**. Pour suivre l'entraînement, on calcule après chaque epoch la **loss** : l'erreur quadratique moyenne $L = \frac{1}{n}\sum_i (\hat y_i - y_i)^2$ sur tous les échantillons (0B, 101.1.3).
 
 Deux paliers. **Palier 1** : `predict_line` et `mse`, vérifiés par
 a) `mse(0, 0, x_line, y_line)` : la loss avant tout entraînement (3 décimales).

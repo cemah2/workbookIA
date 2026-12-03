@@ -1590,7 +1590,7 @@ Dans tes notes : pourquoi convertir l'image dans `__getitem__` plutôt qu'une fo
        body=r"""Le tableau des couches, en PyTorch. Définis :
 - `conv_20` : une convolution de 2 filtres 3 × 3 sur un canal, avec un zero-padding de 1 pixel (sur une image de 5 × 4 pixels, `IMAGE_20`) ;
 - `max_20` et `avg_20` : le max pooling et le pooling moyen 2 × 2 du petit tenseur `SMALL_20` de 4 × 4 ;
-- la classe `Noise20(nn.Module)`, une couche de bruit : elle ajoute $\sigma\,\mathcal N(0, 1)$ à son entrée **en entraînement seulement** (`self.training`), et rend son entrée en évaluation ; PyTorch n'en a pas de toute faite ;
+- la classe `Noise20(nn.Module)`, une couche de bruit : elle ajoute $\sigma \cdot \mathcal N(0, 1)$ à son entrée **en entraînement seulement** (`self.training`), et rend son entrée en évaluation ; PyTorch n'en a pas de toute faite ;
 - la classe `Zoo20(nn.Module)` : une convolution (1 → 8 canaux, 3 × 3, padding 1), une ReLU, un max pooling 2 × 2, une convolution (8 → 16, 3 × 3, padding 1), une ReLU, un max pooling 2 × 2, ta couche de bruit ($\sigma = 0{,}1$), un aplatissement et une couche dense vers 10 logits ;
 - `rnn_20` : une couche `nn.RNN` qui lit les 28 lignes d'une image MNIST comme une séquence de 28 pas de 28 valeurs, avec un état de 32 valeurs (`batch_first=True`).
 
@@ -1601,7 +1601,7 @@ Dans tes notes : dans le tableau de `Zoo20`, quelles couches ont des paramètres
        note="Seules les convolutions (80 et 1 168 paramètres) et la couche dense (7 850) apprennent : ReLU, pooling, bruit "
             "et aplatissement n'ont rien. La couche dense porte 86 % des 9 098 paramètres, comme chez VGG16. La couche "
             "`nn.RNN` a $28 \\times 32$ poids pour l'entrée, $32 \\times 32$ pour l'état, et deux biais de 32 (PyTorch en "
-            "met deux) : $896 + 1\\,024 + 64 = 1\\,984$. À chaque pas, elle combine la ligne lue et son état, et produit un "
+            "met deux) : $896 + 1\\ 024 + 64 = 1\\ 984$. À chaque pas, elle combine la ligne lue et son état, et produit un "
             "nouvel état : la sortie empile les 28 états successifs (ch. 22)."),
 
     Ex("20.21", "🎨", 2, 30, "Le plan de VGG16 couche par couche",
@@ -1642,7 +1642,7 @@ La vérification essaie l'exemple de la docstring, puis, en `(6, 3)` et en `(4, 
 
 Dans tes notes : écris l'équation de ∂ 20.8 que tu as programmée, et dis combien d'opérations elle coûte. Pourquoi PyTorch garde-t-il dans `running_var` la variance non biaisée, et pas celle qui sert à normaliser ?""",
        check=RELOAD + CHECK_22, solution=ref_check(CHECK_22, "20.22"),
-       note="Avec $s = 1/\\sqrt{\\sigma_B^2 + \\epsilon}$ et $m$ valeurs par feature : $dx = \\frac{\\gamma s}{m}(m\\,g - \\sum g - "
+       note="Avec $s = 1/\\sqrt{\\sigma_B^2 + \\epsilon}$ et $m$ valeurs par feature : $dx = \\frac{\\gamma s}{m}(m \\cdot g - \\sum g - "
             "\\hat x\\sum g\\hat x)$, en $O(m)$, avec `dbeta` $= \\sum g$ et `dgamma` $= \\sum g\\hat x$ calculés au passage. "
             "La statistique glissante sert à **estimer** la variance de toutes les données, d'où l'estimateur non biaisé "
             "($\\frac{m}{m-1}$, ch. 2), comme l'algorithme 2 d'Ioffe et Szegedy ; la normalisation du mini-batch, elle, "
@@ -3209,10 +3209,10 @@ def objectives_cell() -> list:
                "norm, puis les programmer dans `mylearn.nn.regularization` et les retrouver dans PyTorch.\n"
                "- Écrire un `nn.Module`, un `DataLoader` et une boucle d'entraînement PyTorch, et mener une ablation "
                "de régularisation.\n\n"
-               "**Rappel express.** Dropout inversé : $\\tilde a = a\\,m/(1 - p)$, $m \\sim \\mathrm{Bernoulli}(1 - p)$, "
+               "**Rappel express.** Dropout inversé : $\\tilde a = a \\cdot m/(1 - p)$, $m \\sim \\mathrm{Bernoulli}(1 - p)$, "
                "un nouveau masque à chaque passe avant, l'identité en évaluation. Batchnorm : "
                "$\\hat x = (x - \\mu_B)/\\sqrt{\\sigma_B^2 + \\epsilon}$ (variance biaisée), $y = \\gamma\\hat x + \\beta$ ; "
-               "statistiques glissantes $\\mu^{\\text{run}} \\leftarrow (1 - \\rho)\\,\\mu^{\\text{run}} + \\rho\\,\\mu_B$ avec "
+               "statistiques glissantes $\\mu^{\\text{run}} \\leftarrow (1 - \\rho) \\cdot \\mu^{\\text{run}} + \\rho \\cdot \\mu_B$ avec "
                "$\\rho = 0{,}1$ et la variance non biaisée. Layer norm : la même formule, sur les features de chaque "
                "exemple. Pénalité L2 : $\\frac{\\lambda}{2}\\sum\\lVert\\mathbf{W}\\rVert^2$, de gradient $\\lambda\\mathbf{W}$. "
                "Boucle PyTorch : `model.train()`, puis pour chaque mini-batch `logits = model(X)`, "

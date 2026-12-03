@@ -40,7 +40,7 @@ Pour les questions 1 et 2, pour le fréquentiste du portrait, existe-t-il une va
 </details>
 <details><summary>Indice 3</summary>
 
-1 : pour le fréquentiste du portrait, la montagne a une hauteur **exacte**, et chaque mesure la manque un peu, à cause du bruit de mesure. 2 : que deviennent ces petites erreurs quand on combine beaucoup de mesures ? 3 : compare l'explication courante (« la valeur la plus fréquente parmi les mesures ») à la définition fréquentiste de la probabilité : dans laquelle le mot « fréquence » parle-t-il d'expériences répétées ? 4 : cherche au ch. 2 la statistique qui combine des mesures bruitées et dont l'erreur typique diminue comme $\frac{1}{\sqrt{n}}$. 5 : relis à quoi un fréquentiste strict attache des probabilités : à une grandeur fixe, ou à une procédure qu'on peut répéter ? 6 : pose le rapport $\frac{1/\sqrt{100\,n}}{1/\sqrt{n}}$.
+1 : pour le fréquentiste du portrait, la montagne a une hauteur **exacte**, et chaque mesure la manque un peu, à cause du bruit de mesure. 2 : que deviennent ces petites erreurs quand on combine beaucoup de mesures ? 3 : compare l'explication courante (« la valeur la plus fréquente parmi les mesures ») à la définition fréquentiste de la probabilité : dans laquelle le mot « fréquence » parle-t-il d'expériences répétées ? 4 : cherche au ch. 2 la statistique qui combine des mesures bruitées et dont l'erreur typique diminue comme $\frac{1}{\sqrt{n}}$. 5 : relis à quoi un fréquentiste strict attache des probabilités : à une grandeur fixe, ou à une procédure qu'on peut répéter ? 6 : pose le rapport $\frac{1/\sqrt{100 \cdot n}}{1/\sqrt{n}}$.
 
 </details>
 
@@ -201,12 +201,12 @@ Range les 1 000 personnes en deux groupes (50 malades, 950 personnes saines), pu
 </details>
 <details><summary>Indice 2</summary>
 
-TP : malades positifs ; FN : malades négatifs ; FP : personnes saines positives ; TN : personnes saines négatives. Precision $= \frac{TP}{TP + FP}$, sensibilité $= \frac{TP}{TP + FN}$, FPR $= \frac{FP}{FP + TN}$, prévalence $= \frac{TP + FN}{1\,000}$.
+TP : malades positifs ; FN : malades négatifs ; FP : personnes saines positives ; TN : personnes saines négatives. Precision $= \frac{TP}{TP + FP}$, sensibilité $= \frac{TP}{TP + FN}$, FPR $= \frac{FP}{FP + TN}$, prévalence $= \frac{TP + FN}{1\ 000}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : TP = 45, FN = 5, FP = 95, TN = 855. 2 : pose $\frac{TP}{TP + FP}$ avec ces nombres. 3 : parmi quelles personnes la precision compte-t-elle les malades ? Ce groupe va après la barre. 4 : chaque taux se lit dans une **ligne** du tableau (les malades, ou les personnes saines) ; la prévalence, sur les 1 000 personnes. 5 : pose $\frac{\text{sensibilité} \times \text{prévalence}}{\text{sensibilité} \times \text{prévalence} + \text{FPR} \times (1 - \text{prévalence})}$ avec tes nombres de 4. 6 : compare ce dénominateur à $\frac{TP + FP}{1\,000}$, puis cherche son nom (fiche §4.4.2).
+1 : TP = 45, FN = 5, FP = 95, TN = 855. 2 : pose $\frac{TP}{TP + FP}$ avec ces nombres. 3 : parmi quelles personnes la precision compte-t-elle les malades ? Ce groupe va après la barre. 4 : chaque taux se lit dans une **ligne** du tableau (les malades, ou les personnes saines) ; la prévalence, sur les 1 000 personnes. 5 : pose $\frac{\text{sensibilité} \times \text{prévalence}}{\text{sensibilité} \times \text{prévalence} + \text{FPR} \times (1 - \text{prévalence})}$ avec tes nombres de 4. 6 : compare ce dénominateur à $\frac{TP + FP}{1\ 000}$, puis cherche son nom (fiche §4.4.2).
 
 </details>
 
@@ -214,17 +214,17 @@ TP : malades positifs ; FN : malades négatifs ; FP : personnes saines positives
 
 <details><summary>Indice 1</summary>
 
-Relis au ch. 3 la règle du produit et la définition de l'indépendance : $A$ et $B$ sont indépendants quand $P(A, B) = P(A)\,P(B)$. Ici, l'énoncé te donne l'indépendance **à l'intérieur** de chaque classe ; la question 3 demande si elle tient aussi **sans** connaître la classe.
+Relis au ch. 3 la règle du produit et la définition de l'indépendance : $A$ et $B$ sont indépendants quand $P(A, B) = P(A) \cdot P(B)$. Ici, l'énoncé te donne l'indépendance **à l'intérieur** de chaque classe ; la question 3 demande si elle tient aussi **sans** connaître la classe.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Question 1 : sachant la classe, la probabilité des deux mots est le produit des deux probabilités de la classe. Question 2 : multiplie par l'effectif de la classe. Question 3 : compte, sur les 1 000 e-mails, les messages qui contiennent « gratuit » (dans les spams et dans les normaux), puis ceux qui contiennent « urgent », puis ceux qui contiennent les deux (question 2) ; compare $P(\text{gratuit})\,P(\text{urgent})$ à $P(\text{gratuit, urgent})$. Question 5 : parmi les e-mails qui contiennent les deux mots, quelle part sont des spams ?
+Question 1 : sachant la classe, la probabilité des deux mots est le produit des deux probabilités de la classe. Question 2 : multiplie par l'effectif de la classe. Question 3 : compte, sur les 1 000 e-mails, les messages qui contiennent « gratuit » (dans les spams et dans les normaux), puis ceux qui contiennent « urgent », puis ceux qui contiennent les deux (question 2) ; compare $P(\text{gratuit}) \cdot P(\text{urgent})$ à $P(\text{gratuit, urgent})$. Question 5 : parmi les e-mails qui contiennent les deux mots, quelle part sont des spams ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : $P(\text{gratuit, urgent} \mid \text{spam}) = 0{,}5 \times 0{,}4 = 0{,}2$ ; même calcul pour les normaux avec 0,05 et 0,10. 2 : $200 \times 0{,}2$ spams ; pour les normaux, $800 \times$ la réponse de 1. 3 : $P(\text{gratuit}) = \frac{200 \times 0{,}5 + 800 \times 0{,}05}{1\,000}$, de même pour « urgent » ; la jointe est le total de la question 2 divisé par 1 000. Si le produit des deux marginales diffère de la jointe, les mots ne sont pas indépendants. 4 : la classe est une **cause commune** : voir « gratuit » rend le spam plus probable, donc « urgent » aussi (le même mécanisme que les deux faces d'une pièce inconnue, fiche §4.6.1). 5 : effectif des spams à deux mots, divisé par l'effectif total des e-mails à deux mots.
+1 : $P(\text{gratuit, urgent} \mid \text{spam}) = 0{,}5 \times 0{,}4 = 0{,}2$ ; même calcul pour les normaux avec 0,05 et 0,10. 2 : $200 \times 0{,}2$ spams ; pour les normaux, $800 \times$ la réponse de 1. 3 : $P(\text{gratuit}) = \frac{200 \times 0{,}5 + 800 \times 0{,}05}{1\ 000}$, de même pour « urgent » ; la jointe est le total de la question 2 divisé par 1 000. Si le produit des deux marginales diffère de la jointe, les mots ne sont pas indépendants. 4 : la classe est une **cause commune** : voir « gratuit » rend le spam plus probable, donc « urgent » aussi (le même mécanisme que les deux faces d'une pièce inconnue, fiche §4.6.1). 5 : effectif des spams à deux mots, divisé par l'effectif total des e-mails à deux mots.
 
 </details>
 
@@ -300,7 +300,7 @@ La règle du produit s'écrit de deux façons pour la même probabilité jointe 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : $P(H, O) = P(H \mid O)\,P(O)$ et $P(H, O) = P(O \mid H)\,P(H)$ ; égale les deux, puis divise par $P(O)$, ce qui exige $P(O) > 0$. 2 : $O$ est la réunion des événements « $O$ et $H_j$ », qui ne se chevauchent pas, donc $P(O) = \sum_j P(O, H_j)$ ; écris chaque terme avec la règle du produit, puis reporte ce dénominateur dans la formule de 1. 3 : compare la somme des numérateurs, $\sum_i P(O \mid H_i)\,P(H_i)$, au dénominateur ; pour la proportionnalité, quel facteur multiplie $P(O \mid H_i)\,P(H_i)$, et dépend-il de $i$ ? 4 : dans le quotient des deux règles, que deviennent les deux $P(O)$ ? Pour 4.1 : cote a priori 1, rapport de vraisemblance $\frac{0{,}75}{0{,}5}$, puis $P = \frac{\text{cote}}{1 + \text{cote}}$. 5 : remplace chaque $P(O \mid H_j)$ par $q$ dans le dénominateur et sors $q$ de la somme : que vaut $\sum_j P(H_j)$ ?
+1 : $P(H, O) = P(H \mid O) \cdot P(O)$ et $P(H, O) = P(O \mid H) \cdot P(H)$ ; égale les deux, puis divise par $P(O)$, ce qui exige $P(O) > 0$. 2 : $O$ est la réunion des événements « $O$ et $H_j$ », qui ne se chevauchent pas, donc $P(O) = \sum_j P(O, H_j)$ ; écris chaque terme avec la règle du produit, puis reporte ce dénominateur dans la formule de 1. 3 : compare la somme des numérateurs, $\sum_i P(O \mid H_i) \cdot P(H_i)$, au dénominateur ; pour la proportionnalité, quel facteur multiplie $P(O \mid H_i) \cdot P(H_i)$, et dépend-il de $i$ ? 4 : dans le quotient des deux règles, que deviennent les deux $P(O)$ ? Pour 4.1 : cote a priori 1, rapport de vraisemblance $\frac{0{,}75}{0{,}5}$, puis $P = \frac{\text{cote}}{1 + \text{cote}}$. 5 : remplace chaque $P(O \mid H_j)$ par $q$ dans le dénominateur et sors $q$ de la somme : que vaut $\sum_j P(H_j)$ ?
 
 </details>
 
@@ -313,12 +313,12 @@ Lis les taux de la sonde en **lignes** dans le tableau du test, puis applique la
 </details>
 <details><summary>Indice 2</summary>
 
-La sensibilité divise les planètes habitées détectées par toutes les planètes habitées du test ; la spécificité fait de même avec les planètes stériles. Pour c, deux façons de ne rien détecter : une planète habitée ratée ($1 - $ sensibilité), pondérée par 0,05, ou une planète stérile (la spécificité), pondérée par 0,95 ; n'oublie pas de multiplier le résultat par 1 000. Pour e, la precision se lit dans la **colonne** « détecte » du tableau. Pour f, ne compte que les planètes stériles.
+La sensibilité divise les planètes habitées détectées par toutes les planètes habitées du test ; la spécificité fait de même avec les planètes stériles. Pour c, deux façons de ne rien détecter : une planète habitée ratée ($1 -$ sensibilité), pondérée par 0,05, ou une planète stérile (la spécificité), pondérée par 0,95 ; n'oublie pas de multiplier le résultat par 1 000. Pour e, la precision se lit dans la **colonne** « détecte » du tableau. Pour f, ne compte que les planètes stériles.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a $= \frac{240}{250} = 0{,}96$. b $= \frac{1\,645}{1\,750}$. c : $1\,000 \times \frac{(1 - \text{sensibilité}) \times 0{,}05}{(1 - \text{sensibilité}) \times 0{,}05 + \text{spécificité} \times 0{,}95}$ ; d $= \frac{\text{sensibilité} \times 0{,}05}{\text{sensibilité} \times 0{,}05 + (1 - \text{spécificité}) \times 0{,}95}$ ; e $= \frac{240}{240 + 105}$ ; f : le nombre de planètes stériles parmi les 10 000, multiplié par le taux de fausses alertes, $1 - \text{spécificité}$. Pour g, compare la part de planètes habitées dans le test ($\frac{250}{2\,000}$) et dans la région.
+a $= \frac{240}{250} = 0{,}96$. b $= \frac{1\ 645}{1\ 750}$. c : $1\ 000 \times \frac{(1 - \text{sensibilité}) \times 0{,}05}{(1 - \text{sensibilité}) \times 0{,}05 + \text{spécificité} \times 0{,}95}$ ; d $= \frac{\text{sensibilité} \times 0{,}05}{\text{sensibilité} \times 0{,}05 + (1 - \text{spécificité}) \times 0{,}95}$ ; e $= \frac{240}{240 + 105}$ ; f : le nombre de planètes stériles parmi les 10 000, multiplié par le taux de fausses alertes, $1 - \text{spécificité}$. Pour g, compare la part de planètes habitées dans le test ($\frac{250}{2\ 000}$) et dans la région.
 
 </details>
 
@@ -362,17 +362,17 @@ Après face, les produits valent $[0 ;\ 0{,}05 ;\ 0{,}2 ;\ 0{,}15 ;\ 0{,}1]$, de
 
 <details><summary>Indice 1</summary>
 
-Toutes les questions partent de la formule de ∂ 4.3 : un numérateur $P(O \mid H_i)\,P(H_i)$ et un dénominateur commun, $P(O)$.
+Toutes les questions partent de la formule de ∂ 4.3 : un numérateur $P(O \mid H_i) \cdot P(H_i)$ et un dénominateur commun, $P(O)$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-1 : additionne les numérateurs. 2 et 3 : un produit qui contient un facteur nul est nul ; pour « toujours », raisonne par récurrence (le posterior devient le prior). 4 : hypothèse de récurrence : le prior du tour $n$ vaut $\frac{N_i}{\sum_j N_j}$, avec $N_i = P(H_i) \prod_{k < n} P(o_k \mid H_i)$. 5 : $\log \prod = \sum \log$. 6 : $e^{\ell_i + c} = e^c\,e^{\ell_i}$.
+1 : additionne les numérateurs. 2 et 3 : un produit qui contient un facteur nul est nul ; pour « toujours », raisonne par récurrence (le posterior devient le prior). 4 : hypothèse de récurrence : le prior du tour $n$ vaut $\frac{N_i}{\sum_j N_j}$, avec $N_i = P(H_i) \prod_{k < n} P(o_k \mid H_i)$. 5 : $\log \prod = \sum \log$. 6 : $e^{\ell_i + c} = e^c \cdot e^{\ell_i}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : chaque posterior est le quotient de $P(O \mid H_i)\,P(H_i) \ge 0$ par $P(O) > 0$, donc il est positif ou nul ; et la somme des numérateurs vaut $P(O)$ (∂ 4.3), donc les posteriors somment à 1. 2 : écris le numérateur quand $P(H_i) = 0$, puis raisonne par récurrence : le posterior devient le prior du tour suivant. 3 : même raisonnement avec une vraisemblance nulle ; pour l'exemple, cherche parmi les cinq biais du §4.7 celui sous lequel une face est impossible. 4 : applique la règle de Bayes avec le prior $\frac{N_i}{\sum_j N_j}$ de l'indice 2 et l'observation $o_n$ : que deviennent les $\sum_j N_j$ ? À quel endroit l'indépendance sachant l'hypothèse sert-elle ? 5 : écris le logarithme du numérateur avec $\log(ab) = \log a + \log b$ ; puis compare le plus petit `float64` positif, environ $5 \times 10^{-324}$, à un produit de quelques milliers de facteurs plus petits que 1. 6 : écris $e^{\ell_i + c}$ comme un produit de deux exponentielles, puis regarde où le facteur $e^c$ apparaît dans la normalisation. Pourquoi choisir $c = -\max_i \ell_i$ ?
+1 : chaque posterior est le quotient de $P(O \mid H_i) \cdot P(H_i) \ge 0$ par $P(O) > 0$, donc il est positif ou nul ; et la somme des numérateurs vaut $P(O)$ (∂ 4.3), donc les posteriors somment à 1. 2 : écris le numérateur quand $P(H_i) = 0$, puis raisonne par récurrence : le posterior devient le prior du tour suivant. 3 : même raisonnement avec une vraisemblance nulle ; pour l'exemple, cherche parmi les cinq biais du §4.7 celui sous lequel une face est impossible. 4 : applique la règle de Bayes avec le prior $\frac{N_i}{\sum_j N_j}$ de l'indice 2 et l'observation $o_n$ : que deviennent les $\sum_j N_j$ ? À quel endroit l'indépendance sachant l'hypothèse sert-elle ? 5 : écris le logarithme du numérateur avec $\log(ab) = \log a + \log b$ ; puis compare le plus petit `float64` positif, environ $5 \times 10^{-324}$, à un produit de quelques milliers de facteurs plus petits que 1. 6 : écris $e^{\ell_i + c}$ comme un produit de deux exponentielles, puis regarde où le facteur $e^c$ apparaît dans la normalisation. Pourquoi choisir $c = -\max_i \ell_i$ ?
 
 </details>
 
@@ -713,7 +713,7 @@ def posterior_fixed_18(prior, biases, flips):
     log_post = np.log(prior) + heads * np.log(biases) + tails * np.log(1 - biases)
     return ...          # np.exp(log_post - log_post.max()), divided by its sum
 ```
-b) Avec le tableau `joints` de l'indice 2, cherche la première ligne où `(joints == 0).all(axis=1)` est vrai : `np.argmax` donne son indice, et la ligne 0 correspond à **un** lancer. d) Avec $m = -1\,000$ : $\log(e^{-1000} + e^{-1001}) = m + \log(e^{-1000 - m} + e^{-1001 - m})$ ; calcule les deux exponentielles décalées, puis le logarithme de leur somme.
+b) Avec le tableau `joints` de l'indice 2, cherche la première ligne où `(joints == 0).all(axis=1)` est vrai : `np.argmax` donne son indice, et la ligne 0 correspond à **un** lancer. d) Avec $m = -1\ 000$ : $\log(e^{-1000} + e^{-1001}) = m + \log(e^{-1000 - m} + e^{-1001 - m})$ ; calcule les deux exponentielles décalées, puis le logarithme de leur somme.
 
 </details>
 
@@ -741,7 +741,7 @@ def grid_19(n):
             grid[i, j] = mylearn.bayes.update_discrete([0.5, 0.5], table, flips)[0]   # P(fair)
     return grid
 ```
-b) Applique le test de l'indice 2 aux deux grilles, dans l'ordre $n = 40$ puis $n = 1\,000$, et convertis chaque compte en `int`.
+b) Applique le test de l'indice 2 aux deux grilles, dans l'ordre $n = 40$ puis $n = 1\ 000$, et convertis chaque compte en `int`.
 
 </details>
 
@@ -785,7 +785,7 @@ Le prior de 0,3 vaut $e^{-0{,}5^2 / (2 \times 0{,}1^2)} = e^{-12{,}5}$ fois celu
 </details>
 <details><summary>Indice 3</summary>
 
-Le MAP est décalé vers la bosse d'environ $\frac{0{,}8 - 0{,}3}{0{,}1^2} \times \frac{0{,}3 \times 0{,}7}{n}$ : calcule ce décalage pour $n = 100$ et pour $n = 1\,000$, puis compare-le à la moitié de l'écart entre 0,3 et 0,8 (a) et à 0,015 (b). Pour c, écris le rapport du posterior obtenu avec la bosse à celui d'un prior uniforme : une fois les vraisemblances simplifiées, de quoi dépend-il encore, et est-il le même pour toutes les hypothèses ? Pour d et e (après l'expérience) : la ligne $k$ de `maps_21` suit $k$ lancers, la ligne 0 étant le prior ; pour e, `far = np.abs(maps_21 - 0.3) >= 0.015`, puis cherche le dernier indice où `far` est vrai (`np.flatnonzero`) : le nombre cherché vient juste après.
+Le MAP est décalé vers la bosse d'environ $\frac{0{,}8 - 0{,}3}{0{,}1^2} \times \frac{0{,}3 \times 0{,}7}{n}$ : calcule ce décalage pour $n = 100$ et pour $n = 1\ 000$, puis compare-le à la moitié de l'écart entre 0,3 et 0,8 (a) et à 0,015 (b). Pour c, écris le rapport du posterior obtenu avec la bosse à celui d'un prior uniforme : une fois les vraisemblances simplifiées, de quoi dépend-il encore, et est-il le même pour toutes les hypothèses ? Pour d et e (après l'expérience) : la ligne $k$ de `maps_21` suit $k$ lancers, la ligne 0 étant le prior ; pour e, `far = np.abs(maps_21 - 0.3) >= 0.015`, puis cherche le dernier indice où `far` est vrai (`np.flatnonzero`) : le nombre cherché vient juste après.
 
 </details>
 

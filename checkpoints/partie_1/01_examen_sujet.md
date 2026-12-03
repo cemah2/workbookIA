@@ -51,7 +51,7 @@ f) Deux modèles de langage qui n'utilisent pas le même tokenizer se comparent 
 
 Soit $\mathbf{u} = (1, -2, 2)$, $\mathbf{v} = (2, 3, 4)$ et $\mathbf{w} = (2, 1, 0)$.
 
-a) La norme $\|\mathbf{u}\|$. **[0,2]**
+a) La norme $\Vert\mathbf{u}\Vert$. **[0,2]**
 b) Le produit scalaire $\mathbf{u} \cdot \mathbf{v}$. **[0,2]**
 c) $\mathbf{u}$ et $\mathbf{w}$ sont-ils orthogonaux ? Justifie. **[0,2]**
 d) $\log_2 \frac{1}{32}$. **[0,2]**
@@ -80,7 +80,7 @@ f) On ajoute un sixième point, $(12 ; 40)$. Que deviennent la moyenne et la mé
 
 **Dans le notebook** (partie A), sur la masse des 119 manchots Gentoo (`gentoo_mass`, en grammes).
 
-a) Écris `bootstrap_ci_mean(x, confidence=0.95, n_boot=1000, seed=0)`, qui renvoie l'intervalle de confiance bootstrap **percentile** de la moyenne de `x`, sous la forme d'un tuple `(bas, haut)`, bornes non arrondies : un générateur `np.random.default_rng(seed)` créé dans la fonction ; pour chacun des `n_boot` rééchantillons, dans l'ordre, `n` indices tirés avec remise par `rng.integers(0, n, size=n)`, et la moyenne de `x[idx]` ; les bornes sont les percentiles $50\,(1 - c)$ et $50\,(1 + c)$ de ces moyennes ($c$ = `confidence`). **[0,8]**
+a) Écris `bootstrap_ci_mean(x, confidence=0.95, n_boot=1000, seed=0)`, qui renvoie l'intervalle de confiance bootstrap **percentile** de la moyenne de `x`, sous la forme d'un tuple `(bas, haut)`, bornes non arrondies : un générateur `np.random.default_rng(seed)` créé dans la fonction ; pour chacun des `n_boot` rééchantillons, dans l'ordre, `n` indices tirés avec remise par `rng.integers(0, n, size=n)`, et la moyenne de `x[idx]` ; les bornes sont les percentiles $50 \cdot (1 - c)$ et $50 \cdot (1 + c)$ de ces moyennes ($c$ = `confidence`). **[0,8]**
 b) L'intervalle à 95 % (graine 0), à 1 décimale. **[0,2]**
 c) L'intervalle à 90 % (graine 0) : est-il plus large ou plus étroit que celui de b) ? Pourquoi ? **[0,2]**
 d) Laquelle de ces deux phrases est juste, et qu'est-ce qui ne va pas dans l'autre ? (1) « 95 % des manchots Gentoo pèsent entre … et … g. » (2) « Cette méthode donne un intervalle qui contient la vraie masse moyenne des Gentoo environ 95 fois sur 100. » **[0,3]**
@@ -112,7 +112,7 @@ f) Tu présentes ce modèle à l'équipe qui traite les alertes de la banque (1 
 
 ### CP1.8 — Trois hypothèses, deux lancers ✏️ ★★ ⏱️ 10 min · 2 points
 
-Une pièce peut avoir trois biais, $\theta = P(\text{face}) \in \{0{,}2 ;\ 0{,}5 ;\ 0{,}8\}$, avec le prior $[0{,}25 ;\ 0{,}5 ;\ 0{,}25]$. On la lance deux fois : face, puis face. Donne les listes dans l'ordre des $\theta$ croissants.
+Une pièce peut avoir trois biais, $\theta = P(\text{face}) \in \lbrace 0{,}2 ;\ 0{,}5 ;\ 0{,}8\rbrace$, avec le prior $[0{,}25 ;\ 0{,}5 ;\ 0{,}25]$. On la lance deux fois : face, puis face. Donne les listes dans l'ordre des $\theta$ croissants.
 
 a) Le posterior après la première face (2 décimales). **[0,4]**
 b) Le posterior après les deux faces (3 décimales, ou fractions exactes). **[0,5]**
@@ -134,7 +134,7 @@ f) On part cette fois exactement de $(2 ; -2)$. Où va la descente ? Pourquoi es
 
 ### CP1.10 — Prédire l'effet du learning rate 🔮 ★ ⏱️ 5 min · 1 point
 
-On minimise $f(x) = 3x^2$ par descente de gradient, $x_{t+1} = x_t - \eta\, f'(x_t)$, en partant de $x_0 = 1$.
+On minimise $f(x) = 3x^2$ par descente de gradient, $x_{t+1} = x_t - \eta \cdot f'(x_t)$, en partant de $x_0 = 1$.
 
 a) **Prédis d'abord, sans calculer de pas.** Pour chacun des learning rates $\eta = 0{,}3$ ; $0{,}02$ ; $0{,}4$ ; $0{,}15$, la descente : (A) converge vers 0 lentement, sans osciller ; (B) converge vite, sans osciller ; (C) converge en oscillant autour de 0 ; (D) diverge. Écris quatre lettres, dans l'ordre des $\eta$. **[0,6]**
 b) Justifie : écris $x_{t+1}$ en fonction de $x_t$, puis donne la borne supérieure des learning rates pour lesquels la descente converge (valeur exacte ou 3 décimales). **[0,2]**
@@ -149,8 +149,8 @@ b) Construis un code de Huffman pour $p$ : donne les longueurs des mots de code,
 c) La longueur moyenne de ce code (2 décimales). **[0,2]**
 d) Compare c) à $H(p)$ et à un code de longueur fixe. Pourquoi le code de Huffman ne peut-il pas atteindre $H(p)$ exactement ici ? **[0,2]**
 e) Un code a été construit pour une source uniforme, $q = [0{,}25 ;\ 0{,}25 ;\ 0{,}25 ;\ 0{,}25]$. Que vaut $H(p, q)$ ? **[0,2]**
-f) $\mathrm{KL}(p \,\|\, q)$ (3 décimales). **[0,3]**
-g) $\mathrm{KL}(q \,\|\, p)$ (3 décimales). Que montrent f) et g) ? **[0,3]**
+f) $\mathrm{KL}(p \parallel q)$ (3 décimales). **[0,3]**
+g) $\mathrm{KL}(q \parallel p)$ (3 décimales). Que montrent f) et g) ? **[0,3]**
 h) Un modèle $q'$ donne la probabilité 0 aux consonnes rares. $H(p, q')$ est-elle finie (vrai ou faux), et pourquoi ? Comment éviter cela ? **[0,2]**
 
 ### CP1.12 — Un LLM expliqué en cinq lignes : données, loss, perplexité 🗣️ ★ ⏱️ 5 min · 1 point

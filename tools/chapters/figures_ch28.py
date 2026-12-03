@@ -83,7 +83,7 @@ def figure_ascent() -> None:
     arrow(ax, (8.1, 1.15), (1.15, 1.15), color=C[1], rad=-0.35)
     ax.text(4.6, -0.5, "rétropropagation jusqu'aux pixels : $\\nabla_{\\mathbf{x}}\\, a$", ha="center", fontsize=9.5,
             color=C[1])
-    ax.text(9.3, 2.75, "$\\mathbf{x} \\leftarrow \\mathbf{x} + \\eta\\, \\nabla_{\\mathbf{x}}\\, a(\\mathbf{x})$",
+    ax.text(9.3, 2.75, "$\\mathbf{x} \\leftarrow \\mathbf{x} + \\eta \\cdot \\nabla_{\\mathbf{x}}\\, a(\\mathbf{x})$",
             ha="center", fontsize=11, color=INK)
     save(fig, "montee_gradient.png")
 

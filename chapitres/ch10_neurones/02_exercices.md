@@ -95,7 +95,7 @@ Des questions sur les chapitres précédents, pour ne pas oublier.
 ### 10.R1 — Ch. 9 : régularisation L2, que deviennent les poids ? 🔁 ★ ⏱️ 5 min
 *Ch. 9 (§9.5, régularisation) · parcours R*
 
-Un modèle linéaire à une feature, sans intercept, prédit $\hat{y} = w\,x$. La régression Ridge (ch. 9) choisit $w$ qui minimise $\sum_i (y_i - w x_i)^2 + \lambda w^2$, dont la solution est $w = \dfrac{\sum_i x_i y_i}{\sum_i x_i^2 + \lambda}$. Sur des données où $\sum_i x_i^2 = 10$ et $\sum_i x_i y_i = 20$ :
+Un modèle linéaire à une feature, sans intercept, prédit $\hat{y} = w \cdot x$. La régression Ridge (ch. 9) choisit $w$ qui minimise $\sum_i (y_i - w x_i)^2 + \lambda w^2$, dont la solution est $w = \dfrac{\sum_i x_i y_i}{\sum_i x_i^2 + \lambda}$. Sur des données où $\sum_i x_i^2 = 10$ et $\sum_i x_i y_i = 20$ :
 
 a) $w$ pour $\lambda = 0$.
 b) $w$ pour $\lambda = 10$.
@@ -106,7 +106,7 @@ e) Pourquoi ne pénalise-t-on pas le biais ? (dans ta copie)
 ### 10.R2 — Ch. 7 : la frontière du centroïde le plus proche, w·x + b = 0 🔁 ★ ⏱️ 5 min
 *Ch. 7 (fiche §7.5, « Avec des labels : le centroïde le plus proche ») · parcours R, M*
 
-Deux classes ont pour centroïdes $\boldsymbol{\mu}_+ = (2, 3)$ (classe $+1$) et $\boldsymbol{\mu}_- = (0, 1)$ (classe $-1$). Le centroïde le plus proche range $\mathbf{x}$ dans la classe $+1$ quand $\lVert \mathbf{x} - \boldsymbol{\mu}_+ \rVert^2 < \lVert \mathbf{x} - \boldsymbol{\mu}_- \rVert^2$. En développant les deux carrés, montre que cette condition s'écrit $\mathbf{w}\cdot\mathbf{x} + b > 0$, avec $\mathbf{w} = \boldsymbol{\mu}_+ - \boldsymbol{\mu}_-$ et un biais $b$ que tu exprimeras avec $\lVert \boldsymbol{\mu}_+ \rVert^2$ et $\lVert \boldsymbol{\mu}_- \rVert^2$ (démarche dans ta copie).
+Deux classes ont pour centroïdes $\boldsymbol\mu_+ = (2, 3)$ (classe $+1$) et $\boldsymbol\mu_- = (0, 1)$ (classe $-1$). Le centroïde le plus proche range $\mathbf{x}$ dans la classe $+1$ quand $\lVert \mathbf{x} - \boldsymbol\mu_+ \rVert^2 < \lVert \mathbf{x} - \boldsymbol\mu_- \rVert^2$. En développant les deux carrés, montre que cette condition s'écrit $\mathbf{w}\cdot\mathbf{x} + b > 0$, avec $\mathbf{w} = \boldsymbol\mu_+ - \boldsymbol\mu_-$ et un biais $b$ que tu exprimeras avec $\lVert \boldsymbol\mu_+ \rVert^2$ et $\lVert \boldsymbol\mu_- \rVert^2$ (démarche dans ta copie).
 
 a) $w_1$.
 b) $w_2$.
@@ -227,7 +227,7 @@ i) Dessine le réseau, puis explique pourquoi h) montre qu'un réseau à plusieu
 **Objectif :** appliquer à la main la règle d'apprentissage du perceptron, exemple par exemple, et voir ce que la règle appelle une erreur.
 **Prérequis :** Ex 10.3 · fiche §10.3.1 (encadré 🧮 sur la règle d'apprentissage) · **Fil rouge :** portes logiques · **Parcours :** M
 
-On entraîne un perceptron avec biais sur la porte **OR**, avec la règle de la fiche : la sortie 0 est codée $y = -1$ et la sortie 1, $y = +1$ ; on part de $\mathbf{w} = (0, 0)$ et $b = 0$, avec $\eta = 1$ ; les exemples sont présentés dans l'ordre $(0, 0)$, $(0, 1)$, $(1, 0)$, $(1, 1)$. Un exemple est mal classé quand $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$ ; il déclenche alors $\mathbf{w} \leftarrow \mathbf{w} + \eta\, y\, \mathbf{x}$ et $b \leftarrow b + \eta\, y$. Tiens un tableau : exemple, $z$, erreur ou non, $\mathbf{w}$ et $b$ après l'exemple.
+On entraîne un perceptron avec biais sur la porte **OR**, avec la règle de la fiche : la sortie 0 est codée $y = -1$ et la sortie 1, $y = +1$ ; on part de $\mathbf{w} = (0, 0)$ et $b = 0$, avec $\eta = 1$ ; les exemples sont présentés dans l'ordre $(0, 0)$, $(0, 1)$, $(1, 0)$, $(1, 1)$. Un exemple est mal classé quand $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$ ; il déclenche alors $\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y \cdot \mathbf{x}$ et $b \leftarrow b + \eta \cdot y$. Tiens un tableau : exemple, $z$, erreur ou non, $\mathbf{w}$ et $b$ après l'exemple.
 
 a) $b$ après le premier exemple.
 b) $\mathbf{w}$ après le deuxième exemple (une liste).
@@ -243,14 +243,14 @@ i) Explique h), puis continue jusqu'à la convergence : combien d'epochs en tout
 **Objectif :** démontrer que le perceptron converge sur des données séparables avec une marge, et comprendre ce que dit la borne $(R/\gamma)^2$.
 **Prérequis :** Ex 10.6 · 0B (produit scalaire, norme, inégalité de Cauchy-Schwarz) · fiche §10.3.2 (le théorème de convergence et sa preuve repliée) · **Parcours :** M · *facultatif : preuve hors du besoin pratique ; l'énoncé, la figure de la marge et la preuve repliée de la fiche suffisent*
 
-Hypothèses : des exemples $(\mathbf{x}_i, y_i)$ avec $y_i \in \{-1, +1\}$ et $\lVert \mathbf{x}_i \rVert \le R$ ; un vecteur $\mathbf{u}$ de norme 1 tel que $y_i\, \mathbf{u}\cdot\mathbf{x}_i \ge \gamma > 0$ pour tout $i$. On étudie la règle **sans biais**, avec $\eta = 1$, partie de $\mathbf{w}_0 = \mathbf{0}$ ; $\mathbf{w}_k$ désigne les poids après la $k$-ième correction, faite sur un exemple mal classé $(\mathbf{x}, y)$ : $\mathbf{w}_k = \mathbf{w}_{k-1} + y\,\mathbf{x}$, avec $y\, \mathbf{w}_{k-1}\cdot\mathbf{x} \le 0$. Réponds dans ta copie.
+Hypothèses : des exemples $(\mathbf x_i, y_i)$ avec $y_i \in \lbrace-1, +1\rbrace$ et $\lVert \mathbf x_i \rVert \le R$ ; un vecteur $\mathbf{u}$ de norme 1 tel que $y_i \cdot \mathbf{u}\cdot\mathbf x_i \ge \gamma > 0$ pour tout $i$. On étudie la règle **sans biais**, avec $\eta = 1$, partie de $\mathbf w_0 = \mathbf{0}$ ; $\mathbf w_k$ désigne les poids après la $k$-ième correction, faite sur un exemple mal classé $(\mathbf{x}, y)$ : $\mathbf w_k = \mathbf w_{k-1} + y \cdot \mathbf{x}$, avec $y \cdot \mathbf w_{k-1}\cdot\mathbf{x} \le 0$. Réponds dans ta copie.
 
 a) Que signifie géométriquement l'hypothèse sur $\mathbf{u}$ ? Fais un dessin en deux dimensions, avec $R$ et $\gamma$.
-b) Montre que $\mathbf{u}\cdot\mathbf{w}_k \ge \mathbf{u}\cdot\mathbf{w}_{k-1} + \gamma$, puis que $\mathbf{u}\cdot\mathbf{w}_k \ge k\gamma$.
-c) Développe $\lVert \mathbf{w}_{k-1} + y\,\mathbf{x} \rVert^2$ et montre que $\lVert \mathbf{w}_k \rVert^2 \le \lVert \mathbf{w}_{k-1} \rVert^2 + R^2$. Où utilises-tu le fait que l'exemple était mal classé ? En déduire $\lVert \mathbf{w}_k \rVert^2 \le k R^2$.
-d) Avec l'inégalité de Cauchy-Schwarz, compare $\mathbf{u}\cdot\mathbf{w}_k$ et $\lVert \mathbf{w}_k \rVert$, puis conclus : $k \le (R/\gamma)^2$.
+b) Montre que $\mathbf{u}\cdot\mathbf w_k \ge \mathbf{u}\cdot\mathbf w_{k-1} + \gamma$, puis que $\mathbf{u}\cdot\mathbf w_k \ge k\gamma$.
+c) Développe $\lVert \mathbf w_{k-1} + y \cdot \mathbf{x} \rVert^2$ et montre que $\lVert \mathbf w_k \rVert^2 \le \lVert \mathbf w_{k-1} \rVert^2 + R^2$. Où utilises-tu le fait que l'exemple était mal classé ? En déduire $\lVert \mathbf w_k \rVert^2 \le k R^2$.
+d) Avec l'inégalité de Cauchy-Schwarz, compare $\mathbf{u}\cdot\mathbf w_k$ et $\lVert \mathbf w_k \rVert$, puis conclus : $k \le (R/\gamma)^2$.
 e) Refais la preuve avec un pas $\eta > 0$ quelconque : la borne change-t-elle ? Pourquoi ?
-f) Avec un biais : comment appliquer le théorème aux vecteurs $\tilde{\mathbf{x}}_i = (1, \mathbf{x}_i)$ ? Que deviennent $R$ et la marge ?
+f) Avec un biais : comment appliquer le théorème aux vecteurs $\tilde{\mathbf{x}}_ i = (1, \mathbf x_i)$ ? Que deviennent $R$ et la marge ?
 g) La borne dépend-elle du nombre d'exemples ? De la dimension ? De l'ordre des exemples ?
 h) Application : des images de 20 × 20 pixels, chacun entre 0 et 1, séparables **sans biais** avec une marge de 0,5. Majore $R$, puis le nombre de corrections.
 i) Que dit le théorème quand les données ne sont pas séparables ?

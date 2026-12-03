@@ -80,7 +80,8 @@ HEADING_LEAD = re.compile(r"^(?:\d+(?:\.\d+)+ · )?(?:au-delà du livre(?: \(\d\
 
 # ---------------------------------------------------------------------------------------------------- text helpers
 def fold(text: str) -> str:
-    """Sort key of French: no accents, no case, ligatures spelt out, leading symbols ignored."""
+    """Sort key of French: no accents, no case, ligatures spelt out, leading symbols ignored, formulas as shown."""
+    text = re.sub(r"\$([^$\n]+)\$", lambda m: _plain_formula(m.group(1)), text)
     text = unicodedata.normalize("NFD", text.replace("œ", "oe").replace("Œ", "Oe").replace("æ", "ae"))
     text = "".join(c for c in text if not unicodedata.combining(c)).casefold()
     return re.sub(r"^[^0-9a-z]+", "", text)
@@ -592,6 +593,7 @@ def build_index(chapters: dict, root: Path = ROOT) -> str:
             return f"[{label}][{ref(link)}]"
         title = re.sub(r"\s*[⏩🕰️⚠️🔗📐💼🧮]+\s*$", "", sec["heading"]).strip()
         title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", title)
+        title = re.sub(r"\$([^$]+)\$", lambda m: _plain_formula(m.group(1)), title)
         if len(title) > 70:
             title = title[:67].rsplit(" ", 1)[0] + "…"
         title = title.replace("[", "(").replace("]", ")")
@@ -735,11 +737,36 @@ def build_index(chapters: dict, root: Path = ROOT) -> str:
         body += [line for _, _, line in sorted(lines_by_letter[k], key=lambda t: (t[0], t[1]))]
         body.append("")
     body += [f"[{label}]: {target}" for target, label in links.items()]
-    return "\n".join(head + body).rstrip() + "\n"
+    return _plain_in_links_and_italics("\n".join(head + body).rstrip() + "\n")
 
 
 def _rank(cid: str) -> int:
     return syllabus.ORDER.index(cid) if cid in syllabus.ORDER else 99
+
+
+_SUBSCRIPTS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+_SUPERSCRIPTS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def _plain_formula(tex: str) -> str:
+    """A formula in plain text, for a link label or italics, where GitHub never renders a formula (BIBLE §6)."""
+    text = tex.replace("\\times", "×").replace("\\cdot", "·").replace("\\lambda", "λ")
+    text = re.sub(r"_\{?(\d+)\}?", lambda m: m.group(1).translate(_SUBSCRIPTS), text)
+    text = re.sub(r"\^\{?(\d+)\}?", lambda m: m.group(1).translate(_SUPERSCRIPTS), text)
+    text = re.sub(r"_\s*(?:\\text)?\{([^{}]*)\}", r"<sub>\1</sub>", text)
+    text = re.sub(r"\\[A-Za-z]+\s*", "", text)
+    return re.sub(r"\s+", " ", text.replace("{", "").replace("}", "")).strip()
+
+
+def _plain_in_links_and_italics(text: str) -> str:
+    """The formulas of the link labels and of the italics of the index, written as plain text."""
+    def plain(match: re.Match) -> str:
+        return re.sub(r"\$([^$\n]+)\$", lambda m: _plain_formula(m.group(1)), match.group(0))
+
+    text = re.sub(r"\[[^\]\n]*\$[^\]\n]*\]", plain, text)
+    return re.sub(r"(?<![*\w])\*(?!\*)[^*\n]*\$[^*\n]*\*(?!\*)", plain, text)
 
 
 def _escape(text: str) -> str:

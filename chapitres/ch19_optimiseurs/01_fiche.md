@@ -86,7 +86,7 @@ Pour un paramètre $w$ (un tableau : toutes les opérations se font case par cas
 
 ## 19.1 · Pourquoi ce chapitre ?
 
-Au ch. 18, tout l'apprentissage tenait dans une ligne, $w \leftarrow w - \eta\,g$, et dans le réglage délicat de $\eta$. Ce chapitre remplace cette ligne par des règles plus malignes : l'enjeu pratique est de savoir ce que fait chaque option d'une bibliothèque, et quand la changer.
+Au ch. 18, tout l'apprentissage tenait dans une ligne, $w \leftarrow w - \eta \cdot g$, et dans le réglage délicat de $\eta$. Ce chapitre remplace cette ligne par des règles plus malignes : l'enjeu pratique est de savoir ce que fait chaque option d'une bibliothèque, et quand la changer.
 
 > 💼 **En entreprise** — Dans PyTorch, l'optimiseur est l'objet qu'on crée en une ligne (`torch.optim.AdamW(model.parameters(), lr=3e-4)`) et dont on appelle `step()` après chaque `loss.backward()`. Les questions d'entretien portent moins sur les formules que sur les choix : pourquoi Adam ici, pourquoi un warmup, que faire d'une loss qui explose. Ce chapitre te donne de quoi y répondre avec des arguments.
 
@@ -117,7 +117,7 @@ Parmi plusieurs creux, le plus profond est le **minimum global**, les autres son
 
 Pourquoi une selle ralentit-elle autant ? Les directions raides imposent un petit $\eta$ ; avec ce $\eta$, l'écart le long d'une direction qui descend doucement, de courbure $-|\lambda|$ petite, ne grandit que d'un facteur $1 + \eta|\lambda|$ par pas : on s'éloigne de la selle avec une lenteur désespérante. L'encadré suivant donne la clé de ce calcul.
 
-> 🧮 **Rappel maths — courbure, hessienne et conditionnement** — Près d'un point $\mathbf{w}^\star$ où le gradient s'annule, une loss lisse ressemble à une forme quadratique : $L(\mathbf{w}) \approx L(\mathbf{w}^\star) + \frac12(\mathbf{w} - \mathbf{w}^\star)^\top \mathbf{H}\,(\mathbf{w} - \mathbf{w}^\star)$, où $\mathbf{H}$ est la **hessienne**, la matrice des dérivées secondes $H_{ij} = \partial^2 L / \partial w_i \partial w_j$. Ses **valeurs propres** sont les **courbures** de la surface le long de directions perpendiculaires (ses vecteurs propres) : toutes positives, c'est un minimum ; de signes mélangés, un point selle ; toutes négatives, un maximum ; certaines nulles, une direction plate. Le long d'une direction de courbure $\lambda$, un pas de descente multiplie l'écart par $1 - \eta\lambda$, comme sur la parabole du ch. 18 (§18.11) : la plus grande courbure $\lambda_{\max}$ impose $\eta < 2/\lambda_{\max}$, et la plus petite, $\lambda_{\min}$, décide alors de la lenteur. Le rapport $\kappa = \lambda_{\max} / \lambda_{\min}$, le **conditionnement**, mesure l'étroitesse de la vallée. C'est la raison profonde de la standardisation des features (ch. 12) et l'une des cibles des optimiseurs adaptatifs. Tu le démontreras dans ∂ 19.7.
+> 🧮 **Rappel maths — courbure, hessienne et conditionnement** — Près d'un point $\mathbf{w}^\star$ où le gradient s'annule, une loss lisse ressemble à une forme quadratique : $L(\mathbf{w}) \approx L(\mathbf{w}^\star) + \frac12(\mathbf{w} - \mathbf{w}^\star)^\top \mathbf{H}\thinspace(\mathbf{w} - \mathbf{w}^\star)$, où $\mathbf{H}$ est la **hessienne**, la matrice des dérivées secondes $H_{ij} = \partial^2 L / \partial w_i \partial w_j$. Ses **valeurs propres** sont les **courbures** de la surface le long de directions perpendiculaires (ses vecteurs propres) : toutes positives, c'est un minimum ; de signes mélangés, un point selle ; toutes négatives, un maximum ; certaines nulles, une direction plate. Le long d'une direction de courbure $\lambda$, un pas de descente multiplie l'écart par $1 - \eta\lambda$, comme sur la parabole du ch. 18 (§18.11) : la plus grande courbure $\lambda_{\max}$ impose $\eta < 2/\lambda_{\max}$, et la plus petite, $\lambda_{\min}$, décide alors de la lenteur. Le rapport $\kappa = \lambda_{\max} / \lambda_{\min}$, le **conditionnement**, mesure l'étroitesse de la vallée. C'est la raison profonde de la standardisation des features (ch. 12) et l'une des cibles des optimiseurs adaptatifs. Tu le démontreras dans ∂ 19.7.
 
 > ✋ **Arrête-toi — une vallée étroite** — Une vallée a deux courbures, 100 et 1. Quel est le plus grand learning rate constant qui converge encore ? Avec $\eta = 0{,}01$, de quelle fraction l'écart au fond diminue-t-il à chaque pas dans la direction douce ?
 > Écris ta réponse avant de lire la suite.
@@ -144,13 +144,13 @@ Idée commune à beaucoup d'optimiseurs : changer $\eta$ en cours de route, avec
 
 ### 19.3.1 · Des pas de taille constante ⏩
 
-La mise à jour de base, la descente « vanille », s'écrit pour chaque poids $w_{t+1} = w_t - \eta\,g_t$, où $g_t$ est le gradient au point courant. Sur la vallée gaussienne, avec un $\eta$ un peu grand, la bille **rebondit** d'un bord à l'autre du fond ; avec d'autres valeurs, elle rampe ou rebondit plus fort, voire saute dans une autre vallée.
+La mise à jour de base, la descente « vanille », s'écrit pour chaque poids $w_{t+1} = w_t - \eta \cdot g_t$, où $g_t$ est le gradient au point courant. Sur la vallée gaussienne, avec un $\eta$ un peu grand, la bille **rebondit** d'un bord à l'autre du fond ; avec d'autres valeurs, elle rampe ou rebondit plus fort, voire saute dans une autre vallée.
 
 Le rebond lui-même s'explique par la parabole du ch. 18 : au fond d'une vallée lisse, la courbe ressemble à $\frac{a}{2}(w - w^\star)^2$, et un pas multiplie l'écart au fond par $1 - \eta a$. Entre $1/a$ et $2/a$, ce facteur est négatif : la bille change de côté à chaque pas, en se rapprochant quand même du fond. Avec des gradients exacts, un pas constant assez petit **converge** ; c'est avec des gradients bruités (§19.4) qu'il ne se pose jamais tout à fait.
 
 ### 19.3.2 · Changer le learning rate au fil du temps ⏩
 
-La façon la plus simple de commencer grand et de finir petit : multiplier $\eta$ par un nombre un peu inférieur à 1 après chaque pas. Après $k$ multiplications par $\gamma$, on a $\eta_k = \eta_0\,\gamma^{k}$ : une **décroissance exponentielle**, et $\gamma$ s'appelle le **paramètre de décroissance** (*decay parameter*). Par exemple, avec $\eta_0 = 0{,}4$ et $\gamma = 0{,}5$, on obtient 0,4, puis 0,2, puis 0,1 : une moitié à chaque pas, bien plus brutal que les valeurs habituelles, très proches de 1.
+La façon la plus simple de commencer grand et de finir petit : multiplier $\eta$ par un nombre un peu inférieur à 1 après chaque pas. Après $k$ multiplications par $\gamma$, on a $\eta_k = \eta_0 \cdot \gamma^{k}$ : une **décroissance exponentielle**, et $\gamma$ s'appelle le **paramètre de décroissance** (*decay parameter*). Par exemple, avec $\eta_0 = 0{,}4$ et $\gamma = 0{,}5$, on obtient 0,4, puis 0,2, puis 0,1 : une moitié à chaque pas, bien plus brutal que les valeurs habituelles, très proches de 1.
 
 > ✋ **Arrête-toi — un chemin borné** — Avec ce planning ($\eta_0 = 0{,}4$, $\gamma = 0{,}5$), que vaut la somme de **tous** les learning rates, jusqu'à l'infini ? Que dit-elle du chemin que les poids peuvent encore parcourir si le gradient reste plus petit que 1 ?
 > Écris ta réponse avant de lire la suite.
@@ -168,7 +168,7 @@ C'est le revers de la médaille : une décroissance trop rapide arrête la bille
 Le choix de la façon dont $\eta$ change s'appelle un **planning** (*schedule*), compté en epochs ou en pas de mise à jour :
 - **exponentiel** : $\eta$ multiplié par $\gamma$ après chaque epoch ;
 - **exponentiel retardé** : $\eta$ constant pendant quelques epochs, puis exponentiel ;
-- **par paliers** (*step decay*) : $\eta$ multiplié par $\gamma$ toutes les $s$ epochs, soit $\eta_k = \eta_0\,\gamma^{\lfloor k/s \rfloor}$ ;
+- **par paliers** (*step decay*) : $\eta$ multiplié par $\gamma$ toutes les $s$ epochs, soit $\eta_k = \eta_0 \cdot \gamma^{\lfloor k/s \rfloor}$ ;
 - **sur l'erreur** : on ne baisse $\eta$ que quand l'erreur de validation cesse de diminuer (`ReduceLROnPlateau` dans PyTorch) ;
 - **warmup puis cosinus** : le planning des grands modèles d'aujourd'hui (§19.8).
 
@@ -205,7 +205,7 @@ Attention à la comparaison : une epoch de SGD sur 300 exemples, c'est 300 mises
 
 Le compromis : une mise à jour après un **mini-batch** de quelques dizaines à quelques centaines d'exemples. Avec 300 exemples et des mini-batches de 32, une epoch fait 10 mises à jour (la dernière sur 12 exemples) ; la courbe est presque lisse, et les calculs d'un mini-batch se font en parallèle. C'est la méthode de presque tous les entraînements, au point que « SGD » désigne d'habitude la descente **par mini-batches** (`torch.optim.SGD` ne sait même pas combien d'exemples ont servi au gradient qu'il reçoit).
 
-> 🔗 **Lien avec le ch. 18** — Ta boucle de 18.19 faisait de la descente stochastique (`batch_size=1`) et le corrigé du défi MNIST de 18.29 des mini-batches de 64. Le gradient moyen d'un mini-batch, $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$ ($\boldsymbol{\Delta}$ porte déjà le $\frac1n$), est celui de `mlp_backward` ; l'optimiseur reçoit ces gradients et ne change rien à leur calcul.
+> 🔗 **Lien avec le ch. 18** — Ta boucle de 18.19 faisait de la descente stochastique (`batch_size=1`) et le corrigé du défi MNIST de 18.29 des mini-batches de 64. Le gradient moyen d'un mini-batch, $\mathbf A_{\text{prev}}^\top\boldsymbol{\Delta}$ ($\boldsymbol{\Delta}$ porte déjà le $\frac1n$), est celui de `mlp_backward` ; l'optimiseur reçoit ces gradients et ne change rien à leur calcul.
 
 ## 19.5 · Les variantes de la descente de gradient ⏩
 
@@ -221,18 +221,18 @@ Chaque bille a son learning rate (écrit dans l'image), parce qu'un même $\eta$
 
 Le ch. 5 a présenté la descente comme une bille qui roule sur le paysage. Une vraie bille a de l'**inertie** : lancée dans une direction, elle continue tant que rien ne la freine. C'est ce qui lui fait traverser un plateau après une descente, là où une descente « au gradient » s'arrêterait net.
 
-Le **momentum** (B. Polyak, 1964 ; N. Qian, 1999) ajoute à chaque pas une part du pas précédent. On l'écrit souvent avec le changement de poids $\Delta_t$ : $\Delta_t = \gamma\,\Delta_{t-1} - \eta\,g_t$, puis $w_{t+1} = w_t + \Delta_t$, avec $\gamma$ entre 0 et 1, souvent 0,9. PyTorch range autrement les mêmes ingrédients : il garde une **vitesse** $b$, la somme amortie des gradients, et applique $\eta$ après coup.
+Le **momentum** (B. Polyak, 1964 ; N. Qian, 1999) ajoute à chaque pas une part du pas précédent. On l'écrit souvent avec le changement de poids $\Delta_t$ : $\Delta_t = \gamma \cdot \Delta_{t-1} - \eta \cdot g_t$, puis $w_{t+1} = w_t + \Delta_t$, avec $\gamma$ entre 0 et 1, souvent 0,9. PyTorch range autrement les mêmes ingrédients : il garde une **vitesse** $b$, la somme amortie des gradients, et applique $\eta$ après coup.
 
-> ✋ **Arrête-toi — la vitesse sur une pente constante** — Le gradient vaut 1 à chaque pas, et la vitesse se met à jour par $b \leftarrow 0{,}9\,b + g$ en partant de $b = 1$. Vers quoi tend $b$ ? Combien de fois plus long que celui de la descente vanille le pas $\eta\,b$ finit-il par être ?
+> ✋ **Arrête-toi — la vitesse sur une pente constante** — Le gradient vaut 1 à chaque pas, et la vitesse se met à jour par $b \leftarrow 0{,}9 \cdot b + g$ en partant de $b = 1$. Vers quoi tend $b$ ? Combien de fois plus long que celui de la descente vanille le pas $\eta \cdot b$ finit-il par être ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $b$ tend vers $1/(1 - 0{,}9) = 10$ (la limite vérifie $b = 0{,}9\,b + 1$) : le pas finit dix fois plus long. D'où le **pas effectif** $\eta/(1 - \mu)$, à surveiller quand on monte $\mu$.
+> $b$ tend vers $1/(1 - 0{,}9) = 10$ (la limite vérifie $b = 0{,}9 \cdot b + 1$) : le pas finit dix fois plus long. D'où le **pas effectif** $\eta/(1 - \mu)$, à surveiller quand on monte $\mu$.
 >
 > </details>
 
-$$b_t = \mu\, b_{t-1} + g_t \quad (b_1 = g_1), \qquad w_{t+1} = w_t - \eta\, b_t .$$
+$$b_t = \mu \cdot b_{t-1} + g_t \quad (b_1 = g_1), \qquad w_{t+1} = w_t - \eta \cdot b_t .$$
 
 Le coefficient s'appelle `momentum` ($\mu$). Avec $\mu = 0$, on retrouve la descente vanille. Les deux écritures donnent les mêmes poids tant que $\eta$ est **constant** ; avec un planning, elles diffèrent (✏️ 19.2 te fait trouver pourquoi).
 
@@ -240,13 +240,13 @@ Sur une vallée, la bille dépasse le fond et **continue de monter** de l'autre 
 
 ### 19.5.2 · Le momentum de Nesterov ⏩
 
-Le **momentum de Nesterov** (*Nesterov accelerated gradient*, Y. Nesterov, 1983) prend le gradient ailleurs qu'au point courant. Puisque l'élan va de toute façon nous déplacer de $\gamma\,\Delta_{t-1}$, on calcule le gradient au point **anticipé** $w_t + \gamma\,\Delta_{t-1}$ :
+Le **momentum de Nesterov** (*Nesterov accelerated gradient*, Y. Nesterov, 1983) prend le gradient ailleurs qu'au point courant. Puisque l'élan va de toute façon nous déplacer de $\gamma \cdot \Delta_{t-1}$, on calcule le gradient au point **anticipé** $w_t + \gamma \cdot \Delta_{t-1}$ :
 
-$$\Delta_t = \gamma\,\Delta_{t-1} - \eta\,\nabla L(w_t + \gamma\,\Delta_{t-1}), \qquad w_{t+1} = w_t + \Delta_t .$$
+$$\Delta_t = \gamma \cdot \Delta_{t-1} - \eta \cdot \nabla L(w_t + \gamma \cdot \Delta_{t-1}), \qquad w_{t+1} = w_t + \Delta_t .$$
 
 Si l'élan s'apprête à faire dépasser le fond, le gradient du point anticipé pointe déjà en arrière et **freine** plus tôt : on dépasse moins, sans hyperparamètre de plus. Mais calculer un gradient en un point où le réseau n'est pas posé est malcommode : la passe arrière se fait aux poids courants. Les bibliothèques font donc un **changement de variable** qui permet de prendre le gradient au point courant (✏️ 19.3 te fait trouver lequel). PyTorch (`SGD(..., nesterov=True)`) écrit :
 
-$$b_t = \mu\, b_{t-1} + g_t \quad (b_1 = g_1), \qquad w_{t+1} = w_t - \eta\,(g_t + \mu\, b_t).$$
+$$b_t = \mu \cdot b_{t-1} + g_t \quad (b_1 = g_1), \qquad w_{t+1} = w_t - \eta \cdot (g_t + \mu \cdot b_t).$$
 
 Le pas combine le gradient du moment et la vitesse **déjà mise à jour** : c'est un « coup d'œil » en avant d'un pas.
 
@@ -256,18 +256,18 @@ Le pas combine le gradient du moment et la vitesse **déjà mise à jour** : c'e
 
 Jusqu'ici, tous les poids partagent le même $\eta$. Les algorithmes dont le nom commence par « Ada » (pour *adaptive*) donnent à chaque poids son **propre** pas effectif. **Adagrad** (J. Duchi, E. Hazan et Y. Singer, 2011) garde, pour chaque poids, la somme de ses gradients au carré, et divise le gradient par la racine de cette somme.
 
-> ✋ **Arrête-toi — deux pas d'Adagrad** — Un poids reçoit les gradients 4, puis 3. L'accumulateur part de 0 et chaque pas vaut $\eta\,g/\sqrt{s}$, où $s$ est la somme des carrés reçus jusque-là (pas en cours compris). Que valent les deux pas, en fonction de $\eta$ ?
+> ✋ **Arrête-toi — deux pas d'Adagrad** — Un poids reçoit les gradients 4, puis 3. L'accumulateur part de 0 et chaque pas vaut $\eta \cdot g/\sqrt{s}$, où $s$ est la somme des carrés reçus jusque-là (pas en cours compris). Que valent les deux pas, en fonction de $\eta$ ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $s$ vaut 16 puis 25 : les pas valent $\eta \cdot 4/4 = \eta$, puis $\eta \cdot 3/5 = 0{,}6\,\eta$. Le premier pas vaut $\eta$ quelle que soit la taille du gradient ; ensuite, la somme qui grandit rapetisse les pas.
+> $s$ vaut 16 puis 25 : les pas valent $\eta \cdot 4/4 = \eta$, puis $\eta \cdot 3/5 = 0{,}6 \cdot \eta$. Le premier pas vaut $\eta$ quelle que soit la taille du gradient ; ensuite, la somme qui grandit rapetisse les pas.
 >
 > </details>
 
 En formule :
 
-$$s_t = s_{t-1} + g_t^2 \quad (s_0 = 0), \qquad w_{t+1} = w_t - \eta\,\frac{g_t}{\sqrt{s_t} + \epsilon}.$$
+$$s_t = s_{t-1} + g_t^2 \quad (s_0 = 0), \qquad w_{t+1} = w_t - \eta \cdot \frac{g_t}{\sqrt{s_t} + \epsilon}.$$
 
 Le petit $\epsilon$ (`eps`, $10^{-10}$ par défaut dans PyTorch) évite une division par zéro et s'ajoute **après** la racine ; `initial_accumulator_value` donne la valeur de départ de $s$. Un poids qui reçoit souvent de grands gradients voit ses pas se réduire ; un poids rarement sollicité (une feature rare) garde de grands pas quand son tour vient. Mais la somme ne fait que **grandir** : tous les pas finissent par rétrécir, comme avec une décroissance du learning rate, poids par poids. Adagrad rend $\eta$ moins critique en corrigeant les différences d'échelle entre poids, mais $\eta$ fixe toujours la taille de **tous** les pas : un $\eta$ dix fois trop grand reste dix fois trop grand.
 
@@ -275,15 +275,15 @@ Le petit $\epsilon$ (`eps`, $10^{-10}$ par défaut dans PyTorch) évite une divi
 
 Pour que les pas ne rétrécissent pas indéfiniment, on remplace la somme par une **moyenne mobile exponentielle**, qui oublie peu à peu les vieux gradients. **RMSprop**, proposé par G. Hinton dans un cours en ligne vers 2012 (une diapositive, jamais un article), écrit :
 
-$$v_t = \alpha\, v_{t-1} + (1 - \alpha)\,g_t^2 \quad (v_0 = 0), \qquad w_{t+1} = w_t - \eta\,\frac{g_t}{\sqrt{v_t} + \epsilon}.$$
+$$v_t = \alpha \cdot v_{t-1} + (1 - \alpha) \cdot g_t^2 \quad (v_0 = 0), \qquad w_{t+1} = w_t - \eta \cdot \frac{g_t}{\sqrt{v_t} + \epsilon}.$$
 
 $\sqrt{v_t}$ est la **moyenne quadratique** récente (*root mean square*, RMS) des gradients : on divise chaque gradient par sa taille habituelle, si bien qu'un poids qui reçoit de grands gradients fait des pas modérés, et un poids aux petits gradients des pas plus grands. Le coefficient $\alpha$ dit la longueur de la mémoire ; dans PyTorch, c'est `alpha`, **0,99** par défaut, avec `lr=0.01` et `eps=1e-8`. Avec $\alpha = 0{,}99$, le gradient du jour ne pèse que pour 1 % dans la nouvelle moyenne. Le « prop » vient de **Rprop** (*resilient backpropagation*, 1993), dont RMSprop est une version par mini-batches.
 
-> 🧮 **Rappel maths — la moyenne mobile exponentielle** — Une **moyenne mobile exponentielle** (EMA, *exponential moving average*) d'une suite $x_1, x_2, \dots$ se met à jour par $m_t = \beta\,m_{t-1} + (1 - \beta)\,x_t$, avec $0 \le \beta < 1$. En déroulant, $m_t = (1 - \beta)\,(x_t + \beta\,x_{t-1} + \beta^2\,x_{t-2} + \dots)$, plus $\beta^t m_0$ : chaque valeur passée compte, avec un poids qui décroît **géométriquement** avec son âge, sans jamais s'annuler tout à fait. Ce n'est pas une fenêtre de taille fixe, mais elle s'en approche : sa **mémoire effective** est d'environ $1/(1 - \beta)$ valeurs (une dizaine pour $\beta = 0{,}9$). Partie de $m_0 = 0$, elle **commence trop près de 0** : la somme des poids des $t$ premières valeurs vaut $1 - \beta^t$, et non 1 ; diviser par $1 - \beta^t$ corrige ce biais, c'est ce que fera Adam. Tu le démontreras dans ∂ 19.8.
+> 🧮 **Rappel maths — la moyenne mobile exponentielle** — Une **moyenne mobile exponentielle** (EMA, *exponential moving average*) d'une suite $x_1, x_2, \dots$ se met à jour par $m_t = \beta \cdot m_{t-1} + (1 - \beta) \cdot x_t$, avec $0 \le \beta < 1$. En déroulant, $m_t = (1 - \beta) \cdot (x_t + \beta \cdot x_{t-1} + \beta^2 \cdot x_{t-2} + \dots)$, plus $\beta^t m_0$ : chaque valeur passée compte, avec un poids qui décroît **géométriquement** avec son âge, sans jamais s'annuler tout à fait. Ce n'est pas une fenêtre de taille fixe, mais elle s'en approche : sa **mémoire effective** est d'environ $1/(1 - \beta)$ valeurs (une dizaine pour $\beta = 0{,}9$). Partie de $m_0 = 0$, elle **commence trop près de 0** : la somme des poids des $t$ premières valeurs vaut $1 - \beta^t$, et non 1 ; diviser par $1 - \beta^t$ corrige ce biais, c'est ce que fera Adam. Tu le démontreras dans ∂ 19.8.
 
 ![À gauche, une suite bruitée de moyenne 1, sa moyenne mobile pour β = 0,8 et 0,95, qui partent de 0 et mettent du temps à rejoindre 1, et les mêmes divisées par 1 − β^t, qui sont au bon niveau dès le départ ; à droite, les poids (1 − β)β^k des valeurs passées selon leur âge, qui décroissent bien plus lentement pour β = 0,95](figures/moyenne_mobile.png)
 
-*À regarder : les courbes pleines partent de 0 et rampent vers 1 ; divisées par $1 - \beta^t$ (tiretés), elles sont au bon niveau dès le premier pas.*
+*À regarder : les courbes pleines partent de 0 et rampent vers 1 ; divisées par* $1 - \beta^t$ *(tiretés), elles sont au bon niveau dès le premier pas.*
 
 **Adadelta** (M. Zeiler, 2012) ajoute à RMSprop une seconde moyenne mobile, celle des **pas** eux-mêmes, qui remplace $\eta$ ; on ne le rencontre plus guère (sa formule est dans l'annexe « Pour aller plus loin », et l'écrire est un palier 🌟 de 🔨 19.17).
 
@@ -293,7 +293,7 @@ $\sqrt{v_t}$ est la **moyenne quadratique** récente (*root mean square*, RMS) d
 
 Adagrad et RMSprop ne gardent, pour leur échelle, que les carrés des gradients, qui perdent leur **signe**. **Adam** (*adaptive moment estimation*, D. Kingma et J. Ba, 2014 ; ICLR 2015) garde en plus une moyenne mobile des gradients eux-mêmes : deux **moments**, une moyenne $m$ (le premier moment) et une moyenne des carrés $v$ (le second moment), toutes deux partant de 0 et corrigées de leur biais de départ.
 
-> ✋ **Arrête-toi — des signes qui alternent** — Un poids reçoit pendant longtemps des gradients $+1, -1, +1, -1\dots$ Sa moyenne mobile $\hat m$ (avec $\beta_1 = 0{,}9$) est-elle proche de 0 ou de 1 ? Et la racine de la moyenne des carrés, $\sqrt{\hat v}$ ? Le pas $\eta\,\hat m/\sqrt{\hat v}$ est-il grand ou petit ?
+> ✋ **Arrête-toi — des signes qui alternent** — Un poids reçoit pendant longtemps des gradients $+1, -1, +1, -1\dots$ Sa moyenne mobile $\hat m$ (avec $\beta_1 = 0{,}9$) est-elle proche de 0 ou de 1 ? Et la racine de la moyenne des carrés, $\sqrt{\hat v}$ ? Le pas $\eta \cdot \hat m/\sqrt{\hat v}$ est-il grand ou petit ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -304,10 +304,10 @@ Adagrad et RMSprop ne gardent, pour leur échelle, que les carrés des gradients
 
 ![Un poids reçoit un gradient qui alterne de signe pendant 12 pas, puis garde le même signe : les pas de SGD alternent ; la vitesse du momentum reste petite puis se remplit ; pour Adam, m̂ reste près de 0 puis monte vers 1 tandis que √v̂ reste à 1, et le pas d'Adam passe de presque rien à presque η](figures/anim_tampons.gif)
 
-*Suis les jauges de droite : quand les signes alternent, la vitesse et $\hat m$ se vident ; quand ils s'accordent, elles se remplissent, et $\sqrt{\hat v}$, lui, ne voit que la taille. — [version fixe](figures/anim_tampons.png) · [pas à pas](figures/anim_tampons_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
+*Suis les jauges de droite : quand les signes alternent, la vitesse et* $\hat m$ *se vident ; quand ils s'accordent, elles se remplissent, et* $\sqrt{\hat v}$*, lui, ne voit que la taille. — [version fixe](figures/anim_tampons.png) · [pas à pas](figures/anim_tampons_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
-$$m_t = \beta_1 m_{t-1} + (1 - \beta_1)\,g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2)\,g_t^2,$$
-$$\hat m_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat v_t = \frac{v_t}{1 - \beta_2^t}, \qquad w_{t+1} = w_t - \eta\,\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon}.$$
+$$m_t = \beta_1 m_{t-1} + (1 - \beta_1) \cdot g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2) \cdot g_t^2,$$
+$$\hat m_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat v_t = \frac{v_t}{1 - \beta_2^t}, \qquad w_{t+1} = w_t - \eta \cdot \frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon}.$$
 
 Ses auteurs proposent $\beta_1 = 0{,}9$, $\beta_2 = 0{,}999$ et $\epsilon = 10^{-8}$, les valeurs par défaut de PyTorch, avec `lr=1e-3`. Lire la formule : $\hat m$ est un **momentum** (la direction, lissée), $\sqrt{\hat v}$ une **échelle** propre à chaque poids, comme dans RMSprop ; leur rapport est sans unité et, tant que les gradients gardent le même signe et la même taille, il vaut à peu près 1 : chaque poids bouge d'environ $\eta$ par pas. La correction de biais remet les deux moyennes au bon niveau dès le premier pas ; sans elle, elles partiraient de valeurs bien trop proches de 0, et pas dans la même proportion. ✏️ 19.5 te fait chiffrer ce que vaut alors le premier pas, ∂ 19.8 le démontrer.
 
@@ -334,11 +334,11 @@ SGD avec momentum (et Nesterov) généralise parfois mieux qu'Adam en vision (A.
 
 ## 19.7 · AdamW, le weight decay découplé
 
-Le ch. 9 a présenté la pénalité L2 ; écrite $\frac{\lambda}{2}\lVert\mathbf{w}\rVert^2$, elle ajoute $\lambda\,\mathbf{w}$ au gradient. Avec la descente vanille, la mise à jour devient $w \leftarrow w - \eta\,(g + \lambda w) = (1 - \eta\lambda)\,w - \eta\,g$ : à chaque pas, le poids est d'abord **rétréci** d'un facteur $1 - \eta\lambda$, puis poussé par le gradient. Rétrécir les poids à chaque pas s'appelle le **weight decay** (*décroissance des poids*).
+Le ch. 9 a présenté la pénalité L2 ; écrite $\frac{\lambda}{2}\lVert\mathbf{w}\rVert^2$, elle ajoute $\lambda \cdot \mathbf{w}$ au gradient. Avec la descente vanille, la mise à jour devient $w \leftarrow w - \eta \cdot (g + \lambda w) = (1 - \eta\lambda) \cdot w - \eta \cdot g$ : à chaque pas, le poids est d'abord **rétréci** d'un facteur $1 - \eta\lambda$, puis poussé par le gradient. Rétrécir les poids à chaque pas s'appelle le **weight decay** (*décroissance des poids*).
 
 Avec Adam, les deux ne coïncident plus, comme l'ont montré I. Loshchilov et F. Hutter (2019). Si l'on ajoute $\lambda w$ au gradient (le paramètre `weight_decay` de `torch.optim.Adam`), ce terme passe par les moyennes $m$ et $v$, donc par la division par $\sqrt{\hat v}$ : l'effet de $\lambda$ dépend alors de l'échelle des gradients de chaque poids (✏️ 19.6 te fait voir dans quel sens). **AdamW** **découple** les deux : il rétrécit d'abord le poids, puis fait le pas d'Adam sur le gradient **brut** :
 
-$$w \leftarrow w\,(1 - \eta\lambda), \qquad \text{puis le pas d'Adam calculé sur } g_t \text{ seul.}$$
+$$w \leftarrow w \cdot (1 - \eta\lambda), \qquad \text{puis le pas d'Adam calculé sur } g_t \text{ seul.}$$
 
 Dans PyTorch, `AdamW` prend `weight_decay=1e-2` par défaut ; depuis la version 2.7, `Adam(..., decoupled_weight_decay=True)` fait la même chose. Attention aux conventions : PyTorch multiplie $\lambda$ par le learning rate courant ($1 - \eta\lambda$), l'article le multiplie par le seul multiplicateur du planning, et le `alpha` de scikit-learn (ch. 9 et 13) est encore une autre échelle. ✏️ 19.6 te fait passer d'une convention à l'autre.
 
@@ -348,7 +348,7 @@ Dans PyTorch, `AdamW` prend `weight_decay=1e-2` par défaut ; depuis la version 
 
 Le planning le plus répandu aujourd'hui a deux temps (l'animation du §19.3.3 le montre). D'abord un **warmup** (*échauffement*) : $\eta$ monte linéairement de 0 à sa valeur maximale pendant $T_w$ pas. Au tout début, les poids sont aléatoires, les gradients grands et désordonnés, et les moyennes d'Adam pas encore fiables ; un grand pas à ce moment peut envoyer le réseau dans une mauvaise région, ou faire exploser la loss. P. Goyal et ses coauteurs (2017) l'ont rendu célèbre pour entraîner avec de très grands mini-batches. Ensuite une **décroissance en cosinus** (d'après le *SGDR* de Loshchilov et Hutter, 2017) : de $T_w$ au dernier pas $T$, $\eta$ suit une demi-arche de cosinus, de $\eta_{\max}$ à $\eta_{\min}$ :
 
-$$\eta_t = \eta_{\max}\,\frac{t}{T_w} \ \ (t < T_w), \qquad \eta_t = \eta_{\min} + \tfrac12\,(\eta_{\max} - \eta_{\min})\left(1 + \cos\frac{\pi\,(t - T_w)}{T - T_w}\right) \ \ (T_w \le t < T).$$
+$$\eta_t = \eta_{\max} \cdot \frac{t}{T_w} \ \ (t < T_w), \qquad \eta_t = \eta_{\min} + \tfrac12 \cdot (\eta_{\max} - \eta_{\min})\left(1 + \cos\frac{\pi \cdot (t - T_w)}{T - T_w}\right) \ \ (T_w \le t < T).$$
 
 La demi-arche descend doucement au début, vite au milieu, doucement à la fin : on profite longtemps d'un grand $\eta$, puis on se pose. Exemple : $\eta_{\max} = 0{,}1$, $\eta_{\min} = 0$, $T_w = 10$, $T = 110$ ; au pas 5, $\eta = 0{,}05$ ; au pas 60, à mi-chemin du cosinus, $\cos(\pi/2) = 0$ et $\eta = 0{,}05$ aussi. Ta fonction `cosine_lr` suit la convention de Hugging Face ($\eta = 0$ au pas 0) et reste à $\eta_{\min}$ après $T$, sans redémarrer (le *SGDR* d'origine redémarre, d'où les *warm restarts* de son titre).
 
@@ -362,7 +362,7 @@ Il arrive qu'un mini-batch produise un gradient énorme : une falaise dans le pa
 
 On calcule la norme **globale** du gradient, celle de tous les gradients de tous les paramètres mis bout à bout, et, si elle dépasse un seuil $c$, on multiplie **tous** les gradients par le même facteur :
 
-$$\mathbf{g} \leftarrow \mathbf{g}\cdot\min\!\left(1,\ \frac{c}{\lVert\mathbf{g}\rVert_2 + 10^{-6}}\right).$$
+$$\mathbf{g} \leftarrow \mathbf{g}\cdot\min\left(1,\ \frac{c}{\lVert\mathbf{g}\rVert_2 + 10^{-6}}\right).$$
 
 Exemple : un gradient $(6 ;\ 8)$, de norme 10, avec $c = 5$, devient environ $(3 ;\ 4)$. Un gradient déjà plus court que $c$ ne change pas. Dans PyTorch, `torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)`, appelé entre `loss.backward()` et `optimizer.step()`, le fait en place et rend la norme d'avant ; ta fonction `clip_grad_norm` fait de même. On voit aussi le clipping **par valeur** (chaque composante bornée à $[-c, c]$), qui change la direction : on lui préfère la norme.
 
@@ -423,11 +423,11 @@ Exemple : un gradient $(6 ;\ 8)$, de norme 10, avec $c = 5$, devient environ $(3
 <details>
 <summary>📚 Pour aller plus loin — Adadelta, sa formule et son histoire (≈ 1 min)</summary>
 
-M. Zeiler (2012) remarque que le pas $\eta\,g/\sqrt{v}$ de RMSprop n'a pas l'unité d'un poids (le gradient et $\sqrt{v}$ ont la même, ils s'annulent ; seul $\eta$ porte l'unité). Il remplace donc $\eta$ par la racine d'une **seconde** moyenne mobile, celle des **pas** eux-mêmes :
+M. Zeiler (2012) remarque que le pas $\eta \cdot g/\sqrt{v}$ de RMSprop n'a pas l'unité d'un poids (le gradient et $\sqrt{v}$ ont la même, ils s'annulent ; seul $\eta$ porte l'unité). Il remplace donc $\eta$ par la racine d'une **seconde** moyenne mobile, celle des **pas** eux-mêmes :
 
-$$v_t = \rho\,v_{t-1} + (1 - \rho)\,g_t^2, \qquad \Delta w_t = -\frac{\sqrt{u_{t-1} + \epsilon}}{\sqrt{v_t + \epsilon}}\;g_t, \qquad u_t = \rho\,u_{t-1} + (1 - \rho)\,\Delta w_t^2,$$
+$$v_t = \rho \cdot v_{t-1} + (1 - \rho) \cdot g_t^2, \qquad \Delta w_t = -\frac{\sqrt{u_{t-1} + \epsilon}}{\sqrt{v_t + \epsilon}}\ g_t, \qquad u_t = \rho \cdot u_{t-1} + (1 - \rho) \cdot \Delta w_t^2,$$
 
-avec $v_0 = u_0 = 0$, puis $w_{t+1} = w_t + \eta\,\Delta w_t$. Ici, $\epsilon$ est **sous** les deux racines : au départ, c'est lui qui fixe la taille des premiers pas (la racine de $u_0 + \epsilon$). L'algorithme d'origine n'a **pas de learning rate** ; PyTorch garde un multiplicateur `lr`, 1,0 par défaut, avec `rho=0.9` et `eps=1e-6` ; Keras part de 0,001 et conseille 1,0 pour retrouver l'article. Le palier 🌟 de 🔨 19.17 te le fait écrire.
+avec $v_0 = u_0 = 0$, puis $w_{t+1} = w_t + \eta \cdot \Delta w_t$. Ici, $\epsilon$ est **sous** les deux racines : au départ, c'est lui qui fixe la taille des premiers pas (la racine de $u_0 + \epsilon$). L'algorithme d'origine n'a **pas de learning rate** ; PyTorch garde un multiplicateur `lr`, 1,0 par défaut, avec `rho=0.9` et `eps=1e-6` ; Keras part de 0,001 et conseille 1,0 pour retrouver l'article. Le palier 🌟 de 🔨 19.17 te le fait écrire.
 
 </details>
 
@@ -446,7 +446,7 @@ avec $v_0 = u_0 = 0$, puis $w_{t+1} = w_t + \eta\,\Delta w_t$. Ici, $\epsilon$ e
 
 > ⚠️ **Le livre, corrigé — ce qu'Adam fait de ses deux moyennes** — p. 866 : la moyenne des gradients ne sert pas d'échelle, elle remplace le gradient ; la correction de biais n'est pas mentionnée (⚠️ du §19.5.5).
 
-**Ce que le livre fait autrement.** Il écrit le momentum $\Delta_t = \gamma\,\Delta_{t-1} - \eta\,g_t$ et prend Nesterov au point anticipé ; la fiche suit `torch.optim`. Il regrette qu'Adam ait deux paramètres de plus (p. 867) et conseille de laisser Adagrad à 0,01 (p. 863). Il ne parle ni d'AdamW, ni du warmup, ni du cosinus, ni du clipping.
+**Ce que le livre fait autrement.** Il écrit le momentum $\Delta_t = \gamma \cdot \Delta_{t-1} - \eta \cdot g_t$ et prend Nesterov au point anticipé ; la fiche suit `torch.optim`. Il regrette qu'Adam ait deux paramètres de plus (p. 867) et conseille de laisser Adagrad à 0,01 (p. 863). Il ne parle ni d'AdamW, ni du warmup, ni du cosinus, ni du clipping.
 
 **Coquilles et renvois.** Voir `annexes/errata_livre.md#ch19` (légende de la figure 19.48 : « Adadelta » deux fois, pour Adadelta et Adagrad ; légende de la figure 19.45 : 600 epochs pour Nesterov, le texte de la p. 861 environ 425).
 

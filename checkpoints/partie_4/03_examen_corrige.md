@@ -16,7 +16,7 @@
 
 Six items à 0,25 point, sans justification demandée.
 
-a) **3 523**. Chaque couche dense a $n_{\text{in}} \times n_{\text{out}}$ poids et $n_{\text{out}}$ biais : $(20 \times 64 + 64) + (64 \times 32 + 32) + (32 \times 3 + 3) = 1\,344 + 2\,080 + 99$.
+a) **3 523**. Chaque couche dense a $n_{\text{in}} \times n_{\text{out}}$ poids et $n_{\text{out}}$ biais : $(20 \times 64 + 64) + (64 \times 32 + 32) + (32 \times 3 + 3) = 1\ 344 + 2\ 080 + 99$.
 b) **« (16, 32) »** : une ligne par exemple, une colonne par neurone de la couche.
 c) **[0 ; 0,5 ; 1 ; −0,2]** : ReLU(−1,5) = max(0 ; −1,5) = 0 ; $\sigma(0) = \frac{1}{1 + e^0} = \frac12$ ; $\tanh'(0) = 1 - \tanh^2(0) = 1$ ; la leaky ReLU de pente 0,1 rend $0{,}1 \times (-2)$.
 d) **0,787** : $\frac{e^2}{e^2 + e^0 + e^0} = \frac{7{,}389}{9{,}389}$.
@@ -31,11 +31,11 @@ f) **224** : 8 filtres de $3 \times 3 \times 3$ poids (le filtre couvre les 3 ca
 a) **[0,3]** $z_1 = 2 \times 1 + (-1) \times 0{,}5 - 0{,}5 = 1$ et $z_2 = 2 \times (-0{,}5) + (-1) \times 1 + 0 = -2$ : **[1 ; −2]**. La colonne $k$ de $\mathbf{W}^{(1)}$ porte les poids du neurone $k$.
 b) **[0,3]** ReLU : $\mathbf{h} = (1 ;\ 0)$. $\hat y = 1 \times 0{,}75 + 0 \times (-1) + 0{,}5 = 1{,}25$ ; $L = \frac12 (1{,}25 - 2)^2 = 0{,}28125$ : **[1,25 ; 0,28125]**.
 c) **[0,2]** $\delta = \hat y - y =$ **−0,75** (la sortie est trop basse : le gradient est négatif, et la descente fera monter $\hat y$).
-d) **[0,3]** $\partial L / \partial W^{(2)}_k = \delta \times h_k$ et $\partial L / \partial b^{(2)} = \delta$ : **[−0,75 ; 0 ; −0,75]**. Le neurone 2 sort 0 : son poids de sortie ne reçoit aucun gradient.
-e) **[0,3]** $\partial L / \partial \mathbf{h} = \delta\,\mathbf{W}^{(2)} = (-0{,}5625 ;\ 0{,}75)$, puis le facteur ReLU$'(z)$ : 1 pour $z_1 = 1 > 0$, 0 pour $z_2 = -2$ : **[−0,5625 ; 0]**.
+d) **[0,3]** $\partial L / \partial W^{(2)}_ k = \delta \times h_k$ et $\partial L / \partial b^{(2)} = \delta$ : **[−0,75 ; 0 ; −0,75]**. Le neurone 2 sort 0 : son poids de sortie ne reçoit aucun gradient.
+e) **[0,3]** $\partial L / \partial \mathbf{h} = \delta \cdot \mathbf{W}^{(2)} = (-0{,}5625 ;\ 0{,}75)$, puis le facteur ReLU$'(z)$ : 1 pour $z_1 = 1 > 0$, 0 pour $z_2 = -2$ : **[−0,5625 ; 0]**.
 f) **[0,3]** $\partial L / \partial \mathbf{W}^{(1)} = \mathbf{x}^\top \boldsymbol{\delta}^{(1)}$ (un produit extérieur, rangé comme $\mathbf{W}^{(1)}$) : **[[−1,125 ; 0] ; [0,5625 ; 0]]**.
 g) **[0,3]** $\mathbf{W}^{(1)} - 0{,}1 \times \partial L/\partial \mathbf{W}^{(1)}$ : **[[1,1125 ; −0,5] ; [0,44375 ; 1]]**.
-h) **[0,3]** Les autres paramètres font aussi leur pas : $b^{(1)}_1 = -0{,}44375$, $W^{(2)}_1 = 0{,}825$, $b^{(2)} = 0{,}575$ (les autres ne bougent pas). Alors $z_1 = 2 \times 1{,}1125 - 0{,}44375 - 0{,}44375 = 1{,}3375$, $\hat y = 1{,}3375 \times 0{,}825 + 0{,}575 \approx 1{,}6784$ et $L = \frac12 (1{,}6784 - 2)^2 \approx$ **0,05170** : la loss a été divisée par plus de 5.
+h) **[0,3]** Les autres paramètres font aussi leur pas : $b^{(1)}_ 1 = -0{,}44375$, $W^{(2)}_ 1 = 0{,}825$, $b^{(2)} = 0{,}575$ (les autres ne bougent pas). Alors $z_1 = 2 \times 1{,}1125 - 0{,}44375 - 0{,}44375 = 1{,}3375$, $\hat y = 1{,}3375 \times 0{,}825 + 0{,}575 \approx 1{,}6784$ et $L = \frac12 (1{,}6784 - 2)^2 \approx$ **0,05170** : la loss a été divisée par plus de 5.
 i) **[0,2]** Le neurone 2 a une somme négative pour cet exemple : ReLU$'(z_2) = 0$, son delta est nul, et **tous** les gradients qui le traversent aussi : ses poids d'entrée, son biais et son poids de sortie (0,1). Si c'était le cas pour tous les exemples du dataset, le neurone ne recevrait plus jamais de gradient : un **neurone mort**, qui ne reviendra pas à la vie, d'où les leaky ReLU, une bonne initialisation et un learning rate raisonnable (0,1).
 
 **Erreurs fréquentes** : lire $\mathbf{W}^{(1)}$ par lignes au lieu de colonnes ; oublier le ½ de la loss (δ = −1,5) ; prendre $z$ au lieu de $h$ dans le gradient de $\mathbf{W}^{(2)}$ ; oublier le facteur ReLU$'(z)$ ; ranger $\partial L / \partial \mathbf{W}^{(1)}$ transposé ; monter le gradient au lieu de le descendre ; ne mettre à jour que $\mathbf{W}^{(1)}$ avant de recalculer la loss.
@@ -71,9 +71,9 @@ h) **[0,1]** En évaluation, la couche normalise avec ses statistiques **glissan
 
 ## CP4.5 — Le gradient à travers des sigmoïdes empilées ∂ · 1 point
 
-a) **[0,3]** $\sigma(z) = (1 + e^{-z})^{-1}$, donc $\sigma'(z) = \frac{e^{-z}}{(1 + e^{-z})^2} = \frac{1}{1 + e^{-z}} \times \frac{e^{-z}}{1 + e^{-z}} = \sigma(z)\,(1 - \sigma(z))$, car $\frac{e^{-z}}{1 + e^{-z}} = 1 - \sigma(z)$ (0,15). Avec $s = \sigma(z) \in\ ]0, 1[$ : $s(1 - s) = \frac14 - \left(s - \frac12\right)^2 \le \frac14$, avec égalité en $s = \frac12$, c'est-à-dire $z = 0$ (0,15).
-b) **[0,2]** Pour chaque couche, $\frac{\partial a_k}{\partial a_{k-1}} = \sigma'(z_k)\,w_k$ ; la règle de la chaîne multiplie ces facteurs : $\dfrac{\partial L}{\partial a_0} = \dfrac{\partial L}{\partial a_L}\displaystyle\prod_{k=1}^{L} w_k\,\sigma'(z_k)$.
-c) **[0,2]** Chaque facteur vérifie $|w_k\,\sigma'(z_k)| \le 1 \times \frac14$, donc le rapport vaut au plus $\left(\frac14\right)^L$ : $\left(\frac14\right)^9 \approx 3{,}8 \times 10^{-6}$ et $\left(\frac14\right)^{10} \approx 9{,}5 \times 10^{-7}$ : **L = 10**. Une dizaine de couches suffit pour que les premières ne reçoivent presque plus rien, et c'est une borne optimiste : dès qu'un neurone sature, son $\sigma'$ est bien plus petit que $\frac14$.
+a) **[0,3]** $\sigma(z) = (1 + e^{-z})^{-1}$, donc $\sigma'(z) = \frac{e^{-z}}{(1 + e^{-z})^2} = \frac{1}{1 + e^{-z}} \times \frac{e^{-z}}{1 + e^{-z}} = \sigma(z) \cdot (1 - \sigma(z))$, car $\frac{e^{-z}}{1 + e^{-z}} = 1 - \sigma(z)$ (0,15). Avec $s = \sigma(z) \in\ ]0, 1[$ : $s(1 - s) = \frac14 - \left(s - \frac12\right)^2 \le \frac14$, avec égalité en $s = \frac12$, c'est-à-dire $z = 0$ (0,15).
+b) **[0,2]** Pour chaque couche, $\frac{\partial a_k}{\partial a_{k-1}} = \sigma'(z_k) \cdot w_k$ ; la règle de la chaîne multiplie ces facteurs : $\dfrac{\partial L}{\partial a_0} = \dfrac{\partial L}{\partial a_L}\displaystyle\prod_{k=1}^{L} w_k \cdot \sigma'(z_k)$.
+c) **[0,2]** Chaque facteur vérifie $|w_k \cdot \sigma'(z_k)| \le 1 \times \frac14$, donc le rapport vaut au plus $\left(\frac14\right)^L$ : $\left(\frac14\right)^9 \approx 3{,}8 \times 10^{-6}$ et $\left(\frac14\right)^{10} \approx 9{,}5 \times 10^{-7}$ : **L = 10**. Une dizaine de couches suffit pour que les premières ne reçoivent presque plus rien, et c'est une borne optimiste : dès qu'un neurone sature, son $\sigma'$ est bien plus petit que $\frac14$.
 d) **[0,3]** Avec une ReLU, le facteur vaut **1** pour un neurone actif (0 s'il est éteint) : le produit ne se rétrécit plus à chaque couche (0,1). Les **connexions résiduelles** (ch. 20) : chaque bloc calcule $a_k = a_{k-1} + F(a_{k-1})$, dont la dérivée vaut $1 + F'$ : le produit de b) gagne un terme « 1 » par couche, une voie directe par laquelle le gradient remonte sans s'éteindre (0,2). (Accepté aussi : une initialisation qui conserve la variance, ou une normalisation, à condition d'expliquer son effet sur les facteurs.)
 
 **Erreurs fréquentes** : borner $\sigma'$ par $\frac12$ (L = 20) ; oublier les $w_k$ dans le produit ; affirmer que la ReLU « supprime » le problème (un neurone éteint donne 0, d'où les ReLU mortes).
@@ -81,10 +81,10 @@ d) **[0,3]** Avec une ReLU, le facteur vaut **1** pour un neurone actif (0 s'il 
 
 ## CP4.6 — Fermi : paramètres et mémoire 🧮 · 1 point
 
-a) **1,9** million : $784 \times 1\,024 + 1\,024 \times 1\,024 + 1\,024 \times 10 \approx 0{,}80 + 1{,}05 + 0{,}01$ million, plus 2 058 biais (1 863 690 en tout).
+a) **1,9** million : $784 \times 1\ 024 + 1\ 024 \times 1\ 024 + 1\ 024 \times 10 \approx 0{,}80 + 1{,}05 + 0{,}01$ million, plus 2 058 biais (1 863 690 en tout).
 b) **30** Mo : quatre tableaux de la taille des paramètres (les paramètres, leurs gradients, $m$ et $v$) de 4 octets : $1{,}86 \times 10^6 \times 16 \approx 29{,}8 \times 10^6$ octets.
 c) **2** : quatre tableaux contre deux.
-d) **2 350** : $\lceil 60\,000 / 256 \rceil = 235$ mises à jour par epoch (234 mini-batches complets et un de 96 images), fois 10.
+d) **2 350** : $\lceil 60\ 000 / 256 \rceil = 235$ mises à jour par epoch (234 mini-batches complets et un de 96 images), fois 10.
 
 **Erreurs fréquentes** : compter les paramètres seuls (7 Mo) ; un seul moment pour Adam ; le mégaoctet de $2^{20}$ octets (28) ; oublier le dernier mini-batch (2 340). Les activations gardées pour la passe arrière s'ajoutent à b) et grandissent avec la taille du mini-batch : pour 256 exemples, environ 1 Mo par tableau gardé (1 024 × 256 × 4 octets), soit 2 Mo par couche cachée qui garde $\mathbf{z}$ et $\mathbf{h}$, peu de chose ici, mais l'essentiel de la mémoire d'un grand réseau convolutif.
 **Remédiation** : 16.8, 19.9, 19.Q8.

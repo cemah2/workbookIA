@@ -82,7 +82,7 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se saut
 >
 > <details><summary>Les autres notations, et les écarts au §6</summary>
 >
-> Pour les co-occurrences, $w$ est un mot, $c$ un mot de son contexte, $\#(w, c)$ un compte et $\mathbf{C}$ la matrice des comptes. Dans word2vec, $\mathbf{v}_w$ est la ligne du mot $w$ dans la table des mots $\mathbf{E}$, $\mathbf{u}_c$ celle du contexte $c$ dans une seconde table $\mathbf{E}'$, et $n_1, \dots, n_K$ sont les $K$ mots tirés au hasard. $\mathbf{h}_t$ est l'embedding contextuel du token $t$ et $m_t \in \{0, 1\}$ son masque.
+> Pour les co-occurrences, $w$ est un mot, $c$ un mot de son contexte, $\sharp(w, c)$ un compte et $\mathbf{C}$ la matrice des comptes. Dans word2vec, $\mathbf v_w$ est la ligne du mot $w$ dans la table des mots $\mathbf{E}$, $\mathbf u_c$ celle du contexte $c$ dans une seconde table $\mathbf{E}'$, et $n_1, \dots, n_K$ sont les $K$ mots tirés au hasard. $\mathbf h_t$ est l'embedding contextuel du token $t$ et $m_t \in \lbrace 0, 1\rbrace$ son masque.
 >
 > **Écarts au §6.** > $d$ est la dimension d'un embedding (comme en B1), $K$ un nombre de tirages et non de classes, $V$ (en italique) une taille et non une matrice ; un batch compte $N$ séquences de $T$ tokens (comme au ch. 22), mais en 202.8 $N$ est le total des comptes de $\mathbf{C}$ ; $k$ est la demi-largeur de la fenêtre en 202.8 et un nombre de voisins en 202.9 et 202.10 ; les vecteurs de word2vec s'appellent $\mathbf{u}$ et $\mathbf{v}$, comme dans l'article de Mikolov et coll. (2013).
 >
@@ -159,7 +159,7 @@ Les `x` reçoivent les bits du point de code (le calcul pour « ç » est repli�
 >
 > 17 : les 10 caractères ASCII (lettres, chiffres, espaces) font 1 octet chacun, « Ç » et « û » 2 chacun, « € » 3 ; 10 + 4 + 3 = 17. `len(s)` compte les points de code, `len(s.encode("utf-8"))` les octets.
 >
-> Les bits, pour « ç » : $\text{0xE7} = 231 = 000\,1110\,0111$ sur 11 bits ; `00011` va dans `110 00011` = 0xC3, `100111` dans `10 100111` = 0xA7.
+> Les bits, pour « ç » : $\text{0xE7} = 231 = 000 \times 1110 \times 0111$ sur 11 bits ; `00011` va dans `110 00011` = 0xC3, `100111` dans `10 100111` = 0xA7.
 >
 > </details>
 
@@ -232,7 +232,7 @@ BPE ne connaît ni les racines ni les suffixes : il compte des paires. « wer »
 
 Une fusion BPE s'écrit
 
-$$(a, b)^* = \arg\max_{(a, b)} \operatorname{count}(a, b), \qquad \text{puis } a\,b \rightarrow \text{un nouveau token},$$
+$$(a, b)^\ast = \arg\max_{(a, b)} \operatorname{count}(a, b), \qquad \text{puis } a \cdot b \rightarrow \text{un nouveau token},$$
 
 où $\operatorname{count}(a, b)$ somme la fréquence des mots, une fois par occurrence de $a$ suivi de $b$.
 
@@ -339,7 +339,7 @@ for w in ["ratons", "achat", "chatte"]:
 
 ### Plus jamais de token inconnu
 
-Au niveau caractère, un caractère jamais vu n'a pas d'identifiant : T5 (SentencePiece, 2019) transforme le « Ç » de « Ça » en `<unk>`. Le **BPE au niveau octet** (*byte-level BPE*), introduit pour GPT-2 (A. Radford et coll., 2019), part des **256 octets** de l'UTF-8 : tout texte s'écrit avec cet alphabet, **aucun token inconnu n'est possible** (🧠 Q5). Les fusions construisent des tokens de plusieurs octets (les deux octets de « é », puis « été », puis « Ġété ») ; GPT-2 compte $256 + 50\,000 + 1 = 50\,257$ tokens : les octets, 50 000 fusions et `<|endoftext|>`. Le revers : un caractère rare coûte **un token par octet**, qui ne veut rien dire seul.
+Au niveau caractère, un caractère jamais vu n'a pas d'identifiant : T5 (SentencePiece, 2019) transforme le « Ç » de « Ça » en `<unk>`. Le **BPE au niveau octet** (*byte-level BPE*), introduit pour GPT-2 (A. Radford et coll., 2019), part des **256 octets** de l'UTF-8 : tout texte s'écrit avec cet alphabet, **aucun token inconnu n'est possible** (🧠 Q5). Les fusions construisent des tokens de plusieurs octets (les deux octets de « é », puis « été », puis « Ġété ») ; GPT-2 compte $256 + 50\ 000 + 1 = 50\ 257$ tokens : les octets, 50 000 fusions et `<|endoftext|>`. Le revers : un caractère rare coûte **un token par octet**, qui ne veut rien dire seul.
 
 > ✋ **Arrête-toi — un octet seul** — « Ç » s'écrit avec les octets 0xC3 0x87, et GPT-2 n'a pas de token pour « Ç » entier : il en fait deux tokens, un par octet. Que donne le décodage du premier token **seul** ?
 > Écris ta réponse avant de lire la suite.
@@ -429,7 +429,7 @@ Ton `BPETokenizer` fait comme `transformers` (tokens spéciaux isolés, puis pla
 
 **WordPiece** (M. Schuster et K. Nakajima, 2012, repris par BERT) fusionne aussi, mais pas la paire la plus **fréquente** : dans la version que décrit le cours de Hugging Face, la paire au meilleur **score**
 
-$$\text{score}(a, b) = \frac{\operatorname{count}(a, b)}{\operatorname{count}(a)\,\operatorname{count}(b)},$$
+$$\text{score}(a, b) = \frac{\operatorname{count}(a, b)}{\operatorname{count}(a)\ \operatorname{count}(b)},$$
 
 qui favorise les paires dont les éléments apparaissent **surtout ensemble** (le rapport ressemble à celui de la PMI, 202.8).
 
@@ -438,7 +438,7 @@ qui favorise les paires dont les éléments apparaissent **surtout ensemble** (l
 >
 > <details><summary>Réponse</summary>
 >
-> BPE : « e s » (300 > 50). WordPiece : « q u », car $50 / (50 \times 500) = 0{,}002$ contre $300 / (3\,000 \times 1\,000) = 0{,}0001$ : « q » n'apparaît jamais sans « u ».
+> BPE : « e s » (300 > 50). WordPiece : « q u », car $50 / (50 \times 500) = 0{,}002$ contre $300 / (3\ 000 \times 1\ 000) = 0{,}0001$ : « q » n'apparaît jamais sans « u ».
 >
 > </details>
 
@@ -549,18 +549,18 @@ La **fertilité** dit combien de tokens coûte un mot ; elle dépend de la défi
 Sur la Déclaration, GPT-2 a une fertilité de 1,15 en anglais contre 2,07 en français, une compression de 5,3 contre 3,1 octets par token. A. Petrov et coll. (NeurIPS 2023) ont mesuré ce **surcoût** (*tokenization premium*) sur 200 langues, plus de 15 pour certaines, et appellent à des tokenizers **équitables entre les langues** (⚖️ B2.11). Le surcoût vient du corpus du tokenizer, où l'anglais domine, et il se paie trois fois :
 - **en argent** : les API facturent au token ;
 - **en temps** : un modèle génère un token à la fois ;
-- **en contexte** : la fenêtre de 32 768 tokens de Qwen3-0.6B contient environ $32\,768 / 1{,}12 \approx 29\,000$ mots anglais, mais $32\,768 / 1{,}57 \approx 21\,000$ mots français (fertilités mesurées sur la Déclaration).
+- **en contexte** : la fenêtre de 32 768 tokens de Qwen3-0.6B contient environ $32\ 768 / 1{,}12 \approx 29\ 000$ mots anglais, mais $32\ 768 / 1{,}57 \approx 21\ 000$ mots français (fertilités mesurées sur la Déclaration).
 
 ### Le prix d'un token
 
-Les API facturent au million de tokens, un tarif pour l'**entrée** (le prompt, les documents), un pour la **sortie** (le texte généré). Le 1ᵉʳ novembre 2026, les pages d'[OpenAI](https://developers.openai.com/api/docs/pricing), d'[Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) et de [Google](https://ai.google.dev/gemini-api/docs/pricing) affichent de 0,10 $ à 10 $ par million de tokens d'entrée et de 0,40 $ à 50 $ en sortie, 4 à 8 fois plus. Ces prix changent souvent : relève-les le jour de ton estimation.
+Les API facturent au million de tokens, un tarif pour l'**entrée** (le prompt, les documents), un pour la **sortie** (le texte généré). Le 1ᵉʳ novembre 2026, les pages d'[OpenAI](https://developers.openai.com/api/docs/pricing), d'[Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) et de [Google](https://ai.google.dev/gemini-api/docs/pricing) affichent de 0,10 dollar à 10 dollars par million de tokens d'entrée et de 0,40 dollar à 50 dollars en sortie, 4 à 8 fois plus. Ces prix changent souvent : relève-les le jour de ton estimation.
 
-> ✋ **Arrête-toi — une facture** — Tu dois classer 10 000 tickets de support de 150 mots en anglais, avec une fertilité de 1,2. Combien de tokens d'entrée, et combien coûtent-ils à 0,10 $ le million ?
+> ✋ **Arrête-toi — une facture** — Tu dois classer 10 000 tickets de support de 150 mots en anglais, avec une fertilité de 1,2. Combien de tokens d'entrée, et combien coûtent-ils à 0,10 dollar le million ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> 10 000 × 150 = 1,5 million de mots, × 1,2 = 1,8 million de tokens, soit 0,18 $ (et 18 $ à 10 $ le million). En français, avec une fertilité de 1,5 : 2,25 millions de tokens, 25 % de plus (🧮 B2.8).
+> 10 000 × 150 = 1,5 million de mots, × 1,2 = 1,8 million de tokens, soit 0,18 dollar (et 18 dollars à 10 dollars le million). En français, avec une fertilité de 1,5 : 2,25 millions de tokens, 25 % de plus (🧮 B2.8).
 >
 > </details>
 
@@ -586,7 +586,7 @@ Un identifiant n'est qu'un index : le token 4 213 n'est pas « plus grand » que
 
 Multiplions un one-hot par une matrice $\mathbf{E}$ de forme $(V, d)$ :
 
-$$\mathbf{e} = \mathbf{x}_{\text{one-hot}}^\top\, \mathbf{E} = \sum_{j} x_j\, \mathbf{E}[j, :] = \mathbf{E}[i, :].$$
+$$\mathbf{e} = \mathbf x_{\text{one-hot}}^\top \mathbf{E} = \sum_{j} x_j \cdot \mathbf{E}[j, :] = \mathbf{E}[i, :].$$
 
 Le produit **lit la ligne $i$** de la table (la carte du chapitre, ch. 24). `nn.Embedding(V, d)` le fait sans construire le one-hot : des entiers de forme $(N, T)$ donnent des vecteurs de forme $(N, T, d)$. La table `emb.weight` est un paramètre, initialisé selon une loi normale centrée réduite et appris par descente de gradient : ses lignes sont les **embeddings** des tokens (🧠 Q9).
 
@@ -626,7 +626,7 @@ Une table d'embedding a $V \times d$ paramètres, et ce n'est pas un détail : 8
 
 ### Les poids liés
 
-Un modèle de langue a une table d'entrée $\mathbf{E}$, de forme $(V, d)$, et une couche de sortie qui transforme un vecteur $\mathbf{h}$ en $V$ logits : une matrice $\mathbf{W}_{\text{out}}$ de forme $(V, d)$ elle aussi. Les **poids liés** (*weight tying*, O. Press et L. Wolf, 2017) imposent $\mathbf{W}_{\text{out}} = \mathbf{E}$ : les logits $\mathbf{E}\,\mathbf{h}$ comparent $\mathbf{h}$ à l'embedding de chaque token. On économise $V \times d$ paramètres, souvent avec une meilleure perplexité.
+Un modèle de langue a une table d'entrée $\mathbf{E}$, de forme $(V, d)$, et une couche de sortie qui transforme un vecteur $\mathbf{h}$ en $V$ logits : une matrice $\mathbf W_{\text{out}}$ de forme $(V, d)$ elle aussi. Les **poids liés** (*weight tying*, O. Press et L. Wolf, 2017) imposent $\mathbf W_{\text{out}} = \mathbf{E}$ : les logits $\mathbf{E}\mathbf{h}$ comparent $\mathbf{h}$ à l'embedding de chaque token. On économise $V \times d$ paramètres, souvent avec une meilleure perplexité.
 
 ```python
 class TinyLM(nn.Module):
@@ -654,7 +654,7 @@ Comment rapprocher « chat » de « chaton » sans dictionnaire ? L'**hypothèse
 
 ### La matrice de co-occurrences
 
-On parcourt le texte avec une **fenêtre** de $k$ positions de chaque côté : pour chaque mot $w$ et chaque mot $c$ à une distance de 1 à $k$, on ajoute 1 à $\#(w, c)$. C'est la **matrice de co-occurrences** $\mathbf{C}$, de forme $(V, V)$, une ligne par mot, une colonne par contexte. Dans « le vieux phare éclaire la côte », avec une fenêtre de 2, « phare » a pour contextes « le », « vieux », « éclaire » et « la ». Variante : une pondération **harmonique** (un contexte à la distance $\delta$ ajoute $1/\delta$).
+On parcourt le texte avec une **fenêtre** de $k$ positions de chaque côté : pour chaque mot $w$ et chaque mot $c$ à une distance de 1 à $k$, on ajoute 1 à $\sharp(w, c)$. C'est la **matrice de co-occurrences** $\mathbf{C}$, de forme $(V, V)$, une ligne par mot, une colonne par contexte. Dans « le vieux phare éclaire la côte », avec une fenêtre de 2, « phare » a pour contextes « le », « vieux », « éclaire » et « la ». Variante : une pondération **harmonique** (un contexte à la distance $\delta$ ajoute $1/\delta$).
 
 Une ligne de $\mathbf{C}$ est déjà un vecteur du mot, mais un mauvais : immense, presque vide, et dominé par les mots fréquents (« le », « the »), voisins de tout le monde.
 
@@ -662,30 +662,30 @@ Une ligne de $\mathbf{C}$ est déjà un vecteur du mot, mais un mauvais : immens
 
 On ne veut pas savoir si $c$ est **souvent** près de $w$, mais s'il y est **plus souvent que par hasard**.
 
-> 🧮 **Rappel maths — l'information mutuelle ponctuelle (PMI)** — Avec $N = \sum_{w, c} \#(w, c)$, on estime $p(w, c) = \#(w, c) / N$, $p(w) = \sum_c \#(w, c) / N$ (somme de la ligne) et $p(c) = \sum_w \#(w, c) / N$ (somme de la colonne). L'**information mutuelle ponctuelle** compare la probabilité de voir $w$ et $c$ ensemble à celle de l'indépendance :
-> $$\operatorname{PMI}(w, c) = \log \frac{p(w, c)}{p(w)\,p(c)}, \qquad \operatorname{PPMI}(w, c) = \max\big(0, \operatorname{PMI}(w, c)\big).$$
-> PMI $> 0$ : plus souvent que par hasard ; $< 0$ : moins ; $-\infty$ si $\#(w, c) = 0$, d'où la **PPMI** (*positive PMI*), qui vaut alors 0. La moyenne de la PMI pondérée par $p(w, c)$ est l'**information mutuelle** $I(W; C)$ des ch. 12 et 13, c'est-à-dire la divergence KL (ch. 6) entre la loi jointe et le produit des marginales, nulle exactement à l'indépendance.
+> 🧮 **Rappel maths — l'information mutuelle ponctuelle (PMI)** — Avec $N = \sum_{w, c} \sharp(w, c)$, on estime $p(w, c) = \sharp(w, c) / N$, $p(w) = \sum_c \sharp(w, c) / N$ (somme de la ligne) et $p(c) = \sum_w \sharp(w, c) / N$ (somme de la colonne). L'**information mutuelle ponctuelle** compare la probabilité de voir $w$ et $c$ ensemble à celle de l'indépendance :
+> $$\operatorname{PMI}(w, c) = \log \frac{p(w, c)}{p(w) \cdot p(c)}, \qquad \operatorname{PPMI}(w, c) = \max\big(0, \operatorname{PMI}(w, c)\big).$$
+> PMI $> 0$ : plus souvent que par hasard ; $< 0$ : moins ; $-\infty$ si $\sharp(w, c) = 0$, d'où la **PPMI** (*positive PMI*), qui vaut alors 0. La moyenne de la PMI pondérée par $p(w, c)$ est l'**information mutuelle** $I(W; C)$ des ch. 12 et 13, c'est-à-dire la divergence KL (ch. 6) entre la loi jointe et le produit des marginales, nulle exactement à l'indépendance.
 >
 > <details><summary>Un exemple chiffré : chien, chat, os</summary>
 >
-> *Exemple.* Trois mots, « chien », « chat », « os », et la matrice de comptes (lignes et colonnes dans cet ordre) $\begin{pmatrix} 0 & 4 & 1 \\ 4 & 0 & 1 \\ 1 & 1 & 2 \end{pmatrix}$, de total $N = 14$. Les sommes des lignes valent 5, 5 et 4. $\operatorname{PMI}(\text{chien}, \text{chat}) = \log \frac{4/14}{(5/14)(5/14)} = \log \frac{4 \times 14}{25} = \log 2{,}24 \approx 0{,}807$ ; $\operatorname{PMI}(\text{chien}, \text{os}) = \log \frac{1 \times 14}{5 \times 4} = \log 0{,}7 \approx -0{,}357$, donc PPMI $= 0$ ; $\operatorname{PMI}(\text{os}, \text{os}) = \log \frac{2 \times 14}{16} \approx 0{,}560$.
+> *Exemple.* Trois mots, « chien », « chat », « os », et la matrice de comptes (lignes et colonnes dans cet ordre) $\begin{pmatrix} 0 & 4 & 1 \cr 4 & 0 & 1 \cr 1 & 1 & 2 \end{pmatrix}$, de total $N = 14$. Les sommes des lignes valent 5, 5 et 4. $\operatorname{PMI}(\text{chien}, \text{chat}) = \log \frac{4/14}{(5/14)(5/14)} = \log \frac{4 \times 14}{25} = \log 2{,}24 \approx 0{,}807$ ; $\operatorname{PMI}(\text{chien}, \text{os}) = \log \frac{1 \times 14}{5 \times 4} = \log 0{,}7 \approx -0{,}357$, donc PPMI $= 0$ ; $\operatorname{PMI}(\text{os}, \text{os}) = \log \frac{2 \times 14}{16} \approx 0{,}560$.
 >
 > </details>
 
 La PMI exagère les contextes **rares** : un contexte vu une fois, justement à côté de $w$, a une PMI énorme. O. Levy, Y. Goldberg et I. Dagan (2015) reprennent un réglage de word2vec : **lisser** la loi des contextes avec $\alpha = 0{,}75$,
 
-$$p_\alpha(c) = \frac{\#(c)^{\alpha}}{\sum_{c'} \#(c')^{\alpha}}, \qquad \#(c) = \sum_w \#(w, c) \text{ (somme de la colonne)},$$
+$$p_\alpha(c) = \frac{\sharp(c)^{\alpha}}{\sum_{c'} \sharp(c')^{\alpha}}, \qquad \sharp(c) = \sum_w \sharp(w, c) \text{ (somme de la colonne)},$$
 
 qui remplace $p(c)$ dans la PMI : la probabilité des contextes rares augmente, leur PMI diminue. `ppmi(C, alpha)` et `cooccurrence_matrix` de ta librairie calculent tout cela (🔨 B2.22).
 
 ### Réduire : la SVD tronquée
 
-La matrice PPMI reste immense et creuse. On la **factorise** par une **SVD tronquée**, une PCA (ch. 12) **sans centrage** (centrer rendrait pleine une matrice creuse) : $\mathbf{M} \approx \mathbf{U}_d\,\mathbf{S}_d\,\mathbf{V}_d^\top$, et chaque ligne de $\mathbf{U}_d\,\mathbf{S}_d^{\,1/2}$ est l'embedding d'un mot (Levy et ses coauteurs trouvent $p = 1/2$ nettement meilleur que $\mathbf{U}_d\,\mathbf{S}_d$). La carte de 202.9 a été faite ainsi, sur Holmes, en deux secondes (📦 B2.24).
+La matrice PPMI reste immense et creuse. On la **factorise** par une **SVD tronquée**, une PCA (ch. 12) **sans centrage** (centrer rendrait pleine une matrice creuse) : $\mathbf{M} \approx \mathbf U_d\mathbf S_d\mathbf V_d^\top$, et chaque ligne de $\mathbf U_d\mathbf S_d^{\thinspace 1/2}$ est l'embedding d'un mot (Levy et ses coauteurs trouvent $p = 1/2$ nettement meilleur que $\mathbf U_d\mathbf S_d$). La carte de 202.9 a été faite ainsi, sur Holmes, en deux secondes (📦 B2.24).
 
 <details>
 <summary>📚 Pour aller plus loin — la SVD tronquée avec scikit-learn (≈ 1 min)</summary>
 
-`sklearn.decomposition.TruncatedSVD(n_components=d)` accepte une matrice creuse de `scipy.sparse` ; sa méthode `fit_transform` rend $\mathbf{U}_d \mathbf{S}_d$, et `singular_values_` les valeurs singulières. `np.linalg.svd(M, full_matrices=False)` fait la SVD complète d'une petite matrice dense.
+`sklearn.decomposition.TruncatedSVD(n_components=d)` accepte une matrice creuse de `scipy.sparse` ; sa méthode `fit_transform` rend $\mathbf U_d \mathbf S_d$, et `singular_values_` les valeurs singulières. `np.linalg.svd(M, full_matrices=False)` fait la SVD complète d'une petite matrice dense.
 
 ```python
 import numpy as np
@@ -700,7 +700,7 @@ E = US / np.sqrt(svd.singular_values_)    # U_d S_d^(1/2): one 100-d vector per 
 
 ### word2vec : prédire plutôt que compter
 
-En 2013, T. Mikolov et ses collègues de Google proposent **word2vec** : au lieu de compter puis factoriser, on **apprend** les vecteurs par une tâche de prédiction. En **skip-gram**, chaque mot $w$ doit prédire les mots $c$ de sa fenêtre. Deux tables : $\mathbf{E}$, dont la ligne $\mathbf{v}_w$ représente $w$ au centre, et $\mathbf{E}'$, dont la ligne $\mathbf{u}_c$ représente $c$ en contexte ; le score de la paire est $\mathbf{u}_c^\top \mathbf{v}_w$.
+En 2013, T. Mikolov et ses collègues de Google proposent **word2vec** : au lieu de compter puis factoriser, on **apprend** les vecteurs par une tâche de prédiction. En **skip-gram**, chaque mot $w$ doit prédire les mots $c$ de sa fenêtre. Deux tables : $\mathbf{E}$, dont la ligne $\mathbf v_w$ représente $w$ au centre, et $\mathbf{E}'$, dont la ligne $\mathbf u_c$ représente $c$ en contexte ; le score de la paire est $\mathbf u_c^\top \mathbf v_w$.
 
 Une softmax sur les $V$ mots demanderait $V$ produits scalaires par paire. L'**échantillonnage négatif** (*negative sampling*, Mikolov et coll., NeurIPS 2013) la remplace par une **régression logistique** (ch. 13) : distinguer la vraie paire $(w, c)$ de $K$ paires $(w, n_k)$ où $n_k$ est un mot tiré au hasard, le **négatif**.
 
@@ -710,9 +710,9 @@ Une softmax sur les $V$ mots demanderait $V$ produits scalaires par paire. L'**�
 
 La loss d'une paire est
 
-$$L = -\log \sigma(\mathbf{u}_c^\top \mathbf{v}_w) - \sum_{k=1}^{K} \log \sigma(-\mathbf{u}_{n_k}^\top \mathbf{v}_w).$$
+$$L = -\log \sigma(\mathbf u_c^\top \mathbf v_w) - \sum_{k=1}^{K} \log \sigma(-\mathbf u_{n_k}^\top \mathbf v_w).$$
 
-Le premier terme pousse $\sigma(\mathbf{u}_c^\top \mathbf{v}_w)$ vers 1 : le vrai contexte doit avoir un grand score. Chaque terme de la somme pousse $\sigma(\mathbf{u}_{n_k}^\top \mathbf{v}_w)$ vers 0, puisque $\sigma(-s) = 1 - \sigma(s)$. Chaque pas ne touche que $K + 2$ lignes des tables (∂ B2.7 te fait calculer les gradients).
+Le premier terme pousse $\sigma(\mathbf u_c^\top \mathbf v_w)$ vers 1 : le vrai contexte doit avoir un grand score. Chaque terme de la somme pousse $\sigma(\mathbf u_{n_k}^\top \mathbf v_w)$ vers 0, puisque $\sigma(-s) = 1 - \sigma(s)$. Chaque pas ne touche que $K + 2$ lignes des tables (∂ B2.7 te fait calculer les gradients).
 
 > ✋ **Arrête-toi — qui coûte le plus ?** — Le vrai contexte a un score de 1,5 ; un négatif a un score de 1. Lequel des deux termes de la loss est le plus grand : $-\log \sigma(1{,}5)$ ou $-\log \sigma(-1)$ ?
 > Écris ta réponse avant de lire la suite.
@@ -732,7 +732,7 @@ L'autre version, **CBOW** (*continuous bag of words*), prédit le mot central à
 <details>
 <summary>📚 Pour aller plus loin — un exemple chiffré, les trois réglages, GloVe et la PMI cachée de word2vec (≈ 3 min)</summary>
 
-**Un exemple chiffré** ($d = 3$, $K = 2$). $\mathbf{v}_w = (0{,}5 ;\ -1 ;\ 2)$, le vrai contexte $\mathbf{u}_c = (1 ;\ 0 ;\ 0{,}5)$, deux négatifs $\mathbf{u}_{n_1} = (0 ;\ 1 ;\ 0)$ et $\mathbf{u}_{n_2} = (-1 ;\ 0{,}5 ;\ 1)$. Scores : $\mathbf{u}_c^\top \mathbf{v}_w = 0{,}5 + 0 + 1 = 1{,}5$, puis $-1$ et $-0{,}5 - 0{,}5 + 2 = 1$. $L = -\log \sigma(1{,}5) - \log \sigma(1) - \log \sigma(-1) \approx 0{,}201 + 0{,}313 + 1{,}313 = 1{,}828$. `F.logsigmoid` calcule $\log \sigma$ sans débordement (le log-sum-exp du ch. 17) :
+**Un exemple chiffré** ($d = 3$, $K = 2$). $\mathbf v_w = (0{,}5 ;\ -1 ;\ 2)$, le vrai contexte $\mathbf u_c = (1 ;\ 0 ;\ 0{,}5)$, deux négatifs $\mathbf u_{n_1} = (0 ;\ 1 ;\ 0)$ et $\mathbf u_{n_2} = (-1 ;\ 0{,}5 ;\ 1)$. Scores : $\mathbf u_c^\top \mathbf v_w = 0{,}5 + 0 + 1 = 1{,}5$, puis $-1$ et $-0{,}5 - 0{,}5 + 2 = 1$. $L = -\log \sigma(1{,}5) - \log \sigma(1) - \log \sigma(-1) \approx 0{,}201 + 0{,}313 + 1{,}313 = 1{,}828$. `F.logsigmoid` calcule $\log \sigma$ sans débordement (le log-sum-exp du ch. 17) :
 
 ```python
 import torch
@@ -752,7 +752,7 @@ print(round(loss.item(), 3))                                       # 1.828
 
 **GloVe** (J. Pennington, R. Socher et C. Manning, EMNLP 2014) part des comptes, mais apprend les vecteurs par descente de gradient : il ajuste le produit scalaire de deux vecteurs (plus deux biais) au **logarithme** du compte $X_{ij}$, par moindres carrés pondérés par $f(X_{ij}) = \min\big(1, (X_{ij} / 100)^{3/4}\big)$, qui limite le poids des paires très fréquentes ; ses comptes utilisent la pondération harmonique.
 
-O. Levy et Y. Goldberg (2014) ont montré que le skip-gram à $K$ négatifs **factorise implicitement** la PMI décalée : à l'optimum, $\mathbf{u}_c^\top \mathbf{v}_w = \operatorname{PMI}(w, c) - \log K$. Compter et prédire apprennent au fond la même chose ; leur article de 2015 montre qu'avec les mêmes réglages (le lissage $\alpha = 0{,}75$, le sous-échantillonnage, la pondération de la SVD), les méthodes par comptage font jeu égal avec word2vec sur plusieurs tâches : une bonne part de l'avance de word2vec venait de ses réglages. Le lissage, chiffré sur l'exemple de la PMI : $p_\alpha$ vaut 0,351 pour « chien » et « chat » (au lieu de 0,357) et 0,297 pour « os » (au lieu de 0,286).
+O. Levy et Y. Goldberg (2014) ont montré que le skip-gram à $K$ négatifs **factorise implicitement** la PMI décalée : à l'optimum, $\mathbf u_c^\top \mathbf v_w = \operatorname{PMI}(w, c) - \log K$. Compter et prédire apprennent au fond la même chose ; leur article de 2015 montre qu'avec les mêmes réglages (le lissage $\alpha = 0{,}75$, le sous-échantillonnage, la pondération de la SVD), les méthodes par comptage font jeu égal avec word2vec sur plusieurs tâches : une bonne part de l'avance de word2vec venait de ses réglages. Le lissage, chiffré sur l'exemple de la PMI : $p_\alpha$ vaut 0,351 pour « chien » et « chat » (au lieu de 0,357) et 0,297 pour « os » (au lieu de 0,286).
 
 **Le sous-échantillonnage, chiffré.** $1 - \sqrt{10^{-5} / 10^{-2}} = 1 - \sqrt{10^{-3}} \approx 0{,}968$ ; un mot de fréquence $10^{-5}$ n'est jamais jeté : moins de paires inutiles avec « le » ou « the », un entraînement plus rapide, de meilleurs vecteurs pour les mots rares. fastText (2017) ajoute des n-grammes de caractères pour les mots rares. *Source :* [Pennington, Socher et Manning, GloVe, EMNLP 2014](https://aclanthology.org/D14-1162.pdf).
 
@@ -766,7 +766,7 @@ O. Levy et Y. Goldberg (2014) ont montré que le skip-gram à $K$ négatifs **fa
 
 On compare deux embeddings par la **similarité cosinus** (0B, B1) :
 
-$$\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert} \in [-1, 1].$$
+$$\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert\mathbf{a}\rVert\thinspace\lVert\mathbf{b}\rVert} \in [-1, 1].$$
 
 Elle compare des **directions** : la norme d'un embedding de mot dépend aussi de sa fréquence et de l'entraînement, pas seulement du sens.
 
@@ -775,7 +775,7 @@ Elle compare des **directions** : la norme d'un embedding de mot dépend aussi d
 >
 > <details><summary>Réponse</summary>
 >
-> 1 : $\lVert\mathbf{a} - \mathbf{b}\rVert^2 = \lVert\mathbf{a}\rVert^2 + \lVert\mathbf{b}\rVert^2 - 2\,\mathbf{a} \cdot \mathbf{b} = 2 - 2 \times 0{,}5$. Pour des vecteurs normalisés, la distance classe les voisins dans le même ordre que le cosinus.
+> 1 : $\lVert\mathbf{a} - \mathbf{b}\rVert^2 = \lVert\mathbf{a}\rVert^2 + \lVert\mathbf{b}\rVert^2 - 2 \cdot \mathbf{a} \cdot \mathbf{b} = 2 - 2 \times 0{,}5$. Pour des vecteurs normalisés, la distance classe les voisins dans le même ordre que le cosinus.
 >
 > </details>
 
@@ -787,9 +787,9 @@ Les **voisins** d'un mot sont les lignes de plus grand cosinus avec la sienne. S
 
 ### Les analogies
 
-Mikolov et coll. (2013) ont rendu célèbres les **analogies vectorielles** : $\mathbf{v}_{\text{Madrid}} - \mathbf{v}_{\text{Espagne}} + \mathbf{v}_{\text{France}}$ est plus proche de $\mathbf{v}_{\text{Paris}}$ que de tout autre vecteur. Pour « $a$ est à $b$ ce que $c$ est à ? », la méthode **3CosAdd** cherche
+Mikolov et coll. (2013) ont rendu célèbres les **analogies vectorielles** : $\mathbf v_{\text{Madrid}} - \mathbf v_{\text{Espagne}} + \mathbf v_{\text{France}}$ est plus proche de $\mathbf v_{\text{Paris}}$ que de tout autre vecteur. Pour « $a$ est à $b$ ce que $c$ est à ? », la méthode **3CosAdd** cherche
 
-$$x^* = \arg\max_{x \notin \{a, b, c\}} \cos(\mathbf{x}, \mathbf{b} - \mathbf{a} + \mathbf{c}).$$
+$$x^\ast = \arg\max_{x \notin \lbrace a, b, c\rbrace} \cos(\mathbf{x}, \mathbf{b} - \mathbf{a} + \mathbf{c}).$$
 
 La différence $\mathbf{b} - \mathbf{a}$ capte une **relation** (« capitale de »), qu'on ajoute à $\mathbf{c}$.
 
@@ -824,7 +824,7 @@ Un embedding résume les cooccurrences d'un corpus : il en hérite les **stéré
 
 ### Un mot, plusieurs sens
 
-Un embedding statique donne **un seul** vecteur à « glace », à la vanille ou de salle de bains : une moyenne de ses emplois (🧠 Q11). Un Transformer (B3) calcule pour chaque token un vecteur qui dépend de **toute** la phrase, la sortie de son dernier bloc $\mathbf{h}_t$ : un **embedding contextuel**. Dans « la glace a fondu » et « il se regarde dans la glace », « glace » part de la même ligne de la table mais sort avec deux vecteurs différents (🔬 B2.29). Un **encodeur** comme BERT rend ces vecteurs dans `last_hidden_state`, de forme $(N, T, d)$.
+Un embedding statique donne **un seul** vecteur à « glace », à la vanille ou de salle de bains : une moyenne de ses emplois (🧠 Q11). Un Transformer (B3) calcule pour chaque token un vecteur qui dépend de **toute** la phrase, la sortie de son dernier bloc $\mathbf h_t$ : un **embedding contextuel**. Dans « la glace a fondu » et « il se regarde dans la glace », « glace » part de la même ligne de la table mais sort avec deux vecteurs différents (🔬 B2.29). Un **encodeur** comme BERT rend ces vecteurs dans `last_hidden_state`, de forme $(N, T, d)$.
 
 ### D'une suite de vecteurs à un vecteur de phrase
 
@@ -839,9 +839,9 @@ Pour comparer deux phrases, il faut **un** vecteur par phrase.
 >
 > </details>
 
-Le plus courant est le **mean pooling** (*moyenne des tokens*) : la moyenne des $\mathbf{h}_t$, en ignorant le padding grâce au masque d'attention,
+Le plus courant est le **mean pooling** (*moyenne des tokens*) : la moyenne des $\mathbf h_t$, en ignorant le padding grâce au masque d'attention,
 
-$$\mathbf{s} = \frac{\sum_t m_t\,\mathbf{h}_t}{\sum_t m_t},$$
+$$\mathbf{s} = \frac{\sum_t m_t \cdot \mathbf h_t}{\sum_t m_t},$$
 
 où $m_t = 1$ pour un vrai token et 0 pour un `[PAD]`. D'autres modèles prennent le token `[CLS]` ou le dernier token ; chacun est entraîné pour **un** pooling, écrit dans sa fiche modèle.
 

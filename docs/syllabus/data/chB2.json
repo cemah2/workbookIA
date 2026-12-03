@@ -99,12 +99,12 @@
  ],
  "formulas": [
   "$\\text{fertilité} = \\frac{\\text{nombre de tokens}}{\\text{nombre de mots}}$ ; compression $= \\frac{\\text{nombre d'octets}}{\\text{nombre de tokens}}$",
-  "$(a, b)^* = \\arg\\max_{(a,b)} \\operatorname{count}(a, b)$ puis remplacement de $ab$ par un nouveau token (une fusion BPE)",
-  "$\\mathbf{e} = \\mathbf{x}_{\\text{one-hot}}^\\top \\mathbf{E} = \\mathbf{E}[i, :]$",
-  "$\\operatorname{PMI}(w, c) = \\log \\frac{p(w, c)}{p(w)\\,p(c)}$, $\\operatorname{PPMI} = \\max(0, \\operatorname{PMI})$",
-  "$L = -\\log \\sigma(\\mathbf{u}_c^\\top \\mathbf{v}_w) - \\sum_{k=1}^{K} \\log \\sigma(-\\mathbf{u}_{n_k}^\\top \\mathbf{v}_w)$ (skip-gram avec échantillonnage négatif)",
-  "$\\cos(\\mathbf{a}, \\mathbf{b}) = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{\\lVert\\mathbf{a}\\rVert\\,\\lVert\\mathbf{b}\\rVert}$ ; analogie : $\\arg\\max_x \\cos(\\mathbf{x}, \\mathbf{b} - \\mathbf{a} + \\mathbf{c})$",
-  "$\\mathbf{s} = \\frac{\\sum_t m_t \\mathbf{h}_t}{\\sum_t m_t}$ (mean pooling avec masque d'attention)"
+  "$(a, b)^\\ast = \\arg\\max_{(a,b)} \\operatorname{count}(a, b)$ puis remplacement de $ab$ par un nouveau token (une fusion BPE)",
+  "$\\mathbf{e} = \\mathbf x_{\\text{one-hot}}^\\top \\mathbf{E} = \\mathbf{E}[i, :]$",
+  "$\\operatorname{PMI}(w, c) = \\log \\frac{p(w, c)}{p(w) \\cdot p(c)}$, $\\operatorname{PPMI} = \\max(0, \\operatorname{PMI})$",
+  "$L = -\\log \\sigma(\\mathbf u_c^\\top \\mathbf v_w) - \\sum_{k=1}^{K} \\log \\sigma(-\\mathbf u_{n_k}^\\top \\mathbf v_w)$ (skip-gram avec échantillonnage négatif)",
+  "$\\cos(\\mathbf{a}, \\mathbf{b}) = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{\\lVert\\mathbf{a}\\rVert\\thinspace\\lVert\\mathbf{b}\\rVert}$ ; analogie : $\\arg\\max_x \\cos(\\mathbf{x}, \\mathbf{b} - \\mathbf{a} + \\mathbf{c})$",
+  "$\\mathbf{s} = \\frac{\\sum_t m_t \\mathbf h_t}{\\sum_t m_t}$ (mean pooling avec masque d'attention)"
  ],
  "examples": [
   "« Noël à Paris » : 12 caractères, 14 octets UTF-8 → Ex B2.1",

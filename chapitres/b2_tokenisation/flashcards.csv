@@ -9,7 +9,7 @@ Comment encode-t-on un mot jamais vu avec des fusions BPE apprises ?;On part de 
 Pourquoi un BPE au niveau octet n'a-t-il jamais de token inconnu, et quel est son revers ?;Il part des 256 octets : tout texte s'écrit avec. Revers : un caractère rare coûte un token par octet, et un octet seul se décode en « � ».;dlwb::b2::bpe_octet
 « Ġthe » et « the » sont-ils le même token pour GPT-2 ?;Non : « Ġ » est l'espace (octet 0x20) collée au mot. Une espace ajoutée en tête d'un prompt change le premier identifiant.;dlwb::b2::pre_tokenizer
 NFC ou NFD : quelle règle suivre pour un tokenizer ?;"La même normalisation à l'entraînement et à l'usage, écrite dans sa configuration ; sinon les fusions apprises sur une forme ne s'appliquent jamais à l'autre.";dlwb::b2::normalisation
-Écris la PPMI d'un mot w et d'un contexte c.;\( \operatorname{PPMI}(w, c) = \max\big(0, \log \frac{p(w, c)}{p(w)\,p(c)}\big) \) : positive quand ils se voient ensemble plus souvent que par hasard.;dlwb::b2::ppmi dlwb::cle
+Écris la PPMI d'un mot w et d'un contexte c.;\( \operatorname{PPMI}(w, c) = \max\big(0, \log \frac{p(w, c)}{p(w) \cdot p(c)}\big) \) : positive quand ils se voient ensemble plus souvent que par hasard.;dlwb::b2::ppmi dlwb::cle
 Calcule : combien d'octets UTF-8 pour « café » ?;5 : c, a, f font 1 octet chacun, « é » (U+00E9) en fait 2.;dlwb::b2::calcule dlwb::b2::utf8
 Calcule : un texte de 400 mots donne 600 tokens. Sa fertilité ?;1,5 token par mot : 600 / 400.;dlwb::b2::calcule dlwb::b2::fertilite
 Calcule : le nombre de paramètres d'une table d'embedding de 32 000 tokens en dimension 512.;≈ 16,4 millions : 32 000 × 512 = 16 384 000.;dlwb::b2::calcule dlwb::b2::nn_embedding

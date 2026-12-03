@@ -731,7 +731,7 @@ plt.show()''',
        note="Les tirages se massent là où la densité est haute (panneau 2) : c'est ce que « densité » veut dire. "
             "$\\mathcal{N}(-1, 0{,}5^2)$ monte jusqu'à 0,8 ; une normale d'écart-type inférieur à 0,4 environ "
             "dépasserait 1, et c'est permis, puisque seule l'aire compte. Les fréquences sur 1 000 tirages s'écartent un peu des "
-            "probabilités : de l'ordre de $\\sqrt{p(1 - p)/1\\,000}$, soit 1 à 2 points (0B). Aux bornes $a$ et $b$ "
+            "probabilités : de l'ordre de $\\sqrt{p(1 - p)/1\\ 000}$, soit 1 à 2 points (0B). Aux bornes $a$ et $b$ "
             "d'une loi uniforme, la valeur de la densité est une convention : la "
             "vérification évite ces deux points."),
 
@@ -739,7 +739,7 @@ plt.show()''',
        "mesurer la part des valeurs à moins de 1, 2 et 3 écarts-types de la moyenne, sur des tirages normaux "
        "puis sur de vraies mesures.",
        "Ex 2.15, Ex 2.3 · fiche §2.3.2", thread="Penguins", tracks="M, C",
-       body=r"""Écris `share_within(x, k)` : la proportion des valeurs de `x` à **strictement moins** de `k` écarts-types de leur moyenne, $|x_i - \bar{x}| < k\,\sigma$, avec l'écart-type de ddof = 0 (tu peux utiliser NumPy ici). Puis :
+       body=r"""Écris `share_within(x, k)` : la proportion des valeurs de `x` à **strictement moins** de `k` écarts-types de leur moyenne, $|x_i - \bar{x}| < k \cdot \sigma$, avec l'écart-type de ddof = 0 (tu peux utiliser NumPy ici). Puis :
 a) `shares_normal` : la liste des trois proportions, pour $k = 1, 2, 3$, sur 100 000 tirages `np.random.default_rng(0).standard_normal(100_000)` (3 décimales) ;
 b) `shares_adelie` : les mêmes proportions pour les nageoires des 151 Adélie (`adelie_flipper`) : le modèle normal de 2.3 tient-il ?
 c) `n_above_203` : combien d'Adélie ont une nageoire de **strictement plus** de 203 mm ? Compare avec ta réponse à 2.3 d ;
@@ -1116,7 +1116,7 @@ PART_C = Part("C", "Le bootstrap et son intervalle de confiance",
 
 Écris les deux fonctions du bootstrap.
 - `bootstrap_distribution(x, statistic=np.mean, *, n_boot=1000, sample_size=None, rng=None)` : pour chaque rééchantillon, **dans l'ordre**, tire les indices `idx = rng.integers(0, n, size=sample_size)` (avec remise), puis calcule `statistic(x[idx])` ; renvoie les `n_boot` valeurs dans un array. `sample_size=None` veut dire $n$, la taille de `x`. L'étoile `*` de la signature oblige à nommer les arguments qui la suivent (`n_boot=500`, pas `500`) : on ne peut plus les confondre (0A.40). `statistic` est une fonction : `np.mean`, `np.median`, ou la tienne.
-- `bootstrap_ci(x, statistic=np.mean, *, confidence=0.95, n_boot=1000, sample_size=None, rng=None)` : réutilise `bootstrap_distribution` avec les mêmes arguments, puis coupe $\frac{1 - c}{2}$ des valeurs de chaque côté, avec $c$ = `confidence` : les bornes sont les percentiles $50\,(1 - c)$ et $50\,(1 + c)$ de la distribution (ta fonction `percentile`). Renvoie un tuple de deux `float` ; refuse `confidence` hors de $]0, 1[$.
+- `bootstrap_ci(x, statistic=np.mean, *, confidence=0.95, n_boot=1000, sample_size=None, rng=None)` : réutilise `bootstrap_distribution` avec les mêmes arguments, puis coupe $\frac{1 - c}{2}$ des valeurs de chaque côté, avec $c$ = `confidence` : les bornes sont les percentiles $50 \cdot (1 - c)$ et $50 \cdot (1 + c)$ de la distribution (ta fonction `percentile`). Renvoie un tuple de deux `float` ; refuse `confidence` hors de $]0, 1[$.
 
 Vérifications, sur la masse des 68 manchots Chinstrap (`chinstrap_mass`), chaque appel avec **son** générateur `rng=np.random.default_rng(0)` (la cellule de vérification les calcule avec tes fonctions) :
 a) la masse moyenne de l'échantillon (1 décimale) ;
@@ -1565,7 +1565,7 @@ wb.record("2.26d", st.correlation(bill_length, bill_depth), decimals=3, mistakes
               ("code", WIDGET_PARABOLA)],
        note="La nageoire et la masse sont très liées ($r = 0{,}871$) : on peut prédire l'une à partir de l'autre avec "
             "une droite (la régression, ch. 9). Leur covariance, 9 796 mm·g, n'est pas interprétable seule : en cm et "
-            "en kg, elle est divisée par $10 \\times 1\\,000$ et vaut 0,980, alors que la corrélation ne bouge pas. "
+            "en kg, elle est divisée par $10 \\times 1\\ 000$ et vaut 0,980, alors que la corrélation ne bouge pas. "
             "La corrélation longueur–épaisseur du bec est faiblement **négative** ($-0{,}235$) : sur le nuage, les "
             "points forment plusieurs paquets… la suite en 2.28."),
 
@@ -1619,7 +1619,7 @@ wb.record("2.27b", r_without_outlier, decimals=2, mistakes={"c'est la corrélati
 
 Écris `covariance_matrix(X, ddof=0)` et `correlation_matrix(X)`.
 - `covariance_matrix` : `X` a une ligne par manchot et une colonne par mesure. Centre chaque colonne (soustrais la moyenne de la colonne), puis la case $(j, k)$ est la somme des produits des colonnes centrées $j$ et $k$, divisée par $n - \mathrm{ddof}$. Deux boucles sur $j$ et $k$ suffisent ; en une ligne, c'est `Xc.T @ Xc / (n - ddof)` (0B : vérifie les formes, $(p, n) \times (n, p)$ donne $(p, p)$).
-- `correlation_matrix` : divise chaque case $(j, k)$ de la matrice de covariance par $\sigma_j\,\sigma_k$ ; la diagonale vaut 1.
+- `correlation_matrix` : divise chaque case $(j, k)$ de la matrice de covariance par $\sigma_j \cdot \sigma_k$ ; la diagonale vaut 1.
 
 Vérifications, sur `X_measures` (342 manchots × 4 mesures) :
 a) la matrice de corrélation (4 × 4), que la vérification calcule avec ta fonction et affiche avec le nom des mesures ;
@@ -1806,12 +1806,12 @@ wb.record("2.29c", std_after_29, decimals=4, mistakes={"mesure avec ddof = 0 (np
        "pas toutes.",
        "Ex 2.26, Ex 2.12 · fiche §2.9", thread="—", tracks="M, C",
        body=r"""Les quatre jeux d'Anscombe sont dans `ANSCOMBE`, un dictionnaire `{"I": (x, y), …}`. Écris :
-- `fit_line(x, y)` : la **droite de régression** de $y$ en $x$, sous la forme `(intercept, slope)`. Sa pente est $a = \frac{\mathrm{Cov}(x, y)}{\mathrm{Var}(x)}$ et son ordonnée à l'origine $b = \bar{y} - a\,\bar{x}$ (formules admises ici, démontrées au ch. 9), avec tes fonctions de `mylearn.stats` ou avec NumPy ;
+- `fit_line(x, y)` : la **droite de régression** de $y$ en $x$, sous la forme `(intercept, slope)`. Sa pente est $a = \frac{\mathrm{Cov}(x, y)}{\mathrm{Var}(x)}$ et son ordonnée à l'origine $b = \bar{y} - a \cdot \bar{x}$ (formules admises ici, démontrées au ch. 9), avec tes fonctions de `mylearn.stats` ou avec NumPy ;
 - `draw_quartet()` : le quartet en une figure : quatre panneaux (2 × 2), chaque nuage avec sa droite, les **mêmes axes** pour les quatre (`sharex=True, sharey=True`), et un titre par panneau.
 
 La vérification contrôle que les quatre jeux ont bien, à 0,01 près, la même moyenne et la même variance de $x$ et de $y$, la même corrélation et la même droite ; puis :
 a) `medians_y` : la médiane de $y$ dans chacun des quatre jeux (liste, 2 décimales). Toutes les statistiques sont-elles égales ?
-b) `max_residuals` : pour chaque jeu, le plus grand écart $|y_i - (b + a\,x_i)|$ entre un point et **sa** droite (liste, 2 décimales) ;
+b) `max_residuals` : pour chaque jeu, le plus grand écart $|y_i - (b + a \cdot x_i)|$ entre un point et **sa** droite (liste, 2 décimales) ;
 c) `slope_iii_clean` : la pente de la droite de régression du jeu III privé de son point isolé, celui du plus grand écart (3 décimales). Que vaut alors sa corrélation ?""",
        given=ANSCOMBE_DATA,
        todo=r'''def fit_line(x, y):
@@ -2025,15 +2025,15 @@ for bug in [zscore_bug_1, zscore_bug_2, zscore_bug_3]:
        body=r"""**Défi.** Ajoute un cinquième jeu au quartet, en forme de **cœur**, avec les statistiques d'Anscombe à 0,01 près :
 - moyenne de $x$ : 9 ; moyenne de $y$ : 7,50 ;
 - variance de $x$ : 11 et variance de $y$ : 4,125, **avec ddof = 1** (les chiffres des tableaux habituels, 2.12) ;
-- corrélation : 0,816 (et donc la même droite, $y \approx 3 + 0{,}5\,x$).
+- corrélation : 0,816 (et donc la même droite, $y \approx 3 + 0{,}5 \cdot x$).
 
 `heart_points(40)` fournit 40 points $(h_x, h_y)$ le long d'un cœur. Écris `make_heart_dataset(n=40)`, qui renvoie `(x, y)`, deux arrays de $n$ nombres obtenus à partir de $h_x$ et $h_y$ par des **opérations affines** seulement (multiplier par un nombre, ajouter un nombre, additionner $h_x$ et $h_y$ multipliés par des nombres), pour que le cœur reste reconnaissable, étiré ou penché.
 
 Une méthode, à suivre pas à pas (sans algèbre linéaire) :
 1. standardise $h_x$ (ddof = 0) : $z_x$ a une moyenne 0 et un écart-type 1 ;
-2. retire de $h_y$ sa partie « en ligne droite » avec $z_x$ : $e = h_y - \bar{h}_y - c\,z_x$, avec $c = \mathrm{Cov}(h_y, z_x)$ ; alors $\mathrm{Cov}(e, z_x) = 0$ (vérifie-le, à partir de la définition de la covariance ou numériquement), puis standardise $e$ en $z_e$. Ici, le cœur est symétrique : tu trouveras $c \approx 0$, mais l'étape compte pour une forme penchée ;
-3. pour la corrélation voulue $r$, pose $z_y = r\,z_x + \sqrt{1 - r^2}\,z_e$ : alors $z_y$ a un écart-type 1 et $\mathrm{Corr}(z_x, z_y) = r$ (le démontrer est un bon exercice, en développant la définition de la covariance) ;
-4. remets les centres et les échelles : $x = 9 + s_x\,z_x$ et $y = 7{,}5 + s_y\,z_y$, où $s_x$ et $s_y$ sont les écarts-types voulus… avec le bon ddof : $z_x$ a été standardisé avec ddof = 0, les variances visées le sont avec ddof = 1.
+2. retire de $h_y$ sa partie « en ligne droite » avec $z_x$ : $e = h_y - \bar h_y - c \cdot z_x$, avec $c = \mathrm{Cov}(h_y, z_x)$ ; alors $\mathrm{Cov}(e, z_x) = 0$ (vérifie-le, à partir de la définition de la covariance ou numériquement), puis standardise $e$ en $z_e$. Ici, le cœur est symétrique : tu trouveras $c \approx 0$, mais l'étape compte pour une forme penchée ;
+3. pour la corrélation voulue $r$, pose $z_y = r \cdot z_x + \sqrt{1 - r^2} \cdot z_e$ : alors $z_y$ a un écart-type 1 et $\mathrm{Corr}(z_x, z_y) = r$ (le démontrer est un bon exercice, en développant la définition de la covariance) ;
+4. remets les centres et les échelles : $x = 9 + s_x \cdot z_x$ et $y = 7{,}5 + s_y \cdot z_y$, où $s_x$ et $s_y$ sont les écarts-types voulus… avec le bon ddof : $z_x$ a été standardisé avec ddof = 0, les variances visées le sont avec ddof = 1.
 
 La vérification contrôle les cinq statistiques et que ton nuage est bien une image affine du cœur, puis trace les quatre jeux d'Anscombe et le tien, chacun avec sa droite : cinq dessins, une seule droite. Pour aller plus loin : une autre forme (un cercle, une étoile, tes initiales), ou 400 points au lieu de 40.""",
        given=ANSCOMBE_DATA + "\n\n\n" + HEART,
@@ -2075,10 +2075,10 @@ La vérification contrôle les cinq statistiques et que ton nuage est bien une i
 x_32, y_32 = make_heart_dataset(40)
 print(x_32.mean(), y_32.mean(), np.var(x_32, ddof=1), np.var(y_32, ddof=1), np.corrcoef(x_32, y_32)[0, 1])
 plot_quartet_and(x_32, y_32, "heart")''',
-       note="Pourquoi ça marche : $\\mathrm{Var}(z_y) = r^2\\,\\mathrm{Var}(z_x) + (1 - r^2)\\,\\mathrm{Var}(z_e) "
-            "+ 2r\\sqrt{1 - r^2}\\,\\mathrm{Cov}(z_x, z_e) = r^2 + 1 - r^2 + 0 = 1$, et $\\mathrm{Cov}(z_x, z_y) = "
-            "r\\,\\mathrm{Var}(z_x) + \\sqrt{1 - r^2}\\,\\mathrm{Cov}(z_x, z_e) = r$. Le piège est l'étape 4 : "
-            "$x = 9 + \\sqrt{11}\\,z_x$ donnerait une variance (ddof = 1) de $11 \\times \\frac{40}{39} \\approx "
+       note="Pourquoi ça marche : $\\mathrm{Var}(z_y) = r^2\\ \\mathrm{Var}(z_x) + (1 - r^2)\\ \\mathrm{Var}(z_e) "
+            "+ 2r\\sqrt{1 - r^2}\\ \\mathrm{Cov}(z_x, z_e) = r^2 + 1 - r^2 + 0 = 1$, et $\\mathrm{Cov}(z_x, z_y) = "
+            "r\\ \\mathrm{Var}(z_x) + \\sqrt{1 - r^2}\\ \\mathrm{Cov}(z_x, z_e) = r$. Le piège est l'étape 4 : "
+            "$x = 9 + \\sqrt{11} \\cdot z_x$ donnerait une variance (ddof = 1) de $11 \\times \\frac{40}{39} \\approx "
             "11{,}28$. Matejka et Fitzmaurice (2017) vont plus loin : ils déplacent les points un par un en gardant "
             "les statistiques, ce qui permet d'atteindre n'importe quelle forme, pas seulement une image affine "
             "(fiche, 🕰️)."),
@@ -2124,9 +2124,9 @@ def objectives_cell() -> list:
                "**Rappel express.** $\\bar{x} = \\frac{1}{n}\\sum_i x_i$ ; "
                "$\\mathrm{Var}(x) = \\frac{1}{n - \\mathrm{ddof}}\\sum_i (x_i - \\bar{x})^2$ et $\\sigma = \\sqrt{\\mathrm{Var}(x)}$ ; "
                "$z_i = \\frac{x_i - \\bar{x}}{\\sigma}$ ; loi normale : 68 %, 95 %, 99,7 % des tirages à moins de 1, 2, 3 "
-               "écarts-types de la moyenne ; $\\mathbb{E}[X] = \\sum_k x_k\\,p_k$ ; "
+               "écarts-types de la moyenne ; $\\mathbb{E}[X] = \\sum_k x_k \\cdot p_k$ ; "
                "$\\mathrm{Cov}(x, y) = \\frac{1}{n - \\mathrm{ddof}}\\sum_i (x_i - \\bar{x})(y_i - \\bar{y})$ et "
-               "$r = \\frac{\\mathrm{Cov}(x, y)}{\\sigma_x\\,\\sigma_y}$. En NumPy : `rng = np.random.default_rng(seed)`, "
+               "$r = \\frac{\\mathrm{Cov}(x, y)}{\\sigma_x \\cdot \\sigma_y}$. En NumPy : `rng = np.random.default_rng(seed)`, "
                "`x.var(ddof=...)`, `np.percentile`, `np.cov(x, y)`, `np.corrcoef(x, y)`.")]
 
 

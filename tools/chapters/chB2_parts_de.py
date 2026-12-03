@@ -94,8 +94,8 @@ PART_D = Part("D", "Des vecteurs de mots : compter, factoriser, prédire",
   - les ids sont des entiers (une liste, des `int32` ou des `uint8` conviennent) ; une suite plus courte que la fenêtre est permise ;
   - `ValueError` pour des ids qui ne sont pas 1-D, `window < 1`, une pondération inconnue, et un id hors de `[0, vocab_size)`, −1 compris (pas d'`IndexError`, pas d'indice négatif à la Python).
 - `ppmi(C, alpha=1.0)` :
-  - $\max\big(0, \log \frac{p(w, c)}{p(w)\,p_\alpha(c)}\big)$ avec le **logarithme naturel**, les lignes pour les mots, les colonnes pour les contextes ;
-  - le lissage `alpha` ne porte que sur les **colonnes** : $p_\alpha(c) = \#(c)^\alpha / \sum_{c'} \#(c')^\alpha$ (renormalisé) ;
+  - $\max\big(0, \log \frac{p(w, c)}{p(w) \cdot p_\alpha(c)}\big)$ avec le **logarithme naturel**, les lignes pour les mots, les colonnes pour les contextes ;
+  - le lissage `alpha` ne porte que sur les **colonnes** : $p_\alpha(c) = \sharp(c)^\alpha / \sum_{c'} \sharp(c')^\alpha$ (renormalisé) ;
   - 0 là où `C == 0`, donc une ligne ou une colonne nulle donne des 0, **jamais NaN** ;
   - accepte des entiers et des listes ; `ValueError` pour `C` qui n'est pas 2-D, une entrée négative ou une somme nulle.
 
@@ -144,7 +144,7 @@ Dans tes notes : pourquoi normaliser les lignes **une fois**, puis faire un seul
   - les co-occurrences viennent de **ton** `cooccurrence_matrix` (fenêtre symétrique, pondération uniforme), la PPMI lissée de **ton** `ppmi(C, alpha)` ;
   - un mot **hors du vocabulaire garde sa place** dans le texte, mais ses paires ne comptent pas : on ne le retire pas, sinon deux mots qui l'entourent deviendraient voisins. `wbtext.word_ids(words, stoi)` lui donne l'id −1, que ton `cooccurrence_matrix` refuse : à toi de trouver comment ;
   - la SVD tronquée est `TruncatedSVD(n_components=dim, algorithm="arpack", random_state=0)` de scikit-learn, sur la matrice PPMI ;
-  - `E` est `(n_words, dim)` : les lignes de $\mathbf{U}_d\,\mathbf{S}_d^{1/2}$ (pas de `fit_transform` seul, qui rend $\mathbf{U}_d\,\mathbf{S}_d$), chacune ramenée à la **norme 1**.
+  - `E` est `(n_words, dim)` : les lignes de $\mathbf U_d\mathbf S_d^{1/2}$ (pas de `fit_transform` seul, qui rend $\mathbf U_d\mathbf S_d$), chacune ramenée à la **norme 1**.
 - `neighbours_24(E, stoi, itos, word, k=8)` : la liste des `k` couples `(mot, cosinus)` les plus proches de `word`, par cosinus décroissant, sans `word` lui-même, trouvés par **ton** `most_similar`.
 
 La cellule de vérification lance ta fonction sur les 105 863 mots de Holmes (5 à 15 s, la SVD comprise), puis compare les cosinus de « holmes », « watson » et « letter » avec les 4 000 mots à ceux d'une référence (le même calcul, compté par `scipy.sparse`, `wbtext.reference_ppmi_svd`). Elle affiche enfin les 8 voisins des trois mots.
@@ -163,12 +163,12 @@ Dans tes notes :
        body=r"""Tu entraînes un skip-gram avec échantillonnage négatif (fiche §202.8) sur *Le Tour du monde en quatre-vingts jours*. La cellule suivante prépare les données : les 1 590 mots vus au moins 5 fois (`STOI_25`, `ITOS_25`, ids par fréquence décroissante), le texte `IDS_25` **sans** ses mots rares (word2vec les retire avant l'entraînement : contrairement à B2.24, ses voisins se rapprochent), et leurs comptes `COUNTS_25`.
 
 **Contrat**
-- `keep_probability_25(counts, t=1e-3)` : pour chaque mot, la probabilité de **garder** une de ses occurrences, $\min\big(1, \sqrt{t / f(w)}\big)$ avec $f(w) = \#(w) / \sum \#$ (la fiche donne la probabilité de la jeter, $1 - \sqrt{t/f}$, avec $t \approx 10^{-5}$ pour un milliard de mots ; sur un roman de 72 000 mots, $t = 10^{-3}$) ;
+- `keep_probability_25(counts, t=1e-3)` : pour chaque mot, la probabilité de **garder** une de ses occurrences, $\min\big(1, \sqrt{t / f(w)}\big)$ avec $f(w) = \sharp(w) / \sum \sharp$ (la fiche donne la probabilité de la jeter, $1 - \sqrt{t/f}$, avec $t \approx 10^{-5}$ pour un milliard de mots ; sur un roman de 72 000 mots, $t = 10^{-3}$) ;
 - `noise_distribution_25(counts, power=0.75)` : la loi des négatifs, les comptes à la puissance `power`, de somme 1 ;
 - `skipgram_pairs_25(ids, window=2)` : `(centers, contexts)`, deux tableaux `int64` de même longueur, une entrée par couple de positions $(i, j)$ avec $1 \le |i - j| \le$ `window` (le mot `ids[i]` et son contexte `ids[j]`), dans l'ordre que tu veux ;
 - `SkipGram25(vocab_size, dim)`, un `nn.Module` :
-  - deux tables `nn.Embedding(vocab_size, dim)` : `self.center` (les $\mathbf{v}_w$), initialisée uniforme dans $[-0{,}5/d ;\ 0{,}5/d]$, et `self.context` (les $\mathbf{u}_c$), initialisée à **zéro**, comme word2vec ;
-  - `forward(centers, contexts, negatives)`, avec des ids `(B,)`, `(B,)` et `(B, K)`, rend la **moyenne sur le batch** de la loss de la fiche, $-\log \sigma(\mathbf{u}_c^\top \mathbf{v}_w) - \sum_k \log \sigma(-\mathbf{u}_{n_k}^\top \mathbf{v}_w)$, un tenseur scalaire, calculée avec `F.logsigmoid` ;
+  - deux tables `nn.Embedding(vocab_size, dim)` : `self.center` (les $\mathbf v_w$), initialisée uniforme dans $[-0{,}5/d ;\ 0{,}5/d]$, et `self.context` (les $\mathbf u_c$), initialisée à **zéro**, comme word2vec ;
+  - `forward(centers, contexts, negatives)`, avec des ids `(B,)`, `(B,)` et `(B, K)`, rend la **moyenne sur le batch** de la loss de la fiche, $-\log \sigma(\mathbf u_c^\top \mathbf v_w) - \sum_k \log \sigma(-\mathbf u_{n_k}^\top \mathbf v_w)$, un tenseur scalaire, calculée avec `F.logsigmoid` ;
 - `train_word2vec_25(ids, counts, dim=100, window=2, negatives=5, t=1e-3, epochs=EPOCHS_25, batch_size=512, lr=0.01, seed=0)` rend `(model, losses)` : un `SkipGram25` entraîné par `torch.optim.Adam(lr)`, et la loss moyenne de chaque epoch (une liste de `float`). À chaque epoch : un **nouveau** sous-échantillonnage (`np.random.default_rng(seed)`, une fois au départ, avec `torch.manual_seed(seed)`), les paires du texte gardé, mélangées, des mini-batches de `batch_size` paires, et pour chaque paire `negatives` négatifs tirés selon `noise_distribution_25` (`torch.multinomial`, avec remise).
 
 La première cellule de vérification essaie tes fonctions sur des cas visibles, compare `forward` à la formule sur des poids fixés, et lance un mini-entraînement sur 3 000 mots, dont elle compte les mots gardés à chaque epoch. La suivante entraîne ton word2vec sur tout le texte (`EPOCHS_25` = 10 epochs en mode rapide, ≈ 10 s sur deux cœurs ; 30 en mode complet), garde les vecteurs `E_25` (les lignes de `center`, de norme 1) et mesure leur qualité : pour douze paires de mots liés (« deux » et « trois », « bombay » et « calcutta »…), le rang du second parmi les voisins du premier.

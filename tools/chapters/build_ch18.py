@@ -1073,7 +1073,7 @@ wb.record("18.13c", "D", mistakes={"à coût égal, la descente de gradient fait
        body=mylearn_howto() + "\n\n" + LOSS_CONTRACT + r"""
 
 Écris `binary_cross_entropy_with_logits(logits, y_true)` et `softmax_cross_entropy(logits, y_true)`. **Contrat** propre à ces losses :
-- la cross-entropy binaire accepte des logits de forme $(n,)$ ou $(n, 1)$ et des cibles de la même forme, **dans** $[0, 1]$ (une cible hors de cet intervalle lève `ValueError`) ; elle reste finie, sans `RuntimeWarning`, pour des logits de $\pm 1\,000$ ; son gradient vaut $(\sigma(\mathbf{z}) - \mathbf{y})/n$ ;
+- la cross-entropy binaire accepte des logits de forme $(n,)$ ou $(n, 1)$ et des cibles de la même forme, **dans** $[0, 1]$ (une cible hors de cet intervalle lève `ValueError`) ; elle reste finie, sans `RuntimeWarning`, pour des logits de $\pm 1\ 000$ ; son gradient vaut $(\sigma(\mathbf{z}) - \mathbf{y})/n$ ;
 - la cross-entropy softmax reçoit des logits de forme $(n, K)$ et, au choix, des **labels** entiers de forme $(n,)$ (des flottants entiers comme `2.0` sont acceptés ; un label égal à $K$ ou à $-1$ lève `ValueError`, car NumPy prendrait sans rien dire la dernière colonne pour $-1$) ou des **probabilités cibles** de forme $(n, K)$ (une cible $(1, K)$, qui se diffuserait, est refusée) ; elle reste finie pour des logits de $10^4$ ; son gradient vaut $(\mathbf{P} - \mathbf{Y})/n$, avec $\mathbf{Y}$ le one-hot des labels ou les probabilités données.
 
 La vérification essaie les exemples des docstrings, compare les losses et les gradients à des calculs SciPy, essaie des logits extrêmes et des cibles invalides, puis lance les tests des deux fonctions.
@@ -1082,7 +1082,7 @@ Dans tes notes : pour $z = 40$ et une cible $y = 0$, que donne le calcul naïf $
        check=RELOAD + CHECK_14, solution=ref_check(CHECK_14, "18.14"),
        note="En `float64`, $\\sigma(40) = 1 - 4{,}2 \\times 10^{-18}$ s'arrondit à 1 exactement : $1 - \\sigma(40) = 0$ et "
             "$-\\log 0 = +\\infty$ (avec un `RuntimeWarning` « divide by zero »). La forme stable "
-            "$\\max(z, 0) - y\\,z + \\log(1 + e^{-|z|})$ donne $40 + \\log(1 + e^{-40}) \\approx 40$, la bonne valeur. "
+            "$\\max(z, 0) - y \\cdot z + \\log(1 + e^{-|z|})$ donne $40 + \\log(1 + e^{-40}) \\approx 40$, la bonne valeur. "
             "C'est le même principe que `log_softmax` : on ne calcule jamais une probabilité pour en prendre le "
             "logarithme ensuite."),
 
@@ -1118,12 +1118,12 @@ Dans tes notes : pour $n = 5$, $n_{in} = 3$ et $n_{out} = 4$, écris les formes 
 
 La vérification essaie les exemples de la docstring, vérifie le gradient exact d'une couche dense, puis le même gradient multiplié par 2, contrôle que `param` revient bit à bit, puis lance les tests (`-k test_gradient_check_`).
 
-Dans tes notes : pourquoi un gradient deux fois trop grand donne-t-il **exactement** $\frac13$, quelles que soient les valeurs ? Que donne un gradient $k$ fois trop grand ou trop petit ($a = k\,n$, pour un facteur $k > 0$ quelconque) ? Et un signe faux ?""",
+Dans tes notes : pourquoi un gradient deux fois trop grand donne-t-il **exactement** $\frac13$, quelles que soient les valeurs ? Que donne un gradient $k$ fois trop grand ou trop petit ($a = k \cdot n$, pour un facteur $k > 0$ quelconque) ? Et un signe faux ?""",
        check=RELOAD + CHECK_16, solution=ref_check(CHECK_16, "18.16"),
        note="Pour $a = 2n$ : $\\frac{|2n - n|}{|2n| + |n|} = \\frac{|n|}{3|n|} = \\frac13$, quel que soit $n \\ne 0$. Pour "
             "un signe faux, $a = -n$ : $\\frac{|{-n} - n|}{|n| + |n|} = 1$. L'erreur relative ne dépend que du "
             "**rapport** $a/n$ : c'est ce qui la rend lisible d'un réseau à l'autre, et ce qui permet de reconnaître "
-            "un facteur oublié à sa valeur : pour $a = k\\,n$ avec $k > 0$, $\\frac{|k n - n|}{k|n| + |n|} = \\frac{|k - 1|}{k + 1}$, "
+            "un facteur oublié à sa valeur : pour $a = k \\cdot n$ avec $k > 0$, $\\frac{|k n - n|}{k|n| + |n|} = \\frac{|k - 1|}{k + 1}$, "
             "soit $\\frac{k - 1}{k + 1}$ pour un gradient trop grand ($k > 1$)."),
 
     Ex("18.17", "🐛", 2, 25, "Chasse au bug : trois gradients faux démasqués",
@@ -1494,7 +1494,7 @@ Dans tes notes : pourquoi la dérivée doit-elle être évaluée en $z$ (gardé 
        thread="synthétique", tracks="R, C",
        body=r"""Le réseau de la fiche (§18.11.1) : 2 entrées, deux couches cachées de 4 neurones ReLU, une sortie linéaire, le **logit** ; 28 poids et 9 biais. Écris `train_19(X, y, lr, epochs, seed=0, batch_size=1)`, qui l'entraîne avec **ta** librairie. **Contrat** (le protocole est imposé, pour que tes nombres soient ceux de la vérification) :
 - un seul générateur, `rng = np.random.default_rng(seed)`, crée d'abord les poids par `init_mlp([2, 4, 4, 1], "he_normal", rng)` (ch. 16), puis mélange les exemples à chaque epoch par `iterate_minibatches(len(X), batch_size, rng=rng)` (0A) ;
-- pour chaque mini-batch : `mlp_forward` avec `relu` (ch. 17), la cross-entropy binaire **sur les logits** (Ex 18.14) contre les labels mis en colonne `(n, 1)`, `mlp_backward` avec `relu_derivative` (Ex 18.18), puis la mise à jour $\mathbf{W} \leftarrow \mathbf{W} - \eta\,d\mathbf{W}$, $\mathbf{b} \leftarrow \mathbf{b} - \eta\,d\mathbf{b}$ de toutes les couches ;
+- pour chaque mini-batch : `mlp_forward` avec `relu` (ch. 17), la cross-entropy binaire **sur les logits** (Ex 18.14) contre les labels mis en colonne `(n, 1)`, `mlp_backward` avec `relu_derivative` (Ex 18.18), puis la mise à jour $\mathbf{W} \leftarrow \mathbf{W} - \eta \cdot d\mathbf{W}$, $\mathbf{b} \leftarrow \mathbf{b} - \eta \cdot d\mathbf{b}$ de toutes les couches ;
 - avec `batch_size=1`, c'est la descente de gradient **stochastique** : une mise à jour par exemple ;
 - après chaque epoch, sur **tout** `(X, y)` : la loss moyenne, l'accuracy (logit $> 0$ ⇒ classe 1) et les 5 paramètres de la couche de sortie (ses 4 poids, puis son biais), dans le dictionnaire `history` décrit par la docstring.
 
@@ -1539,9 +1539,9 @@ Dans tes notes : à $\eta = 0{,}5$, pourquoi certains paramètres de sortie ne b
        todo=TODO_21, check=CHECK_21, solution=SOLUTION_21, record=RECORD_21,
        note="À $\\eta = 0{,}5$, les quatre neurones de la seconde couche cachée sont éteints après la première epoch : "
             "leurs sorties valent 0 pour tous les points, les quatre poids de sortie ne reçoivent plus aucun gradient "
-            "($a_i\\,\\delta = 0$) et restent figés ; plus aucun gradient ne traverse la couche éteinte, et la première "
+            "($a_i \\cdot \\delta = 0$) et restent figés ; plus aucun gradient ne traverse la couche éteinte, et la première "
             "couche se fige aussi. Seul le biais de sortie bouge : chaque exemple le pousse "
-            "vers sa propre classe, d'un pas de $\\eta\\,(\\sigma(b) - y)$, et il saute d'un bord à l'autre (jusqu'à "
+            "vers sa propre classe, d'un pas de $\\eta \\cdot (\\sigma(b) - y)$, et il saute d'un bord à l'autre (jusqu'à "
             "2 d'une epoch à l'autre) autour de 0, la valeur qui minimise la loss d'un réseau constant ($\\log 2$). "
             "C'est là qu'« un poids de sortie saute ». À $\\eta = 0{,}01$, pendant le plateau "
             "(18 epochs sous 0,9), la frontière est presque une droite qui coupe les deux lunes : les deux couches "
@@ -1881,7 +1881,7 @@ PART_C = Part("C", "Diagnostiquer un entraînement",
 a) `too_large_22` : un learning rate beaucoup trop grand ;
 b) `too_small_22` : un learning rate beaucoup trop petit ;
 c) `plateau_22` : une région presque plate de la surface de la loss, traversée puis quittée ;
-d) `sign_22` : une erreur de signe dans la mise à jour, $w \leftarrow w + \eta\,\partial L / \partial w$ ;
+d) `sign_22` : une erreur de signe dans la mise à jour, $w \leftarrow w + \eta \cdot \partial L / \partial w$ ;
 e) `frozen_22` : des poids qui ne sont jamais mis à jour (mise à jour oubliée, ou $\eta = 0$) ;
 f) `classes_22` : toutes les courbes partent de la loss d'un réseau qui donne la même probabilité $\frac1K$ à chaque classe ; combien de classes le problème compte-t-il ?
 
@@ -2280,12 +2280,12 @@ Dans tes notes : pourquoi faut-il `+=` et non `=` dans chaque `_backward` ? Que 
        "prédire de combien diffèrent quatre façons de calculer les mêmes gradients, et ce qui se passe sur un coude de ReLU.",
        "Ex 18.26 · Ex 18.18 · ✏️ 18.4 · fiche, sections sur la vérification d'un gradient et sur le micro-autograd",
        tracks="M, C", hypothesis=True,
-       body=r"""Reprends le réseau de ✏️ 18.4 (deux entrées, deux neurones cachés sans activation, deux sorties linéaires, sans biais, $\mathbf{x} = (1 ;\ 2)$, label $(1 ;\ 0)$, $L = \frac12\sum (\hat{y}_k - y_k)^2$). `four_gradients_27` (fournie) calcule les gradients de $\mathbf{W}_1$ et $\mathbf{W}_2$ par **ton** `mlp_backward` (sur le cache de ton `mlp_forward`, avec `dout = out − y`), par **ta** classe `Value`, et par des différences finies centrées ($\varepsilon = 10^{-6}$) ; l'expérience les compare aussi à tes réponses de 18.4 f et g (partie 0), si tu les as remplies.
+       body=r"""Reprends le réseau de ✏️ 18.4 (deux entrées, deux neurones cachés sans activation, deux sorties linéaires, sans biais, $\mathbf{x} = (1 ;\ 2)$, label $(1 ;\ 0)$, $L = \frac12\sum (\hat y_k - y_k)^2$). `four_gradients_27` (fournie) calcule les gradients de $\mathbf W_1$ et $\mathbf W_2$ par **ton** `mlp_backward` (sur le cache de ton `mlp_forward`, avec `dout = out − y`), par **ta** classe `Value`, et par des différences finies centrées ($\varepsilon = 10^{-6}$) ; l'expérience les compare aussi à tes réponses de 18.4 f et g (partie 0), si tu les as remplies.
 
 Prédis, **avant** d'exécuter :
 a) `exact_27` : le plus grand écart entre `mlp_backward` et `Value` : (A) exactement 0 ; (B) non nul, mais moins de $10^{-12}$ ; (C) entre $10^{-12}$ et $10^{-6}$ ; (D) plus de $10^{-6}$ ;
 b) `finite_27` : le plus grand écart entre `mlp_backward` et les différences finies, avec les mêmes choix ;
-c) `kink_27` : on donne maintenant une ReLU aux neurones cachés, et l'on change un poids pour que la pré-activation de $A$ vaille **exactement** 0. L'erreur relative (la mesure de `gradient_check`) entre `mlp_backward` et les différences finies sur $\mathbf{W}_1$ : (A) moins de $10^{-7}$ ; (B) environ $\frac13$ ; (C) environ 1.
+c) `kink_27` : on donne maintenant une ReLU aux neurones cachés, et l'on change un poids pour que la pré-activation de $A$ vaille **exactement** 0. L'erreur relative (la mesure de `gradient_check`) entre `mlp_backward` et les différences finies sur $\mathbf W_1$ : (A) moins de $10^{-7}$ ; (B) environ $\frac13$ ; (C) environ 1.
 
 Puis exécute l'expérience : elle affiche les écarts entre les méthodes (et avec tes réponses de 18.4, si tu les as remplies), l'expérience du coude, et vérifie tes prédictions.""",
        given=GIVEN_27,
@@ -2331,7 +2331,7 @@ Le constructeur de `MiniMLP(n_in, layer_sizes, activation="relu", random_state=N
 - `zero_grad()` remet à 0 le gradient de **tous** les paramètres, biais compris ;
 - `to_params()` rend des **copies** `float64` lues au moment de l'appel : la liste des `(W, b)` de formes `(n_in, n_out)` et `(n_out,)`, prête pour `mlp_forward`.
 
-La vérification compare les sorties d'un `MiniMLP` 3-5-4-2 à ton `mlp_forward` sur `to_params()`, vérifie `zero_grad`, entraîne un `MiniMLP` 2-8-1 (tanh) sur 100 lunes par `train_28` (fournie : la loss logistique moyenne, $\log(1 + e^{-s\,\hat{y}})$ pour un label $s = \pm 1$, et une descente de gradient sur tout le batch ; une dizaine de secondes, car chaque nombre est un objet Python), trace sa loss et sa frontière, puis lance les tests (`-k test_mini_mlp_`).
+La vérification compare les sorties d'un `MiniMLP` 3-5-4-2 à ton `mlp_forward` sur `to_params()`, vérifie `zero_grad`, entraîne un `MiniMLP` 2-8-1 (tanh) sur 100 lunes par `train_28` (fournie : la loss logistique moyenne, $\log(1 + e^{-s \cdot \hat{y}})$ pour un label $s = \pm 1$, et une descente de gradient sur tout le batch ; une dizaine de secondes, car chaque nombre est un objet Python), trace sa loss et sa frontière, puis lance les tests (`-k test_mini_mlp_`).
 
 Dans tes notes : combien de `Value` le graphe d'un pas d'entraînement contient-il environ ? Combien de temps prendrait le même pas avec `mlp_forward` et `mlp_backward` ? Pourquoi PyTorch construit-il son graphe sur des tenseurs plutôt que sur des nombres ?""",
        given=GIVEN_28, check=RELOAD + CHECK_28, solution=ref_check(CHECK_28, "18.28"),
@@ -2905,11 +2905,11 @@ def objectives_cell() -> list:
                "- Entraîner un MLP from scratch et diagnostiquer le learning rate, les plateaux, la saturation et les "
                "neurones morts.\n\n"
                "**Rappel express.** $\\delta_j = \\partial L / \\partial z_j$ ; sortie, loss quadratique : "
-               "$\\delta_k = (\\hat{y}_k - y_k)\\,f'(z_k)$ ; caché : $\\delta_j = f'(z_j) \\sum_k w_{jk}\\,\\delta_k$ ; "
-               "$\\partial L / \\partial w_{ij} = a_i\\,\\delta_j$, $\\partial L / \\partial b_j = \\delta_j$ ; "
-               "$w \\leftarrow w - \\eta\\,\\partial L / \\partial w$. En matrices : $\\boldsymbol{\\Delta} = \\mathbf{G} "
-               "\\odot f'(\\mathbf{Z})$, $d\\mathbf{W} = \\mathbf{A}_{\\text{prev}}^\\top\\boldsymbol{\\Delta}$, "
-               "$d\\mathbf{b} = \\mathbf{1}^\\top\\boldsymbol{\\Delta}$, $\\mathbf{G}_{\\text{prev}} = "
+               "$\\delta_k = (\\hat y_k - y_k) \\cdot f'(z_k)$ ; caché : $\\delta_j = f'(z_j) \\sum_k w_{jk} \\cdot \\delta_k$ ; "
+               "$\\partial L / \\partial w_{ij} = a_i \\cdot \\delta_j$, $\\partial L / \\partial b_j = \\delta_j$ ; "
+               "$w \\leftarrow w - \\eta \\cdot \\partial L / \\partial w$. En matrices : $\\boldsymbol{\\Delta} = \\mathbf{G} "
+               "\\odot f'(\\mathbf{Z})$, $d\\mathbf{W} = \\mathbf A_{\\text{prev}}^\\top\\boldsymbol{\\Delta}$, "
+               "$d\\mathbf{b} = \\mathbf{1}^\\top\\boldsymbol{\\Delta}$, $\\mathbf G_{\\text{prev}} = "
                "\\boldsymbol{\\Delta}\\mathbf{W}^\\top$. Cross-entropy sur les logits : $(\\mathbf{P} - \\mathbf{Y})/n$ ; "
                "binaire : $(\\sigma(\\mathbf{z}) - \\mathbf{y})/n$. Vérification : $\\frac{L(w + \\varepsilon) - "
                "L(w - \\varepsilon)}{2\\varepsilon}$, erreur relative $\\frac{|a - n|}{\\max(|a| + |n|, 10^{-12})}$.")]

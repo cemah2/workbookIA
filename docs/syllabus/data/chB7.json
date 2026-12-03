@@ -91,7 +91,7 @@
   "dette technique du ML"
  ],
  "formulas": [
-  "$\\bar{a} \\pm t_{0{,}975;\\,n-1}\\,\\frac{s}{\\sqrt{n}}$ (intervalle sur $n$ graines ; ou bootstrap)",
+  "$\\bar{a} \\pm t_{0{,}975;\\thinspace n-1} \\cdot \\frac{s}{\\sqrt{n}}$ (intervalle sur $n$ graines ; ou bootstrap)",
   "$p_{95}$ = 95ᵉ centile des latences ; débit $= \\frac{\\text{taille du batch}}{\\text{latence du batch}}$",
   "loi de Little : $L = \\lambda \\times W$ (requêtes en cours = débit d'arrivée × temps de réponse)",
   "$\\operatorname{PSI} = \\sum_k (p_k - q_k)\\ln\\frac{p_k}{q_k}$ ($q$ : référence, $p$ : production)",

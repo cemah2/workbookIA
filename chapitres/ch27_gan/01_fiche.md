@@ -68,8 +68,8 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés et les 
 1. Un **GAN** (*Generative Adversarial Network*, réseau antagoniste génératif) met face à face deux réseaux : un **générateur** $G$ qui transforme un bruit $\mathbf{z}$ en un échantillon $G(\mathbf{z})$, et un **discriminateur** $D$ qui rend la probabilité que son entrée soit une vraie donnée.
 2. $D$ est un classifieur binaire ordinaire : label 1 pour les vrais, 0 pour les faux, cross-entropy binaire. $G$ ne voit jamais de donnée réelle : il apprend par le gradient qui lui revient **à travers** $D$.
 3. On alterne, à chaque mini-batch : un pas de $D$ sur des vrais et des faux (les faux **détachés** de $G$), puis un pas de $G$ à travers $D$, avec le label « vrai » ; deux optimiseurs, un par réseau ; **tous** les échantillons donnent un gradient, bien ou mal classés.
-4. Le jeu s'écrit $\min_G \max_D V(D, G)$ avec $V = \mathbb{E}_{\mathbf{x}}[\ln D(\mathbf{x})] + \mathbb{E}_{\mathbf{z}}[\ln(1 - D(G(\mathbf{z})))]$ ; en pratique, $G$ minimise plutôt $-\ln D(G(\mathbf{z}))$, la loss **non saturante**, qui garde un gradient quand $D$ repère facilement les faux.
-5. Pour un $G$ fixé, le meilleur discriminateur est $D^* = p_{\text{data}} / (p_{\text{data}} + p_g)$ ; le jeu atteint son optimum quand $p_g = p_{\text{data}}$, où $D = \frac{1}{2}$ partout.
+4. Le jeu s'écrit $\min_G \max_D V(D, G)$ avec $V = \mathbb E_{\mathbf{x}}[\ln D(\mathbf{x})] + \mathbb E_{\mathbf{z}}[\ln(1 - D(G(\mathbf{z})))]$ ; en pratique, $G$ minimise plutôt $-\ln D(G(\mathbf{z}))$, la loss **non saturante**, qui garde un gradient quand $D$ repère facilement les faux.
+5. Pour un $G$ fixé, le meilleur discriminateur est $D^\ast = p_{\text{data}} / (p_{\text{data}} + p_g)$ ; le jeu atteint son optimum quand $p_g = p_{\text{data}}$, où $D = \frac{1}{2}$ partout.
 6. À cet équilibre, chaque terme de cross-entropy vaut $\ln 2 \approx 0{,}693$ : la loss de $D$ (vrais + faux) vaut $2 \ln 2 \approx 1{,}386$, celle de $G$, $\ln 2$ ; ni l'une ni l'autre ne mesure la qualité des images.
 7. Un **DCGAN** est un GAN convolutif construit selon les règles de Radford : convolutions de stride 2 au lieu du pooling, convolutions transposées pour agrandir, batchnorm, ReLU et tanh dans $G$, Leaky ReLU dans $D$, Adam avec un learning rate de $2 \cdot 10^{-4}$ et $\beta_1 = 0{,}5$.
 8. Le GAN n'a aucune garantie de converger en pratique ; il est sensible aux hyperparamètres, et sujet à l'**effondrement de mode** (*mode collapse*) : le générateur ne produit plus qu'une partie de la variété des données, et saute souvent d'un mode à l'autre.
@@ -97,7 +97,7 @@ L'inspectrice devient plus exigeante, le faussaire plus habile ; si tout se pass
 
 ![Le jeu d'un GAN : les données et les faux G(z) entrent dans le discriminateur ; l'étape de D apprend vrais → 1 et faux → 0 avec les faux détachés ; l'étape de G apprend faux → 1 à travers D gelé](figures/jeu_gan.png)
 
-*À regarder : la carte du chapitre ; les deux étapes partagent les mêmes faux $G(\mathbf{z})$, mais seule celle du bas fait bouger $G$.*
+*À regarder : la carte du chapitre ; les deux étapes partagent les mêmes faux* $G(\mathbf{z})$*, mais seule celle du bas fait bouger* $G$.
 
 ### 27.2.1 · Apprendre sans voir de vrai billet
 
@@ -143,11 +143,11 @@ Une entrée de bruit $\mathbf{z}$ (le plus souvent une gaussienne de dimension 6
 Chaque itération fait deux étapes, sur un mini-batch de $m$ vrais et de $m$ bruits.
 
 **Étape du discriminateur.** On calcule les faux $G(\mathbf{z})$ et on entraîne $D$ comme un classifieur : label 1 pour les vrais, 0 pour les faux,
-$$L_D = -\frac{1}{m}\sum_i \ln D(\mathbf{x}_i) \;-\; \frac{1}{m}\sum_i \ln\bigl(1 - D(G(\mathbf{z}_i))\bigr).$$
+$$L_D = -\frac{1}{m}\sum_i \ln D(\mathbf x_i) \ -\  \frac{1}{m}\sum_i \ln\bigl(1 - D(G(\mathbf z_i))\bigr).$$
 Les faux sont **détachés** (`fake.detach()`) : la loss de $D$ ne doit pas remonter dans $G$.
 
 **Étape du générateur.** On repasse les faux dans $D$ (mis à jour) avec le label **1** : le générateur veut que $D$ les prenne pour des vrais,
-$$L_G = -\frac{1}{m}\sum_i \ln D(G(\mathbf{z}_i)).$$
+$$L_G = -\frac{1}{m}\sum_i \ln D(G(\mathbf z_i)).$$
 Le gradient traverse $D$ jusqu'aux poids de $G$, mais seul l'optimiseur de $G$ fait un pas : $D$ est « gelé » pour cette étape.
 
 ```python
@@ -173,7 +173,7 @@ for real in loader:
 
 > 🧮 **Rappel outil — `.detach()` et les deux optimiseurs** — `fake.detach()` rend le même tenseur, coupé du graphe de calcul : un `backward()` qui part de là ne touche pas $G$. Sans lui, `loss_d.backward()` déposerait des gradients dans $G$, et ici l'oubli se voit tout de suite : le premier `backward()` libère le graphe de $G$, et `loss_g.backward()` lève « Trying to backward through the graph a second time ». À l'étape de $G$, `loss_g.backward()` dépose aussi des gradients dans $D$ : sans danger tant que seul `opt_g.step()` est appelé et que `opt_d.zero_grad()` les efface avant le pas suivant de $D$ (🐛 27.16).
 
-> 🧮 **Rappel maths — la cross-entropy binaire et ses logits** — Pour une probabilité prédite $p$ et un label $y \in \{0, 1\}$, la cross-entropy binaire (ch. 6, ch. 18) vaut $-[y \ln p + (1 - y)\ln(1 - p)]$ : $-\ln p$ pour un vrai, $-\ln(1 - p)$ pour un faux. Avec un logit $a$ et $p = \sigma(a)$ : $-\ln \sigma(a) = \ln(1 + e^{-a})$ et $-\ln(1 - \sigma(a)) = \ln(1 + e^{a})$, que `BCEWithLogitsLoss` calcule sans jamais former $\sigma(a)$, donc sans $\ln 0$ (✏️ 27.3).
+> 🧮 **Rappel maths — la cross-entropy binaire et ses logits** — Pour une probabilité prédite $p$ et un label $y \in \lbrace 0, 1\rbrace$, la cross-entropy binaire (ch. 6, ch. 18) vaut $-[y \ln p + (1 - y)\ln(1 - p)]$ : $-\ln p$ pour un vrai, $-\ln(1 - p)$ pour un faux. Avec un logit $a$ et $p = \sigma(a)$ : $-\ln \sigma(a) = \ln(1 + e^{-a})$ et $-\ln(1 - \sigma(a)) = \ln(1 + e^{a})$, que `BCEWithLogitsLoss` calcule sans jamais former $\sigma(a)$, donc sans $\ln 0$ (✏️ 27.3).
 
 **La loss non saturante.** Dans le jeu d'origine, le générateur minimise $\ln(1 - D(G(\mathbf{z})))$. Au début, ses faux sont mauvais et $D$ les repère sans peine.
 
@@ -198,10 +198,10 @@ La première fonction **sature** : son gradient s'éteint justement quand le gé
 
 Imagine un jeu de territoires : chaque coup possible laisse à l'adversaire une meilleure réponse qui lui rapporte 5, 10 ou 20 territoires ; en supposant qu'il joue toujours au mieux, on choisit le coup qui ne lui laisse que 5. C'est le raisonnement **minimax**.
 
-> 🧮 **Rappel maths — somme nulle, minimax et équilibre de Nash** — Un jeu est **à somme nulle** quand ce que gagne un joueur, l'autre le perd, quelle que soit l'issue : les gains s'additionnent à zéro (le poker sans commission en est un, même si le pot grossit : somme nulle ne veut pas dire « ressources en quantité fixe »). Avec une matrice des gains du joueur Ligne (lignes : ses coups ; colonnes : ceux de Colonne), Ligne joue prudemment le coup dont le **pire** gain est le meilleur (le **maximin**, $\max_i \min_j g_{ij}$) ; Colonne, le coup dont le **plus grand** gain laissé à Ligne est le plus petit (le **minimax**, $\min_j \max_i g_{ij}$). On a toujours maximin $\le$ minimax ; s'ils sont égaux, le couple de coups est un **point selle**. Exemple : $\begin{pmatrix} 2 & 4 \\ 1 & 0 \end{pmatrix}$ : maximin $= \max(2, 0) = 2$, minimax $= \min(2, 4) = 2$, point selle en (ligne 1, colonne 1). Un **équilibre de Nash** est un couple de stratégies où **aucun** joueur ne gagne à changer seul la sienne ; dans un jeu à somme nulle, c'est un point selle (au besoin entre stratégies tirées au hasard). L'ordre compte : $\max_D \min_G$ n'est pas $\min_G \max_D$, et la descente de gradient alternée ne sait pas toujours lequel elle résout (✏️ 27.2).
+> 🧮 **Rappel maths — somme nulle, minimax et équilibre de Nash** — Un jeu est **à somme nulle** quand ce que gagne un joueur, l'autre le perd, quelle que soit l'issue : les gains s'additionnent à zéro (le poker sans commission en est un, même si le pot grossit : somme nulle ne veut pas dire « ressources en quantité fixe »). Avec une matrice des gains du joueur Ligne (lignes : ses coups ; colonnes : ceux de Colonne), Ligne joue prudemment le coup dont le **pire** gain est le meilleur (le **maximin**, $\max_i \min_j g_{ij}$) ; Colonne, le coup dont le **plus grand** gain laissé à Ligne est le plus petit (le **minimax**, $\min_j \max_i g_{ij}$). On a toujours maximin $\le$ minimax ; s'ils sont égaux, le couple de coups est un **point selle**. Exemple : $\begin{pmatrix} 2 & 4 \cr 1 & 0 \end{pmatrix}$ : maximin $= \max(2, 0) = 2$, minimax $= \min(2, 4) = 2$, point selle en (ligne 1, colonne 1). Un **équilibre de Nash** est un couple de stratégies où **aucun** joueur ne gagne à changer seul la sienne ; dans un jeu à somme nulle, c'est un point selle (au besoin entre stratégies tirées au hasard). L'ordre compte : $\max_D \min_G$ n'est pas $\min_G \max_D$, et la descente de gradient alternée ne sait pas toujours lequel elle résout (✏️ 27.2).
 
 Le GAN est un tel jeu, sur des réseaux plutôt que sur une matrice :
-$$\min_G \max_D \; V(D, G) = \mathbb{E}_{\mathbf{x} \sim p_{\text{data}}}[\ln D(\mathbf{x})] + \mathbb{E}_{\mathbf{z} \sim p_z}[\ln(1 - D(G(\mathbf{z})))].$$
+$$\min_G \max_D \  V(D, G) = \mathbb E_{\mathbf{x} \sim p_{\text{data}}}[\ln D(\mathbf{x})] + \mathbb E_{\mathbf{z} \sim p_z}[\ln(1 - D(G(\mathbf{z})))].$$
 $D$ veut $V$ grand (dire « vrai » aux vrais, « faux » aux faux), $G$ veut $V$ petit. $L_D$ ci-dessus est exactement $-V$ estimé sur un mini-batch. (Avec la loss non saturante, $G$ ne minimise plus exactement ce que $D$ maximise : le jeu n'est plus, à la lettre, à somme nulle.)
 
 > ✋ **Arrête-toi — le meilleur verdict en un point** — En un point $\mathbf{x}$, les vrais sont deux fois plus fréquents que les faux. Le meilleur discriminateur possible, s'il ne voit que ce point, doit répondre quelle probabilité de « vrai » ? Et là où il n'y a que des faux ?
@@ -209,19 +209,19 @@ $D$ veut $V$ grand (dire « vrai » aux vrais, « faux » aux faux), $G$ veut $V
 >
 > <details><summary>Réponse</summary>
 >
-> $\frac{2}{3}$ : sur trois échantillons qui tombent là, deux sont vrais. Là où il n'y a que des faux, 0. C'est la formule de $D^*$ ci-dessous, avec $a = 2b$.
+> $\frac{2}{3}$ : sur trois échantillons qui tombent là, deux sont vrais. Là où il n'y a que des faux, 0. C'est la formule de $D^\ast$ ci-dessous, avec $a = 2b$.
 >
 > </details>
 
-**Le discriminateur optimal.** Pour un générateur fixé, on peut maximiser $V$ point par point. En un $\mathbf{x}$ donné, avec $a = p_{\text{data}}(\mathbf{x})$ et $b = p_g(\mathbf{x})$, il faut maximiser $a \ln y + b \ln(1 - y)$ sur $y \in\, ]0, 1[$ : la dérivée $\frac{a}{y} - \frac{b}{1-y}$ s'annule en $y = \frac{a}{a+b}$ (∂ 27.5). D'où
-$$D^*(\mathbf{x}) = \frac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x})}.$$
-Là où le générateur produit trop, $D^* < \frac{1}{2}$ ; là où il ne produit rien, $D^* = 1$ ; là où les deux densités sont égales, $D^* = \frac{1}{2}$.
+**Le discriminateur optimal.** Pour un générateur fixé, on peut maximiser $V$ point par point. En un $\mathbf{x}$ donné, avec $a = p_{\text{data}}(\mathbf{x})$ et $b = p_g(\mathbf{x})$, il faut maximiser $a \ln y + b \ln(1 - y)$ sur $y \in\thinspace ]0, 1[$ : la dérivée $\frac{a}{y} - \frac{b}{1-y}$ s'annule en $y = \frac{a}{a+b}$ (∂ 27.5). D'où
+$$D^\ast(\mathbf{x}) = \frac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x})}.$$
+Là où le générateur produit trop, $D^\ast < \frac{1}{2}$ ; là où il ne produit rien, $D^\ast = 1$ ; là où les deux densités sont égales, $D^\ast = \frac{1}{2}$.
 
 ![Deux densités et le discriminateur optimal qui les sépare](figures/discriminateur_optimal.png)
 
-*À regarder : à droite, $D^*$ croise ½ exactement là où les deux courbes de gauche se croisent ; la manipulation du notebook (après 27.13) te laisse déplacer $p_g$.*
+*À regarder : à droite,* $D^\ast$ *croise ½ exactement là où les deux courbes de gauche se croisent ; la manipulation du notebook (après 27.13) te laisse déplacer* $p_g$.
 
-En remplaçant $D$ par $D^*$, la valeur du jeu devient $V(D^*, G) = -\ln 4 + 2\,\mathrm{JS}(p_{\text{data}} \,\|\, p_g)$, où $\mathrm{JS}$ est la **divergence de Jensen-Shannon** (`js_divergence` de ta librairie, ch. 6) : la moyenne des divergences KL de chaque distribution à leur mélange $m = \frac{1}{2}(p_{\text{data}} + p_g)$. Elle est positive, nulle seulement si $p_g = p_{\text{data}}$. Le meilleur générateur est donc celui qui reproduit **exactement** les données, et la valeur du jeu y vaut $-\ln 4$ (théorème 1 de Goodfellow et coll., 📄 27.10).
+En remplaçant $D$ par $D^\ast$, la valeur du jeu devient $V(D^\ast, G) = -\ln 4 + 2\ \mathrm{JS}(p_{\text{data}} \parallel p_g)$, où $\mathrm{JS}$ est la **divergence de Jensen-Shannon** (`js_divergence` de ta librairie, ch. 6) : la moyenne des divergences KL de chaque distribution à leur mélange $m = \frac{1}{2}(p_{\text{data}} + p_g)$. Elle est positive, nulle seulement si $p_g = p_{\text{data}}$. Le meilleur générateur est donc celui qui reproduit **exactement** les données, et la valeur du jeu y vaut $-\ln 4$ (théorème 1 de Goodfellow et coll., 📄 27.10).
 
 L'**équilibre de Nash** du GAN, $p_g = p_{\text{data}}$ et $D = \frac{1}{2}$, existe pour des réseaux de capacité infinie entraînés jusqu'au bout. Des réseaux réels, entraînés par petits pas alternés, peuvent osciller autour de lui sans l'atteindre (§27.7).
 
@@ -237,7 +237,7 @@ Les faux partent d'une petite tache près de 0, glissent vers les vrais, **dépa
 
 On entraîne par mini-batches, mais le discriminateur de ces exemples reçoit **un** point et rend **une** probabilité : le mini-batch ne fait que moyenner les gradients. Il ne peut donc pas remarquer qu'un mini-batch entier est trop serré ; lui donner une statistique du mini-batch, c'est un remède contre l'effondrement de mode (§27.7.2).
 
-> ⚠️ **Piège classique — 68 % en deux dimensions** — La règle des 68 % vaut pour **une** dimension. Pour une gaussienne 2D d'écart-type 1 dans chaque direction, la distance au centre suit une loi de Rayleigh : $P(r \le 1) = 1 - e^{-1/2} \approx 39\,\%$, et il faut un rayon d'environ 1,52 pour contenir 68 % des points (Q7).
+> ⚠️ **Piège classique — 68 % en deux dimensions** — La règle des 68 % vaut pour **une** dimension. Pour une gaussienne 2D d'écart-type 1 dans chaque direction, la distance au centre suit une loi de Rayleigh : $P(r \le 1) = 1 - e^{-1/2} \approx 39$ %, et il faut un rayon d'environ 1,52 pour contenir 68 % des points (Q7).
 
 > ⚠️ **Piège classique — la loss « idéale » vaut ln 2, pas 0,5** — On lit souvent que les losses d'un GAN devraient idéalement se stabiliser à 0,5. C'est la **sortie** de $D$ qui vaut idéalement $\frac{1}{2}$. Chaque terme de cross-entropy vaut alors $-\ln \frac{1}{2} = \ln 2 \approx 0{,}693$, et la loss de $D$ qui additionne vrais et faux vaut $2 \ln 2 \approx 1{,}386$ (✏️ 27.4, 📈 27.14). Une courbe qui se pose sur 0,69 (un seul terme) ou sur 1,39 (la somme) est donc à l'équilibre, pas en échec. Et une loss à l'équilibre ne garantit pas de bonnes images : un GAN se juge sur ses échantillons et des mesures comme le FID (§27.8).
 
@@ -263,7 +263,7 @@ L'article de Radford, Metz et Chintala (2016) a dégagé des règles qui rendent
 - **pas de couches denses cachées** : la première couche de $G$ (une multiplication de matrice remise en forme) et la sortie de $D$ (aplatie vers une seule valeur) sont les seules ;
 - **batchnorm** partout, sauf sur la sortie de $G$ et sur l'entrée de $D$, entre la convolution et son activation ;
 - **ReLU** dans $G$, **tanh** en sortie (donc des images ramenées dans $[-1, 1]$) ; **Leaky ReLU** de pente 0,2 dans **$D$** ;
-- **Adam** avec un learning rate de $2 \cdot 10^{-4}$ et $\beta_1 = 0{,}5$ pour les deux réseaux, des mini-batches de 128, des poids initialisés selon $\mathcal{N}(0;\, 0{,}02^2)$.
+- **Adam** avec un learning rate de $2 \cdot 10^{-4}$ et $\beta_1 = 0{,}5$ pour les deux réseaux, des mini-batches de 128, des poids initialisés selon $\mathcal{N}(0;\thinspace 0{,}02^2)$.
 
 Ces règles servent de point de départ pour un modèle neuf ; un modèle déjà réglé se garde tel quel (🔬 27.21, facultatif, compare une architecture de 2016 à celle de Radford).
 
@@ -281,20 +281,20 @@ Un GAN est un équilibre fragile : si l'un des deux réseaux prend trop d'avance
 
 ### 27.7.1 · Les grandes images ⏩
 
-Sur des images de $1\,000 \times 1\,000$ pixels (3 millions de nombres en couleur), le discriminateur sépare vrais et faux sans effort, et ses gradients, qui portent sur des millions de pixels à la fois, n'indiquent plus de direction utile au générateur ; le calcul et la mémoire explosent aussi (🧮 27.7).
+Sur des images de $1\ 000 \times 1\ 000$ pixels (3 millions de nombres en couleur), le discriminateur sépare vrais et faux sans effort, et ses gradients, qui portent sur des millions de pixels à la fois, n'indiquent plus de direction utile au générateur ; le calcul et la mémoire explosent aussi (🧮 27.7).
 
-> 🕰️ **Mise à jour (2026) — la croissance progressive** — **En 2018 :** la **croissance progressive** (Karras et coll., 2018) commence à $4 \times 4$ et double la résolution par étapes jusqu'à $1\,024 \times 1\,024$ ; chaque étape ajoute des couches côté haute résolution (la sortie de $G$, l'entrée de $D$), introduites **en fondu** (un poids $\alpha$ passe de 0 à 1), et l'essentiel du calcul se fait sur de petites images. · **Aujourd'hui :** StyleGAN2 l'a abandonnée pour une architecture de taille fixe, et la diffusion travaille dans l'espace latent d'un autoencodeur. · **Faut-il quand même l'apprendre ?** L'idée seulement : du grossier vers le fin revient partout. · *Source :* [arXiv:1710.10196](https://arxiv.org/abs/1710.10196), [arXiv:1912.04958](https://arxiv.org/abs/1912.04958).
+> 🕰️ **Mise à jour (2026) — la croissance progressive** — **En 2018 :** la **croissance progressive** (Karras et coll., 2018) commence à $4 \times 4$ et double la résolution par étapes jusqu'à $1\ 024 \times 1\ 024$ ; chaque étape ajoute des couches côté haute résolution (la sortie de $G$, l'entrée de $D$), introduites **en fondu** (un poids $\alpha$ passe de 0 à 1), et l'essentiel du calcul se fait sur de petites images. · **Aujourd'hui :** StyleGAN2 l'a abandonnée pour une architecture de taille fixe, et la diffusion travaille dans l'espace latent d'un autoencodeur. · **Faut-il quand même l'apprendre ?** L'idée seulement : du grossier vers le fin revient partout. · *Source :* [arXiv:1710.10196](https://arxiv.org/abs/1710.10196), [arXiv:1912.04958](https://arxiv.org/abs/1912.04958).
 
 ### 27.7.2 · L'effondrement de mode
 
 Un générateur peut trouver **un** échantillon que le discriminateur accepte, et ne plus produire que lui, quel que soit le bruit : il a fait ce qu'on lui demandait (tromper $D$), pas ce qu'on voulait (imiter toute la variété des données). On parle d'**effondrement de mode** (*mode collapse*) **total** quand tous les échantillons se ressemblent, **partiel** quand le générateur ne couvre que quelques-uns des groupes de données, le cas le plus fréquent (un DCGAN mal réglé qui ne dessine presque que des 1).
 
-> ✋ **Arrête-toi — et ensuite ?** — Les données forment huit groupes ; le générateur n'en produit plus qu'un. Sur ce groupe, le discriminateur optimal $D^*$ est-il au-dessus ou en dessous de ½ ? Que va faire le générateur ?
+> ✋ **Arrête-toi — et ensuite ?** — Les données forment huit groupes ; le générateur n'en produit plus qu'un. Sur ce groupe, le discriminateur optimal $D^\ast$ est-il au-dessus ou en dessous de ½ ? Que va faire le générateur ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> En dessous : les faux y sont huit fois trop nombreux ($p_g > p_{\text{data}}$), donc $D^* < \frac{1}{2}$. Le discriminateur apprend à rejeter ce groupe, et le générateur, poussé hors de là, part vers un autre groupe… que $D$ rejettera à son tour.
+> En dessous : les faux y sont huit fois trop nombreux ($p_g > p_{\text{data}}$), donc $D^\ast < \frac{1}{2}$. Le discriminateur apprend à rejeter ce groupe, et le générateur, poussé hors de là, part vers un autre groupe… que $D$ rejettera à son tour.
 >
 > </details>
 
@@ -331,16 +331,16 @@ Contrairement à la loss du GAN, elle mesure **où** sont les échantillons, et 
 
 ![La distance de Wasserstein 1D, aire entre deux fonctions de répartition](figures/wasserstein.png)
 
-*À regarder : l'aire orange entre les deux escaliers ; chaque marche décalée d'une distance $d$ y ajoute $d/n$.*
+*À regarder : l'aire orange entre les deux escaliers ; chaque marche décalée d'une distance* $d$ *y ajoute* $d/n$.
 
 **La distance de Fréchet et le FID.** En grande dimension, on résume chaque ensemble par une gaussienne : sa moyenne $\boldsymbol{\mu}$ et sa matrice de covariance $\boldsymbol{\Sigma}$ (ch. 2, ch. 12). La distance de Fréchet (ou de Wasserstein-2) entre deux gaussiennes a une formule fermée :
-$$d_F^2 = \lVert \boldsymbol{\mu}_1 - \boldsymbol{\mu}_2 \rVert^2 + \operatorname{Tr}\Bigl(\boldsymbol{\Sigma}_1 + \boldsymbol{\Sigma}_2 - 2\bigl(\boldsymbol{\Sigma}_1 \boldsymbol{\Sigma}_2\bigr)^{1/2}\Bigr).$$
+$$d_F^2 = \lVert \boldsymbol\mu_1 - \boldsymbol\mu_2 \rVert^2 + \operatorname{Tr}\Bigl(\boldsymbol\Sigma_1 + \boldsymbol\Sigma_2 - 2\bigl(\boldsymbol\Sigma_1 \boldsymbol\Sigma_2\bigr)^{1/2}\Bigr).$$
 Le premier terme compare les centres, le second les étalements et les orientations. Le **FID** (*Fréchet Inception Distance*, M. Heusel et coll., 2017, [arXiv:1706.08500](https://arxiv.org/abs/1706.08500)) applique cette formule non aux pixels mais aux **features** d'un réseau entraîné (les 2 048 valeurs de l'avant-dernière couche d'Inception v3) : deux images proches pour ce réseau ont des features proches. Plus le FID est petit, mieux c'est ; 0 pour deux échantillons de la même distribution, à l'aléa près. Dans le notebook, faute d'Inception, tu prendras les features d'un petit CNN entraîné sur MNIST (🔨 27.22, 📦 27.23).
 
-> 🧮 **Rappel maths — la trace et la racine carrée d'une matrice** — La **trace** $\operatorname{Tr}(\mathbf{A})$ est la somme des éléments diagonaux d'une matrice carrée ; c'est aussi la somme de ses valeurs propres. Une matrice de covariance est symétrique et à valeurs propres positives ou nulles (ch. 12) : $\boldsymbol{\Sigma} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$, et sa **racine carrée** $\boldsymbol{\Sigma}^{1/2} = \mathbf{Q}\boldsymbol{\Lambda}^{1/2}\mathbf{Q}^\top$ est la matrice dont le carré redonne $\boldsymbol{\Sigma}$. Le produit $\boldsymbol{\Sigma}_1\boldsymbol{\Sigma}_2$ n'est pas symétrique en général, mais il a les mêmes valeurs propres que $\boldsymbol{\Sigma}_1^{1/2}\boldsymbol{\Sigma}_2\boldsymbol{\Sigma}_1^{1/2}$, réelles et positives ou nulles, et $\operatorname{Tr}\bigl((\boldsymbol{\Sigma}_1\boldsymbol{\Sigma}_2)^{1/2}\bigr) = \sum_i \sqrt{\lambda_i(\boldsymbol{\Sigma}_1\boldsymbol{\Sigma}_2)}$ : les valeurs propres suffisent (les arrondis peuvent en rendre de minuscules négatives, ou des parties imaginaires infimes, qu'on ramène à 0).
+> 🧮 **Rappel maths — la trace et la racine carrée d'une matrice** — La **trace** $\operatorname{Tr}(\mathbf{A})$ est la somme des éléments diagonaux d'une matrice carrée ; c'est aussi la somme de ses valeurs propres. Une matrice de covariance est symétrique et à valeurs propres positives ou nulles (ch. 12) : $\boldsymbol{\Sigma} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$, et sa **racine carrée** $\boldsymbol{\Sigma}^{1/2} = \mathbf{Q}\boldsymbol{\Lambda}^{1/2}\mathbf{Q}^\top$ est la matrice dont le carré redonne $\boldsymbol{\Sigma}$. Le produit $\boldsymbol\Sigma_1\boldsymbol\Sigma_2$ n'est pas symétrique en général, mais il a les mêmes valeurs propres que $\boldsymbol\Sigma_1^{1/2}\boldsymbol\Sigma_2\boldsymbol\Sigma_1^{1/2}$, réelles et positives ou nulles, et $\operatorname{Tr}\bigl((\boldsymbol\Sigma_1\boldsymbol\Sigma_2)^{1/2}\bigr) = \sum_i \sqrt{\lambda_i(\boldsymbol\Sigma_1\boldsymbol\Sigma_2)}$ : les valeurs propres suffisent (les arrondis peuvent en rendre de minuscules négatives, ou des parties imaginaires infimes, qu'on ramène à 0).
 > <details><summary>Le cas diagonal, et un exemple</summary>
 >
-> Pour des covariances **diagonales**, tout se simplifie : $d_F^2 = \lVert \boldsymbol{\mu}_1 - \boldsymbol{\mu}_2 \rVert^2 + \sum_j (\sigma_{1j} - \sigma_{2j})^2$, avec $\sigma_{1j}$ et $\sigma_{2j}$ les écarts-types. Exemple : $\boldsymbol{\Sigma}_1 = \operatorname{diag}(9, 1)$ et $\boldsymbol{\Sigma}_2 = \operatorname{diag}(1, 1)$, mêmes moyennes : $9 + 1 + 1 + 1 - 2(3 + 1) = 4 = (3 - 1)^2 + (1 - 1)^2$.
+> Pour des covariances **diagonales**, tout se simplifie : $d_F^2 = \lVert \boldsymbol\mu_1 - \boldsymbol\mu_2 \rVert^2 + \sum_j (\sigma_{1j} - \sigma_{2j})^2$, avec $\sigma_{1j}$ et $\sigma_{2j}$ les écarts-types. Exemple : $\boldsymbol\Sigma_1 = \operatorname{diag}(9, 1)$ et $\boldsymbol\Sigma_2 = \operatorname{diag}(1, 1)$, mêmes moyennes : $9 + 1 + 1 + 1 - 2(3 + 1) = 4 = (3 - 1)^2 + (1 - 1)^2$.
 >
 > </details>
 

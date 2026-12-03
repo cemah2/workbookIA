@@ -129,7 +129,7 @@
 
 | Code | Effet | Ch. |
 |---|---|---|
-| `float(np.dot(prior, likelihood))` | évidence $\sum_i P(O \mid H_i)\,P(H_i)$, en `float` Python | 4 |
+| `float(np.dot(prior, likelihood))` | évidence $\sum_i P(O \mid H_i) \cdot P(H_i)$, en `float` Python | 4 |
 | `prior * likelihood / evidence` | posterior : un **nouveau** tableau (éviter `prior *= ...`, qui modifie celui de l'appelant) | 4 |
 | `abs(p.sum() - 1) <= 1e-8` | « somme à 1 » avec une tolérance (`np.array([0.6, 0.3, 0.1]).sum()` vaut 0,9999999999999999) | 4 |
 | `table[:, o]` | colonne de l'issue `o` : les vraisemblances $P(o \mid H_i)$ de toutes les hypothèses | 4 |
@@ -159,7 +159,7 @@
 | `np.linalg.norm(path - target, axis=1)` | distance de chaque point d'un chemin `(n, 2)` à `target` | 5 |
 | `np.flatnonzero(d < 1e-3)` | indices où la condition est vraie ; `[0]` donne le premier | 5 |
 | `np.concatenate([y[max(0, i - k):i], y[i + 1:i + k + 1]])` | les `k` voisins de chaque côté de `y[i]`, tronqués aux bords | 5 |
-| `np.eye(n)[i]` | le vecteur $\mathbf{e}_i$ (1 en position `i`, 0 ailleurs) | 5 |
+| `np.eye(n)[i]` | le vecteur $\mathbf e_i$ (1 en position `i`, 0 ailleurs) | 5 |
 | `np.linalg.eigvalsh(H)` | valeurs propres d'une matrice symétrique (une hessienne) : leurs signes classent un point critique | 5 |
 | `X, Y = np.meshgrid(xs, ys)` | grille de points pour tracer $f(x, y)$ : `Z = f(X, Y)` | 5 |
 | `ax.contour(X, Y, Z, levels=20)`, `ax.contourf(...)` | lignes de niveau (remplies) ; `plt.colorbar(...)` pour la légende des couleurs | 5 |

@@ -179,7 +179,7 @@ Utilise la table des trois règles du §16.4.1 de la fiche. Ici $n_{in} = 400$ e
 </details>
 <details><summary>Indice 2</summary>
 
-La version normale tire un écart-type $\sqrt{\mathrm{Var}(w)}$ ; la version uniforme une borne $\sqrt{3\,\mathrm{Var}(w)}$. He n'utilise que $n_{in}$ ; Glorot additionne les deux fans.
+La version normale tire un écart-type $\sqrt{\mathrm{Var}(w)}$ ; la version uniforme une borne $\sqrt{3\ \mathrm{Var}(w)}$. He n'utilise que $n_{in}$ ; Glorot additionne les deux fans.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -277,7 +277,7 @@ Une somme pondérée : chaque entrée multipliée par son poids, puis la somme, 
 </details>
 <details><summary>Indice 2</summary>
 
-Calcule $z_1 = x_1 W_{11} + x_2 W_{21} + b_1$ et $z_2 = x_1 W_{12} + x_2 W_{22} + b_2$, applique l'activation, puis la sortie $1{,}5\,h_1 - 2\,h_2 - 0{,}5$. Pour le mini-batch, fais le même calcul pour la seconde ligne.
+Calcule $z_1 = x_1 W_{11} + x_2 W_{21} + b_1$ et $z_2 = x_1 W_{12} + x_2 W_{22} + b_2$, applique l'activation, puis la sortie $1{,}5 \cdot h_1 - 2 \cdot h_2 - 0{,}5$. Pour le mini-batch, fais le même calcul pour la seconde ligne.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -300,7 +300,7 @@ Suis le batch couche par couche : (32, 784) → (32, 256) → (32, 64) → (32, 
 </details>
 <details><summary>Indice 3</summary>
 
-a) 32 images, 784 pixels chacune, une par ligne : `"(32, 784)"`. b) à e) Applique la convention à chaque tableau. f) Additionne $32\,(n_{in} + n_{out})$ sur les trois couches. g) Aligne `(32, 256)` et `(32,)` par la droite : 256 et 32 sont-elles compatibles ? h) $\mathbf{X}$ a 784 colonnes ; combien de lignes a ce `W1` ? i) Quelle forme a `W1.T` ?
+a) 32 images, 784 pixels chacune, une par ligne : `"(32, 784)"`. b) à e) Applique la convention à chaque tableau. f) Additionne $32 \cdot (n_{in} + n_{out})$ sur les trois couches. g) Aligne `(32, 256)` et `(32,)` par la droite : 256 et 32 sont-elles compatibles ? h) $\mathbf{X}$ a 784 colonnes ; combien de lignes a ce `W1` ? i) Quelle forme a `W1.T` ?
 
 </details>
 
@@ -354,7 +354,7 @@ Tout repose sur une **symétrie** : échanger deux neurones jumeaux ne change ri
 </details>
 <details><summary>Indice 3</summary>
 
-1. $h_1 = f(\mathbf{x}\cdot\mathbf{w}_1 + b_1) = f(\mathbf{x}\cdot\mathbf{w}_2 + b_2) = h_2$, puisque $\mathbf{w}_1 = \mathbf{w}_2$ et $b_1 = b_2$. Pour la suite : 2. que deviennent les termes $v_1 h_1 + v_2 h_2$ après l'échange ? 3. Au point jumeau $\theta$, perturber $v_1$ de $\varepsilon$ donne un point $\theta'$ ; l'échange envoie $\theta'$ sur le point où c'est $v_2$ qui est perturbé : que dit la question 2 de leurs losses ? 4. Si les paramètres et les gradients des deux neurones sont égaux, que vaut chaque paramètre après le pas ? 5. Avec $m$ neurones jumeaux de poids sortant $v_1$, combien vaut $\sum_k v_k h_k$ ? 6. Évalue les deux dérivées avec $v_k = 0$ et $\tanh(0) = 0$. 7. Pense à ce que le chapitre propose, et à une technique qui éteint des neurones au hasard (ch. 20).
+1. $h_1 = f(\mathbf{x}\cdot\mathbf w_1 + b_1) = f(\mathbf{x}\cdot\mathbf w_2 + b_2) = h_2$, puisque $\mathbf w_1 = \mathbf w_2$ et $b_1 = b_2$. Pour la suite : 2. que deviennent les termes $v_1 h_1 + v_2 h_2$ après l'échange ? 3. Au point jumeau $\theta$, perturber $v_1$ de $\varepsilon$ donne un point $\theta'$ ; l'échange envoie $\theta'$ sur le point où c'est $v_2$ qui est perturbé : que dit la question 2 de leurs losses ? 4. Si les paramètres et les gradients des deux neurones sont égaux, que vaut chaque paramètre après le pas ? 5. Avec $m$ neurones jumeaux de poids sortant $v_1$, combien vaut $\sum_k v_k h_k$ ? 6. Évalue les deux dérivées avec $v_k = 0$ et $\tanh(0) = 0$. 7. Pense à ce que le chapitre propose, et à une technique qui éteint des neurones au hasard (ch. 20).
 
 </details>
 
@@ -367,12 +367,12 @@ Relis l'encadré sur la variance d'une somme de produits (§16.4.1) : il fait la
 </details>
 <details><summary>Indice 2</summary>
 
-1. Linéarité de l'espérance, puis $\mathbb{E}[w_j x_j] = \mathbb{E}[w_j]\mathbb{E}[x_j]$ par indépendance ; la variance d'une somme de termes deux à deux décorrélés est la somme des variances (montre-le d'abord : calcule $\mathbb{E}[w_j x_j\, w_k x_k]$ pour $j \ne k$). 3. Si $z$ est symétrique, $z^2$ a la même loi sur les valeurs positives et négatives, et ReLU ne garde que les positives. 5. Calcule $\int_{-a}^{a} x^2 \frac{1}{2a}\,dx$. Pour les vérifications, applique les formules ; pour g), chaque couche ReLU en LeCun divise la variance par 2.
+1. Linéarité de l'espérance, puis $\mathbb{E}[w_j x_j] = \mathbb{E}[w_j]\mathbb{E}[x_j]$ par indépendance ; la variance d'une somme de termes deux à deux décorrélés est la somme des variances (montre-le d'abord : calcule $\mathbb{E}[w_j x_j \cdot w_k x_k]$ pour $j \ne k$). 3. Si $z$ est symétrique, $z^2$ a la même loi sur les valeurs positives et négatives, et ReLU ne garde que les positives. 5. Calcule $\int_{-a}^{a} x^2 \frac{1}{2a}\thinspace dx$. Pour les vérifications, applique les formules ; pour g), chaque couche ReLU en LeCun divise la variance par 2.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\mathrm{Var}(z) = n\,\mathrm{Var}(w)\,\mathbb{E}[x^2] = 256 \times \frac{1}{256} \times 1 = 1$. Pour les autres : b) et d) la variance de chaque règle avec le fan-in donné ; c) le résultat de la question 3 avec $\mathrm{Var}(z) = 4$ ; e) $\sqrt{6/(n_{in} + n_{out})}$ ; f) la variance est multipliée par 1,5 à chacune des 10 couches : quelle puissance ? g) La première couche a déjà la variance 1 : combien de couches la divisent ensuite par 2 jusqu'à la dixième ?
+a) $\mathrm{Var}(z) = n\ \mathrm{Var}(w) \cdot \mathbb{E}[x^2] = 256 \times \frac{1}{256} \times 1 = 1$. Pour les autres : b) et d) la variance de chaque règle avec le fan-in donné ; c) le résultat de la question 3 avec $\mathrm{Var}(z) = 4$ ; e) $\sqrt{6/(n_{in} + n_{out})}$ ; f) la variance est multipliée par 1,5 à chacune des 10 couches : quelle puissance ? g) La première couche a déjà la variance 1 : combien de couches la divisent ensuite par 2 jusqu'à la dixième ?
 
 </details>
 
@@ -390,7 +390,7 @@ Les multiplications d'une image : la somme des produits $n_{\ell-1} n_\ell$ (san
 </details>
 <details><summary>Indice 3</summary>
 
-a) $669\,706 \times 4 = 2\,678\,824$ octets, soit environ 2,7 Mo. b) Calcule $784 \times 512 + 512 \times 512 + 512 \times 10$ et divise par $10^6$. c) Multiplie par 60 000 et divise par $10^9$. d) Divise le nombre de c) (en multiplications) par $10^{10}$. e) Trois fois d). f) Additionne $128\,(n_{in} + n_{out})$ sur les trois couches, multiplie par 4 octets.
+a) $669\ 706 \times 4 = 2\ 678\ 824$ octets, soit environ 2,7 Mo. b) Calcule $784 \times 512 + 512 \times 512 + 512 \times 10$ et divise par $10^6$. c) Multiplie par 60 000 et divise par $10^9$. d) Divise le nombre de c) (en multiplications) par $10^{10}$. e) Trois fois d). f) Additionne $128 \cdot (n_{in} + n_{out})$ sur les trois couches, multiplie par 4 octets.
 
 </details>
 
@@ -638,7 +638,7 @@ def draw_15(rng):
     ...                                              # the flat density 1/(2a) on top; then the normal law; then Glorot vs He
     return fig
 ```
-Pour a) à c), applique les formules : hauteur $1/(2a)$, pic $1/(\sigma\sqrt{2\pi})$ avec $\sigma = 0{,}05/3$, et le rapport $\sqrt{2/n} \,/\, \sqrt{2/(2n)}$.
+Pour a) à c), applique les formules : hauteur $1/(2a)$, pic $1/(\sigma\sqrt{2\pi})$ avec $\sigma = 0{,}05/3$, et le rapport $\sqrt{2/n} \thinspace/\thinspace \sqrt{2/(2n)}$.
 
 </details>
 

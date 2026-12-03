@@ -226,7 +226,7 @@ PART_C = Part("C", "Le transfert de style (📦 28.18 au parcours, puis l'atelie
 - `gram_matrix_18(A)` : pour un tenseur `(C, H, W)`, la matrice `(C, C)` $G = \frac{1}{CHW} F F^\top$ ($F$ : les cartes mises à plat en lignes) ; pour un batch `(N, C, H, W)`, une matrice par image, `(N, C, C)` ; sans NumPy, pour que le gradient passe ;
 - `tv_loss_18(x)` : pour un batch d'images `(N, 3, H, W)`, la somme des carrés des écarts entre pixels voisins, verticalement et horizontalement, sur tous les canaux et toutes les images.
 
-Exemple (✏️ 28.2) : pour $F = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$ (deux filtres, deux positions, rangées dans un tenseur `(2, 1, 2)`), $G = \begin{pmatrix} 2{,}5 & 0{,}5 \\ 0{,}5 & 1 \end{pmatrix}$.
+Exemple (✏️ 28.2) : pour $F = \begin{pmatrix} 3 & 1 \cr 0 & 2 \end{pmatrix}$ (deux filtres, deux positions, rangées dans un tenseur `(2, 1, 2)`), $G = \begin{pmatrix} 2{,}5 & 0{,}5 \cr 0{,}5 & 1 \end{pmatrix}$.
 
 La cellule de vérification compare tes deux fonctions à `np.einsum` et à `np.diff` sur des tableaux au hasard, et vérifie que le gradient traverse `gram_matrix_18`.""",
        todo=C.TODO_18, check=C.CHECK_18, solution=C.SOLUTION_18 + "\n\n\n" + C.CHECK_18),
@@ -317,7 +317,7 @@ Dans tes notes : trace (même à la main) la distance de style en fonction de la
     Ex("28.25", "🔬", 3, 40, "Au-delà de Gram : moyennes et écarts-types des canaux",
        "remplacer la matrice de Gram par les moyennes et les écarts-types des canaux (l'idée d'AdaIN) et comparer les résultats.",
        "Ex 28.23 · ∂ 28.3 (5 et 6) · fiche §28.4.6 (encadrés)", tracks="M, C",
-       body=r"""∂ 28.3 a montré que la matrice de Gram mêle moyenne et écart-type de chaque canal ($C\,G_{ii} = \mu_i^2 + \sigma_i^2$) et y ajoute les co-activations. Huang et Belongie (AdaIN, 2017) n'utilisent **que** les moyennes et les écarts-types des canaux.
+       body=r"""∂ 28.3 a montré que la matrice de Gram mêle moyenne et écart-type de chaque canal ($C \cdot G_{ii} = \mu_i^2 + \sigma_i^2$) et y ajoute les co-activations. Huang et Belongie (AdaIN, 2017) n'utilisent **que** les moyennes et les écarts-types des canaux.
 
 **Contrat**
 - `channel_stats_25(A)` : pour des activations `(N, C, H, W)`, deux tenseurs `(N, C)` : la moyenne de chaque canal sur les $H \times W$ positions, et $\sqrt{\text{variance} + 10^{-5}}$, la variance de population (`unbiased=False`) ;

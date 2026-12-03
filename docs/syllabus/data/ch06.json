@@ -107,12 +107,12 @@
   "code de longueur fixe sur $N$ symboles : $\\lceil \\log_2 N \\rceil$ bits",
   "$H(p) = -\\sum_i p_i \\log_2 p_i$, avec $0 \\le H(p) \\le \\log_2 N$",
   "$H(p, q) = -\\sum_i p_i \\log_2 q_i \\ge H(p)$",
-  "$D_{KL}(p \\,\\|\\, q) = \\sum_i p_i \\log_2 \\frac{p_i}{q_i} = H(p, q) - H(p) \\ge 0$",
-  "$JS(p, q) = \\tfrac12 D_{KL}(p \\,\\|\\, m) + \\tfrac12 D_{KL}(q \\,\\|\\, m)$, $m = \\tfrac{p + q}{2}$",
-  "$H(p) \\le \\bar{L}_{\\text{Huffman}} < H(p) + 1$ ; inégalité de Kraft $\\sum_i 2^{-\\ell_i} \\le 1$",
-  "lissage : $\\hat{p}_i = \\frac{n_i + \\alpha}{n + \\alpha V}$",
-  "$\\text{perplexité} = \\exp\\!\\left(-\\frac{1}{n}\\sum_t \\ln q(x_t)\\right) = 2^{\\,\\text{cross-entropy en bits}}$",
-  "log loss $= -\\frac{1}{n}\\sum_i \\ln \\hat{p}_{i, y_i}$ ; $1\\ \\text{nat} = \\frac{1}{\\ln 2} \\approx 1{,}443$ bit",
+  "$D_{KL}(p \\parallel q) = \\sum_i p_i \\log_2 \\frac{p_i}{q_i} = H(p, q) - H(p) \\ge 0$",
+  "$JS(p, q) = \\tfrac12 D_{KL}(p \\parallel m) + \\tfrac12 D_{KL}(q \\parallel m)$, $m = \\tfrac{p + q}{2}$",
+  "$H(p) \\le \\bar L_{\\text{Huffman}} < H(p) + 1$ ; inégalité de Kraft $\\sum_i 2^{-\\ell_i} \\le 1$",
+  "lissage : $\\hat p_i = \\frac{n_i + \\alpha}{n + \\alpha V}$",
+  "$\\text{perplexité} = \\exp\\left(-\\frac{1}{n}\\sum_t \\ln q(x_t)\\right) = 2^{\\thinspace\\text{cross-entropy en bits}}$",
+  "log loss $= -\\frac{1}{n}\\sum_i \\ln \\hat p_{i, y_i}$ ; $1\\ \\text{nat} = \\frac{1}{\\ln 2} \\approx 1{,}443$ bit",
   "$H(X_t \\mid X_{t-1}) = -\\sum_{a, b} P(a, b) \\log_2 P(b \\mid a) \\le H(X_t)$"
  ],
  "examples": [

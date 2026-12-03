@@ -121,7 +121,7 @@ def figure_blends() -> None:
         axes[0, j].set_title(f"t = {french_number(t)}", fontsize=9)
     axes[0, 0].set_ylabel("contenu\n(pixels)", fontsize=9)
     axes[1, 0].set_ylabel("paramètres\n(centre, taille, gris)", fontsize=9)
-    fig.suptitle("Mélanger deux rectangles : $(1 - t)\\,A + t\\,B$", fontsize=11)
+    fig.suptitle("Mélanger deux rectangles : $(1 - t) \\cdot A + t \\cdot B$", fontsize=11)
     fig.tight_layout()
     save(fig, "melanges.png")
 

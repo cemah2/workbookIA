@@ -69,9 +69,9 @@ $H$ désigne une **hypothèse** (« la pièce est équilibrée ») et $O$ une **
 ## L'essentiel en 10 lignes
 
 1. Deux lectures de la probabilité : pour un **fréquentiste**, c'est une fréquence sur des expériences répétées ; pour un **bayésien**, c'est aussi un **degré de croyance**, qui peut porter sur une grandeur inconnue (le biais d'une pièce).
-2. La **règle de Bayes** retourne une probabilité conditionnelle : $P(H \mid O) = \frac{P(O \mid H)\,P(H)}{P(O)}$. Elle se déduit de la règle du produit en deux lignes.
+2. La **règle de Bayes** retourne une probabilité conditionnelle : $P(H \mid O) = \frac{P(O \mid H) \cdot P(H)}{P(O)}$. Elle se déduit de la règle du produit en deux lignes.
 3. Ses quatre termes : le **prior** (*a priori*) $P(H)$, avant l'observation ; la **vraisemblance** (*likelihood*) $P(O \mid H)$, qui dit si l'observation est probable quand $H$ est vraie ; l'**évidence** (*evidence*) $P(O)$, la probabilité totale de l'observation ; et le **posterior** (*a posteriori*) $P(H \mid O)$, après l'observation.
-4. L'évidence se calcule avec la formule des probabilités totales : $P(O) = \sum_i P(O \mid H_i)\,P(H_i)$. Elle ne fait que **renormaliser** : le posterior est proportionnel à vraisemblance × prior.
+4. L'évidence se calcule avec la formule des probabilités totales : $P(O) = \sum_i P(O \mid H_i) \cdot P(H_i)$. Elle ne fait que **renormaliser** : le posterior est proportionnel à vraisemblance × prior.
 5. Une seule observation peut déjà déplacer la croyance, d'autant plus que la vraisemblance diffère d'une hypothèse à l'autre.
 6. Un test médical, une sonde ou un classifieur se lisent avec Bayes : la precision est un posterior, et elle dépend du prior, la **prévalence** (ch. 3).
 7. **Boucle posterior → prior** : le posterior d'une observation sert de prior pour la suivante. Si les observations sont indépendantes sachant l'hypothèse, l'ordre n'y change rien.
@@ -134,9 +134,9 @@ Une seule face fait passer la pièce truquée de 50 % à environ 64 %. Si le lan
 
 ### 4.4.1 · La règle de Bayes ⏩
 
-Le dénominateur du calcul, $0{,}25 + 0{,}45 = 0{,}70$, est la probabilité totale d'obtenir face, quelle que soit la pièce : l'aire des deux zones « face » réunies. Chaque terme est une probabilité jointe, qu'on écrit avec la règle du produit (ch. 3) : $P(\text{face}, \text{équilibrée}) = P(\text{face} \mid \text{équilibrée})\,P(\text{équilibrée})$. En notant $H$ l'hypothèse et $O$ l'observation, on obtient la **règle de Bayes** (*Bayes' rule*, ou théorème de Bayes) :
+Le dénominateur du calcul, $0{,}25 + 0{,}45 = 0{,}70$, est la probabilité totale d'obtenir face, quelle que soit la pièce : l'aire des deux zones « face » réunies. Chaque terme est une probabilité jointe, qu'on écrit avec la règle du produit (ch. 3) : $P(\text{face}, \text{équilibrée}) = P(\text{face} \mid \text{équilibrée}) \cdot P(\text{équilibrée})$. En notant $H$ l'hypothèse et $O$ l'observation, on obtient la **règle de Bayes** (*Bayes' rule*, ou théorème de Bayes) :
 
-$$P(H \mid O) = \frac{P(O \mid H)\,P(H)}{P(O)}, \qquad P(O) = \sum_{i=1}^{K} P(O \mid H_i)\,P(H_i).$$
+$$P(H \mid O) = \frac{P(O \mid H) \cdot P(H)}{P(O)}, \qquad P(O) = \sum_{i=1}^{K} P(O \mid H_i) \cdot P(H_i).$$
 
 La seconde formule est la formule des probabilités totales du ch. 3 : on additionne une probabilité jointe par hypothèse. Un réflexe à prendre : avant tout calcul, écris ce que tu cherches sous la forme $P(\text{ce que je veux savoir} \mid \text{ce que j'ai observé})$. C'est exactement ce que calcule la règle de Bayes.
 
@@ -144,7 +144,7 @@ La seconde formule est la formule des probabilités totales du ch. 3 : on additi
 
 La formule se démontre en une ligne à partir de la règle du produit, écrite dans les deux ordres (ch. 3, ∂ 3.4) :
 
-$$P(O \mid H)\,P(H) = P(H, O) = P(H \mid O)\,P(O) \quad\Longrightarrow\quad P(H \mid O) = \frac{P(O \mid H)\,P(H)}{P(O)} \qquad (P(O) > 0).$$
+$$P(O \mid H) \cdot P(H) = P(H, O) = P(H \mid O) \cdot P(O) \quad\Longrightarrow\quad P(H \mid O) = \frac{P(O \mid H) \cdot P(H)}{P(O)} \qquad (P(O) > 0).$$
 
 Chaque terme a un nom, à connaître pour lire la documentation :
 
@@ -157,7 +157,7 @@ Chaque terme a un nom, à connaître pour lire la documentation :
 
 Trois remarques. D'abord, le mot « évidence » est un faux ami : ce n'est ni une chose évidente ni une preuve, c'est un **nombre**, la probabilité de l'observation. On l'appelle aussi **vraisemblance marginale** (*marginal likelihood*) : c'est le nom employé, par exemple, dans la documentation de scikit-learn. Ensuite, les **vraisemblances n'ont pas à sommer à 1** : ce sont des probabilités de la même observation sous des hypothèses différentes (0,5 et 0,9 font 1,4). Ce sont les priors, et les posteriors, qui somment à 1. Enfin, comme $P(O)$ ne dépend pas de l'hypothèse, on écrit souvent
 
-$$P(H_i \mid O) \propto P(O \mid H_i)\,P(H_i).$$
+$$P(H_i \mid O) \propto P(O \mid H_i) \cdot P(H_i).$$
 
 Le symbole $\propto$ se lit « proportionnel à » : il reste à diviser par la somme des produits pour que les posteriors somment à 1. C'est ce que font les fonctions de `mylearn.bayes`.
 
@@ -173,7 +173,7 @@ Le symbole $\propto$ se lit « proportionnel à » : il reste à diviser par la 
 > </details>
 
 > 🧮 **Rappel maths — cotes et rapport de vraisemblance** — La **cote** (*odds*) d'une hypothèse est le rapport $\frac{P(H)}{P(\text{non } H)}$ : une probabilité de 0,8 donne une cote de 4 (« 4 contre 1 »), et l'on revient à la probabilité par $P = \frac{\text{cote}}{1 + \text{cote}}$. Avec deux hypothèses $H_1$ et $H_2$ (non $H_1$, c'est $H_2$), on peut montrer (∂ 4.3) que l'évidence disparaît du rapport des posteriors :
-> $$\underbrace{\frac{P(H_1 \mid O)}{P(H_2 \mid O)}}_{\text{cote a posteriori}} = \underbrace{\frac{P(O \mid H_1)}{P(O \mid H_2)}}_{\text{rapport de vraisemblance}} \times \underbrace{\frac{P(H_1)}{P(H_2)}}_{\text{cote a priori}}.$$
+> $$\underbrace{\frac{P(H_1 \mid O)}{P(H_2 \mid O)}}_ {\text{cote a posteriori}} = \underbrace{\frac{P(O \mid H_1)}{P(O \mid H_2)}}_ {\text{rapport de vraisemblance}} \times \underbrace{\frac{P(H_1)}{P(H_2)}}_ {\text{cote a priori}}.$$
 > Avec la pièce de biais 0,9, une face multiplie la cote « truquée contre équilibrée » par $\frac{0{,}9}{0{,}5} = 1{,}8$ : de 1 contre 1, elle passe à 1,8 contre 1, soit une probabilité de $\frac{1{,}8}{2{,}8} \approx 0{,}643$. Cette forme sert à enchaîner les observations de tête (4.3, 4.8) ; les **log-cotes** (*log-odds*), elles, s'additionnent : chaque observation ajoute le logarithme de son rapport de vraisemblance.
 
 ## 4.5 · Le dépistage : Bayes et la matrice de confusion ⏩
@@ -201,7 +201,7 @@ Le tableau suivant met les noms du ch. 3 sur les deux colonnes :
 | $P(\text{négatif} \mid \text{sain})$ | spécificité | $P(\text{sain} \mid \text{négatif})$ | NPV |
 | $P(\text{négatif} \mid \text{malade})$ | FNR | $P(\text{malade} \mid \text{négatif})$ | FOR |
 
-La règle de Bayes passe de la colonne de gauche à celle de droite, à condition de connaître le **prior** $P(\text{malade})$, la part de malades dans la population : la **prévalence** du ch. 3. Sur la figure, le calcul s'écrit $P(\text{malade} \mid \text{positif}) = \frac{0{,}90 \times 0{,}02}{0{,}90 \times 0{,}02 + 0{,}05 \times 0{,}98} = \frac{0{,}018}{0{,}067} \approx 0{,}27$ : le numérateur est la zone (malade, positif) du mur, le dénominateur l'aire des deux zones « positif ». Et $P(\text{malade} \mid \text{négatif}) = \frac{20}{20 + 9\,310} \approx 0{,}002$ : un négatif rassure bien plus qu'un positif n'inquiète, parce que le test manque peu de malades et que les malades sont rares.
+La règle de Bayes passe de la colonne de gauche à celle de droite, à condition de connaître le **prior** $P(\text{malade})$, la part de malades dans la population : la **prévalence** du ch. 3. Sur la figure, le calcul s'écrit $P(\text{malade} \mid \text{positif}) = \frac{0{,}90 \times 0{,}02}{0{,}90 \times 0{,}02 + 0{,}05 \times 0{,}98} = \frac{0{,}018}{0{,}067} \approx 0{,}27$ : le numérateur est la zone (malade, positif) du mur, le dénominateur l'aire des deux zones « positif ». Et $P(\text{malade} \mid \text{négatif}) = \frac{20}{20 + 9\ 310} \approx 0{,}002$ : un négatif rassure bien plus qu'un positif n'inquiète, parce que le test manque peu de malades et que les malades sont rares.
 
 Retiens le lien : **la precision d'un test est un posterior**, dont le prior est la prévalence. C'est pourquoi elle change d'une population à l'autre (ch. 3, §3.8). Avec le même test dans une population où 20 % des gens sont malades, les 10 000 personnes donneraient 1 800 vrais positifs pour 400 faux : la precision monterait à 82 %, sans qu'aucune caractéristique du test ait changé. Les exercices 4.4 et 4.8 refont ce raisonnement avec une sonde qui cherche la vie sur des planètes (même tableau, autres mots), et 4.8 envoie plusieurs sondes de suite.
 
@@ -216,11 +216,11 @@ En pratique, les observations arrivent les unes après les autres : lancers, son
 >
 > <details><summary>Réponse</summary>
 >
-> Non : $P(\text{face, face}) = 0{,}5 \times 0{,}5^2 + 0{,}5 \times 0{,}9^2 = 0{,}53$. Une première face rend la pièce truquée plus probable, donc une seconde face aussi ($P(\text{face}_2 \mid \text{face}_1) = \frac{0{,}53}{0{,}7} \approx 0{,}757$). Les lancers sont indépendants **sachant la pièce**, pas en eux-mêmes.
+> Non : $P(\text{face, face}) = 0{,}5 \times 0{,}5^2 + 0{,}5 \times 0{,}9^2 = 0{,}53$. Une première face rend la pièce truquée plus probable, donc une seconde face aussi ($P(\text{face}_ 2 \mid \text{face}_ 1) = \frac{0{,}53}{0{,}7} \approx 0{,}757$). Les lancers sont indépendants **sachant la pièce**, pas en eux-mêmes.
 >
 > </details>
 
-Pourquoi a-t-on le droit de boucler ? Parce que les lancers d'une même pièce sont **indépendants sachant la pièce** : si l'on sait laquelle on tient, le premier lancer ne change rien au second. Alors la vraisemblance de deux observations est le produit des vraisemblances, $P(o_1, o_2 \mid H) = P(o_1 \mid H)\,P(o_2 \mid H)$. En enchaînant les mises à jour, on obtient le même posterior qu'en traitant toutes les observations d'un coup (∂ 4.7) :
+Pourquoi a-t-on le droit de boucler ? Parce que les lancers d'une même pièce sont **indépendants sachant la pièce** : si l'on sait laquelle on tient, le premier lancer ne change rien au second. Alors la vraisemblance de deux observations est le produit des vraisemblances, $P(o_1, o_2 \mid H) = P(o_1 \mid H) \cdot P(o_2 \mid H)$. En enchaînant les mises à jour, on obtient le même posterior qu'en traitant toutes les observations d'un coup (∂ 4.7) :
 
 $$P(H_i \mid o_1, \ldots, o_n) = \frac{P(H_i) \prod_{k=1}^{n} P(o_k \mid H_i)}{\sum_j P(H_j) \prod_{k=1}^{n} P(o_k \mid H_j)}.$$
 
@@ -241,7 +241,7 @@ Une grille de biais et de proportions de faces, sur 40 puis 1 000 lancers (tu la
 
 ## 4.7 · Plusieurs hypothèses ⏩
 
-Passons de deux hypothèses à plusieurs. L'archéologue trouve un coffre d'autres paires de pièces, dont les pièces truquées le sont plus ou moins ; pour chaque pièce, on cherche son biais. On commence par 5 hypothèses, $\theta \in \{0 ;\ 0{,}25 ;\ 0{,}5 ;\ 0{,}75 ;\ 1\}$, avec un prior uniforme (0,2 chacune). À chaque lancer, on multiplie chaque prior par sa vraisemblance ($\theta$ pour face, $1 - \theta$ pour pile), puis on renormalise. Trois faits apparaissent tout de suite :
+Passons de deux hypothèses à plusieurs. L'archéologue trouve un coffre d'autres paires de pièces, dont les pièces truquées le sont plus ou moins ; pour chaque pièce, on cherche son biais. On commence par 5 hypothèses, $\theta \in \lbrace 0 ;\ 0{,}25 ;\ 0{,}5 ;\ 0{,}75 ;\ 1\rbrace$, avec un prior uniforme (0,2 chacune). À chaque lancer, on multiplie chaque prior par sa vraisemblance ($\theta$ pour face, $1 - \theta$ pour pile), puis on renormalise. Trois faits apparaissent tout de suite :
 - la première face **élimine pour toujours** l'hypothèse $\theta = 0$ (vraisemblance nulle), la première pile élimine $\theta = 1$ ;
 - les vraisemblances ne somment pas à 1 (pour face : $0 + 0{,}25 + 0{,}5 + 0{,}75 + 1 = 2{,}5$), et ce n'est pas un problème ;
 - si les priors forment une distribution (positifs, de somme 1), les posteriors aussi (∂ 4.7) : on parle de « pmf » (*probability mass function*, la fonction de masse), vue au ch. 2.
@@ -265,7 +265,7 @@ Essayons enfin un **prior trompeur**, une bosse centrée sur 0,8 alors que la pi
 >
 > <details><summary>Réponse</summary>
 >
-> `0.0` exactement : $0{,}5^{2000} \approx 10^{-602}$ est bien en dessous du plus petit `float64` ($\approx 5 \times 10^{-324}$), et la machine arrondit à 0 sans prévenir. En logarithmes : $2\,000 \times \ln 0{,}5 \approx -1\,386$, un nombre parfaitement ordinaire.
+> `0.0` exactement : $0{,}5^{2000} \approx 10^{-602}$ est bien en dessous du plus petit `float64` ($\approx 5 \times 10^{-324}$), et la machine arrondit à 0 sans prévenir. En logarithmes : $2\ 000 \times \ln 0{,}5 \approx -1\ 386$, un nombre parfaitement ordinaire.
 >
 > </details>
 
@@ -297,7 +297,7 @@ Multiplions les hypothèses jusqu'à obtenir une courbe continue. Avec un prior 
 
 > 🧮 **Rappel maths — la loi Beta** — Une variable continue sur $[0, 1]$ suit la loi $\mathrm{Beta}(a, b)$ (avec $a > 0$ et $b > 0$) si sa densité (ch. 2) vaut
 > $$f(\theta) = \frac{\theta^{a-1}(1 - \theta)^{b-1}}{B(a, b)},$$
-> où $B(a, b)$ est la constante qui rend égale à 1 l'aire sous la courbe ; pour des entiers, $B(a, b) = \frac{(a-1)!\,(b-1)!}{(a+b-1)!}$. Tu n'as pas à calculer d'intégrale : `scipy.stats.beta(a, b)` fournit `pdf`, `cdf`, `ppf`, `mean`, `std` et `interval`. Pour $\mathrm{Beta}(h + 1, t + 1)$, la **moyenne** vaut $\frac{h + 1}{n + 2}$ et le **mode** (le maximum de la densité) $\frac{h}{n}$, dès qu'il y a au moins un lancer. $\mathrm{Beta}(1, 1)$ est la loi uniforme.
+> où $B(a, b)$ est la constante qui rend égale à 1 l'aire sous la courbe ; pour des entiers, $B(a, b) = \frac{(a-1)! \cdot (b-1)!}{(a+b-1)!}$. Tu n'as pas à calculer d'intégrale : `scipy.stats.beta(a, b)` fournit `pdf`, `cdf`, `ppf`, `mean`, `std` et `interval`. Pour $\mathrm{Beta}(h + 1, t + 1)$, la **moyenne** vaut $\frac{h + 1}{n + 2}$ et le **mode** (le maximum de la densité) $\frac{h}{n}$, dès qu'il y a au moins un lancer. $\mathrm{Beta}(1, 1)$ est la loi uniforme.
 
 > ✋ **Arrête-toi — le prochain lancer** — Prior uniforme sur le biais ; un seul lancer, qui a donné face. Pour un bayésien, quelle est la probabilité que le **prochain** lancer donne face : 1, $\frac{2}{3}$ ou $\frac{1}{2}$ ?
 > Écris ta réponse avant de lire la suite.
@@ -308,7 +308,7 @@ Multiplions les hypothèses jusqu'à obtenir une courbe continue. Avec un prior 
 >
 > </details>
 
-*Mini-exemple.* Six faces et quatre piles : le posterior est $\mathrm{Beta}(7, 5)$, de moyenne $\frac{7}{12} \approx 0{,}583$ et de mode 0,6. La moyenne est un peu tirée vers 0,5 par le prior uniforme. Laplace a donné cette formule de la moyenne, $\frac{h + 1}{n + 2}$, au XVIIIᵉ siècle (sa « règle de succession »). C'est aussi, pour un bayésien, la probabilité que le **prochain** lancer donne face : on fait la moyenne de $P(\text{face} \mid \theta) = \theta$ sur tous les biais possibles, chacun pondéré par son posterior (la formule des probabilités totales du ch. 3). Et $P(\theta > 0{,}5 \mid \text{données}) = $ `stats.beta(7, 5).sf(0.5)` $\approx 0{,}726$ : une probabilité sur le **paramètre** lui-même, ce qu'un fréquentiste ne calcule pas.
+*Mini-exemple.* Six faces et quatre piles : le posterior est $\mathrm{Beta}(7, 5)$, de moyenne $\frac{7}{12} \approx 0{,}583$ et de mode 0,6. La moyenne est un peu tirée vers 0,5 par le prior uniforme. Laplace a donné cette formule de la moyenne, $\frac{h + 1}{n + 2}$, au XVIIIᵉ siècle (sa « règle de succession »). C'est aussi, pour un bayésien, la probabilité que le **prochain** lancer donne face : on fait la moyenne de $P(\text{face} \mid \theta) = \theta$ sur tous les biais possibles, chacun pondéré par son posterior (la formule des probabilités totales du ch. 3). Et $P(\theta > 0{,}5 \mid \text{données}) =$ `stats.beta(7, 5).sf(0.5)` $\approx 0{,}726$ : une probabilité sur le **paramètre** lui-même, ce qu'un fréquentiste ne calcule pas.
 
 Mieux encore : si le prior est déjà une loi Beta, $\mathrm{Beta}(a, b)$, le posterior après $h$ faces et $t$ piles est $\mathrm{Beta}(a + h, b + t)$. Le prior et le posterior appartiennent à la même famille : on dit que la loi Beta est un prior **conjugué** (*conjugate prior*) de la loi de Bernoulli. On met alors à jour deux nombres au lieu d'une grille.
 
@@ -344,7 +344,7 @@ Un posterior est une distribution entière. Pour le résumer, on donne en géné
 |---|---|---|
 | inverser la condition (« erreur du procureur ») | « l'ADN d'un innocent correspond une fois sur un million, donc l'accusé est coupable à 99,9999 % » | écrire la question avec « sachant » ; $P(O \mid H) \neq P(H \mid O)$ |
 | oublier le prior | lire la precision mesurée à l'hôpital comme valable pour toute la population | demander « quelle est la proportion de départ ? » |
-| oublier l'évidence | répondre par $P(O \mid H)\,P(H)$, qui ne somme pas à 1 sur les hypothèses | diviser par la somme des produits |
+| oublier l'évidence | répondre par $P(O \mid H) \cdot P(H)$, qui ne somme pas à 1 sur les hypothèses | diviser par la somme des produits |
 | exiger que les vraisemblances somment à 1 | « 0,5 et 0,9 font 1,4, il y a une erreur » | ce sont les priors et les posteriors qui somment à 1 |
 | donner un prior nul | exclure d'avance une hypothèse « improbable » | un prior petit, jamais 0, sauf impossibilité certaine |
 | croire que deux observations sont indépendantes parce qu'elles le sont sachant l'hypothèse | $P(\text{face, face}) = P(\text{face})^2$ pour une pièce inconnue | indépendantes **sachant** la pièce seulement |

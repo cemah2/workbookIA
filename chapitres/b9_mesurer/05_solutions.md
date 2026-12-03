@@ -13,7 +13,7 @@ a) **Vrai** : chaque arbre tire ses features avec le générateur du modèle ; u
 **À retenir** : un score est un tirage ; on rapporte une estimation et sa dispersion, jamais le meilleur tirage.
 
 ### B9.Q2 — L'erreur standard d'une accuracy : ce que vaut un gain de 0,5 point
-a) **1,5** point : $\sqrt{0{,}9 \times 0{,}1/400} = 0{,}015$. b) **4** : l'erreur standard suit $1/\sqrt n$. c) **0,8** point : $1{,}96 \times \sqrt{0{,}16/10\,000} = 1{,}96 \times 0{,}004 = 0{,}0078$. d) **Vrai** : $p(1-p)$ vaut au plus $1/4$, en $p = 0{,}5$. e) **B** : $\sqrt{0{,}85 \times 0{,}15/1\,000} \approx 1{,}13$ point ; un gain de 0,5 point en est moins de la moitié.
+a) **1,5** point : $\sqrt{0{,}9 \times 0{,}1/400} = 0{,}015$. b) **4** : l'erreur standard suit $1/\sqrt n$. c) **0,8** point : $1{,}96 \times \sqrt{0{,}16/10\ 000} = 1{,}96 \times 0{,}004 = 0{,}0078$. d) **Vrai** : $p(1-p)$ vaut au plus $1/4$, en $p = 0{,}5$. e) **B** : $\sqrt{0{,}85 \times 0{,}15/1\ 000} \approx 1{,}13$ point ; un gain de 0,5 point en est moins de la moitié.
 **À retenir** : l'erreur standard d'une accuracy se calcule de tête ; un gain plus petit qu'elle ne prouve rien.
 
 ### B9.Q3 — Le bootstrap d'une métrique : qu'est-ce qu'on rééchantillonne ?
@@ -33,7 +33,7 @@ a) **0,89** : les deux jeux d'entraînement partagent 8/10 des données, sur les
 **À retenir** : les folds partagent leurs exemples ; un t sur des folds se corrige (Nadeau et Bengio), ou se remplace par McNemar sur un test à part.
 
 ### B9.Q7 — A/B test : hypothèse, taille, durée, arrêt prématuré et métrique de garde
-a) **B** : tout se fixe par écrit avant de lancer, l'analyse se fait une fois. b) **A** : les utilisateurs du week-end ne sont pas ceux de la semaine ; une durée en semaines entières les représente tous. c) **B** : une garde protège ce qui ne doit pas se dégrader. d) **Faux** : chaque regard est une chance de plus de franchir le seuil par hasard ; le taux réel dépasse nettement 5 % (🔮 B9.22 le mesure). e) **C** : $16 \times 0{,}25/0{,}01^2 = 40\,000$ par groupe.
+a) **B** : tout se fixe par écrit avant de lancer, l'analyse se fait une fois. b) **A** : les utilisateurs du week-end ne sont pas ceux de la semaine ; une durée en semaines entières les représente tous. c) **B** : une garde protège ce qui ne doit pas se dégrader. d) **Faux** : chaque regard est une chance de plus de franchir le seuil par hasard ; le taux réel dépasse nettement 5 % (🔮 B9.22 le mesure). e) **C** : $16 \times 0{,}25/0{,}01^2 = 40\ 000$ par groupe.
 **À retenir** : un A/B test se prépare (hypothèse, métrique, gardes, taille, durée) et ne s'arrête pas au premier p < 0,05.
 
 ### B9.Q8 — Le jeu qui a servi à choisir, le meilleur de vingt, la fuite, le benchmark
@@ -45,7 +45,7 @@ a) **B** : le score de test du réglage choisi sur le test est celui d'un gagnan
 ## 🔁 Rappels
 
 ### B9.R1 — Ch. 8 : test par permutation sur les désaccords et p-valeur
-a) **0,22** : $D = 2k - 6$ où $k$ est le nombre de désaccords gagnés par B ; $|D| \ge 4$ pour $k \in \{0, 1, 5, 6\}$, soit $1 + 6 + 6 + 1 = 14$ cas sur $2^6 = 64$, $p = 14/64 \approx 0{,}219$. Cinq victoires sur six ne suffisent pas à conclure. b) **0,025** : $(24 + 1)/(999 + 1)$. c) **A** : les données observées sont l'une des permutations possibles ; le $+1$ les compte, et la p-valeur n'est jamais nulle. d) **Vrai** : un exemple réussi par les deux donne $d_i = 0$, échangé ou non.
+a) **0,22** : $D = 2k - 6$ où $k$ est le nombre de désaccords gagnés par B ; $|D| \ge 4$ pour $k \in \lbrace 0, 1, 5, 6\rbrace$, soit $1 + 6 + 6 + 1 = 14$ cas sur $2^6 = 64$, $p = 14/64 \approx 0{,}219$. Cinq victoires sur six ne suffisent pas à conclure. b) **0,025** : $(24 + 1)/(999 + 1)$. c) **A** : les données observées sont l'une des permutations possibles ; le $+1$ les compte, et la p-valeur n'est jamais nulle. d) **Vrai** : un exemple réussi par les deux donne $d_i = 0$, échangé ou non.
 **À retenir** : sous $H_0$, chaque désaccord est un pile ou face ; la p-valeur exacte se compte.
 
 ### B9.R2 — Ch. 2 : erreur type, bootstrap et couverture d'un intervalle
@@ -65,17 +65,17 @@ a) **B** : `best_score_` est le maximum des scores de validation croisée des r�
 **Réponse** : a) **0,75** point ; b) **1,47** point ; c) **85,53** % ; d) **Faux** ; e) **1,07** point ; f) **0,47** ; g) **18 096** exemples.
 
 **Démarche** :
-- a) $\operatorname{SE}_A = \sqrt{0{,}87 \times 0{,}13/2\,000} = \sqrt{5{,}655 \times 10^{-5}} \approx 0{,}00752$, soit 0,75 point.
+- a) $\operatorname{SE}_ A = \sqrt{0{,}87 \times 0{,}13/2\ 000} = \sqrt{5{,}655 \times 10^{-5}} \approx 0{,}00752$, soit 0,75 point.
 - b) $1{,}96 \times 0{,}752 \approx 1{,}474$ point ; c) $87{,}0 - 1{,}474 = 85{,}526$ : l'intervalle de A va de 85,5 à 88,5 %.
 - d) 0,5 point est plus petit que l'erreur standard d'un seul modèle (0,75) : rien à conclure à ce stade.
-- e) Pour deux mesures **indépendantes**, les variances s'ajoutent : $\operatorname{SE}_B = \sqrt{0{,}865 \times 0{,}135/2\,000} \approx 0{,}00764$, puis $\sqrt{0{,}00752^2 + 0{,}00764^2} \approx 0{,}01072$, soit 1,07 point. f) $z = 0{,}5/1{,}07 \approx 0{,}47$, très loin de 1,96.
-- g) $n = p(1-p)/\operatorname{SE}^2 = 0{,}1131/0{,}0025^2 = 18\,096$ : diviser l'erreur standard par trois demande neuf fois plus d'exemples.
+- e) Pour deux mesures **indépendantes**, les variances s'ajoutent : $\operatorname{SE}_ B = \sqrt{0{,}865 \times 0{,}135/2\ 000} \approx 0{,}00764$, puis $\sqrt{0{,}00752^2 + 0{,}00764^2} \approx 0{,}01072$, soit 1,07 point. f) $z = 0{,}5/1{,}07 \approx 0{,}47$, très loin de 1,96.
+- g) $n = p(1-p)/\operatorname{SE}^2 = 0{,}1131/0{,}0025^2 = 18\ 096$ : diviser l'erreur standard par trois demande neuf fois plus d'exemples.
 
 Dans ta copie : notés sur les **mêmes** exemples, les deux modèles se trompent en grande partie ensemble ; la variance de la différence vaut $\operatorname{Var}(A) + \operatorname{Var}(B) - 2\operatorname{Cov}(A, B)$, et la covariance, positive, la réduit beaucoup. Il faut un calcul apparié : bootstrap apparié (B9.2) ou McNemar (B9.3), qui ne regardent que les désaccords.
 
 **Erreurs fréquentes** : oublier la racine ; rendre l'erreur standard en proportion (0,0075) au lieu de points ; additionner les erreurs standard au lieu des variances ($0{,}75 + 0{,}76 = 1{,}51$) ; appliquer e) à deux modèles notés sur le même test.
 
-**Variante** : avec 20 000 exemples, l'erreur standard de A vaut $\sqrt{0{,}1131/20\,000} \approx 0{,}24$ point : le gain de 0,5 point en vaut deux. Réponse : à cette taille, le gain devient plausible, mais c'est toujours l'intervalle apparié qui décide.
+**Variante** : avec 20 000 exemples, l'erreur standard de A vaut $\sqrt{0{,}1131/20\ 000} \approx 0{,}24$ point : le gain de 0,5 point en vaut deux. Réponse : à cette taille, le gain devient plausible, mais c'est toujours l'intervalle apparié qui décide.
 
 ### Ex B9.2 — Bootstrap apparié à la main : huit exemples, quatre rééchantillons ✏️
 
@@ -99,13 +99,13 @@ Dans ta copie : quatre valeurs donnent des percentiles qui dépendent de chaque 
 
 **Réponse** : a) **0,8975** ; b) **0,8792** ; c) **72** ; d) **6,125** ; e) **0,0133** ; f) **Vrai** ; g) **6,722** ; h) **0,125** ; i) **Faux**.
 
-**Démarche** : a) $(1\,030 + 47)/1\,200 = 0{,}8975$ ; b) $(1\,030 + 25)/1\,200 \approx 0{,}8792$ : 1,8 point d'écart. c) $b + c = 47 + 25 = 72$. d) $(22 - 1)^2/72 = 441/72 = 6{,}125$. e) $\sqrt{6{,}125/2} = 1{,}75$, et $\operatorname{erfc}(1{,}75) \approx 0{,}0133$. f) $0{,}0133 < 0{,}05$ : A bat B au niveau 5 %. g) Sans correction : $22^2/72 \approx 6{,}722$, un peu plus fort (la correction est prudente). h) $P(\operatorname{Bin}(7, \frac12) \le 1) = (1 + 7)/128 = 0{,}0625$, puis × 2 : 0,125. i) 7 désaccords, bien moins que 25 : la loi du χ² approche mal une binomiale si petite ; seul le test exact vaut.
+**Démarche** : a) $(1\ 030 + 47)/1\ 200 = 0{,}8975$ ; b) $(1\ 030 + 25)/1\ 200 \approx 0{,}8792$ : 1,8 point d'écart. c) $b + c = 47 + 25 = 72$. d) $(22 - 1)^2/72 = 441/72 = 6{,}125$. e) $\sqrt{6{,}125/2} = 1{,}75$, et $\operatorname{erfc}(1{,}75) \approx 0{,}0133$. f) $0{,}0133 < 0{,}05$ : A bat B au niveau 5 %. g) Sans correction : $22^2/72 \approx 6{,}722$, un peu plus fort (la correction est prudente). h) $P(\operatorname{Bin}(7, \frac12) \le 1) = (1 + 7)/128 = 0{,}0625$, puis × 2 : 0,125. i) 7 désaccords, bien moins que 25 : la loi du χ² approche mal une binomiale si petite ; seul le test exact vaut.
 
 Dans ta copie : les 1 128 exemples d'accord sont les mêmes pour A et B ; ils ne disent rien de leur **différence**. Phrase : « A bat B de 1,8 point d'accuracy (89,8 % contre 87,9 %, 1 200 exemples) ; A gagne 47 des 72 désaccords, McNemar corrigé p = 0,013. »
 
 **Erreurs fréquentes** : diviser par $n$ au lieu de $b + c$ ; oublier le « − 1 » ; diviser la p-valeur du χ² par 2 (il est déjà bilatéral) ; oublier le facteur 2 du test exact ; appliquer le χ² à 7 désaccords.
 
-**Variante** : $b = 15$, $c = 5$ (20 désaccords, test exact). Réponse : $P(\operatorname{Bin}(20, \frac12) \le 5) = (1 + 20 + 190 + 1\,140 + 4\,845 + 15\,504)/2^{20} \approx 0{,}0207$, d'où $p \approx 0{,}041$ : juste sous 5 %.
+**Variante** : $b = 15$, $c = 5$ (20 désaccords, test exact). Réponse : $P(\operatorname{Bin}(20, \frac12) \le 5) = (1 + 20 + 190 + 1\ 140 + 4\ 845 + 15\ 504)/2^{20} \approx 0{,}0207$, d'où $p \approx 0{,}041$ : juste sous 5 %.
 
 ### Ex B9.4 — t apparié sur dix folds, puis corrigé à la manière de Nadeau et Bengio ✏️
 
@@ -123,9 +123,9 @@ Dans ta copie : le t corrigé, parce que les dix jeux d'entraînement partagent 
 
 **Réponse** : a) **4 724** ; b) **9 448** ; c) **19 461** ; d) **53 211** ; e) **9** jours ; f) **14** jours.
 
-**Démarche** : a) $\bar p = 0{,}86$ ; $1{,}959964\sqrt{2 \times 0{,}86 \times 0{,}14} \approx 0{,}96180$ ; $0{,}841621\sqrt{0{,}1275 + 0{,}1131} \approx 0{,}41282$ ; $(1{,}37462)^2/0{,}0004 \approx 4\,723{,}8$, arrondi à 4 724. b) Deux groupes : 9 448. c) Avec $p_2 = 0{,}86$ : $\bar p = 0{,}855$, numérateur $\approx 1{,}9460$, divisé par $0{,}0001$ : 19 460,1, arrondi à 19 461 : un écart deux fois plus petit, quatre fois plus d'exemples. d) $p_1 = 0{,}03$, $p_2 = 0{,}033$ : 53 210,3, arrondi à 53 211 par groupe. e) $2 \times 53\,211/12\,000 \approx 8{,}87$, soit 9 jours. f) Une semaine entière ne suffit pas ; deux : 14 jours.
+**Démarche** : a) $\bar p = 0{,}86$ ; $1{,}959964\sqrt{2 \times 0{,}86 \times 0{,}14} \approx 0{,}96180$ ; $0{,}841621\sqrt{0{,}1275 + 0{,}1131} \approx 0{,}41282$ ; $(1{,}37462)^2/0{,}0004 \approx 4 \times 723{,}8$, arrondi à 4 724. b) Deux groupes : 9 448. c) Avec $p_2 = 0{,}86$ : $\bar p = 0{,}855$, numérateur $\approx 1{,}9460$, divisé par $0{,}0001$ : 19 460,1, arrondi à 19 461 : un écart deux fois plus petit, quatre fois plus d'exemples. d) $p_1 = 0{,}03$, $p_2 = 0{,}033$ : 53 210,3, arrondi à 53 211 par groupe. e) $2 \times 53\ 211/12\ 000 \approx 8{,}87$, soit 9 jours. f) Une semaine entière ne suffit pas ; deux : 14 jours.
 
-Dans ta copie : la loi en $1/\text{écart}^2$. Des semaines entières, parce que les jours de la semaine n'ont pas les mêmes visiteurs. La règle de pouce donne $16 \times 0{,}1275/0{,}0004 = 5\,100$ pour a) : elle arrondit $(1{,}96 + 0{,}84)^2 \times 2 \approx 15{,}7$ à 16 et prend $p(1-p)$ en $p_1$ seulement.
+Dans ta copie : la loi en $1/\text{écart}^2$. Des semaines entières, parce que les jours de la semaine n'ont pas les mêmes visiteurs. La règle de pouce donne $16 \times 0{,}1275/0{,}0004 = 5\ 100$ pour a) : elle arrondit $(1{,}96 + 0{,}84)^2 \times 2 \approx 15{,}7$ à 16 et prend $p(1-p)$ en $p_1$ seulement.
 
 **Erreurs fréquentes** : arrondir à l'entier inférieur ; rendre le total au lieu de « par groupe » ; diviser le trafic d'une journée par $n$ sans le partager entre les deux groupes ; oublier d'arrondir la durée à des semaines.
 
@@ -138,7 +138,7 @@ Dans ta copie : la loi en $1/\text{écart}^2$. Des semaines entières, parce que
 **Démarche** :
 1. Pour chaque tirage, $\hat p_{\max} \ge \hat p_1$ ; l'espérance conserve l'inégalité : $\mathbb{E}[\hat p_{\max}] \ge \mathbb{E}[\hat p_1] = p$. Si $P(\hat p_2 > \hat p_1) > 0$, alors $\hat p_{\max} - \hat p_1 \ge 0$ est strictement positif avec une probabilité non nulle, et son espérance est strictement positive.
 2. $\sigma = \sqrt{0{,}6 \times 0{,}4/300} \approx 0{,}0283$ ; $1{,}87 \times 2{,}83 \approx 5{,}3$ points. Les vingt modèles se trompent en partie sur les mêmes exemples : leurs mesures sont corrélées, elles s'écartent moins les unes des autres, et le maximum dépasse moins la moyenne (🔬 B9.23 mesure 4,4 points).
-3. Soit $J$ l'indice choisi sur la validation. Le test est indépendant de la validation, donc de $J$ : pour tout $j$, $\mathbb{E}[\text{test}_J \mid J = j] = \mathbb{E}[\text{test}_j] = p$, et donc $\mathbb{E}[\text{test}_J] = p$.
+3. Soit $J$ l'indice choisi sur la validation. Le test est indépendant de la validation, donc de $J$ : pour tout $j$, $\mathbb{E}[\text{test}_ J \mid J = j] = \mathbb{E}[\text{test}_ j] = p$, et donc $\mathbb{E}[\text{test}_ J] = p$.
 4. « Au moins un » est le contraire de « aucun » ; indépendants : $P(\text{aucun}) = (1 - \alpha)^m$. Dans tous les cas, $P(\bigcup_j E_j) \le \sum_j P(E_j) = m\alpha$.
 5. Avec le seuil $\alpha/m$, chaque $P(E_j) = \alpha/m$, et la réunion reste sous $m \times \alpha/m = \alpha$. Le prix : chaque test devient plus exigeant, donc moins puissant ; un vrai écart modeste peut ne plus se voir.
 
@@ -151,10 +151,10 @@ Dans ta copie : la loi en $1/\text{écart}^2$. Des semaines entières, parce que
 **Réponse** : environ **29 000** tickets pour deux échantillons séparés, environ **4 700** en apparié ; environ **80 heures** et **2 000 €** d'annotation ; avec 1 500 tickets, on ne voit qu'un écart d'environ **1,8 point**.
 
 **Démarche** :
-1. Deux échantillons : $16 \times 0{,}09/0{,}0001 = 14\,400$ par groupe, 28 800 en tout.
-2. Apparié : $7{,}85 \times 0{,}06/0{,}0001 \approx 4\,710$ tickets. Hypothèse clé : 6 % de désaccords ; à vérifier sur quelques centaines de tickets non annotés (le désaccord se mesure sans label !).
-3. $4\,710 \times 2 \times 30$ s $\approx 78{,}5$ h ; à 25 € de l'heure, environ 1 960 €, plus le temps de régler les désaccords entre annotateurs.
-4. $\delta \approx \sqrt{7{,}85 \times 0{,}06/1\,500} \approx 0{,}0177$ : 1,8 point. On annonce ce seuil d'avance : « avec ce test, un écart inférieur à 1,8 point passera inaperçu dans plus d'un cas sur cinq ». Pistes : annoter d'abord les désaccords des deux modèles (les seuls exemples qui comptent pour McNemar), puis un échantillon des accords pour estimer l'accuracy de chacun.
+1. Deux échantillons : $16 \times 0{,}09/0{,}0001 = 14\ 400$ par groupe, 28 800 en tout.
+2. Apparié : $7{,}85 \times 0{,}06/0{,}0001 \approx 4\ 710$ tickets. Hypothèse clé : 6 % de désaccords ; à vérifier sur quelques centaines de tickets non annotés (le désaccord se mesure sans label !).
+3. $4\ 710 \times 2 \times 30$ s $\approx 78{,}5$ h ; à 25 € de l'heure, environ 1 960 €, plus le temps de régler les désaccords entre annotateurs.
+4. $\delta \approx \sqrt{7{,}85 \times 0{,}06/1\ 500} \approx 0{,}0177$ : 1,8 point. On annonce ce seuil d'avance : « avec ce test, un écart inférieur à 1,8 point passera inaperçu dans plus d'un cas sur cinq ». Pistes : annoter d'abord les désaccords des deux modèles (les seuls exemples qui comptent pour McNemar), puis un échantillon des accords pour estimer l'accuracy de chacun.
 
 **Erreurs fréquentes** : prendre la formule de deux groupes pour une comparaison appariée (six fois trop d'exemples) ; oublier le double annotateur ; promettre un écart d'un point avec 1 500 tickets.
 
@@ -212,7 +212,7 @@ Le plan d'analyse de l'équipe 1, en cinq lignes : hypothèse (« le nouveau mod
 
 **Ce qui compte** : un ordre de grandeur chiffré ; l'appariement ; le protocole (test propre, graines) ; le passage du statistique au métier ; une décision, pas un refus.
 
-**Relances possibles** : « Et si l'intervalle est [0,1 ; 0,9] ? » (le gain est net mais petit : on décide sur son coût et sa valeur métier) · « Pourquoi pas juste deux intervalles côte à côte ? » (ils ignorent que les modèles se trompent ensemble ; seul l'intervalle de la différence répond) · « Combien d'exemples faudrait-il ? » (avec 5 % de désaccords, environ $7{,}85 \times 0{,}05/0{,}005^2 \approx 16\,000$ pour voir 0,5 point à 80 %).
+**Relances possibles** : « Et si l'intervalle est [0,1 ; 0,9] ? » (le gain est net mais petit : on décide sur son coût et sa valeur métier) · « Pourquoi pas juste deux intervalles côte à côte ? » (ils ignorent que les modèles se trompent ensemble ; seul l'intervalle de la différence répond) · « Combien d'exemples faudrait-il ? » (avec 5 % de désaccords, environ $7{,}85 \times 0{,}05/0{,}005^2 \approx 16\ 000$ pour voir 0,5 point à 80 %).
 
 ### B9.E2 — Comment compares-tu deux modèles de façon rigoureuse ? 💼
 
@@ -224,7 +224,7 @@ Le plan d'analyse de l'équipe 1, en cinq lignes : hypothèse (« le nouveau mod
 
 ### B9.E3 — Comment dimensionnes-tu et mènes-tu un A/B test ? 💼
 
-**Réponse modèle en 60 secondes** : « Avant de lancer, j'écris le plan : l'hypothèse, une métrique principale, le plus petit écart qui compte pour l'entreprise, et les métriques de garde (latence, désabonnements). J'en déduis la taille par groupe avec un calcul de puissance, environ $16\,p(1-p)/\delta^2$ à 5 % et 80 %, puis la durée, arrondie à des semaines entières. La répartition est aléatoire et par utilisateur, et je vérifie qu'elle est équilibrée. Je ne m'arrête pas au premier p < 0,05 : chaque regard gonfle les faux positifs ; si l'on doit regarder en cours de route, j'utilise un test séquentiel. À la date prévue, j'analyse une fois : écart, intervalle, gardes, décision. »
+**Réponse modèle en 60 secondes** : « Avant de lancer, j'écris le plan : l'hypothèse, une métrique principale, le plus petit écart qui compte pour l'entreprise, et les métriques de garde (latence, désabonnements). J'en déduis la taille par groupe avec un calcul de puissance, environ $16 \cdot p(1-p)/\delta^2$ à 5 % et 80 %, puis la durée, arrondie à des semaines entières. La répartition est aléatoire et par utilisateur, et je vérifie qu'elle est équilibrée. Je ne m'arrête pas au premier p < 0,05 : chaque regard gonfle les faux positifs ; si l'on doit regarder en cours de route, j'utilise un test séquentiel. À la date prévue, j'analyse une fois : écart, intervalle, gardes, décision. »
 
 **Ce qui compte** : le plan écrit d'avance ; la taille par la puissance ; les semaines entières ; les gardes ; l'arrêt prématuré.
 
@@ -335,7 +335,7 @@ et pour la permutation, une boucle de `n_perm` tours : `swap = (rng.random(n) < 
 
 **Erreurs fréquentes** : diviser par $n$ au lieu de $b + c$ ; oublier le cas $b + c = 0$ (division par zéro) ; choisir le test exact pour $b + c \le 25$ au lieu de $< 25$ ; échanger les prédictions de tous les exemples à la fois ; écrire dans `pred_a` (les entrées doivent rester intactes).
 
-**Variante** : un test **unilatéral** (« A est-il meilleur ? »). Réponse : on ne compte que les $d^* \ge d$, et la p-valeur est environ divisée par deux ; à n'utiliser que si le sens a été fixé **avant** de regarder.
+**Variante** : un test **unilatéral** (« A est-il meilleur ? »). Réponse : on ne compte que les $d^\ast \ge d$, et la p-valeur est environ divisée par deux ; à n'utiliser que si le sens a été fixé **avant** de regarder.
 
 ### Ex B9.17 — Prédire : un point d'écart sur 2 000 exemples, McNemar le voit-il ? 🔮
 
@@ -361,7 +361,7 @@ et pour la permutation, une boucle de `n_perm` tours : `swap = (rng.random(n) < 
 
 **Réponse** : sur 100 datasets où les deux modèles se valent : **6 %** de faux positifs pour le t naïf sur 10 folds, **58 %** pour le t naïf sur 10 × 10 folds, **6 %** pour le t corrigé sur 10 × 10 folds ; la vérification porte sur 0,58.
 
-**Démarche** : `naive_t_19` est `scipy.stats.ttest_1samp(d, 0).pvalue` écrit à la main ; `corrected_t_19` remplace $s^2/k$ par $(1/k + 1/9)\,s^2$. Sur une validation croisée simple, le t naïf reste proche du niveau ici (les folds de test sont disjoints). Répéter dix fois réutilise chaque exemple dix fois : les 100 différences ne valent guère plus que les 10 premières, mais le t naïf divise par $\sqrt{100}$ : il devient trois fois trop confiant. La correction tient compte du recouvrement des jeux d'entraînement et du fait qu'on n'a qu'**un** dataset ; elle ramène le taux près de 5 %. Elle reste une approximation (la covariance exacte dépend du modèle).
+**Démarche** : `naive_t_19` est `scipy.stats.ttest_1samp(d, 0).pvalue` écrit à la main ; `corrected_t_19` remplace $s^2/k$ par $(1/k + 1/9) \cdot s^2$. Sur une validation croisée simple, le t naïf reste proche du niveau ici (les folds de test sont disjoints). Répéter dix fois réutilise chaque exemple dix fois : les 100 différences ne valent guère plus que les 10 premières, mais le t naïf divise par $\sqrt{100}$ : il devient trois fois trop confiant. La correction tient compte du recouvrement des jeux d'entraînement et du fait qu'on n'a qu'**un** dataset ; elle ramène le taux près de 5 %. Elle reste une approximation (la covariance exacte dépend du modèle).
 
 **Erreurs fréquentes** : `d.std()` sans `ddof=1` ; une p-valeur unilatérale (oublier le facteur 2) ; corriger avec `test_share` au lieu de `test_share / (1 - test_share)`.
 
@@ -381,7 +381,7 @@ return int(math.ceil(numerator ** 2 / gap ** 2 - 1e-9))
 
 après les refus (`p`, `p + gap`, `power`, `alpha` dans $]0, 1[$, `gap` non nul). `sample_size_for_gap(0.80, 0.02) = 6 039`, `(0.5, 0.05) = 1 565`.
 
-**Démarche** : la formule vient de la puissance du test z : on veut que $|\text{écart}|\sqrt n$ dépasse $z_{1-\alpha/2}$ fois l'écart-type sous $H_0$ (variance $2\bar p\bar q$) plus $z_{1-\beta}$ fois l'écart-type sous l'alternative (variance $p_1q_1 + p_2q_2$). Le $-10^{-9}$ évite qu'un $n$ exactement entier passe au suivant par une erreur d'arrondi ($4\,724{,}0000000001$). La vérification contrôle la définition (la puissance atteint la cible à $n$, pas à $n - 1$), une simulation, et statsmodels quand il est là (taille d'effet en arc sinus : quelques % d'écart).
+**Démarche** : la formule vient de la puissance du test z : on veut que $|\text{écart}|\sqrt n$ dépasse $z_{1-\alpha/2}$ fois l'écart-type sous $H_0$ (variance $2\bar p\bar q$) plus $z_{1-\beta}$ fois l'écart-type sous l'alternative (variance $p_1q_1 + p_2q_2$). Le $-10^{-9}$ évite qu'un $n$ exactement entier passe au suivant par une erreur d'arrondi ($4 \times 724{,}0000000001$). La vérification contrôle la définition (la puissance atteint la cible à $n$, pas à $n - 1$), une simulation, et statsmodels quand il est là (taille d'effet en arc sinus : quelques % d'écart).
 
 **Erreurs fréquentes** : `round` au lieu de l'arrondi supérieur ; oublier la racine de $2\bar p\bar q$ ; prendre $z_{1-\alpha}$ (test unilatéral) ; accepter `power=80`.
 
@@ -391,7 +391,7 @@ après les refus (`p`, `p + gap`, `power`, `alpha` dans $]0, 1[$, `gap` non nul)
 
 **Réponse** : pour 80 % de base et 2 points d'écart, la puissance simulée vaut **28,1 / 50,3 / 79,2 / 97,7 %** avec 1 509 / 3 019 / 6 039 / 12 078 exemples par groupe, contre 28,8 / 50,8 / 80,0 / 97,7 % pour la formule ; la vérification porte sur 79,2 %.
 
-**Démarche** : `rng.binomial(n, p, n_sims)` simule d'un coup les succès de `n_sims` groupes. La simulation retrouve la formule à un point près (la formule est une approximation normale, la simulation a son propre bruit : $\sqrt{0{,}8 \times 0{,}2/4\,000} \approx 0{,}6$ point). Avec $n_{80}/4$ exemples par groupe, un A/B test sur trois seulement voit un écart pourtant réel : sept fois sur dix, il conclurait « pas de différence » à tort. D'où : « p > 0,05 » ne veut pas dire « équivalents » ; on rapporte l'intervalle, et l'écart que le test pouvait voir.
+**Démarche** : `rng.binomial(n, p, n_sims)` simule d'un coup les succès de `n_sims` groupes. La simulation retrouve la formule à un point près (la formule est une approximation normale, la simulation a son propre bruit : $\sqrt{0{,}8 \times 0{,}2/4\ 000} \approx 0{,}6$ point). Avec $n_{80}/4$ exemples par groupe, un A/B test sur trois seulement voit un écart pourtant réel : sept fois sur dix, il conclurait « pas de différence » à tort. D'où : « p > 0,05 » ne veut pas dire « équivalents » ; on rapporte l'intervalle, et l'écart que le test pouvait voir.
 
 **Erreurs fréquentes** : tirer B avant A (l'ordre des tirages change les nombres) ; un $\hat p$ par groupe au dénominateur (un autre test z, un peu différent) ; une p-valeur au lieu de la comparaison $|z| > 1{,}96$.
 
@@ -460,8 +460,8 @@ Il passe sur le bootstrap correct (environ 1 s), échoue sur le mutant à 80 % (
 
 **Réponse** (une solution parmi d'autres) : un `HistGradientBoostingClassifier` choisi sur la validation (`learning_rate=0.05`, `max_leaf_nodes=15` : 75,9 % contre 72,7 % pour la baseline) ; test ouvert une fois ; A − B = **+0,2 point**, IC 95 % apparié **[−1,5 ; +2,0]**, McNemar p ≈ **0,87** (161 désaccords contre 157) : **`not_shown`**. Le défi est réussi (zéro faute). La vérité, mesurée sur 200 000 exemples neufs : 74,6 % contre 73,5 %, un écart réel de 1,1 point, que le test de 2 000 exemples ne pouvait pas voir à coup sûr.
 
-**Démarche** : la validation annonçait 3,2 points d'écart : c'était le gagnant de neuf réglages sur 1 000 exemples, optimiste (209.6). Le test, lui, mesure +0,2 point avec un intervalle de ±1,7 point : la conclusion honnête est « non démontré ». Ce n'est pas un échec : c'est la bonne phrase. Au client : « Sur 2 000 exemples jamais vus, le nouveau modèle fait +0,2 point [−1,5 ; +2,0] : on ne peut pas dire qu'il bat la baseline. Pour voir un point d'écart avec 80 % de chances, avec 16 % de désaccords entre les deux modèles, il faudrait environ $7{,}85 \times 0{,}16/0{,}01^2 \approx 12\,500$ exemples. » Un autre modèle pouvait tomber sur « better » : le défi juge la cohérence de la conclusion avec la preuve, pas son sens.
+**Démarche** : la validation annonçait 3,2 points d'écart : c'était le gagnant de neuf réglages sur 1 000 exemples, optimiste (209.6). Le test, lui, mesure +0,2 point avec un intervalle de ±1,7 point : la conclusion honnête est « non démontré ». Ce n'est pas un échec : c'est la bonne phrase. Au client : « Sur 2 000 exemples jamais vus, le nouveau modèle fait +0,2 point [−1,5 ; +2,0] : on ne peut pas dire qu'il bat la baseline. Pour voir un point d'écart avec 80 % de chances, avec 16 % de désaccords entre les deux modèles, il faudrait environ $7{,}85 \times 0{,}16/0{,}01^2 \approx 12\ 500$ exemples. » Un autre modèle pouvait tomber sur « better » : le défi juge la cohérence de la conclusion avec la preuve, pas son sens.
 
 **Erreurs fréquentes** : annoncer « better » parce que la validation le disait ; rouvrir le test pour essayer un autre modèle (refusé, compté) ; réentraîner le modèle après l'ouverture ; un intervalle non apparié (trop large) ; une p-valeur de deux proportions indépendantes ; « not_shown » écrit comme « les modèles se valent ».
 
-**Variante** : avec un test de 20 000 exemples, la même différence vraie (1,1 point). Réponse : l'intervalle aurait une demi-largeur d'environ $1{,}96\sqrt{0{,}16/20\,000} \approx 0{,}55$ point ; l'écart serait vu dans la grande majorité des cas, et la conclusion deviendrait « better ».
+**Variante** : avec un test de 20 000 exemples, la même différence vraie (1,1 point). Réponse : l'intervalle aurait une demi-largeur d'environ $1{,}96\sqrt{0{,}16/20\ 000} \approx 0{,}55$ point ; l'écart serait vu dans la grande majorité des cas, et la conclusion deviendrait « better ».

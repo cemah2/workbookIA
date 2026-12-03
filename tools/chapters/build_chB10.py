@@ -455,7 +455,7 @@ def objectives_cell() -> list:
                "regarde l'avenir.\n"
                "- Lire un plan d'exécution, tester une requête, écrire les classiques d'entretien.\n\n"
                "**Rappel express.** Ordre logique : `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → "
-               "`ORDER BY` → `LIMIT`. Une jointure interne sur la clé $k$ donne $\\sum_k n_A(k)\\,n_B(k)$ lignes, une "
+               "`ORDER BY` → `LIMIT`. Une jointure interne sur la clé $k$ donne $\\sum_k n_A(k) \\cdot n_B(k)$ lignes, une "
                "jointure à gauche $\\sum_k n_A(k)\\max(n_B(k), 1)$. Une feature à la date $t$ ne lit que $[t - w,\\ t)$ ; "
                "son label lit $[t,\\ t + h)$. Les dates sont des textes ISO : `ordered_at < '2026-03-01'` garde tout "
                "ce qui précède minuit.")]

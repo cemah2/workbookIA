@@ -3,7 +3,7 @@
 > Écris tes réponses dans **ta copie** `mon_travail/ch19_optimiseurs/06_mes_reponses.md` (créée par `python tools/start_chapter.py 19`), jamais dans ce fichier : il est mis à jour par Claude.
 > Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ 19.1 à 19.6 et de l'estimation 🧮 19.9 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les preuves ∂ 19.7 et 19.8, la réflexion (🗣️ ⚖️ 📄), la lecture de documentation 🛠️ 19.13 et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"BD"`), une forme entre guillemets (`"(3, 5)"`).
-> Conventions du chapitre : $g_t$ est le gradient au pas $t$, compté à partir de 1 ; les formules d'un optimiseur sont celles de `torch.optim` (fiche §19.5), sauf quand une question dit « convention classique » ($\Delta_t = \gamma\,\Delta_{t-1} - \eta\,g_t$ pour le momentum, le gradient au point anticipé pour Nesterov).
+> Conventions du chapitre : $g_t$ est le gradient au pas $t$, compté à partir de 1 ; les formules d'un optimiseur sont celles de `torch.optim` (fiche §19.5), sauf quand une question dit « convention classique » ($\Delta_t = \gamma \cdot \Delta_{t-1} - \eta \cdot g_t$ pour le momentum, le gradient au point anticipé pour Nesterov).
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ 🧮 Papier-crayon](#papier) · [🗣️ ⚖️ 📄 🛠️ Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
 
@@ -55,7 +55,7 @@ d) Quelle loss joue ce rôle de version lisse du comptage pour un classifieur bi
 ### 19.Q5 — Pas constant : pourquoi rebondit-on au fond de la vallée ? 🧠 ⏱️ 3 min
 *Fiche §19.3, §19.3.1 · parcours R*
 
-Au fond d'une vallée, la loss ressemble à $L(w) = 5\,w^2$ (courbure $a = 10$), et l'on fait $w \leftarrow w - \eta\,L'(w)$.
+Au fond d'une vallée, la loss ressemble à $L(w) = 5 \cdot w^2$ (courbure $a = 10$), et l'on fait $w \leftarrow w - \eta \cdot L'(w)$.
 
 a) Avec $\eta = 0{,}15$, le facteur par lequel $w$ est multiplié à chaque pas.
 b) Vrai ou faux : avec ce learning rate, $w$ change de signe à chaque pas.
@@ -101,7 +101,7 @@ f) Vrai ou faux : comparer deux stratégies à leur nombre d'epochs suffit à co
 ### 19.Q9 — Momentum : que se passe-t-il si γ = 0 ? si γ = 1 ? 🧠 ⏱️ 3 min
 *Fiche §19.5, §19.5.1 · parcours R*
 
-On utilise la convention de PyTorch : $b_t = \mu\,b_{t-1} + g_t$ ($b_1 = g_1$), $w \leftarrow w - \eta\,b_t$.
+On utilise la convention de PyTorch : $b_t = \mu \cdot b_{t-1} + g_t$ ($b_1 = g_1$), $w \leftarrow w - \eta \cdot b_t$.
 
 a) Avec $\mu = 0$, on obtient : (A) la descente de gradient ordinaire ; (B) aucun mouvement ; (C) Adam ; (D) une divergence certaine.
 b) Si le gradient vaut toujours 1 et $\mu = 0{,}9$, la valeur vers laquelle $b_t$ s'approche.
@@ -147,7 +147,7 @@ Des questions sur les chapitres précédents, pour ne pas oublier.
 
 a) Un neurone $i$ sort $a_i = 0{,}4$ et alimente un neurone $j$ de delta $\delta_j = -2{,}5$. La valeur de $\partial L / \partial w_{ij}$.
 b) Avec la descente vanille et $\eta = 0{,}05$, le changement de $w_{ij}$ après un pas.
-c) Pour un mini-batch, $d\mathbf{W} = \mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$. Si $\mathbf{A}_{\text{prev}}$ a la forme $(32, 64)$ et $\boldsymbol{\Delta}$ la forme $(32, 10)$, la forme de $d\mathbf{W}$ (entre guillemets).
+c) Pour un mini-batch, $d\mathbf{W} = \mathbf A_{\text{prev}}^\top\boldsymbol{\Delta}$. Si $\mathbf A_{\text{prev}}$ a la forme $(32, 64)$ et $\boldsymbol{\Delta}$ la forme $(32, 10)$, la forme de $d\mathbf{W}$ (entre guillemets).
 d) Une sortie sans activation vaut $\hat y = 0{,}3$ pour une cible $y = 1$, avec la loss $\frac12(\hat y - y)^2$. Son delta $\delta = \partial L / \partial \hat y$ (avec son signe).
 
 ### 19.R2 — Ch. 16 : pourquoi l'initialisation He garde la variance stable 🔁 ★ ⏱️ 5 min
@@ -161,7 +161,7 @@ d) D'où vient le facteur 2 de He ? (A) ReLU met à zéro la moitié de ses entr
 ### 19.R3 — Ch. 12 : standardiser les features, et l'effet sur la descente 🔁 ★ ⏱️ 5 min
 *Ch. 12 (fiche, la standardisation) · fiche §19.2.1 (encadré sur la courbure) · parcours R*
 
-Une régression linéaire à deux features centrées et non corrélées, de loss $L(\mathbf{w}) = \frac{1}{2n}\sum_i (\mathbf{w}\cdot\mathbf{x}_i - y_i)^2$. Sa hessienne est diagonale, de coefficients $\overline{x_1^2}$ et $\overline{x_2^2}$ (les moyennes des carrés de chaque feature). La première feature, une distance en mètres, a $\overline{x_1^2} = 10^6$ ; la seconde, une proportion, a $\overline{x_2^2} = 0{,}25$.
+Une régression linéaire à deux features centrées et non corrélées, de loss $L(\mathbf{w}) = \frac{1}{2n}\sum_i (\mathbf{w}\cdot\mathbf x_i - y_i)^2$. Sa hessienne est diagonale, de coefficients $\overline{x_1^2}$ et $\overline{x_2^2}$ (les moyennes des carrés de chaque feature). La première feature, une distance en mètres, a $\overline{x_1^2} = 10^6$ ; la seconde, une proportion, a $\overline{x_2^2} = 0{,}25$.
 
 a) Le conditionnement $\kappa = \lambda_{\max} / \lambda_{\min}$ de la loss.
 b) Le plus grand learning rate constant pour lequel la descente converge, $2/\lambda_{\max}$, en millionièmes (en multiple de $10^{-6}$).
@@ -180,13 +180,13 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 
 On part de $\eta_0 = 0{,}2$ à l'epoch 0.
 
-a) Planning exponentiel, $\eta_k = \eta_0\,\gamma^k$ avec $\gamma = 0{,}9$ : la valeur de $\eta$ à l'epoch 3.
+a) Planning exponentiel, $\eta_k = \eta_0 \cdot \gamma^k$ avec $\gamma = 0{,}9$ : la valeur de $\eta$ à l'epoch 3.
 b) La valeur de $\eta$ à l'epoch 10 (4 décimales).
-c) Planning par paliers, $\eta_k = \eta_0\,\gamma^{\lfloor k/s \rfloor}$ avec $s = 4$ et $\gamma = 0{,}5$ : la valeur de $\eta$ à l'epoch 3.
+c) Planning par paliers, $\eta_k = \eta_0 \cdot \gamma^{\lfloor k/s \rfloor}$ avec $s = 4$ et $\gamma = 0{,}5$ : la valeur de $\eta$ à l'epoch 3.
 d) La même à l'epoch 4.
 e) La même à l'epoch 11.
 f) Le facteur $\gamma$ d'un planning exponentiel qui divise lui aussi $\eta$ par 2 toutes les 4 epochs, mais un peu à chaque epoch (4 décimales).
-g) Planning exponentiel retardé : $\eta_k = \eta_0$ pour $k \le 4$, puis $\eta_k = \eta_0 \times 0{,}9^{\,k - 4}$. La valeur de $\eta$ à l'epoch 8 (4 décimales).
+g) Planning exponentiel retardé : $\eta_k = \eta_0$ pour $k \le 4$, puis $\eta_k = \eta_0 \times 0{,}9^{\thinspace k - 4}$. La valeur de $\eta$ à l'epoch 8 (4 décimales).
 
 Dans ta copie : dans quelle situation préférerais-tu des paliers à une décroissance exponentielle ?
 
@@ -194,14 +194,14 @@ Dans ta copie : dans quelle situation préférerais-tu des paliers à une décro
 **Objectif :** dérouler le momentum à la main et voir quand la convention classique et celle de PyTorch divergent.
 **Prérequis :** ch. 5 (dérivée) · fiche §19.5.1 · **Parcours :** M
 
-On minimise $L(w) = w^2$ (donc $g = 2w$) en partant de $w_0 = 1$, avec $\eta = 0{,}1$ et $\mu = 0{,}9$. Convention de PyTorch : $b_1 = g_1$, puis $b_t = \mu\,b_{t-1} + g_t$, et $w \leftarrow w - \eta\,b_t$ ; le gradient $g_t$ se calcule au point $w_{t-1}$.
+On minimise $L(w) = w^2$ (donc $g = 2w$) en partant de $w_0 = 1$, avec $\eta = 0{,}1$ et $\mu = 0{,}9$. Convention de PyTorch : $b_1 = g_1$, puis $b_t = \mu \cdot b_{t-1} + g_t$, et $w \leftarrow w - \eta \cdot b_t$ ; le gradient $g_t$ se calcule au point $w_{t-1}$.
 
 a) La vitesse $b_1$.
 b) La position $w_1$.
 c) La vitesse $b_2$.
 d) La position $w_2$.
 e) La position $w_3$.
-f) Convention classique : $\Delta_t = \gamma\,\Delta_{t-1} - \eta\,g_t$ avec $\Delta_0 = 0$, puis $w_t = w_{t-1} + \Delta_t$ ($\gamma = \mu = 0{,}9$). Vrai ou faux : elle donne le même $w_2$ que PyTorch.
+f) Convention classique : $\Delta_t = \gamma \cdot \Delta_{t-1} - \eta \cdot g_t$ avec $\Delta_0 = 0$, puis $w_t = w_{t-1} + \Delta_t$ ($\gamma = \mu = 0{,}9$). Vrai ou faux : elle donne le même $w_2$ que PyTorch.
 g) On change maintenant le learning rate au deuxième pas : $\eta = 0{,}1$ au premier pas, $\eta = 0{,}05$ au deuxième. La position $w_2$ avec la convention de PyTorch.
 h) La position $w_2$ avec la convention classique.
 
@@ -213,18 +213,18 @@ Dans ta copie : explique l'écart entre g) et h). Laquelle des deux conventions 
 
 Même loss $L(w) = w^2$, même départ $w_0 = 1$, $\eta = 0{,}1$, $\mu = 0{,}9$.
 
-**Version d'origine** (gradient anticipé) : $v_0 = 0$, puis $v_t = \mu\,v_{t-1} - \eta\,L'(w_{t-1} + \mu\,v_{t-1})$ et $w_t = w_{t-1} + v_t$.
+**Version d'origine** (gradient anticipé) : $v_0 = 0$, puis $v_t = \mu \cdot v_{t-1} - \eta \cdot L'(w_{t-1} + \mu \cdot v_{t-1})$ et $w_t = w_{t-1} + v_t$.
 
-a) Au deuxième pas, le point anticipé $w_1 + \mu\,v_1$.
+a) Au deuxième pas, le point anticipé $w_1 + \mu \cdot v_1$.
 b) Le gradient en ce point.
 c) La position $w_2$.
 d) La position $w_3$ (4 décimales).
 
-**Version de PyTorch** (`nesterov=True`) : $p_0 = 1$, $b_1 = g_1$, puis $b_t = \mu\,b_{t-1} + g_t$, et $p_t = p_{t-1} - \eta\,(g_t + \mu\,b_t)$, où $g_t = L'(p_{t-1})$.
+**Version de PyTorch** (`nesterov=True`) : $p_0 = 1$, $b_1 = g_1$, puis $b_t = \mu \cdot b_{t-1} + g_t$, et $p_t = p_{t-1} - \eta \cdot (g_t + \mu \cdot b_t)$, où $g_t = L'(p_{t-1})$.
 
 e) La position $p_1$.
 f) La position $p_2$.
-g) À quelle quantité de la version d'origine $p_2$ est-il égal ? (A) $w_2$ ; (B) $w_2 + \mu\,v_2$, le point anticipé du pas suivant ; (C) $w_3$ ; (D) $v_2$.
+g) À quelle quantité de la version d'origine $p_2$ est-il égal ? (A) $w_2$ ; (B) $w_2 + \mu \cdot v_2$, le point anticipé du pas suivant ; (C) $w_3$ ; (D) $v_2$.
 
 Dans ta copie : pourquoi peut-on garder comme poids du réseau le point anticipé plutôt que $w_t$ ? Que vaut l'écart entre les deux quand l'entraînement a convergé ?
 
@@ -260,7 +260,7 @@ a) Le premier moment $m_1$.
 b) Le second moment $v_1$.
 c) Le premier moment corrigé $\hat m_1$.
 d) La position $w_1$.
-e) Sans correction de biais (le pas $\eta\,m_1/\sqrt{v_1}$), la taille du premier pas (4 décimales).
+e) Sans correction de biais (le pas $\eta \cdot m_1/\sqrt{v_1}$), la taille du premier pas (4 décimales).
 f) Le premier moment $m_2$.
 g) Le premier moment corrigé $\hat m_2$ (4 décimales).
 h) La position $w_2$ (5 décimales).
@@ -273,17 +273,17 @@ Dans ta copie : explique i) avec les mots « momentum » et « moyenne ». Puis 
 **Objectif :** distinguer la pénalité L2 couplée et le weight decay découplé, et passer d'une convention de régularisation à l'autre.
 **Prérequis :** Ex 19.5 · ch. 9 (régularisation L2, ses conventions) · fiche « AdamW, le weight decay découplé » · **Parcours :** M
 
-**Conventions.** Le `weight_decay` de `torch.optim.SGD` et de `torch.optim.Adam` ajoute $\text{wd}\cdot w$ au gradient (couplé) ; celui d'`AdamW` fait $w \leftarrow w\,(1 - \eta\cdot\text{wd})$ avant le pas d'Adam (découplé). Dans f) et g), $\epsilon$ garde sa valeur par défaut, $10^{-8}$ : un pas d'Adam sur un gradient nul vaut alors 0, et $\epsilon$ ne change rien d'autre aux arrondis demandés.
+**Conventions.** Le `weight_decay` de `torch.optim.SGD` et de `torch.optim.Adam` ajoute $\text{wd}\cdot w$ au gradient (couplé) ; celui d'`AdamW` fait $w \leftarrow w \cdot (1 - \eta\cdot\text{wd})$ avant le pas d'Adam (découplé). Dans f) et g), $\epsilon$ garde sa valeur par défaut, $10^{-8}$ : un pas d'Adam sur un gradient nul vaut alors 0, et $\epsilon$ ne change rien d'autre aux arrondis demandés.
 
 a) On ajoute $\frac{\lambda}{2}\lVert\mathbf{w}\rVert^2$ à la loss, avec $\lambda = 0{,}01$. Le `weight_decay` de `SGD` qui donne la même mise à jour.
-b) On ajoute $\lambda\,\lVert\mathbf{w}\rVert^2$ (sans le $\frac12$), avec $\lambda = 0{,}01$. Le `weight_decay` équivalent.
+b) On ajoute $\lambda \cdot \lVert\mathbf{w}\rVert^2$ (sans le $\frac12$), avec $\lambda = 0{,}01$. Le `weight_decay` équivalent.
 c) `SGD(lr=0.1, weight_decay=0.01)`, un poids $w = 2$ et un gradient de la loss nul : la valeur de $w$ après un pas.
 d) `AdamW(lr=1e-3, weight_decay=1e-2)` (les valeurs par défaut) et un gradient nul : le facteur par lequel $w$ est multiplié à chaque pas (5 décimales).
 e) Le facteur total après 10 000 pas de ce genre (4 décimales).
 f) `Adam(lr=1e-3, weight_decay=1e-2)` (couplé), $w = 2$, gradient de la loss nul, premier pas : la valeur de $w_1$.
 g) `AdamW(lr=1e-3, weight_decay=1e-2)` dans la même situation : la valeur de $w_1$ (5 décimales).
-h) Dans l'article de Loshchilov et Hutter, le weight decay s'écrit $w \leftarrow w - \eta_t\,\lambda\,w$, où $\eta_t$ est le multiplicateur du planning (1 ici) et pas le learning rate $\alpha$. Pour $\lambda = 10^{-4}$ et $\alpha = 10^{-3}$, le `weight_decay` de `torch.optim.AdamW` équivalent.
-i) Le `MLPClassifier` de scikit-learn ajoute au gradient moyen d'un mini-batch $\frac{\alpha}{n_b}\,\mathbf{W}$, où $n_b$ est la taille du mini-batch. Pour `alpha=1e-4` et `batch_size=200`, le `weight_decay` de `SGD` équivalent, en multiple de $10^{-7}$.
+h) Dans l'article de Loshchilov et Hutter, le weight decay s'écrit $w \leftarrow w - \eta_t \cdot \lambda \cdot w$, où $\eta_t$ est le multiplicateur du planning (1 ici) et pas le learning rate $\alpha$. Pour $\lambda = 10^{-4}$ et $\alpha = 10^{-3}$, le `weight_decay` de `torch.optim.AdamW` équivalent.
+i) Le `MLPClassifier` de scikit-learn ajoute au gradient moyen d'un mini-batch $\frac{\alpha}{n_b} \cdot \mathbf{W}$, où $n_b$ est la taille du mini-batch. Pour `alpha=1e-4` et `batch_size=200`, le `weight_decay` de `SGD` équivalent, en multiple de $10^{-7}$.
 j) Vrai ou faux : pour la descente **avec momentum** (`SGD(momentum=0.9)`), à learning rate constant, weight decay couplé (ajouté au gradient, avant la vitesse) et découplé (le poids rétréci d'un facteur $1 - \eta\cdot\text{wd}$, puis le momentum sur le gradient brut) donnent les mêmes poids après deux pas.
 
 Dans ta copie : comparer f) et g). Pourquoi la pénalité couplée d'Adam donne-t-elle un pas qui ne dépend presque pas de $\lambda$ ? Qu'en déduis-tu pour les poids qui ont de grands gradients ?
@@ -294,25 +294,25 @@ Dans ta copie : comparer f) et g). Pourquoi la pénalité couplée d'Adam donne-
 
 Réponds dans ta copie.
 
-1. Pour $L(w) = \frac{a}{2}(w - w^\star)^2$, avec $a > 0$, montre que la descente $w_{t+1} = w_t - \eta\,L'(w_t)$ vérifie $w_{t+1} - w^\star = (1 - \eta a)\,(w_t - w^\star)$. Déduis-en, selon la valeur de $\eta a$, les quatre comportements possibles (convergence sans oscillation, convergence en oscillant, oscillation d'amplitude constante, divergence) et la condition $0 < \eta < 2/a$.
+1. Pour $L(w) = \frac{a}{2}(w - w^\star)^2$, avec $a > 0$, montre que la descente $w_{t+1} = w_t - \eta \cdot L'(w_t)$ vérifie $w_{t+1} - w^\star = (1 - \eta a) \cdot (w_t - w^\star)$. Déduis-en, selon la valeur de $\eta a$, les quatre comportements possibles (convergence sans oscillation, convergence en oscillant, oscillation d'amplitude constante, divergence) et la condition $0 < \eta < 2/a$.
 2. Quel $\eta$ atteint le minimum en un pas ? Pour $\eta a = 0{,}1$, combien de pas faut-il, environ, pour diviser l'écart $|w_t - w^\star|$ par 10 ? (Donne la formule, puis la valeur.)
-3. En deux dimensions, $L(\mathbf{w}) = \frac12\,(a_1 w_1^2 + a_2 w_2^2)$ avec $a_1 \ge a_2 > 0$. Montre que les deux coordonnées évoluent indépendamment. Quelle condition sur $\eta$ assure la convergence ? Pour $\eta = 1{,}8/a_1$, quelle coordonnée converge le plus lentement ? Montre que la réponse dépend du conditionnement $\kappa = a_1/a_2$, et donne le seuil.
+3. En deux dimensions, $L(\mathbf{w}) = \frac12 \cdot (a_1 w_1^2 + a_2 w_2^2)$ avec $a_1 \ge a_2 > 0$. Montre que les deux coordonnées évoluent indépendamment. Quelle condition sur $\eta$ assure la convergence ? Pour $\eta = 1{,}8/a_1$, quelle coordonnée converge le plus lentement ? Montre que la réponse dépend du conditionnement $\kappa = a_1/a_2$, et donne le seuil.
 4. On cherche le $\eta$ constant qui minimise le plus lent des deux facteurs, $\max(|1 - \eta a_1|, |1 - \eta a_2|)$. Montre que c'est $\eta^\star = 2/(a_1 + a_2)$, et que le facteur vaut alors $(\kappa - 1)/(\kappa + 1)$, où $\kappa = a_1/a_2$ est le conditionnement. Que devient ce facteur quand $\kappa$ est très grand ?
 5. Près d'un minimum, une loss lisse ressemble à $\frac12(\mathbf{w} - \mathbf{w}^\star)^\top\mathbf{H}(\mathbf{w} - \mathbf{w}^\star)$. En te plaçant dans la base des vecteurs propres de $\mathbf{H}$, explique pourquoi les questions 3 et 4 s'appliquent avec les valeurs propres de $\mathbf{H}$ à la place de $a_1$ et $a_2$.
-6. **Le momentum.** Avec la convention classique, $\Delta_t = \gamma\Delta_{t-1} - \eta\,a\,(w_{t-1} - w^\star)$ et $w_t = w_{t-1} + \Delta_t$. Montre que l'écart $e_t = w_t - w^\star$ vérifie $e_{t+1} = (1 + \gamma - \eta a)\,e_t - \gamma\,e_{t-1}$. On admet que la suite converge si et seulement si les deux racines de $z^2 - (1 + \gamma - \eta a)\,z + \gamma = 0$ sont de module strictement inférieur à 1, ce qui équivaut, pour $0 \le \gamma < 1$, à $0 < \eta a < 2\,(1 + \gamma)$. Compare avec la question 1 : le momentum élargit-il ou réduit-il la plage des learning rates qui convergent ?
+6. **Le momentum.** Avec la convention classique, $\Delta_t = \gamma\Delta_{t-1} - \eta \cdot a \cdot (w_{t-1} - w^\star)$ et $w_t = w_{t-1} + \Delta_t$. Montre que l'écart $e_t = w_t - w^\star$ vérifie $e_{t+1} = (1 + \gamma - \eta a) \cdot e_t - \gamma \cdot e_{t-1}$. On admet que la suite converge si et seulement si les deux racines de $z^2 - (1 + \gamma - \eta a) \cdot z + \gamma = 0$ sont de module strictement inférieur à 1, ce qui équivaut, pour $0 \le \gamma < 1$, à $0 < \eta a < 2 \cdot (1 + \gamma)$. Compare avec la question 1 : le momentum élargit-il ou réduit-il la plage des learning rates qui convergent ?
 
 ### Ex 19.8 — Moyenne mobile exponentielle : mémoire effective et biais initial ∂ ★★★ ⏱️ 30 min
 **Objectif :** démontrer les propriétés de la moyenne mobile exponentielle qu'utilisent RMSprop et Adam, dont la correction de biais.
 **Prérequis :** Ex 19.5 · 0B (séries géométriques) · fiche §19.5.4 (encadré sur la moyenne mobile), §19.5.5 · **Parcours :** M
 
-On note $m_t = \beta\,m_{t-1} + (1 - \beta)\,x_t$ avec $m_0 = 0$ et $0 < \beta < 1$. Réponds dans ta copie.
+On note $m_t = \beta \cdot m_{t-1} + (1 - \beta) \cdot x_t$ avec $m_0 = 0$ et $0 < \beta < 1$. Réponds dans ta copie.
 
-1. Montre par récurrence que $m_t = (1 - \beta)\sum_{k=0}^{t-1} \beta^k\,x_{t-k}$.
-2. Calcule la somme des poids $(1 - \beta)\sum_{k=0}^{t-1}\beta^k$. Déduis-en que, si $x_t = c$ pour tout $t$, alors $m_t = (1 - \beta^t)\,c$, et que $\hat m_t = m_t / (1 - \beta^t)$ vaut exactement $c$.
+1. Montre par récurrence que $m_t = (1 - \beta)\sum_{k=0}^{t-1} \beta^k \cdot x_{t-k}$.
+2. Calcule la somme des poids $(1 - \beta)\sum_{k=0}^{t-1}\beta^k$. Déduis-en que, si $x_t = c$ pour tout $t$, alors $m_t = (1 - \beta^t) \cdot c$, et que $\hat m_t = m_t / (1 - \beta^t)$ vaut exactement $c$.
 3. Si les $x_t$ sont des variables aléatoires de même espérance $\mu$, montre que $\mathbb{E}[\hat m_t] = \mu$ pour tout $t \ge 1$.
-4. **Mémoire effective.** Dans la somme infinie ($t \to \infty$), le poids d'une valeur d'âge $k$ est $(1 - \beta)\beta^k$. Montre que l'âge moyen pondéré vaut $\sum_k k\,(1-\beta)\beta^k = \beta/(1 - \beta)$. Pourquoi dit-on que la mémoire vaut « environ $1/(1 - \beta)$ » valeurs ? Donne-la pour $\beta = 0{,}9$, $0{,}99$ et $0{,}999$.
+4. **Mémoire effective.** Dans la somme infinie ($t \to \infty$), le poids d'une valeur d'âge $k$ est $(1 - \beta)\beta^k$. Montre que l'âge moyen pondéré vaut $\sum_k k \cdot (1-\beta)\beta^k = \beta/(1 - \beta)$. Pourquoi dit-on que la mémoire vaut « environ $1/(1 - \beta)$ » valeurs ? Donne-la pour $\beta = 0{,}9$, $0{,}99$ et $0{,}999$.
 5. **Demi-vie.** Montre que le poids d'une valeur est divisé par 2 au bout d'environ $\ln 2 / (1 - \beta)$ pas (utilise $\ln\beta \approx -(1 - \beta)$ pour $\beta$ proche de 1). Pour $\beta_2 = 0{,}999$, à partir de quel pas $t$ la somme des poids $1 - \beta_2^t$ dépasse-t-elle $\frac12$ ?
-6. **Le premier pas d'Adam.** Avec $\epsilon = 0$, montre que le premier pas d'Adam vaut exactement $\eta\,\mathrm{signe}(g_1)$, et que, sans correction de biais, il vaudrait $\eta\,\frac{1 - \beta_1}{\sqrt{1 - \beta_2}}\,\mathrm{signe}(g_1)$. Évalue ce facteur pour les valeurs par défaut. Que se passerait-il, sans correction, avec $\beta_1 = 0{,}9$ et $\beta_2 = 0{,}99999$ ?
+6. **Le premier pas d'Adam.** Avec $\epsilon = 0$, montre que le premier pas d'Adam vaut exactement $\eta\ \mathrm{signe}(g_1)$, et que, sans correction de biais, il vaudrait $\eta \cdot \frac{1 - \beta_1}{\sqrt{1 - \beta_2}}\ \mathrm{signe}(g_1)$. Évalue ce facteur pour les valeurs par défaut. Que se passerait-il, sans correction, avec $\beta_1 = 0{,}9$ et $\beta_2 = 0{,}99999$ ?
 7. Montre que, si tous les gradients passés sont égaux à $g \ne 0$, alors $\hat m_t / \sqrt{\hat v_t} = \mathrm{signe}(g)$ pour tout $t$ : Adam fait alors des pas de taille $\eta$, quelle que soit la taille de $g$.
 
 ### Ex 19.9 — Fermi : la mémoire des optimiseurs, du MLP au LLM 🧮 ★★ ⏱️ 15 min

@@ -161,7 +161,7 @@ Relis le §21.8 de la fiche, son piège « la convolution dilatée » et son ani
 </details>
 <details><summary>Indice 2</summary>
 
-Convolution transposée : $H_{out} = (H - 1)\,s - 2p + k$, et $s - 1$ zéros entre deux pixels. Dilatation : le noyau couvre $d(k - 1) + 1$ pixels.
+Convolution transposée : $H_{out} = (H - 1) \cdot s - 2p + k$, et $s - 1$ zéros entre deux pixels. Dilatation : le noyau couvre $d(k - 1) + 1$ pixels.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -255,7 +255,7 @@ Relis, dans la fiche du ch. 18, l'accumulation des gradients d'un nœud utilisé
 </details>
 <details><summary>Indice 2</summary>
 
-$\partial y_i/\partial w = x_i$, et $\partial L/\partial w = \sum_i (\partial L/\partial y_i)\,x_i$.
+$\partial y_i/\partial w = x_i$, et $\partial L/\partial w = \sum_i (\partial L/\partial y_i) \cdot x_i$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -336,7 +336,7 @@ Applique les deux formules du rappel, en prenant la partie entière **avant** le
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\lfloor (600 + 4 - 5)/2 \rfloor + 1 = 299 + 1 = 300$. Pour b), refais le calcul avec $300$, $k = 3$, $s = 3$, $p = 2$ ; pour c) et d), teste chaque padding ; pour e), demande-toi d'où vient l'entrée du second étage ; pour f) et g), utilise une étendue de 5 ; pour h) et i), applique $(H - 1)\,s - 2p + k$ ; pour j), la formule de la convolution.
+a) $\lfloor (600 + 4 - 5)/2 \rfloor + 1 = 299 + 1 = 300$. Pour b), refais le calcul avec $300$, $k = 3$, $s = 3$, $p = 2$ ; pour c) et d), teste chaque padding ; pour e), demande-toi d'où vient l'entrée du second étage ; pour f) et g), utilise une étendue de 5 ; pour h) et i), applique $(H - 1) \cdot s - 2p + k$ ; pour j), la formule de la convolution.
 
 </details>
 
@@ -349,7 +349,7 @@ Relis les §21.4.1 et §21.9 de la fiche (le tableau du convnet MNIST).
 </details>
 <details><summary>Indice 2</summary>
 
-Convolution : $C_{out} \times (C_{in}\,k^2 + 1)$. Couche dense : entrées × sorties + sorties. Suis les formes : $28 \to 26 \to 24 \to 12$, et 64 canaux après la deuxième convolution.
+Convolution : $C_{out} \times (C_{in} \cdot k^2 + 1)$. Couche dense : entrées × sorties + sorties. Suis les formes : $28 \to 26 \to 24 \to 12$, et 64 canaux après la deuxième convolution.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -367,12 +367,12 @@ Relis la formule du champ récepteur au §21.3.3 de la fiche, son exemple et sa 
 </details>
 <details><summary>Indice 2</summary>
 
-Tiens deux nombres à jour : $r$ (le champ) et $J$ (le produit des strides déjà franchis). Chaque couche fait $r \leftarrow r + (k - 1)\,J$, **puis** $J \leftarrow J\,s$. Un pooling est une couche comme les autres.
+Tiens deux nombres à jour : $r$ (le champ) et $J$ (le produit des strides déjà franchis). Chaque couche fait $r \leftarrow r + (k - 1) \cdot J$, **puis** $J \leftarrow J \cdot s$. Un pooling est une couche comme les autres.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $1 + 2 + 2 = 5$. Pour b), une couche de plus ; pour c) et d), $C_{out} \times C_{in} \times k^2$, avec pour d) un noyau dont le côté est le champ récepteur trouvé en b) ; pour e) à g), suis $r$ et $J$ couche par couche ; pour h), le pooling 2 × 2 ajoute $(2 - 1)\,J$.
+a) $1 + 2 + 2 = 5$. Pour b), une couche de plus ; pour c) et d), $C_{out} \times C_{in} \times k^2$, avec pour d) un noyau dont le côté est le champ récepteur trouvé en b) ; pour e) à g), suis $r$ et $J$ couche par couche ; pour h), le pooling 2 × 2 ajoute $(2 - 1) \cdot J$.
 
 </details>
 
@@ -385,7 +385,7 @@ Relis le §21.8 de la fiche : la recette et la vue « tampon ».
 </details>
 <details><summary>Indice 2</summary>
 
-Les quatre tampons $x_{i,j}\,\mathbf{w}$ ont leurs coins en $(0, 0)$, $(0, 2)$, $(2, 0)$ et $(2, 2)$. Pour chaque case demandée, cherche quels tampons la recouvrent, et quelle case de $\mathbf{w}$ chacun y dépose : la case $(a, b)$ reçoit $x_{i,j}\,w_{a - 2i,\,b - 2j}$.
+Les quatre tampons $x_{i,j} \cdot \mathbf{w}$ ont leurs coins en $(0, 0)$, $(0, 2)$, $(2, 0)$ et $(2, 2)$. Pour chaque case demandée, cherche quels tampons la recouvrent, et quelle case de $\mathbf{w}$ chacun y dépose : la case $(a, b)$ reçoit $x_{i,j} \cdot w_{a - 2i,\thinspace b - 2j}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -403,12 +403,12 @@ Relis le §21.7.2 de la fiche (la rétropropagation d'une convolution), puis la 
 </details>
 <details><summary>Indice 2</summary>
 
-Écris $\partial L/\partial w_u = \sum_i g_i\,\partial y_i/\partial w_u$ et $\partial L/\partial x_j = \sum_i g_i\,\partial y_i/\partial x_j$, puis cherche quels $\partial y_i/\partial x_j$ sont non nuls. Pour la question 3, pose $i = j + u - (k - 1)$. Pour la question 5, écris ce que dépose chaque $g_i$ dans la vue « tampon ».
+Écris $\partial L/\partial w_u = \sum_i g_i \cdot \partial y_i/\partial w_u$ et $\partial L/\partial x_j = \sum_i g_i \cdot \partial y_i/\partial x_j$, puis cherche quels $\partial y_i/\partial x_j$ sont non nuls. Pour la question 3, pose $i = j + u - (k - 1)$. Pour la question 5, écris ce que dépose chaque $g_i$ dans la vue « tampon ».
 
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : $y_i$ contient le terme $w_u\,x_{i+u}$ pour **chaque** $i$, donc $\partial y_i/\partial w_u = x_{i+u}$ et $\partial L/\partial w_u = \sum_i g_i\,x_{i+u}$, une somme de $m = n - k + 1$ termes. Pour la question 2, $x_j$ apparaît dans $y_i$ quand $j - i$ est un indice du noyau ; pour la question 3, vérifie que les zéros du padding éliminent les $i$ hors de $0..m-1$ ; pour la question 4, calcule d'abord $y_0 = w_0 x_0 + w_1 x_1$ et ses deux voisins, puis applique les formules ; pour la question 6, compte les produits de chaque formule ; pour la question 7, ajoute les sommes sur les canaux et les deux directions.
+Question 1 : $y_i$ contient le terme $w_u \cdot x_{i+u}$ pour **chaque** $i$, donc $\partial y_i/\partial w_u = x_{i+u}$ et $\partial L/\partial w_u = \sum_i g_i \cdot x_{i+u}$, une somme de $m = n - k + 1$ termes. Pour la question 2, $x_j$ apparaît dans $y_i$ quand $j - i$ est un indice du noyau ; pour la question 3, vérifie que les zéros du padding éliminent les $i$ hors de $0..m-1$ ; pour la question 4, calcule d'abord $y_0 = w_0 x_0 + w_1 x_1$ et ses deux voisins, puis applique les formules ; pour la question 6, compte les produits de chaque formule ; pour la question 7, ajoute les sommes sur les canaux et les deux directions.
 
 </details>
 
@@ -426,7 +426,7 @@ Une convolution coûte $H_{out} \times W_{out} \times C_{out} \times C_{in} \tim
 </details>
 <details><summary>Indice 3</summary>
 
-a) $224^2 \times 64 \times 27 = 86\,704\,128$, soit 86,7 millions. Pour b), la même chose avec 64 canaux d'entrée ; pour c), additionne les 13 convolutions, bloc par bloc ; pour d), compte les poids des trois couches denses et compare ; pour e) et f), additionne les $C_{out}\,H\,W$ des 13 convolutions, fois 4 octets, puis fois 64 ; pour g), compare d) à la part des paramètres.
+a) $224^2 \times 64 \times 27 = 86\ 704\ 128$, soit 86,7 millions. Pour b), la même chose avec 64 canaux d'entrée ; pour c), additionne les 13 convolutions, bloc par bloc ; pour d), compte les poids des trois couches denses et compare ; pour e) et f), additionne les $C_{out} \cdot H \cdot W$ des 13 convolutions, fois 4 octets, puis fois 64 ; pour g), compare d) à la part des paramètres.
 
 </details>
 
@@ -484,7 +484,7 @@ Les trois idées sont annoncées en une phrase au §II.A ; les raisons contre un
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : champs récepteurs locaux, poids partagés, sous-échantillonnage. Pour la question 3, suis la figure 2 couche par couche et note la taille de chaque carte ; pour la question 4, applique $C_{out}\,(k^2 + 1)$ et $32 - 5 + 1$ ; pour la question 6, cherche les deux raisons que les auteurs donnent juste avant le tableau 1 ; pour la question 7, cherche les deux taux d'erreur de LeNet-5 au §III.
+Question 1 : champs récepteurs locaux, poids partagés, sous-échantillonnage. Pour la question 3, suis la figure 2 couche par couche et note la taille de chaque carte ; pour la question 4, applique $C_{out} \cdot (k^2 + 1)$ et $32 - 5 + 1$ ; pour la question 6, cherche les deux raisons que les auteurs donnent juste avant le tableau 1 ; pour la question 7, cherche les deux taux d'erreur de LeNet-5 au §III.
 
 </details>
 
@@ -519,7 +519,7 @@ Relis les §21.3.4, §21.3.5 et §21.7 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-$H_{out} = \lfloor (H + 2p - k)/s \rfloor + 1$ ; paramètres $= C_{out}\,(C_{in}\,k^2 + 1)$ ; forme NCHW.
+$H_{out} = \lfloor (H + 2p - k)/s \rfloor + 1$ ; paramètres $= C_{out} \cdot (C_{in} \cdot k^2 + 1)$ ; forme NCHW.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -643,7 +643,7 @@ Relis la vue « œil de mouche » (fiche §21.3.2) et ta solution de ✏️ 21.2
 </details>
 <details><summary>Indice 2</summary>
 
-Inutile de boucler sur les positions de sortie : boucle sur les $k_h \times k_w$ **décalages** $(i, j)$ du noyau. Pour un décalage, les valeurs lues par toutes les fenêtres forment une tranche à pas fixe de l'image complétée : lignes $i\,d_h, i\,d_h + s_h, \dots$ ($H_{out}$ valeurs), colonnes $j\,d_w, \dots$ ($W_{out}$ valeurs), de forme `(N, C, H_out, W_out)`. Empile ces tranches sur deux nouveaux axes dans l'ordre `(N, C, k_h, k_w, H_out, W_out)`, puis `reshape` vers `(N, C·k_h·k_w, H_out·W_out)` : l'ordre des axes donne exactement l'indice `c·k_h·k_w + i·k_w + j`. Les tailles viennent de `conv_output_size`, le padding de `pad2d`.
+Inutile de boucler sur les positions de sortie : boucle sur les $k_h \times k_w$ **décalages** $(i, j)$ du noyau. Pour un décalage, les valeurs lues par toutes les fenêtres forment une tranche à pas fixe de l'image complétée : lignes $i \cdot d_h, i \cdot d_h + s_h, \dots$ ($H_{out}$ valeurs), colonnes $j \cdot d_w, \dots$ ($W_{out}$ valeurs), de forme `(N, C, H_out, W_out)`. Empile ces tranches sur deux nouveaux axes dans l'ordre `(N, C, k_h, k_w, H_out, W_out)`, puis `reshape` vers `(N, C·k_h·k_w, H_out·W_out)` : l'ordre des axes donne exactement l'indice `c·k_h·k_w + i·k_w + j`. Les tailles viennent de `conv_output_size`, le padding de `pad2d`.
 
 </details>
 <details><summary>Indice 3</summary>

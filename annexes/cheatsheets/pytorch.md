@@ -59,7 +59,7 @@
 | `nn.BatchNorm1d(64)`, `nn.BatchNorm2d(C)` | batchnorm par feature (ou par canal) ; $\gamma$, $\beta$ appris ; `running_mean`, `running_var` en buffers ; `momentum=0.1` (convention inverse de Keras), `eps=1e-5` |
 | `nn.LayerNorm(D)`, `nn.RMSNorm(D)` | normalisation sur les features de chaque exemple : même calcul en entraînement et en évaluation |
 | `nn.Flatten()` | met à plat tout sauf la dimension des exemples (`start_dim=1`) ; `torch.flatten(x)` met **tout** à plat |
-| `nn.Conv2d(C_in, C_out, kernel_size=3, padding=1)`, `nn.MaxPool2d(2)`, `nn.AvgPool2d(2)` | convolution ($(k^2 C_{in} + 1)\,C_{out}$ paramètres) et pooling (aucun) ; détails au ch. 21 |
+| `nn.Conv2d(C_in, C_out, kernel_size=3, padding=1)`, `nn.MaxPool2d(2)`, `nn.AvgPool2d(2)` | convolution ($(k^2 C_{in} + 1) \cdot C_{out}$ paramètres) et pooling (aucun) ; détails au ch. 21 |
 | `nn.ZeroPad2d(1)`, `nn.Upsample(scale_factor=2)`, `nn.Unflatten(1, (C, H, W))` | couches utilitaires sans paramètres ; `Upsample` répète les valeurs par défaut (`mode="nearest"`) |
 | `x + sigma * torch.randn_like(x) if self.training else x` | une couche de bruit à écrire soi-même dans `forward` (aucune couche toute faite) |
 | `model.train()`, `model.eval()`, `model.training` | changer de mode (dropout, batchnorm) ; `eval()` ne coupe pas l'autograd |
@@ -245,7 +245,7 @@
 | `torch.tril(torch.ones(L, S, dtype=torch.bool), diagonal=S - L)` ; `torch.nn.attention.bias.causal_lower_right(L, S)` | le masque causal aligné en bas à droite (KV cache) ; `is_causal=True` l'aligne en haut à gauche quand $L \ne S$ |
 | `pad = torch.arange(S) < lengths[:, None]` ; `pad[:, None, None, :]` ; `causal & pad[:, None, None, :]` | le masque de padding `(N, S)` → `(N, 1, 1, S)`, diffusé sur les têtes et les requêtes, combiné au masque causal |
 | `nn.MultiheadAttention(d, H, batch_first=True)` ; `mha(q, k, v, attn_mask=~mask, key_padding_mask=~pad, average_attn_weights=False)` | convention **inverse** : `True` = masqué ; `batch_first=False` par défaut ; poids par tête avec `average_attn_weights=False` |
-| `mha.in_proj_weight` `(3d, d)`, `mha.in_proj_bias` `(3d,)`, `mha.out_proj` | $\mathbf{W}_Q$, $\mathbf{W}_K$, $\mathbf{W}_V$ empilées, chacune transposée par rapport à `mylearn` (`nn.Linear` calcule $\mathbf{x}\mathbf{W}^\top$) |
+| `mha.in_proj_weight` `(3d, d)`, `mha.in_proj_bias` `(3d,)`, `mha.out_proj` | $\mathbf W_Q$, $\mathbf W_K$, $\mathbf W_V$ empilées, chacune transposée par rapport à `mylearn` (`nn.Linear` calcule $\mathbf{x}\mathbf{W}^\top$) |
 | `q.view(N, T, H, d_h).transpose(1, 2)` ; `y.transpose(1, 2).reshape(N, T, d)` | découper en têtes `(N, H, T, d_h)` et recoller ; `view` après `transpose` échoue : `reshape` ou `.contiguous()` |
 | `F.scaled_dot_product_attention(q, k, v, enable_gqa=True)` ; `k.repeat_interleave(H // H_kv, dim=1)` | GQA : chaque tête de clés sert un groupe de têtes de requêtes voisines (pas `repeat`) |
 | `with torch.nn.attention.sdpa_kernel(SDPBackend.MATH):` ; `torch._fused_sdp_choice(q, k, v)` | imposer le noyau de référence ; lire le noyau que la fonction choisirait (une fonction interne, qui peut changer d'une version à l'autre) |
@@ -273,7 +273,7 @@
 | `LoraConfig(r=8, lora_alpha=16, target_modules=["q_proj", "v_proj"], lora_dropout=0.0, task_type="CAUSAL_LM")` ; `model = get_peft_model(model, config)` | ajouter des branches LoRA aux couches nommées (`"all-linear"` : toutes les couches denses sauf la tête) ; `fan_in_fan_out=True` pour les `Conv1D` de GPT-2 |
 | `model.print_trainable_parameters()` ; `[p for p in model.parameters() if p.requires_grad]` | vérifier ce qui s'entraîne ; les seuls paramètres à donner à l'optimiseur |
 | `model.save_pretrained(dossier)` ; `merged = model.merge_and_unload()` | sauver l'adaptateur seul (quelques Mo) ; fusionner $\frac{\alpha}{r}\mathbf{B}\mathbf{A}$ dans $\mathbf{W}$ et rendre un modèle ordinaire |
-| `self.A = nn.Parameter(torch.empty(r, d_in)); nn.init.kaiming_uniform_(self.A, a=math.sqrt(5))` ; `self.B = nn.Parameter(torch.zeros(d_out, r))` ; `base(x) + s * (x @ self.A.T) @ self.B.T` | une couche LoRA à la main (📦 B4.25) : $\mathbf{B}_0 = 0$, la branche calculée de droite à gauche, jamais la matrice $d \times k$ |
+| `self.A = nn.Parameter(torch.empty(r, d_in)); nn.init.kaiming_uniform_(self.A, a=math.sqrt(5))` ; `self.B = nn.Parameter(torch.zeros(d_out, r))` ; `base(x) + s * (x @ self.A.T) @ self.B.T` | une couche LoRA à la main (📦 B4.25) : $\mathbf B_0 = 0$, la branche calculée de droite à gauche, jamais la matrice $d \times k$ |
 | `setattr(model.get_submodule(parent), enfant, nouvelle_couche)` | remplacer une couche nommée (`"attn.q"` → `parent="attn"`, `enfant="q"`), aussi dans un `nn.ModuleDict` |
 | `AutoModelForSequenceClassification.from_pretrained(nom, revision=rev, num_labels=4)` ; `LoraConfig(..., target_modules=["query", "value"], modules_to_save=["classifier"], task_type="SEQ_CLS")` | un encodeur avec une tête de classification (« MISSING » : elle est tirée au hasard), LoRA sur l'attention et la tête entraînée en entier (📦 B4.28) |
 | `logits = model(input_ids=ids).logits[0, -1]` ; `logits[ids_des_classes].argmax()` | un LLM en zéro-shot sans génération : comparer les logits des noms de classes (un token chacun) après le prompt |
@@ -287,9 +287,9 @@
 | `h = torch.cat([h, skip], dim=1)` ; `nn.Conv2d(c_dec + c_enc, c_out, 3, padding=1)` | une connexion de saut du U-Net : concaténer sur l'axe des canaux, et la convolution suivante attend leur somme |
 | `nn.GroupNorm(8, c)` | normaliser les canaux en 8 groupes de `c // 8` canaux, image par image (indépendant du batch) |
 | `h = h + self.time(temb)[:, :, None, None]` | l'encodage du pas, passé par une couche dense, ajouté comme un biais par canal |
-| `ema = copy.deepcopy(model).requires_grad_(False)` ; `with torch.no_grad(): for pe, p in zip(ema.parameters(), model.parameters()): pe.lerp_(p, 1 - rho)` | la copie EMA des poids, mise à jour après chaque pas d'optimisation ($\theta_{\text{EMA}} \leftarrow \rho\,\theta_{\text{EMA}} + (1 - \rho)\,\theta$) ; c'est elle qui génère |
+| `ema = copy.deepcopy(model).requires_grad_(False)` ; `with torch.no_grad(): for pe, p in zip(ema.parameters(), model.parameters()): pe.lerp_(p, 1 - rho)` | la copie EMA des poids, mise à jour après chaque pas d'optimisation ($\theta_{\text{EMA}} \leftarrow \rho \cdot \theta_{\text{EMA}} + (1 - \rho) \cdot \theta$) ; c'est elle qui génère |
 | `eps = model(torch.cat([x, x]), torch.cat([t, t]), torch.cat([c, null]))` ; `e_c, e_u = eps.chunk(2)` ; `e = e_c + w * (e_c - e_u)` | la guidance sans classifieur en un seul batch (deux prédictions par pas) |
-| `DDPMScheduler(beta_schedule="linear", clip_sample=False)` ; `DDIMScheduler(..., timestep_spacing="trailing")` ; `sched.set_timesteps(50)` | les échantillonneurs de diffusers 0.40 : écrêtage de $\hat{\mathbf{x}}_0$ activé par défaut, espacement `"leading"` par défaut |
+| `DDPMScheduler(beta_schedule="linear", clip_sample=False)` ; `DDIMScheduler(..., timestep_spacing="trailing")` ; `sched.set_timesteps(50)` | les échantillonneurs de diffusers 0.40 : écrêtage de $\hat{\mathbf{x}}_ 0$ activé par défaut, espacement `"leading"` par défaut |
 | `h = nn.modules.module.register_module_forward_pre_hook(f)` … `h.remove()` | un crochet appelé avant **chaque** passe de **tout** module : compter les passes d'un échantillonneur, quel que soit le réseau (défi B5.31) |
 | `payload = torch.load(path, map_location="cpu", weights_only=True)` | relire un checkpoint (dictionnaire de tenseurs et de types simples) sans exécuter de code, sur CPU (🛠️ B5.30) |
 
@@ -360,7 +360,7 @@
 
 | Code | Effet |
 |---|---|
-| `loss = torch.nn.functional.cross_entropy(logits, y)` | la loss des classifieurs : la moyenne de $-\ln \mathrm{softmax}(\text{logits})_y$, en **nats** ; elle attend des logits, pas des probabilités (ch. 6, détails au ch. 20) |
+| `loss = torch.nn.functional.cross_entropy(logits, y)` | la loss des classifieurs : la moyenne de $-\ln \mathrm{softmax}(\text{logits})_ y$, en **nats** ; elle attend des logits, pas des probabilités (ch. 6, détails au ch. 20) |
 | `torch.nn.CrossEntropyLoss(label_smoothing=0.1)` | la même loss avec une cible lissée (ch. 6) |
 | `torch.exp(loss)` | la perplexité d'un modèle de langage, si `loss` est la cross-entropy moyenne par token (ch. 6) |
 | `model.train()` ; `for X, y in loader:` `X, y = X.to(device), y.to(device)` ; `logits = model(X)` ; `loss = loss_fn(logits, y)` ; `opt.zero_grad()` ; `loss.backward()` ; `opt.step()` | un pas d'entraînement, dans cet ordre (ch. 20) |

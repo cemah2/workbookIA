@@ -99,7 +99,7 @@ Le hasard, lui, est partout en machine learning : les poids d'un réseau sont in
 >
 > <details><summary>Réponse</summary>
 >
-> La moyenne vaut $3\,038 / 7 = 434$ ms, du côté des 400 ; la valeur du milieu de la liste triée (95, 98, 105, **110**, 110, 120, 2 400) vaut 110 ms. Une seule requête lente a fait quadrupler la moyenne (106 ms sans elle), pas le milieu.
+> La moyenne vaut $3\ 038 / 7 = 434$ ms, du côté des 400 ; la valeur du milieu de la liste triée (95, 98, 105, **110**, 110, 120, 2 400) vaut 110 ms. Une seule requête lente a fait quadrupler la moyenne (106 ms sans elle), pas le milieu.
 >
 > </details>
 
@@ -146,7 +146,7 @@ Une **variable aléatoire** (*random variable*) $X$ associe un nombre à chaque 
 >
 > </details>
 
-> 🧮 **Rappel maths — densité : l'aire sous la courbe est une probabilité** — Pour une loi continue de densité $f$, la probabilité que $X$ tombe entre $a$ et $b$ est l'aire sous la courbe de $f$ entre $a$ et $b$ (on l'écrit $\int_a^b f(x)\,dx$, une intégrale, mais tu n'auras pas à la calculer : pense « aire »). L'aire totale sous $f$ vaut 1. Conséquence contre-intuitive : **une densité n'est pas une probabilité** et peut dépasser 1 ; seule l'aire doit rester égale à 1. Un histogramme tracé avec `density=True` (2.16) a exactement cette propriété : la hauteur de chaque barre est le comptage divisé par (nombre de valeurs comptées × largeur de la barre), si bien que l'aire totale des barres vaut 1.
+> 🧮 **Rappel maths — densité : l'aire sous la courbe est une probabilité** — Pour une loi continue de densité $f$, la probabilité que $X$ tombe entre $a$ et $b$ est l'aire sous la courbe de $f$ entre $a$ et $b$ (on l'écrit $\int_a^b f(x)\thinspace dx$, une intégrale, mais tu n'auras pas à la calculer : pense « aire »). L'aire totale sous $f$ vaut 1. Conséquence contre-intuitive : **une densité n'est pas une probabilité** et peut dépasser 1 ; seule l'aire doit rester égale à 1. Un histogramme tracé avec `density=True` (2.16) a exactement cette propriété : la hauteur de chaque barre est le comptage divisé par (nombre de valeurs comptées × largeur de la barre), si bien que l'aire totale des barres vaut 1.
 
 > 🕰️ **Mise à jour (2026) — pdf, pmf et loi catégorielle** — **En 2018 :** on appelait volontiers « pdf » la loi d'une variable discrète comme celle d'une variable continue, et « multinoulli » la loi à plusieurs issues. · **Aujourd'hui :** **pmf** (fonction de masse) pour une loi discrète, **pdf** (densité) pour une loi continue ; la loi à $K$ issues s'appelle **loi catégorielle** (*categorical distribution*), le nom des classes `Categorical` (un indice entre $0$ et $K - 1$) et `OneHotCategorical` (un vecteur one-hot) de `torch.distributions`. · **Faut-il quand même l'apprendre ?** Oui, avec ces mots-là : ce sont ceux des documentations. · *Source :* [PyTorch, « torch.distributions »](https://docs.pytorch.org/docs/stable/distributions.html).
 
@@ -184,7 +184,7 @@ En NumPy, `rng.random()` tire dans $[0, 1)$ (le 1 n'est jamais atteint), `rng.un
 
 La loi **normale** (ou **gaussienne**, la « courbe en cloche ») a pour densité
 
-$$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}$$
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \cdot e^{-\frac{(x - \mu)^2}{2\sigma^2}}$$
 
 On la note $\mathcal{N}(\mu, \sigma^2)$ : la **moyenne** $\mu$ place le sommet, l'**écart-type** $\sigma > 0$ règle la largeur ($\sigma^2$ est la **variance**). Elle est symétrique : sa moyenne, sa médiane et son mode sont égaux. Elle est positive partout mais minuscule loin du centre : à $5\sigma$ de la moyenne, sa hauteur ne vaut plus qu'environ quatre millionièmes de celle du sommet. Dans le notebook, avant 2.18, une cellule à curseurs te laisse déplacer $\mu$ et élargir $\sigma$ sur l'histogramme des nageoires des Adélie.
 
@@ -224,7 +224,7 @@ $$\mathrm{Var}(x) = \frac{1}{n - \mathrm{ddof}}\sum_{i=1}^{n}(x_i - \bar{x})^2 \
 
 avec $\mathrm{ddof} = 0$ (on divise par $n$) ou $\mathrm{ddof} = 1$ (on divise par $n - 1$).
 
-**Mini-exemple.** Pour 2, 4, 4, 4, 5, 5, 7, 9 : la moyenne vaut 5 ; les écarts −3, −1, −1, −1, 0, 0, 2, 4 ont des carrés dont la somme vaut 32. Avec ddof = 0 : variance $32 / 8 = 4$, écart-type 2. Avec ddof = 1 : variance $32 / 7 \approx 4{,}571$, écart-type $\approx 2{,}138$. Pour la liste A de la figure, la somme des carrés vaut 26 250 : variance $3\,281$ g², écart-type 57 g ; pour la liste B, 950 000 : écart-type 345 g.
+**Mini-exemple.** Pour 2, 4, 4, 4, 5, 5, 7, 9 : la moyenne vaut 5 ; les écarts −3, −1, −1, −1, 0, 0, 2, 4 ont des carrés dont la somme vaut 32. Avec ddof = 0 : variance $32 / 8 = 4$, écart-type 2. Avec ddof = 1 : variance $32 / 7 \approx 4{,}571$, écart-type $\approx 2{,}138$. Pour la liste A de la figure, la somme des carrés vaut 26 250 : variance $3\ 281$ g², écart-type 57 g ; pour la liste B, 950 000 : écart-type 345 g.
 
 > 🧮 **Rappel maths — pourquoi diviser par $n - 1$ ?** — On veut souvent estimer la variance d'une **population** entière (tous les manchots Adélie qui existent) à partir d'un **échantillon** (les 151 Adélie mesurés du dataset). En statistique, un échantillon est un **ensemble** d'observations ; au ch. 1, « un échantillon » désignait une seule ligne du dataset : le mot a les deux sens, comme *sample* en anglais, et le contexte tranche. Or les écarts sont mesurés par rapport à $\bar{x}$, la moyenne de l'échantillon, qui est le nombre rendant la somme des carrés des écarts **la plus petite possible** : autour de la vraie moyenne $\mu$, cette somme est plus grande (ou égale). Diviser par $n$ sous-estime donc la variance en moyenne ; on démontre que diviser par $n - 1$ corrige exactement ce biais (résultat admis). Le paramètre **ddof** (*delta degrees of freedom*) fixe le diviseur $n - \mathrm{ddof}$. Avec 8 valeurs, l'écart est de 14 % ; avec 1 000, il devient négligeable. Retiens surtout que les bibliothèques n'ont pas toutes la même valeur par défaut (encadré 🕰️ de la §2.8) : c'est une source classique d'écarts inexpliqués (2.R2, 2.29).
 
@@ -264,7 +264,7 @@ La loi **catégorielle** généralise Bernoulli à $K$ issues de probabilités $
 
 ### 2.3.5 · L'espérance
 
-L'**espérance** d'une variable aléatoire est la moyenne de ses valeurs pondérée par leurs probabilités (0B, 101.7.3) : $\mathbb{E}[X] = \sum_k x_k\,p_k$. C'est aussi la limite de la moyenne des tirages quand on tire de plus en plus (la loi des grands nombres, 0B, 101.7.5). Elle n'a aucune raison d'être une valeur possible : une roue qui rapporte 0 € (probabilité 0,7), 2 € (0,2) ou 10 € (0,1) a pour espérance $0 + 0{,}4 + 1 = 1{,}4$ €, un gain qu'elle ne donne jamais.
+L'**espérance** d'une variable aléatoire est la moyenne de ses valeurs pondérée par leurs probabilités (0B, 101.7.3) : $\mathbb{E}[X] = \sum_k x_k \cdot p_k$. C'est aussi la limite de la moyenne des tirages quand on tire de plus en plus (la loi des grands nombres, 0B, 101.7.5). Elle n'a aucune raison d'être une valeur possible : une roue qui rapporte 0 € (probabilité 0,7), 2 € (0,2) ou 10 € (0,1) a pour espérance $0 + 0{,}4 + 1 = 1{,}4$ €, un gain qu'elle ne donne jamais.
 
 ## 2.4 · Dépendance
 
@@ -410,7 +410,7 @@ La covariance a un défaut : son **unité** est le produit des unités (des mm �
 
 Pour se débarrasser des unités, on divise la covariance par les deux écarts-types : c'est le **coefficient de corrélation de Pearson** (*Pearson correlation coefficient*), ou simplement la **corrélation** :
 
-$$r = \frac{\mathrm{Cov}(x, y)}{\sigma_x\,\sigma_y} \in [-1, 1]$$
+$$r = \frac{\mathrm{Cov}(x, y)}{\sigma_x \cdot \sigma_y} \in [-1, 1]$$
 
 (avec le même ddof partout : il se simplifie). $r = 1$ exactement quand les points sont alignés sur une droite croissante, $r = -1$ sur une droite décroissante ; plus $|r|$ est proche de 1, plus le nuage est serré autour d'une droite. Dans le mini-exemple, $\sigma_x = \sigma_y = \sqrt{1{,}25}$ et $r = \frac{1}{1{,}25} = 0{,}8$. La corrélation ne change pas quand on change d'unité ou d'origine (degrés Celsius ou Fahrenheit, grammes ou kilogrammes) : tu le démontres en 2.8. C'est aussi le **cosinus** de l'angle entre les deux vecteurs d'écarts $(x_i - \bar{x})$ et $(y_i - \bar{y})$ (0B, 101.3.3), ce qui explique qu'elle reste entre −1 et 1.
 
@@ -422,7 +422,7 @@ $$r = \frac{\mathrm{Cov}(x, y)}{\sigma_x\,\sigma_y} \in [-1, 1]$$
 
 ![Six nuages de points et leur corrélation](figures/correlations.png)
 
-*À regarder : de gauche à droite, le nuage se desserre puis se renverse ; le dernier est une parabole, $r \approx 0$ et pourtant $y$ dépend de $x$. Dans le notebook, avant 2.27, un curseur te fait déformer un nuage de −1 à 1.*
+*À regarder : de gauche à droite, le nuage se desserre puis se renverse ; le dernier est une parabole,* $r \approx 0$ *et pourtant* $y$ *dépend de* $x$*. Dans le notebook, avant 2.27, un curseur te fait déformer un nuage de −1 à 1.*
 
 Des repères courants : $|r|$ en dessous de 0,3 environ, corrélation faible ; entre 0,3 et 0,7, modérée ; au-dessus de 0,7, forte. Ces seuils varient d'un domaine à l'autre : regarde toujours le nuage.
 
@@ -430,7 +430,7 @@ Des repères courants : $|r|$ en dessous de 0,3 environ, corrélation faible ; e
 
 ### Matrices de covariance et de corrélation
 
-> 🧮 **Rappel maths — la matrice de covariance** — Avec $p$ variables (les colonnes d'un tableau $\mathbf{X}$ de forme $(n, p)$, 0B), on range toutes les covariances deux à deux dans un tableau $p \times p$ : la case $(j, k)$ contient $\mathrm{Cov}(\text{colonne } j, \text{colonne } k)$. La **diagonale** contient les variances (la covariance d'une colonne avec elle-même), et le tableau est **symétrique** ($\mathrm{Cov}(x, y) = \mathrm{Cov}(y, x)$). La **matrice de corrélation** fait de même avec $r$ : des 1 sur la diagonale, des valeurs entre −1 et 1 ailleurs. Pour $\mathbf{X} = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 3 & 6 \\ 4 & 8 \end{pmatrix}$ (la seconde colonne est le double de la première), la matrice de covariance (ddof = 0) vaut $\begin{pmatrix} 1{,}25 & 2{,}5 \\ 2{,}5 & 5 \end{pmatrix}$ et la matrice de corrélation n'a que des 1.
+> 🧮 **Rappel maths — la matrice de covariance** — Avec $p$ variables (les colonnes d'un tableau $\mathbf{X}$ de forme $(n, p)$, 0B), on range toutes les covariances deux à deux dans un tableau $p \times p$ : la case $(j, k)$ contient $\mathrm{Cov}(\text{colonne } j, \text{colonne } k)$. La **diagonale** contient les variances (la covariance d'une colonne avec elle-même), et le tableau est **symétrique** ($\mathrm{Cov}(x, y) = \mathrm{Cov}(y, x)$). La **matrice de corrélation** fait de même avec $r$ : des 1 sur la diagonale, des valeurs entre −1 et 1 ailleurs. Pour $\mathbf{X} = \begin{pmatrix} 1 & 2 \cr 2 & 4 \cr 3 & 6 \cr 4 & 8 \end{pmatrix}$ (la seconde colonne est le double de la première), la matrice de covariance (ddof = 0) vaut $\begin{pmatrix} 1{,}25 & 2{,}5 \cr 2{,}5 & 5 \end{pmatrix}$ et la matrice de corrélation n'a que des 1.
 
 En pratique : `df.cov(numeric_only=True)` et `df.corr(numeric_only=True)` en pandas, `np.cov(X, rowvar=False)` et `np.corrcoef(X, rowvar=False)` en NumPy (sans `rowvar=False`, NumPy considère que chaque **ligne** est une variable : piège classique). La matrice de corrélation d'un tableau de features repère d'un coup d'œil les colonnes redondantes (ch. 1, 1.4) ; la matrice de covariance est le point de départ de l'analyse en composantes principales (ch. 12). Tu les calculeras pour les manchots en 2.28.
 
@@ -443,7 +443,7 @@ En pratique : `df.cov(numeric_only=True)` et `df.corr(numeric_only=True)` en pan
 
 ## 2.9 · Le quartet d'Anscombe
 
-En 1973, le statisticien Francis Anscombe publie quatre petits jeux de 11 points $(x, y)$ qui ont les **mêmes** statistiques : moyenne de $x$ égale à 9, moyenne de $y$ à 7,50, mêmes variances, corrélation 0,816 et même droite de régression $y = 3 + 0{,}5\,x$. Leurs nuages n'ont pourtant rien en commun : un nuage allongé ordinaire, une courbe, une droite parfaite dérangée par un point isolé, et une colonne verticale plus un point extrême.
+En 1973, le statisticien Francis Anscombe publie quatre petits jeux de 11 points $(x, y)$ qui ont les **mêmes** statistiques : moyenne de $x$ égale à 9, moyenne de $y$ à 7,50, mêmes variances, corrélation 0,816 et même droite de régression $y = 3 + 0{,}5 \cdot x$. Leurs nuages n'ont pourtant rien en commun : un nuage allongé ordinaire, une courbe, une droite parfaite dérangée par un point isolé, et une colonne verticale plus un point extrême.
 
 ![Le quartet d'Anscombe](figures/anscombe.png)
 

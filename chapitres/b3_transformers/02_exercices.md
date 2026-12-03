@@ -28,7 +28,7 @@ e) Vrai ou faux : pour entraîner l'attention de Bahdanau, des paires de phrases
 *Fiche §203.2 · parcours R*
 
 a) Un dictionnaire Python rend la valeur de la clé égale à la requête. L'attention rend : (A) la valeur de la clé la plus proche de la requête, et elle seule, comme un dictionnaire qui tolérerait les fautes de frappe ; (B) une moyenne des valeurs, pondérée par la ressemblance de la requête à chaque clé ; (C) la clé la plus proche de la requête.
-b) Vrai ou faux : dans une auto-attention, la requête, la clé et la valeur d'un même token sont égales, puisqu'elles viennent toutes du même vecteur $\mathbf{x}_i$.
+b) Vrai ou faux : dans une auto-attention, la requête, la clé et la valeur d'un même token sont égales, puisqu'elles viennent toutes du même vecteur $\mathbf x_i$.
 c) Avec $\mathbf{q} = (1, 3)$, $\mathbf{k} = (2, 2)$ et $d_k = 2$, que vaut le score mis à l'échelle $\mathbf{q} \cdot \mathbf{k} / \sqrt{d_k}$, à 2 décimales ?
 d) Une requête donne les scores $(0 ;\ 0 ;\ \ln 3)$ à trois clés. Que vaut le poids de la troisième clé, à 1 décimale ?
 e) Pour **une** requête, la sortie de l'attention a la forme : (A) $(S,)$, un poids par clé ; (B) $(S, d_v)$, une valeur par clé, multipliée par son poids ; (C) $(d_v,)$, une seule moyenne de valeurs.
@@ -37,10 +37,10 @@ e) Pour **une** requête, la sortie de l'attention a la forme : (A) $(S,)$, un p
 *Fiche §203.2 · parcours R, M*
 
 a) Les composantes de $\mathbf{q}$ et de $\mathbf{k}$ sont indépendantes, centrées, de variance 1, et $d_k = 256$. Quel est l'écart-type du produit scalaire $\mathbf{q} \cdot \mathbf{k}$ ?
-b) Vrai ou faux : avec les mêmes hypothèses, des scores divisés par $\sqrt{d_k}$ ont le même écart-type pour $d_k = 16$ que pour $d_k = 1\,024$.
+b) Vrai ou faux : avec les mêmes hypothèses, des scores divisés par $\sqrt{d_k}$ ont le même écart-type pour $d_k = 16$ que pour $d_k = 1\ 024$.
 c) Une softmax **saturée** : (A) donne presque tout le poids au plus grand score, et ses dérivées sont presque nulles ; (B) donne des poids presque égaux à toutes les clés, quelle que soit la requête, et ses dérivées explosent ; (C) donne des poids négatifs aux plus petits scores.
 d) Si l'on divisait les scores par $d_k$ au lieu de $\sqrt{d_k}$, avec $d_k$ grand : (A) la softmax resterait la même, à un facteur près ; (B) la softmax saturerait encore plus vite ; (C) les poids seraient presque uniformes.
-e) Vrai ou faux : la division par $\sqrt{d_k}$ compense la taille des valeurs $\mathbf{v}_j$, qui grandit avec $d_v$.
+e) Vrai ou faux : la division par $\sqrt{d_k}$ compense la taille des valeurs $\mathbf v_j$, qui grandit avec $d_v$.
 
 ### B3.Q4 — Masque causal : qui a le droit de regarder qui ? 🧠 ⏱️ 3 min
 *Fiche §203.3 · parcours R*
@@ -84,7 +84,7 @@ e) RoPE, base 10 000, $d_h = 64$ : quel est l'angle de rotation de la paire $i =
 a) Un bloc **pré-LN** écrit sa sous-couche d'attention : (A) $\mathbf{h} = \operatorname{LN}\big(\mathbf{x} + \operatorname{MHA}(\mathbf{x})\big)$ ; (B) $\mathbf{h} = \operatorname{MHA}\big(\operatorname{LN}(\mathbf{x})\big)$ ; (C) $\mathbf{h} = \mathbf{x} + \operatorname{MHA}\big(\operatorname{LN}(\mathbf{x})\big)$.
 b) Vrai ou faux : dans un Transformer pré-LN, ce qu'un bloc ajoute au flux résiduel arrive à la sortie du dernier bloc sans passer par aucune layer norm.
 c) D'après Xiong et coll. (2020), à l'initialisation d'un Transformer post-LN : (A) ce sont les couches les plus hautes, près de la sortie, qui reçoivent les plus forts gradients, d'où une montée lente du learning rate au début ; (B) les gradients des paramètres proches de l'entrée explosent dès les premiers pas, et un gradient clipping à 1 suffit à stabiliser l'entraînement ; (C) les gradients sont bien répartis, et aucun warmup n'est nécessaire.
-d) Combien de paramètres a le MLP d'un bloc avec $d = 512$, $F = 2\,048$ et des biais ?
+d) Combien de paramètres a le MLP d'un bloc avec $d = 512$, $F = 2\ 048$ et des biais ?
 e) Vrai ou faux : sans connexions résiduelles, un Transformer de 12 blocs s'entraîne aussi bien, grâce à ses layer norms.
 
 ### B3.Q9 — BERT, GPT, T5 : quel masque, quel objectif, quel usage ? 🧠 ⏱️ 3 min
@@ -121,7 +121,7 @@ a) Multiplier par 8 la longueur du contexte multiplie la mémoire de la matrice 
 b) Vrai ou faux : FlashAttention se trompe un peu : ses sorties s'écartent de celles de l'attention directe de quelques pour cent, un prix accepté pour la vitesse.
 c) FlashAttention réduit : (A) le nombre de paramètres ; (B) le nombre de FLOPs, qui devient linéaire en $T$ ; (C) la mémoire et les lectures-écritures, pas les FLOPs.
 d) Dans un décodeur causal de dimension $d = 768$, à partir de combien de tokens de contexte l'attention d'une couche coûte-t-elle autant que ses couches denses ?
-e) Vrai ou faux : avec $d = 4\,096$ et un contexte de 100 000 tokens, l'attention fait la plus grande part du calcul d'une couche.
+e) Vrai ou faux : avec $d = 4\ 096$ et un contexte de 100 000 tokens, l'attention fait la plus grande part du calcul d'une couche.
 
 <a id="rappels"></a>
 
@@ -154,7 +154,7 @@ a) `layer_norm` de $\mathbf{x} = (1, 2, 3, 6)$ avec $\gamma = 1$, $\beta = 0$ et
 b) Vrai ou faux : la layer norm calcule sa moyenne et sa variance sur le batch, comme la batchnorm.
 c) Pour $\mathbf{y} = \mathbf{x} + F(\mathbf{x})$, la jacobienne $\partial \mathbf{y} / \partial \mathbf{x}$ vaut : (A) $\partial F / \partial \mathbf{x}$ seul, puisque $\mathbf{x}$ ne dépend d'aucun poids ; (B) $\mathbf{I} + \partial F / \partial \mathbf{x}$ ; (C) $\mathbf{I}$.
 d) Vrai ou faux : une layer norm donne le même résultat pour un token, quels que soient la taille du batch et le reste de la séquence.
-e) Combien de paramètres a une layer norm de dimension $d = 1\,600$ (celle de GPT-2 XL) ?
+e) Combien de paramètres a une layer norm de dimension $d = 1\ 600$ (celle de GPT-2 XL) ?
 
 <a id="papier"></a>
 
@@ -166,21 +166,21 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 **Objectif :** calculer à la main une auto-attention complète sur trois tokens, des projections à la sortie.
 **Prérequis :** fiche §203.2 · ch. 17 (softmax stable) · 0B (produit matriciel) · **Parcours :** R, M
 
-Trois tokens ont pour vecteurs d'entrée $\mathbf{x}_0 = (1, 0)$, $\mathbf{x}_1 = (0, 1)$ et $\mathbf{x}_2 = (1, 1)$ : ce sont les lignes 0, 1 et 2 de $\mathbf{X}$, de forme $(3, 2)$. Les projections, sans biais, avec la convention $\mathbf{q}_i = \mathbf{x}_i \mathbf{W}_Q$ :
+Trois tokens ont pour vecteurs d'entrée $\mathbf x_0 = (1, 0)$, $\mathbf x_1 = (0, 1)$ et $\mathbf x_2 = (1, 1)$ : ce sont les lignes 0, 1 et 2 de $\mathbf{X}$, de forme $(3, 2)$. Les projections, sans biais, avec la convention $\mathbf q_i = \mathbf x_i \mathbf W_Q$ :
 
-$$\mathbf{W}_Q = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}, \qquad \mathbf{W}_K = \begin{pmatrix} 1 & 0 \\ 1 & 2 \end{pmatrix}, \qquad \mathbf{W}_V = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}.$$
+$$\mathbf W_Q = \begin{pmatrix} 0 & 1 \cr 1 & 1 \end{pmatrix}, \qquad \mathbf W_K = \begin{pmatrix} 1 & 0 \cr 1 & 2 \end{pmatrix}, \qquad \mathbf W_V = \begin{pmatrix} 1 & -1 \cr 0 & 2 \end{pmatrix}.$$
 
-Ainsi $d_k = d_v = 2$. Il n'y a pas de masque : chaque requête regarde les trois clés. On note $s_{ij} = \mathbf{q}_i \cdot \mathbf{k}_j / \sqrt{d_k}$ le score de la requête $i$ pour la clé $j$, $\alpha_{ij}$ son poids après la softmax sur les clés, et $\mathbf{o}_i = \sum_j \alpha_{ij} \mathbf{v}_j$ la sortie du token $i$. Arrondis à 3 décimales.
+Ainsi $d_k = d_v = 2$. Il n'y a pas de masque : chaque requête regarde les trois clés. On note $s_{ij} = \mathbf q_i \cdot \mathbf k_j / \sqrt{d_k}$ le score de la requête $i$ pour la clé $j$, $\alpha_{ij}$ son poids après la softmax sur les clés, et $\mathbf o_i = \sum_j \alpha_{ij} \mathbf v_j$ la sortie du token $i$. Arrondis à 3 décimales.
 
-a) La requête $\mathbf{q}_2$, en liste.
+a) La requête $\mathbf q_2$, en liste.
 b) Le score $s_{2,1}$.
 c) Le poids $\alpha_{2,1}$.
-d) La sortie $\mathbf{o}_2$, en liste.
+d) La sortie $\mathbf o_2$, en liste.
 e) Le poids $\alpha_{2,2}$ que l'on obtiendrait **sans** la division par $\sqrt{d_k}$.
 f) Vrai ou faux : $\alpha_{0,1} > \alpha_{0,2}$.
 g) La somme $\alpha_{0,0} + \alpha_{1,0} + \alpha_{2,0}$ de la colonne 0 de la carte d'attention.
 
-Dans ta copie : écris $\mathbf{Q}$, $\mathbf{K}$, $\mathbf{V}$, la matrice des scores $3 \times 3$ et la carte d'attention entière, et vérifie que chaque ligne fait 1. Que devient la ligne 2 de la carte si l'on multiplie $\mathbf{W}_Q$ par 10 ?
+Dans ta copie : écris $\mathbf{Q}$, $\mathbf{K}$, $\mathbf{V}$, la matrice des scores $3 \times 3$ et la carte d'attention entière, et vérifie que chaque ligne fait 1. Que devient la ligne 2 de la carte si l'on multiplie $\mathbf W_Q$ par 10 ?
 
 ### Ex B3.2 — Le même calcul avec un masque causal ✏️ ★ ⏱️ 10 min
 **Objectif :** appliquer un masque causal à la main, et voir la différence entre l'alignement en bas à droite (KV cache) et celui de `is_causal=True`.
@@ -190,14 +190,14 @@ Reprends $\mathbf{Q}$, $\mathbf{K}$ et $\mathbf{V}$ de ✏️ B3.1, avec cette f
 
 a) Le nombre de cases `True` de `causal_mask(3)`.
 b) La ligne 1 de la carte d'attention masquée (les trois poids $\alpha_{1,0}$, $\alpha_{1,1}$, $\alpha_{1,2}$), en liste.
-c) La sortie masquée $\mathbf{o}_1$, en liste.
-d) La sortie masquée $\mathbf{o}_0$, en liste.
-e) Vrai ou faux : la sortie $\mathbf{o}_2$ est la même avec et sans le masque.
+c) La sortie masquée $\mathbf o_1$, en liste.
+d) La sortie masquée $\mathbf o_0$, en liste.
+e) Vrai ou faux : la sortie $\mathbf o_2$ est la même avec et sans le masque.
 f) Avec un KV cache, les tokens 1 et 2 arrivent comme $L = 2$ nouvelles requêtes face aux $S = 3$ clés des tokens 0, 1 et 2. Avec `causal_mask(2, 3)` de ta librairie, combien de clés la requête 0 de ce calcul (le token 1) a-t-elle le droit de voir ?
 g) Et combien en voit-elle avec `F.scaled_dot_product_attention(..., is_causal=True)`, qui aligne le triangle en haut à gauche quand $L \ne S$ ?
 h) Vrai ou faux : avec le masque transposé (`np.triu` au lieu de `np.tril`, le bug du 🐛 B3.17), la sortie du token 2 dépend des trois tokens.
 
-Dans ta copie : écris `causal_mask(2, 3)`. Vérifie que les deux sorties du calcul de f) sont exactement $\mathbf{o}_1$ et $\mathbf{o}_2$ de ce calcul masqué. Pourquoi le résultat de g) est-il un bug pour un KV cache ?
+Dans ta copie : écris `causal_mask(2, 3)`. Vérifie que les deux sorties du calcul de f) sont exactement $\mathbf o_1$ et $\mathbf o_2$ de ce calcul masqué. Pourquoi le résultat de g) est-il un bug pour un KV cache ?
 
 ### Ex B3.3 — Suivre les formes dans l'attention multi-têtes et compter ses paramètres ✏️ ★★ ⏱️ 15 min
 **Objectif :** suivre les formes d'une attention multi-têtes, de l'entrée aux poids de chaque tête, et compter ses paramètres, avec et sans GQA.
@@ -205,14 +205,14 @@ Dans ta copie : écris `causal_mask(2, 3)`. Vérifie que les deux sorties du cal
 
 Une attention multi-têtes de dimension $d = 384$ à $H = 6$ têtes, avec des biais partout (quatre matrices $(d, d)$ et quatre biais $(d,)$, comme `multi_head_attention` de ta librairie), reçoit un batch de $N = 4$ séquences de $T = 10$ tokens : $\mathbf{X}$ a la forme $(4, 10, 384)$. Donne les formes entre guillemets.
 
-a) La forme de $\mathbf{Q} = \mathbf{X}\mathbf{W}_Q + \mathbf{b}_Q$.
+a) La forme de $\mathbf{Q} = \mathbf{X}\mathbf W_Q + \mathbf b_Q$.
 b) La forme de $\mathbf{Q}$ après `split_heads`.
 c) La forme des poids d'attention rendus par `multi_head_attention` (le second résultat ; relis sa docstring).
 d) Le nombre total de scores $\mathbf{q} \cdot \mathbf{k}$ calculés pour ce batch, toutes têtes comprises.
 e) Le nombre de paramètres de cette attention multi-têtes.
 f) Vrai ou faux : avec $H = 12$ têtes au lieu de 6, le nombre de paramètres est le même.
 g) La forme de `in_proj_weight` dans `nn.MultiheadAttention(384, 6)` de PyTorch (les trois matrices d'entrée empilées, dans la convention de PyTorch).
-h) Une variante en GQA garde 6 têtes de requêtes de taille 64, mais seulement 2 têtes de clés et 2 têtes de valeurs, de taille 64 aussi : $\mathbf{W}_K$ et $\mathbf{W}_V$ ont la forme $(384, 128)$, avec leurs biais. Combien de paramètres a cette attention, $\mathbf{W}_Q$ et $\mathbf{W}_O$ compris ?
+h) Une variante en GQA garde 6 têtes de requêtes de taille 64, mais seulement 2 têtes de clés et 2 têtes de valeurs, de taille 64 aussi : $\mathbf W_K$ et $\mathbf W_V$ ont la forme $(384, 128)$, avec leurs biais. Combien de paramètres a cette attention, $\mathbf W_Q$ et $\mathbf W_O$ compris ?
 i) Une attention croisée : les requêtes viennent de ces 10 tokens, les clés et les valeurs des 25 tokens de sortie d'un encodeur. Quelle est la forme des poids d'attention ?
 
 Dans ta copie : que se passe-t-il avec $H = 5$ ? Quelles sont les formes de $\mathbf{K}$ après le découpage dans la variante GQA de h), et par combien son KV cache est-il plus petit ?
@@ -221,7 +221,7 @@ Dans ta copie : que se passe-t-il avec $H = 5$ ? Quelles sont les formes de $\ma
 **Objectif :** calculer des valeurs de l'encodage sinusoïdal et vérifier qu'un décalage de position agit comme une rotation de chaque paire de colonnes.
 **Prérequis :** fiche §203.5 (encodage sinusoïdal, matrice du décalage) · 0B (sinus, cosinus, radians) · **Parcours :** M
 
-On prend $d = 8$ et la base 10 000 : $PE_{p, 2i} = \sin(p\,\omega_i)$ et $PE_{p, 2i+1} = \cos(p\,\omega_i)$, avec $\omega_i = 10000^{-2i/d}$ et $i = 0, 1, 2, 3$. Les angles sont en **radians** ; arrondis à 4 décimales, sauf en a) (à l'entier) et en b) (à 3 décimales).
+On prend $d = 8$ et la base 10 000 : $PE_{p, 2i} = \sin(p \cdot \omega_i)$ et $PE_{p, 2i+1} = \cos(p \cdot \omega_i)$, avec $\omega_i = 10000^{-2i/d}$ et $i = 0, 1, 2, 3$. Les angles sont en **radians** ; arrondis à 4 décimales, sauf en a) (à l'entier) et en b) (à 3 décimales).
 
 a) La période de la paire $i = 2$ (colonnes 4 et 5), en positions, arrondie à l'entier.
 b) $PE_{25, 0}$.
@@ -241,7 +241,7 @@ Dans ta copie : vérifie que $e^2 + f^2 = 1$ et dis pourquoi c'était attendu. Q
 **Objectif :** compter les paramètres d'un GPT bloc par bloc, retrouver le compte exact de GPT-2 small et celui du mini-GPT du notebook.
 **Prérequis :** Ex B3.3 · ch. 16 (paramètres d'une couche dense) · fiche §203.6 (compter les paramètres d'un bloc), §203.7 · **Parcours :** R, M
 
-GPT-2 small, d'après son `config.json` : 12 blocs pré-LN, $d = 768$, 12 têtes, $V = 50\,257$ tokens, 1 024 positions apprises, un MLP de largeur $F = 4d$, des biais dans toutes les couches denses, deux layer norms par bloc ($\gamma$ et $\beta$) et une layer norm finale ; la couche de sortie réutilise la table des tokens (poids liés) et n'a pas de biais.
+GPT-2 small, d'après son `config.json` : 12 blocs pré-LN, $d = 768$, 12 têtes, $V = 50\ 257$ tokens, 1 024 positions apprises, un MLP de largeur $F = 4d$, des biais dans toutes les couches denses, deux layer norms par bloc ($\gamma$ et $\beta$) et une layer norm finale ; la couche de sortie réutilise la table des tokens (poids liés) et n'a pas de biais.
 
 **Attention aux « 117M ».** Le tableau 2 de l'article de GPT-2 (Radford et coll., 2019) annonce « 117M » pour ce modèle (et « 345M » pour medium). Ce nombre est faux : le dépôt officiel `openai/gpt-2` reconnaît une erreur de comptage. Le modèle publié a exactement le nombre de paramètres que rend `sum(p.numel() for p in model.parameters())`, et c'est ce nombre que tu dois retrouver.
 
@@ -270,24 +270,24 @@ Hypothèses : $\mathbf{q} = (q_1, \dots, q_{d_k})$ et $\mathbf{k} = (k_1, \dots,
 4. Les composantes sont maintenant de moyenne $\mu \ne 0$ et de variance 1. Montre que $\mathbb{E}[\mathbf{q} \cdot \mathbf{k}] = d_k \mu^2$ et que $\operatorname{Var}(q_c k_c) = 1 + 2\mu^2$. Un même décalage ajouté à tous les scores d'une ligne change-t-il les poids de la softmax (ch. 17) ? Qu'est-ce qui compte alors pour la saturation ?
 5. **La saturation, chiffrée.** Une requête et deux clés, de scores $(s, 0)$. Montre que le poids de la première clé vaut $p = \sigma(s) = 1/(1 + e^{-s})$, et que $\partial p / \partial s = p(1 - p)$. Calcule $p$ et $p(1 - p)$ pour $s = 8$ (un écart-type de score pour $d_k = 64$, sans la division) et pour $s = 1$ (le même écart après la division par $\sqrt{64}$). Par combien la dérivée $\partial p / \partial s$ est-elle multipliée quand on passe de $s = 8$ à $s = 1$ ?
 6. Si l'on divisait par $d_k$ au lieu de $\sqrt{d_k}$, que vaudrait l'écart-type des scores pour $d_k = 64$ ? Calcule $p$ pour un écart de scores égal à cet écart-type, et dis ce que deviendrait l'attention.
-7. Un modèle qui apprend $\mathbf{W}_Q$ pourrait réduire lui-même l'échelle de ses scores. Pourquoi fixer quand même $1/\sqrt{d_k}$ dès le départ ?
+7. Un modèle qui apprend $\mathbf W_Q$ pourrait réduire lui-même l'échelle de ses scores. Pourquoi fixer quand même $1/\sqrt{d_k}$ dès le départ ?
 
 ### Ex B3.7 — RoPE : la rotation rend q_m · k_n fonction de m − n seulement ∂ ★★★ ⏱️ 35 min
 **Objectif :** démontrer la propriété de RoPE en dimension 2, puis en dimension $d_h$, et la comparer à l'encodage additif.
 **Prérequis :** Ex B3.4 · fiche §203.5 (RoPE, encadré 🧮 sur la rotation d'un vecteur du plan) · **Parcours :** M
 
-On note $R_\varphi$ la matrice de rotation d'angle $\varphi$ de la fiche, et, pour RoPE en dimension 2 avec la fréquence $\theta$, $R_{m\theta}$ la rotation de la position $m$ : l'indice est toujours un **angle** ($R_{(n-m)\theta}$ tourne de $(n - m)\,\theta$ radians). Les vecteurs s'écrivent en colonne.
+On note $R_\varphi$ la matrice de rotation d'angle $\varphi$ de la fiche, et, pour RoPE en dimension 2 avec la fréquence $\theta$, $R_{m\theta}$ la rotation de la position $m$ : l'indice est toujours un **angle** ($R_{(n-m)\theta}$ tourne de $(n - m) \cdot \theta$ radians). Les vecteurs s'écrivent en colonne.
 
-> 🧮 **Rappel maths — produit scalaire et transposée d'un produit** — Pour deux vecteurs colonnes, $\langle \mathbf{a}, \mathbf{b} \rangle = \mathbf{a}^\top \mathbf{b}$. La transposée d'un produit inverse l'ordre : $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$, donc $(\mathbf{A}\mathbf{x})^\top = \mathbf{x}^\top \mathbf{A}^\top$. Exemple : $\mathbf{A} = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $\mathbf{x} = (1, 1)^\top$ : $\mathbf{A}\mathbf{x} = (3, 1)^\top$, et $\mathbf{x}^\top \mathbf{A}^\top = (1, 1) \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} = (3, 1)$.
+> 🧮 **Rappel maths — produit scalaire et transposée d'un produit** — Pour deux vecteurs colonnes, $\langle \mathbf{a}, \mathbf{b} \rangle = \mathbf{a}^\top \mathbf{b}$. La transposée d'un produit inverse l'ordre : $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$, donc $(\mathbf{A}\mathbf{x})^\top = \mathbf{x}^\top \mathbf{A}^\top$. Exemple : $\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 0 & 1 \end{pmatrix}$, $\mathbf{x} = (1, 1)^\top$ : $\mathbf{A}\mathbf{x} = (3, 1)^\top$, et $\mathbf{x}^\top \mathbf{A}^\top = (1, 1) \begin{pmatrix} 1 & 0 \cr 2 & 1 \end{pmatrix} = (3, 1)$.
 
 Réponds dans ta copie.
 
 1. Montre que $\langle R_{m\theta} \mathbf{q}, R_{n\theta} \mathbf{k} \rangle = \mathbf{q}^\top R_{m\theta}^\top R_{n\theta} \mathbf{k}$, puis, avec les propriétés de l'encadré de la fiche, que $\langle R_{m\theta} \mathbf{q}, R_{n\theta} \mathbf{k} \rangle = \langle \mathbf{q}, R_{(n-m)\theta} \mathbf{k} \rangle$.
 2. Développe : montre que $\langle \mathbf{q}, R_\varphi \mathbf{k} \rangle = (\mathbf{q} \cdot \mathbf{k}) \cos\varphi + (q_2 k_1 - q_1 k_2) \sin\varphi$. Vérifie ta formule sur l'exemple de la fiche ($\mathbf{q} = (1, 2)$, $\mathbf{k} = (3, -1)$, $\theta = 0{,}5$ : écarts $+3$ et $-3$).
 3. **Application.** $\theta = \pi/6$, $\mathbf{q} = (2, 1)$, $\mathbf{k} = (1, 1)$. Calcule le score $\langle R_{m\theta} \mathbf{q}, R_{n\theta} \mathbf{k} \rangle$ pour $(m, n) = (0, 0)$, $(5, 2)$, $(1, 4)$ et $(7, 10)$. Que remarques-tu ?
-4. En dimension $d_h$, RoPE tourne chaque paire $i$ d'un angle $m\,\theta_i$ : la matrice de la position $m$ est **diagonale par blocs**, un bloc $R_{m\theta_i}$ de taille $2 \times 2$ par paire (paires voisines ; avec la convention « rotate half » de ta `apply_rope`, à une permutation des coordonnées près). Montre que la propriété de la question 1 reste vraie, chaque paire ayant sa propre fréquence.
+4. En dimension $d_h$, RoPE tourne chaque paire $i$ d'un angle $m \cdot \theta_i$ : la matrice de la position $m$ est **diagonale par blocs**, un bloc $R_{m\theta_i}$ de taille $2 \times 2$ par paire (paires voisines ; avec la convention « rotate half » de ta `apply_rope`, à une permutation des coordonnées près). Montre que la propriété de la question 1 reste vraie, chaque paire ayant sa propre fréquence.
 5. Montre que $\lVert R_{m\theta} \mathbf{q} \rVert = \lVert \mathbf{q} \rVert$ pour tout $d_h$. Pourquoi est-ce une bonne nouvelle pour la mise à l'échelle de ∂ B3.6 ?
-6. **Comparaison.** Avec l'encodage additif, la requête et la clé viennent de $\mathbf{x}_m + \mathbf{p}_m$ et $\mathbf{x}_n + \mathbf{p}_n$ ($\mathbf{p}$ sinusoïdal, sans projection pour simplifier). Développe $(\mathbf{x}_m + \mathbf{p}_m) \cdot (\mathbf{x}_n + \mathbf{p}_n)$ en quatre termes. Lesquels dépendent de $m$ et $n$ séparément, et lequel seulement de $n - m$ ?
+6. **Comparaison.** Avec l'encodage additif, la requête et la clé viennent de $\mathbf x_m + \mathbf p_m$ et $\mathbf x_n + \mathbf p_n$ ($\mathbf{p}$ sinusoïdal, sans projection pour simplifier). Développe $(\mathbf x_m + \mathbf p_m) \cdot (\mathbf x_n + \mathbf p_n)$ en quatre termes. Lesquels dépendent de $m$ et $n$ séparément, et lequel seulement de $n - m$ ?
 7. **KV cache.** Avec RoPE, on tourne chaque clé selon sa position **avant** de la ranger dans le cache. Montre, avec la question 1, que cette clé tournée reste juste pour toutes les requêtes qui viendront ensuite, quelle que soit leur position.
 
 ### Ex B3.8 — Fermi : FLOPs d'entraînement (≈ 6 N D), ton mini-GPT sur CPU, GPT-3, et la mémoire du KV cache 🧮 ★★ ⏱️ 20 min
@@ -296,7 +296,7 @@ Réponds dans ta copie.
 
 Hypothèses de calcul (des ordres de grandeur, pas des mesures) :
 - **ton mini-GPT** : le nombre de paramètres $N$ de ✏️ B3.5 j) ; 4 blocs, $d = 128$, contexte $T = 128$ ; en mode rapide, 600 itérations de 32 séquences de 128 tokens ; en mode complet, 5 000 itérations ; ton processeur soutient environ $10^{11}$ FLOP/s en float32 ;
-- **GPT-3** (Brown et coll., 2020, tableau 2.1) : 175 milliards de paramètres, 96 couches, $d = 12\,288$, contexte de 2 048 tokens, entraîné sur 300 milliards de tokens ; on suppose des GPU qui soutiennent chacun $3 \times 10^{13}$ FLOP/s ;
+- **GPT-3** (Brown et coll., 2020, tableau 2.1) : 175 milliards de paramètres, 96 couches, $d = 12\ 288$, contexte de 2 048 tokens, entraîné sur 300 milliards de tokens ; on suppose des GPU qui soutiennent chacun $3 \times 10^{13}$ FLOP/s ;
 - **Qwen3-8B** (`config.json` du Hub) : 36 couches, 8 têtes de clés et de valeurs de taille 128 (GQA), valeurs en bfloat16 (2 octets) ; ses poids occupent environ 16 Go (dans tout l'exercice, 1 Go = $10^9$ octets : le GPU de la question 6 a $24 \times 10^9$ octets) ;
 - on néglige le terme de l'attention dans $6ND$, sauf à la question 2.
 
@@ -347,7 +347,7 @@ Lis A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. Gomez, Ł. Kai
 5. **Le tableau 1** (section 4). Compare la complexité par couche, les opérations séquentielles et la longueur maximale des chemins de l'auto-attention et d'une couche récurrente. À quelle condition l'auto-attention est-elle moins coûteuse ? Que proposent les auteurs pour les séquences très longues, et à quel prix ?
 6. **Embeddings et positions** (sections 3.4 et 3.5). Que partagent les auteurs entre les couches d'embedding et la couche de sortie, et par quoi multiplient-ils les poids d'embedding ? Entre quelles valeurs vont les longueurs d'onde des sinusoïdes ? Pourquoi les auteurs ont-ils choisi des sinusoïdes (relie leur argument à ✏️ B3.4), et que montre la ligne (E) du tableau 3 ?
 7. **L'entraînement** (section 5). Sur quelles données, avec quel vocabulaire ? Combien de temps par pas et combien de pas pour le modèle de base, et pour le grand modèle ? Écris l'équation (3) du learning rate et calcule sa valeur maximale pour $d_{\text{model}} = 512$ et 4 000 pas de warmup. Quelles régularisations, et que fait le label smoothing à la perplexité ?
-8. **Les résultats** (tableaux 2 et 3, section 6). Quels BLEU sur l'anglais-allemand et sur l'anglais-français ? Compare le BLEU anglais-français du résumé et celui de la section 6.1 : que remarques-tu ? Retrouve le coût d'entraînement du modèle de base du tableau 2 à partir de la note 5 et de la section 5.2. Que montrent les lignes (A) du tableau 3 sur le nombre de têtes ? Compte enfin les paramètres du modèle de base (6 + 6 couches, $d_{\text{model}} = 512$, $d_{ff} = 2\,048$, un vocabulaire partagé de 37 000 tokens, une seule matrice d'embedding) et compare aux 65 millions du tableau 3.
+8. **Les résultats** (tableaux 2 et 3, section 6). Quels BLEU sur l'anglais-allemand et sur l'anglais-français ? Compare le BLEU anglais-français du résumé et celui de la section 6.1 : que remarques-tu ? Retrouve le coût d'entraînement du modèle de base du tableau 2 à partir de la note 5 et de la section 5.2. Que montrent les lignes (A) du tableau 3 sur le nombre de têtes ? Compte enfin les paramètres du modèle de base (6 + 6 couches, $d_{\text{model}} = 512$, $d_{ff} = 2\ 048$, un vocabulaire partagé de 37 000 tokens, une seule matrice d'embedding) et compare aux 65 millions du tableau 3.
 9. **Et aujourd'hui** (fiche §203.6 et §203.7). Donne quatre différences entre ce Transformer de 2017 et le bloc d'un LLM de 2026.
 
 ### Ex B3.31 — Lire un article en 40 minutes : « Attention Is All You Need », figures et tableaux d'abord 📄 ★★ ⏱️ 45 min

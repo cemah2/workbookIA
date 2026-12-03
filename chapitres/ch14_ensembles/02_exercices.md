@@ -126,7 +126,7 @@ Des questions sur les chapitres précédents, pour ne pas oublier.
 ### 14.R1 — Ch. 13 : de mémoire, le gradient de la log-loss ; un nœud pondéré 🔁 ★ ⏱️ 5 min
 *Ch. 13 (fiche §13.2.1, régression logistique ; §13.5.2, impuretés) · parcours R, M, C*
 
-Sans rouvrir le ch. 13, écris d'abord **de mémoire** la log-loss d'un exemple de label $y \in \{0, 1\}$ prédit $\hat p = \sigma(z)$, et sa dérivée par rapport au score $z$ (le ∂ 14.4 et le gradient boosting de classification s'en servent).
+Sans rouvrir le ch. 13, écris d'abord **de mémoire** la log-loss d'un exemple de label $y \in \lbrace 0, 1\rbrace$ prédit $\hat p = \sigma(z)$, et sa dérivée par rapport au score $z$ (le ∂ 14.4 et le gradient boosting de classification s'en servent).
 
 a) $y = 1$ et $\hat p = 0{,}8$ : que vaut $\partial \ell / \partial z$ ?
 b) $y = 0$ et $\hat p = 0{,}8$ : même question.
@@ -202,7 +202,7 @@ d) Le nombre de régions classées 1, parmi les sept.
 e) Les classes des cinq points $P_1 = (3 ;\ 0{,}5)$, $P_2 = (0{,}5 ;\ 2{,}8)$, $P_3 = (2 ;\ 0{,}5)$, $P_4 = (0{,}2 ;\ 1{,}5)$ et $P_5 = (2{,}5 ;\ 2{,}5)$, dans l'ordre (une liste).
 f) On remplace $w_C = -3$ par $w_C = -1$. Le nombre de régions classées 1.
 g) Les vraies classes de $P_1$ à $P_5$ sont $(1, 1, 0, 0, 1)$. L'accuracy de l'apprenant A **seul** sur ces cinq points (il prédit 1 de son côté positif, 0 sinon).
-h) On code chaque apprenant par $s_m(\mathbf{x}) = +1$ de son côté positif et $-1$ de l'autre. Le score s'écrit alors $\frac12 \sum_m w_m\, s_m(\mathbf{x}) + c$, avec une constante $c$. La valeur de $c$, avec les poids de départ.
+h) On code chaque apprenant par $s_m(\mathbf{x}) = +1$ de son côté positif et $-1$ de l'autre. Le score s'écrit alors $\frac12 \sum_m w_m \cdot s_m(\mathbf{x}) + c$, avec une constante $c$. La valeur de $c$, avec les poids de départ.
 
 Dans ta copie : C a un poids négatif. Par quel apprenant de poids **positif** pourrait-on le remplacer sans changer aucune frontière, et que faudrait-il changer au seuil ? Pourquoi est-ce la convention d'AdaBoost ?
 
@@ -210,10 +210,10 @@ Dans ta copie : C a un poids négatif. Par quel apprenant de poids **positif** p
 **Objectif :** démontrer la probabilité qu'un exemple échappe à un bootstrap, sa limite et le nombre moyen d'exemples distincts, puis les vérifier numériquement.
 **Prérequis :** ch. 2 (bootstrap) · ch. 3 (événements indépendants) · 0B (logarithme, exponentielle) · fiche §14.4 · **Parcours :** M
 
-On tire $d$ indices uniformément et avec remise parmi $\{0, 1, \dots, n - 1\}$.
+On tire $d$ indices uniformément et avec remise parmi $\lbrace 0, 1, \dots, n - 1\rbrace$.
 
 1. Montre qu'un indice donné n'est **jamais** tiré avec la probabilité $(1 - 1/n)^d$. Quelle propriété des tirages utilises-tu ?
-2. On note $D$ le nombre d'indices distincts tirés. En écrivant $D$ comme une somme d'indicatrices, une par indice, montre que $\mathbb{E}[D] = n\,\big(1 - (1 - 1/n)^d\big)$.
+2. On note $D$ le nombre d'indices distincts tirés. En écrivant $D$ comme une somme d'indicatrices, une par indice, montre que $\mathbb{E}[D] = n \cdot \big(1 - (1 - 1/n)^d\big)$.
 3. Pour $d = n$, montre que $\ln\big((1 - 1/n)^n\big) = n \ln(1 - 1/n)$ et, en admettant que $\ln(1 + u) / u \to 1$ quand $u \to 0$, que $(1 - 1/n)^n \to e^{-1}$.
 4. Un ensemble a $M$ arbres, chacun sur son bootstrap indépendant de $n$ tirages parmi $n$. Montre qu'un exemple donné est out-of-bag pour **au moins un** arbre avec la probabilité $1 - \big(1 - (1 - 1/n)^n\big)^M$.
 
@@ -222,10 +222,10 @@ Vérifications numériques :
 a) $n = 8$ exemples et $d = 4$ tirages : la probabilité qu'un exemple donné ne soit jamais tiré (3 décimales).
 b) Toujours $n = 8$ et $d = 4$ : le nombre moyen d'exemples distincts (2 décimales).
 c) $d = n = 10$ : la probabilité qu'un exemple donné ne soit jamais tiré (4 décimales).
-d) $d = n = 1\,000$ : la même probabilité (4 décimales).
+d) $d = n = 1\ 000$ : la même probabilité (4 décimales).
 e) $e^{-1}$ (4 décimales).
 f) $100 \ln(1 - 1/100)$ (4 décimales).
-g) $d = n = 1\,000$ : le nombre moyen d'exemples distincts (1 décimale).
+g) $d = n = 1\ 000$ : le nombre moyen d'exemples distincts (1 décimale).
 h) $M = 10$ arbres, $n$ grand (prends la limite $e^{-1}$) : la probabilité qu'un exemple soit out-of-bag pour au moins un arbre (3 décimales).
 
 ### Ex 14.4 — Ajuster les résidus, c'est descendre le gradient de la MSE ∂ ★★ ⏱️ 20 min

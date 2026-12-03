@@ -143,7 +143,7 @@ Relis les §26.6.1 et §26.6.3 de la fiche, et la figure de la mise à jour.
 </details>
 <details><summary>Indice 2</summary>
 
-Écris la mise à jour sous la forme $Q \leftarrow (1 - \alpha)\,Q + \alpha\,y$ : $\alpha$ est le poids de la cible $y$, $1 - \alpha$ celui de l'ancienne valeur.
+Écris la mise à jour sous la forme $Q \leftarrow (1 - \alpha) \cdot Q + \alpha \cdot y$ : $\alpha$ est le poids de la cible $y$, $1 - \alpha$ celui de l'ancienne valeur.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -295,7 +295,7 @@ Relis le §26.3.7 de la fiche et son encadré 🧮.
 </details>
 <details><summary>Indice 2</summary>
 
-Le retour du coup $t$ commence par **sa propre** récompense, de poids $\gamma^0 = 1$ ; la récompense du coup $t + k$ a le poids $\gamma^k$. La récurrence $G_t = r_t + \gamma\,G_{t+1}$, à partir du dernier coup, évite les puissances.
+Le retour du coup $t$ commence par **sa propre** récompense, de poids $\gamma^0 = 1$ ; la récompense du coup $t + k$ a le poids $\gamma^k$. La récurrence $G_t = r_t + \gamma \cdot G_{t+1}$, à partir du dernier coup, évite les puissances.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -331,12 +331,12 @@ Relis les §26.6.1 et §26.6.3 de la fiche, et la figure de la mise à jour.
 </details>
 <details><summary>Indice 2</summary>
 
-Trois étapes : la cible $y$ (le max de la ligne de $s'$, ou rien si $s'$ est terminal), l'erreur $\delta = y - Q(s, a)$, puis $Q(s, a) + \alpha\,\delta$.
+Trois étapes : la cible $y$ (le max de la ligne de $s'$, ou rien si $s'$ est terminal), l'erreur $\delta = y - Q(s, a)$, puis $Q(s, a) + \alpha \cdot \delta$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le max de la ligne de $s'$ vaut 0,6 : $y = 0{,}2 + 0{,}9 \times 0{,}6 = 0{,}74$. Pour b), soustrais 0,5 ; pour c), $0{,}5 + 0{,}5\,\delta$ ; pour d), la cible n'a plus de terme $\gamma \max$ : $y = r$ ; pour e), $\alpha = 1$ ; pour f), quelle case la formule modifie-t-elle ?
+a) Le max de la ligne de $s'$ vaut 0,6 : $y = 0{,}2 + 0{,}9 \times 0{,}6 = 0{,}74$. Pour b), soustrais 0,5 ; pour c), $0{,}5 + 0{,}5 \cdot \delta$ ; pour d), la cible n'a plus de terme $\gamma \max$ : $y = r$ ; pour e), $\alpha = 1$ ; pour f), quelle case la formule modifie-t-elle ?
 
 </details>
 
@@ -354,7 +354,7 @@ SARSA remplace $\max_{a'} Q(s', a')$ par $Q(s', a')$ de l'action **choisie**. Le
 </details>
 <details><summary>Indice 3</summary>
 
-a) L'action 2 est la troisième valeur de la ligne, 0,3 : $y = 0{,}2 + 0{,}9 \times 0{,}3 = 0{,}47$. Pour b), $0{,}5 + 0{,}5\,(y - 0{,}5)$ ; pour c), reprends le c) de l'Ex 26.3 ; pour d), que vaut $Q(s', 1)$ par rapport au max ? Pour e), relis la définition de on-policy.
+a) L'action 2 est la troisième valeur de la ligne, 0,3 : $y = 0{,}2 + 0{,}9 \times 0{,}3 = 0{,}47$. Pour b), $0{,}5 + 0{,}5 \cdot (y - 0{,}5)$ ; pour c), reprends le c) de l'Ex 26.3 ; pour d), que vaut $Q(s', 1)$ par rapport au max ? Pour e), relis la définition de on-policy.
 
 </details>
 
@@ -385,12 +385,12 @@ Relis le §26.6.4 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-Fais un tableau : une ligne par épisode, une colonne par état, et remplis-le **dans l'ordre des pas** (état 0, puis 1, puis 2). La cible de l'état 2 vaut 1 (l'état 3 est terminal) ; celle de l'état $s < 2$ vaut $0{,}9\,Q(s + 1)$, avec la valeur de $Q(s + 1)$ **au moment** de la mise à jour.
+Fais un tableau : une ligne par épisode, une colonne par état, et remplis-le **dans l'ordre des pas** (état 0, puis 1, puis 2). La cible de l'état 2 vaut 1 (l'état 3 est terminal) ; celle de l'état $s < 2$ vaut $0{,}9 \cdot Q(s + 1)$, avec la valeur de $Q(s + 1)$ **au moment** de la mise à jour.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Épisode 1 avec $\alpha = 1$ : $Q(0) = 0{,}9 \times 0 = 0$, puis $Q(1) = 0{,}9 \times 0 = 0$, puis $Q(2) = 1$ : a) vaut 1. Continue le tableau pour les épisodes 2 et 3 (b, c, d). Avec $\alpha = 0{,}5$, chaque mise à jour fait $Q \leftarrow Q + 0{,}5\,(y - Q)$ : refais le tableau (e, f). Pour g), la limite est le point fixe, où $Q(2) = 1$ et $Q(s) = 0{,}9\,Q(s + 1)$ ; pour h), la valeur avance d'un état par épisode.
+Épisode 1 avec $\alpha = 1$ : $Q(0) = 0{,}9 \times 0 = 0$, puis $Q(1) = 0{,}9 \times 0 = 0$, puis $Q(2) = 1$ : a) vaut 1. Continue le tableau pour les épisodes 2 et 3 (b, c, d). Avec $\alpha = 0{,}5$, chaque mise à jour fait $Q \leftarrow Q + 0{,}5 \cdot (y - Q)$ : refais le tableau (e, f). Pour g), la limite est le point fixe, où $Q(2) = 1$ et $Q(s) = 0{,}9 \cdot Q(s + 1)$ ; pour h), la valeur avance d'un état par épisode.
 
 </details>
 
@@ -421,12 +421,12 @@ Relis l'encadré 🧮 du §26.6.4 (l'équation de Bellman) et l'Ex 26.3.
 </details>
 <details><summary>Indice 2</summary>
 
-1. Chaque $Q^*(s, a)$ vaut l'espérance de $r + \gamma \max_{a'} Q^*(s', a')$, avec $\max = 0$ pour l'état terminal. 2. Avec la politique supposée, $V(A) = Q^*(A, \text{aller})$ et $V(B) = Q^*(B, \text{jouer})$ : deux équations, deux inconnues. 3. Écris $|\mathcal{T}Q_1 - \mathcal{T}Q_2|$ pour une case : les récompenses s'annulent.
+1. Chaque $Q^\ast(s, a)$ vaut l'espérance de $r + \gamma \max_{a'} Q^\ast(s', a')$, avec $\max = 0$ pour l'état terminal. 2. Avec la politique supposée, $V(A) = Q^\ast(A, \text{aller})$ et $V(B) = Q^\ast(B, \text{jouer})$ : deux équations, deux inconnues. 3. Écris $|\mathcal{T}Q_1 - \mathcal{T}Q_2|$ pour une case : les récompenses s'annulent.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. Par exemple, $Q^*(B, \text{jouer}) = 2 + 0{,}9 \times \big(\tfrac{1}{2} \times 0 + \tfrac{1}{2} \max_{a'} Q^*(A, a')\big)$ ; écris les trois autres de la même façon. 2. $V(A) = 0{,}9\,V(B)$ et $V(B) = 2 + 0{,}45\,V(A)$ : substitue. 3. Pour une case, $|\mathcal{T}Q_1 - \mathcal{T}Q_2| \le \gamma\,\mathbb{E}\big[|\max Q_1(s', \cdot) - \max Q_2(s', \cdot)|\big]$, puis l'inégalité donnée ; une contraction a un seul point fixe (pense à la distance qui est multipliée par $\gamma$ à chaque application). 4. La cible tire $s'$ selon les vraies probabilités ; que fait $\alpha \approx 1$ de la cible précédente ?
+1. Par exemple, $Q^\ast(B, \text{jouer}) = 2 + 0{,}9 \times \big(\tfrac{1}{2} \times 0 + \tfrac{1}{2} \max_{a'} Q^\ast(A, a')\big)$ ; écris les trois autres de la même façon. 2. $V(A) = 0{,}9 \cdot V(B)$ et $V(B) = 2 + 0{,}45 \cdot V(A)$ : substitue. 3. Pour une case, $|\mathcal{T}Q_1 - \mathcal{T}Q_2| \le \gamma \cdot \mathbb{E}\big[|\max Q_1(s', \cdot) - \max Q_2(s', \cdot)|\big]$, puis l'inégalité donnée ; une contraction a un seul point fixe (pense à la distance qui est multipliée par $\gamma$ à chaque application). 4. La cible tire $s'$ selon les vraies probabilités ; que fait $\alpha \approx 1$ de la cible précédente ?
 
 </details>
 
@@ -444,7 +444,7 @@ Mémoire = nombre de lignes × nombre de colonnes × 4 octets. Garde les puissan
 </details>
 <details><summary>Indice 3</summary>
 
-1. $19\,683 \times 9 \times 4 \approx 7 \times 10^5$ octets. 2. Même calcul avec $3^{16}$ et 16 colonnes, puis $3^{25}$ et 25 colonnes ; divise par $16 \times 10^9$ et par $10^{18}$. 3. Le rapport $3^9 / 5\,478$. 4. Le nombre de cases divisé par $10^9$ donne des secondes. 5. Une couche dense de $n_{in}$ vers $n_{out}$ a $(n_{in} + 1)\,n_{out}$ paramètres.
+1. $19\ 683 \times 9 \times 4 \approx 7 \times 10^5$ octets. 2. Même calcul avec $3^{16}$ et 16 colonnes, puis $3^{25}$ et 25 colonnes ; divise par $16 \times 10^9$ et par $10^{18}$. 3. Le rapport $3^9 / 5\ 478$. 4. Le nombre de cases divisé par $10^9$ donne des secondes. 5. Une couche dense de $n_{in}$ vers $n_{out}$ a $(n_{in} + 1) \cdot n_{out}$ paramètres.
 
 </details>
 
@@ -640,7 +640,7 @@ Relis l'encadré 🧮 du §26.3.7 et ton ✏️ 26.1 (le calcul à rebours).
 </details>
 <details><summary>Indice 2</summary>
 
-`discounted_return` : les poids $\gamma^k$ forment un tableau `gamma ** np.arange(T)`. `returns_to_go` : on parcourt l'épisode à l'envers en gardant $G$, avec $G_t = r_t + \gamma\,G_{t+1}$. Valide d'abord : $\gamma$ dans $[0, 1]$, des récompenses 1-D sans NaN.
+`discounted_return` : les poids $\gamma^k$ forment un tableau `gamma ** np.arange(T)`. `returns_to_go` : on parcourt l'épisode à l'envers en gardant $G$, avec $G_t = r_t + \gamma \cdot G_{t+1}$. Valide d'abord : $\gamma$ dans $[0, 1]$, des récompenses 1-D sans NaN.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -1205,7 +1205,7 @@ Mesure d'abord ta politique de 26.36 sur des épisodes de 500 pas : où en est-e
 </details>
 <details><summary>Indice 2</summary>
 
-Chaque case de la table doit être visitée souvent pour que sa valeur soit juste : avec 144 cases et quelques centaines d'épisodes, beaucoup restent mal estimées. Les leviers : **moins** de cases (ne garder que les variables qui décident de la chute, avec peu d'intervalles), un $arepsilon$ qui finit très bas, et des épisodes d'entraînement coupés à 200 pas (moins chers, et une politique qui tient 200 pas en tient souvent 500).
+Chaque case de la table doit être visitée souvent pour que sa valeur soit juste : avec 144 cases et quelques centaines d'épisodes, beaucoup restent mal estimées. Les leviers : **moins** de cases (ne garder que les variables qui décident de la chute, avec peu d'intervalles), un $arepsilon$ qui finit très bas, et des épisodes d'entraînement coupés à 200 pas (moins chers, et une politique qui tient 200 pas en tient souvent 500).
 
 </details>
 <details><summary>Indice 3</summary>

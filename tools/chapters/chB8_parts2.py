@@ -318,13 +318,13 @@ PART_C = Part("C", "Les préférences : Bradley-Terry, DPO, un RLHF miniature, l
        body=mylearn_howto() + r"""
 
 **Contrat** de `bradley_terry_loss(r_chosen, r_rejected)`, qui rend le triplet `(loss, grad_chosen, grad_rejected)` :
-- `loss` $= \frac{1}{n}\sum_i -\log\sigma(r^{c}_i - r^{r}_i)$, un `float` ;
+- `loss` $= \frac{1}{n}\sum_i -\log\sigma(r^{c}_ i - r^{r}_ i)$, un `float` ;
 - `grad_chosen` et `grad_rejected` sont les gradients de cette loss **moyenne** (divisés par $n$) par rapport à chaque tableau, de forme `(n,)` : `grad_chosen` $\le 0$ et `grad_rejected` $=$ `-grad_chosen` ;
 - la loss **et** les gradients restent finis et exacts pour des écarts de ±1 000 à ±10 000 : $-\log\sigma(d)$ = `np.logaddexp(0, -d)` et $\sigma(-d)$ = `np.exp(-np.logaddexp(0, d))` ; une formule comme $1 - e^d/(1 + e^d)$ donne `nan`.
 
 **Contrat** de `dpo_loss(policy_chosen_logps, policy_rejected_logps, ref_chosen_logps, ref_rejected_logps, beta=0.1)`, qui rend le couple `(loss, margins)` :
-- `margins` $= \beta\big[(\log\pi^{c} - \log\pi^{c}_{\text{ref}}) - (\log\pi^{r} - \log\pi^{r}_{\text{ref}})\big]$, **avec** $\beta$, de forme `(n,)` ;
-- `loss` $= \frac{1}{n}\sum_i -\log\sigma(\text{margins}_i)$, stable comme ci-dessus : c'est Bradley-Terry appliqué aux récompenses implicites $\beta(\log\pi - \log\pi_{\text{ref}})$ ;
+- `margins` $= \beta\big[(\log\pi^{c} - \log\pi^{c}_ {\text{ref}}) - (\log\pi^{r} - \log\pi^{r}_ {\text{ref}})\big]$, **avec** $\beta$, de forme `(n,)` ;
+- `loss` $= \frac{1}{n}\sum_i -\log\sigma(\text{margins}_ i)$, stable comme ci-dessus : c'est Bradley-Terry appliqué aux récompenses implicites $\beta(\log\pi - \log\pi_{\text{ref}})$ ;
 - $\beta > 0$, sinon `ValueError`.
 
 **Pour les deux** : des tableaux de forme `(n,)`, sans diffusion (des formes différentes lèvent `ValueError`, même `(n, 1)` contre `(n,)`) ; les entrées ne sont jamais modifiées ; listes et tableaux float32 acceptés ; les tests comparent à $10^{-6}$ près.

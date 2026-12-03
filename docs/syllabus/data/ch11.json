@@ -102,12 +102,12 @@
  ],
  "formulas": [
   "$2^n$ valeurs distinctes sur $n$ bits (0 à 255 pour 8 bits non signés)",
-  "$(P \\Rightarrow Q) \\wedge P \\;\\vdash\\; Q$ (valide) ; $(P \\Rightarrow Q) \\wedge Q \\;\\nvdash\\; P$ (affirmation du conséquent)",
-  "$Q_{n+1} = Q_n + \\frac{1}{n}\\,(R_n - Q_n)$ ; pas constant : $Q \\leftarrow Q + \\alpha\\,(R - Q)$",
+  "$(P \\Rightarrow Q) \\wedge P \\ \\vdash\\  Q$ (valide) ; $(P \\Rightarrow Q) \\wedge Q \\ \\nvdash\\  P$ (affirmation du conséquent)",
+  "$Q_{n+1} = Q_n + \\frac{1}{n} \\cdot (R_n - Q_n)$ ; pas constant : $Q \\leftarrow Q + \\alpha \\cdot (R - Q)$",
   "$P(\\text{meilleur bras}) = 1 - \\varepsilon + \\frac{\\varepsilon}{K}$ (ε-greedy, meilleur bras unique)",
   "$a_t = \\arg\\max_a \\Big[ Q_t(a) + c\\sqrt{\\frac{\\ln t}{N_t(a)}} \\Big]$ (UCB)",
-  "$\\theta_a \\sim \\mathrm{Beta}(1 + s_a,\\, 1 + f_a), \\quad a_t = \\arg\\max_a \\theta_a$ (Thompson)",
-  "$\\mathrm{Regret}(T) = T\\,\\mu^\\star - \\sum_{t=1}^{T} \\mu_{a_t}$"
+  "$\\theta_a \\sim \\mathrm{Beta}(1 + s_a,\\thinspace 1 + f_a), \\quad a_t = \\arg\\max_a \\theta_a$ (Thompson)",
+  "$\\mathrm{Regret}(T) = T \\cdot \\mu^\\star - \\sum_{t=1}^{T} \\mu_{a_t}$"
  ],
  "examples": [
   "entier sur 8 bits, décimales de π, ouragans de l'an prochain, problème de l'arrêt (livre §11.2.1) → Ex 11.1 et 🧠 11.Q3",

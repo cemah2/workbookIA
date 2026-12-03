@@ -64,7 +64,7 @@
  ],
  "formulas": [
   "mémoire $= N \\times H \\times W \\times C \\times$ (octets par valeur) : 1 pour uint8, 4 pour float32",
-  "$n_c^{\\text{train}} \\approx 0{,}7\\, n_c$ par classe dans un découpage stratifié 70/15/15",
+  "$n_c^{\\text{train}} \\approx 0{,}7 \\cdot n_c$ par classe dans un découpage stratifié 70/15/15",
   "accuracy de référence $= \\max_c \\frac{n_c}{N}$ (toujours prédire la classe majoritaire)",
   "temps de téléchargement $= \\frac{\\text{taille (bits)}}{\\text{débit (bit/s)}}$"
  ],

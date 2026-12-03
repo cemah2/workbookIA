@@ -123,16 +123,16 @@
   "Transformers et modèles à espace d'états (🕰️)"
  ],
  "formulas": [
-  "$h_t = \\tanh\\!\\big(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}\\big)$",
-  "$[\\,i_t \\mid f_t \\mid g_t \\mid o_t\\,] = x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}$ ; $i, f, o = \\sigma(\\cdot)$, $g = \\tanh(\\cdot)$",
+  "$h_t = \\tanh\\big(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}\\big)$",
+  "$[\\thinspace i_t \\mid f_t \\mid g_t \\mid o_t\\thinspace] = x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}$ ; $i, f, o = \\sigma(\\cdot)$, $g = \\tanh(\\cdot)$",
   "$c_t = f_t \\odot c_{t-1} + i_t \\odot g_t, \\qquad h_t = o_t \\odot \\tanh(c_t)$",
-  "$n_t = \\tanh\\!\\big(x_t W_{in} + b_{in} + r_t \\odot (h_{t-1} W_{hn} + b_{hn})\\big), \\quad h_t = (1 - z_t) \\odot n_t + z_t \\odot h_{t-1}$",
-  "$\\dfrac{\\partial h_T}{\\partial h_t} = \\prod_{k=t+1}^{T} \\operatorname{diag}\\!\\big(1 - h_k^{2}\\big)\\, W_{hh}^{\\top}$",
+  "$n_t = \\tanh\\big(x_t W_{in} + b_{in} + r_t \\odot (h_{t-1} W_{hn} + b_{hn})\\big), \\quad h_t = (1 - z_t) \\odot n_t + z_t \\odot h_{t-1}$",
+  "$\\dfrac{\\partial h_T}{\\partial h_t} = \\prod_{k=t+1}^{T} \\operatorname{diag}\\big(1 - h_k^{2}\\big) \\cdot W_{hh}^{\\top}$",
   "$\\dfrac{\\partial c_t}{\\partial c_{t-1}} = \\operatorname{diag}(f_t)$ (le long du chemin de la cellule)",
-  "$\\#\\text{param}_{\\text{LSTM}} = 4\\,\\big(H(D + H) + 2H\\big)$ (PyTorch, deux vecteurs de biais) ; RNN : $H(D+H) + 2H$ ; GRU : $3\\,\\big(H(D+H) + 2H\\big)$",
+  "$\\sharp\\text{param}_ {\\text{LSTM}} = 4 \\cdot \\big(H(D + H) + 2H\\big)$ (PyTorch, deux vecteurs de biais) ; RNN : $H(D+H) + 2H$ ; GRU : $3 \\cdot \\big(H(D+H) + 2H\\big)$",
   "$N = \\left\\lfloor \\dfrac{T - w - h}{s} \\right\\rfloor + 1$ (nombre de fenêtres de longueur $w$, horizon $h$, pas $s$)",
   "$p_i = \\dfrac{e^{z_i / T}}{\\sum_j e^{z_j / T}}$ (température $T$)",
-  "$\\text{PPL} = \\exp\\!\\Big(-\\tfrac{1}{N}\\textstyle\\sum_{t} \\ln p(x_t \\mid x_{<t})\\Big)$"
+  "$\\text{PPL} = \\exp\\Big(-\\tfrac{1}{N}\\textstyle\\sum_{t} \\ln p(x_t \\mid x_{<t})\\Big)$"
  ],
  "examples": [
   "quatre températures pour prédire la cinquième, fenêtres qui se chevauchent (livre §22.2) → Ex 22.1, 22.13",

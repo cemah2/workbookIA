@@ -1,4 +1,4 @@
-# Model card · Classifieur de revenu (> 50 000 $) sur *Adult*
+# Model card · Classifieur de revenu (> 50 000 dollars) sur *Adult*
 
 <!-- Le modèle d'une model card (Mitchell et coll., 2019, « Model Cards for Model Reporting ») : remplace chaque paragraphe qui commence par TODO. Une model card dit à quoi sert un modèle, à quoi il ne doit pas servir, et comment il se comporte, globalement et groupe par groupe. -->
 

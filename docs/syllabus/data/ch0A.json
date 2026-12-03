@@ -318,7 +318,7 @@
   "broadcasting : on compare les formes de droite à gauche ; deux tailles sont compatibles si elles sont égales ou si l'une vaut 1",
   "standardisation colonne par colonne : $Z = (X - \\bar{\\mathbf{x}}) / \\boldsymbol{\\sigma}$, avec $\\bar{\\mathbf{x}}$ et $\\boldsymbol{\\sigma}$ de forme (n_features,)",
   "one-hot : $Y_{ik} = 1$ si $y_i = k$, sinon $0$ ; forme (n, K)",
-  "division euclidienne : $a = b \\times (a \\,//\\, b) + (a \\,\\%\\, b)$"
+  "division euclidienne : `a == b * (a // b) + (a % b)`"
  ],
  "examples": [
   "fiche d'un manchot en f-string (masse en kg, arrondi) → 🔨 Ex 0A.14",

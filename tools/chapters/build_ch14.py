@@ -1936,7 +1936,7 @@ wb.record("14.23b", right_23[1], decimals=4,
 
 Écris la classe `AdaBoostClassifier`. **Contrat** (la docstring, plus ces précisions que vérifient les tests) :
 - `__init__` range ses quatre arguments tels quels ; le gabarit est `estimator`, ou `DecisionTreeClassifier(max_depth=1)` de **ton** `tree.py` si `estimator` vaut `None` ; il n'est jamais entraîné lui-même : chaque membre est un `clone`, qui reçoit, s'il a un `random_state`, un entier tiré d'un générateur `np.random.default_rng(random_state)` créé dans `fit` (comme le bagging) ;
-- `fit` vérifie **d'abord** que le `fit` du gabarit a un paramètre `sample_weight`, avant tout entraînement ; puis les poids partent de $1/n$ ; à chaque tour : normaliser les poids (somme 1), entraîner le clone avec `sample_weight`, calculer `err` (la somme des poids des mal classés) ; si `err == 0`, garder le membre avec le poids 1,0 et l'erreur 0,0, et s'arrêter ; si `err >= 1 - 1/K`, rejeter le membre et s'arrêter (`ValueError` si c'était le tout premier : l'ensemble serait vide) ; sinon $\alpha = \eta\,(\ln\frac{1 - \text{err}}{\text{err}} + \ln(K - 1))$, garder le membre et multiplier par $e^\alpha$ le poids des mal classés ;
+- `fit` vérifie **d'abord** que le `fit` du gabarit a un paramètre `sample_weight`, avant tout entraînement ; puis les poids partent de $1/n$ ; à chaque tour : normaliser les poids (somme 1), entraîner le clone avec `sample_weight`, calculer `err` (la somme des poids des mal classés) ; si `err == 0`, garder le membre avec le poids 1,0 et l'erreur 0,0, et s'arrêter ; si `err >= 1 - 1/K`, rejeter le membre et s'arrêter (`ValueError` si c'était le tout premier : l'ensemble serait vide) ; sinon $\alpha = \eta \cdot (\ln\frac{1 - \text{err}}{\text{err}} + \ln(K - 1))$, garder le membre et multiplier par $e^\alpha$ le poids des mal classés ;
 - attributs : `classes_` (labels triés, au moins 2 : `ValueError` sinon), `estimators_`, `estimator_weights_` et `estimator_errors_` (des tableaux NumPy, un élément par membre gardé) ; `ValueError` aussi pour `n_estimators < 1`, `learning_rate <= 0`, `NaN` ou `len(X) != len(y)` ;
 - `decision_function(X)` rend un tableau `(n, K)` : pour chaque classe, la somme des $\alpha_m$ des membres qui la prédisent, divisée par la somme de tous les $\alpha_m$ ; `predict(X)` la classe de plus grand vote (à égalité, la première de `classes_`) ; `staged_predict(X)` est une **fonction génératrice** qui donne les prédictions après 1, 2, … membres ; `score(X, y)` l'accuracy, un `float` Python ; `RuntimeError` avant `fit`.
 
@@ -1960,7 +1960,7 @@ Dans tes notes : pourquoi vérifier la signature avant tout entraînement ? À d
 **D'abord, finis ton arbre de régression** (`tree.py`). Le 13.26 l'a laissé sans les options des ensembles : comme ton `DecisionTreeClassifier` au 13.25, ton `DecisionTreeRegressor` accepte `sample_weight` (un poids 2 équivaut à un exemple répété), `max_features` et `splitter="random"` (avec un générateur créé dans `fit` à partir de `random_state`), et calcule `feature_importances_` (la baisse de variance pondérée, normalisée). Ce sont les options d'une forêt de régression, comme celle de scikit-learn du 14.15.
 
 **Puis écris la classe `GradientBoostingRegressor`** (`ensemble.py`). **Contrat** (la docstring, plus ces précisions que vérifient les tests) :
-- `__init__` range ses six arguments tels quels ; `fit(X, y)` : `init_ = float(np.mean(y))` et $F = $ `init_` pour tous les exemples ; à chaque étape, les lignes de l'étape (toutes, ou, si `subsample < 1`, `rng.choice(n, size=max(1, int(subsample * n)), replace=False)`, avec **un** générateur `rng = np.random.default_rng(random_state)` créé dans `fit` : les tests comparent ces tirages étape après étape), un `clone` d'un `DecisionTreeRegressor(max_depth=..., min_samples_leaf=...)` de **ton** `tree.py` ajusté aux résidus $y - F$ de ces lignes, puis $F \leftarrow F + \eta \times$ `tree.predict(X)` pour **tous** les exemples ;
+- `__init__` range ses six arguments tels quels ; `fit(X, y)` : `init_ = float(np.mean(y))` et $F =$ `init_` pour tous les exemples ; à chaque étape, les lignes de l'étape (toutes, ou, si `subsample < 1`, `rng.choice(n, size=max(1, int(subsample * n)), replace=False)`, avec **un** générateur `rng = np.random.default_rng(random_state)` créé dans `fit` : les tests comparent ces tirages étape après étape), un `clone` d'un `DecisionTreeRegressor(max_depth=..., min_samples_leaf=...)` de **ton** `tree.py` ajusté aux résidus $y - F$ de ces lignes, puis $F \leftarrow F + \eta \times$ `tree.predict(X)` pour **tous** les exemples ;
 - `train_score_[m]` est la MSE après l'étape $m$ sur les lignes de l'étape (toutes si `subsample=1.0`) ; `estimators_` est la liste des arbres ; `ValueError` pour `n_estimators < 1`, `learning_rate <= 0`, `subsample` hors de $]0, 1]$, `NaN` ou `len(X) != len(y)` ;
 - `predict(X)` rend `init_` plus $\eta$ fois la somme des prédictions des arbres, un tableau `float64` ; `staged_predict(X)` est une **fonction génératrice** qui donne les prédictions après 1, 2, … arbres ; `score(X, y)` rend le $R^2$, un `float` Python ; `RuntimeError` avant `fit`.
 
@@ -3142,7 +3142,7 @@ _BY_ID["14.21"].after = [
     _BY_ID["14.21"].after[1],
     ("md", "**Manipulation (fournie, non notée)**, sur les courbes que l'expérience vient de calculer (cinq learning "
            "rates, de 0,02 à 1) : choisis un learning rate, et lis le nombre d'arbres au minimum de la validation "
-           "($m^*$) et la RMSE atteinte. Un early stopping ne fait rien d'autre : il lit cette courbe et s'arrête "
+           "($m^\\ast$) et la RMSE atteinte. Un early stopping ne fait rien d'autre : il lit cette courbe et s'arrête "
            "après le minimum."),
     ("code", guarded(WIDGET_LR_21, ["ratio_21", "gain_21", "slow_beats_21"],
                      "⏳ Ex 14.21 : la manipulation lit les courbes de l'expérience ; écris d'abord tes prédictions."))]
@@ -3244,14 +3244,14 @@ def objectives_cell() -> list:
                "- Donner des features catégorielles à un gradient boosting, lire ses importances sans se faire "
                "piéger, expliquer une prédiction par ses valeurs SHAP, et le régler sous un budget de calcul.\n"
                "- Choisir entre bagging et boosting, et rendre un benchmark reproductible.\n\n"
-               "**Rappel express.** Vote pondéré : $\\hat y = \\arg\\max_k \\sum_m w_m\\,\\mathbb{1}[h_m(\\mathbf{x}) "
+               "**Rappel express.** Vote pondéré : $\\hat y = \\arg\\max_k \\sum_m w_m \\cdot \\mathbb{1}[h_m(\\mathbf{x}) "
                "= k]$ ; majorité de $M$ votants indépendants, chacun juste avec la probabilité $q$ : $\\sum_{j > M/2} \\binom{M}{j} q^j (1 - q)^{M - j}$ "
                "; jamais tiré par un bootstrap : $(1 - 1/n)^n \\to e^{-1} \\approx 0{,}368$ ; variance d'une moyenne "
                "corrélée : $\\rho\\sigma^2 + (1 - \\rho)\\sigma^2/M$ ; AdaBoost (SAMME) : $\\varepsilon_m = \\sum_i "
-               "w_i \\mathbb{1}[h_m(\\mathbf{x}_i) \\ne y_i] / \\sum_i w_i$, $\\alpha_m = \\eta\\big(\\ln\\frac{1 - "
+               "w_i \\mathbb{1}[h_m(\\mathbf x_i) \\ne y_i] / \\sum_i w_i$, $\\alpha_m = \\eta\\big(\\ln\\frac{1 - "
                "\\varepsilon_m}{\\varepsilon_m} + \\ln(K - 1)\\big)$, $w_i \\leftarrow w_i e^{\\alpha_m}$ pour les mal "
-               "classés ; gradient boosting : $F_0 = \\bar y$, $r_i = y_i - F_{m-1}(\\mathbf{x}_i)$, $F_m = F_{m-1} "
-               "+ \\eta\\, h_m$. En scikit-learn : `sklearn.ensemble` (`BaggingClassifier`, "
+               "classés ; gradient boosting : $F_0 = \\bar y$, $r_i = y_i - F_{m-1}(\\mathbf x_i)$, $F_m = F_{m-1} "
+               "+ \\eta \\cdot h_m$. En scikit-learn : `sklearn.ensemble` (`BaggingClassifier`, "
                "`RandomForestClassifier`, `ExtraTreesClassifier`, `AdaBoostClassifier`, "
                "`GradientBoostingRegressor`, `HistGradientBoostingRegressor`, `VotingClassifier`, "
                "`StackingClassifier`), `sklearn.inspection.permutation_importance` ; `xgboost.XGBRegressor`, "

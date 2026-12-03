@@ -269,13 +269,13 @@ np.savez_compressed("emb_resnet50_train.npz", X=X_train, y=y_train)   # computed
 
 Un **linear probe** (*sonde linéaire*) est une régression logistique multiclasse entraînée sur les embeddings figés :
 
-$$\hat{\mathbf{y}} = \operatorname{softmax}\big(\mathbf{W}\,\phi(\mathbf{x}) + \mathbf{b}\big), \qquad \mathbf{W} \in \mathbb{R}^{K \times d},\ \mathbf{b} \in \mathbb{R}^{K}.$$
+$$\hat{\mathbf{y}} = \operatorname{softmax}\big(\mathbf{W} \cdot \phi(\mathbf{x}) + \mathbf{b}\big), \qquad \mathbf{W} \in \mathbb{R}^{K \times d},\ \mathbf{b} \in \mathbb{R}^{K}.$$
 
 C'est une tête linéaire neuve, entraînée seule, backbone gelé. Son nom vient de son autre usage, **sonder** une couche (G. Alain et Y. Bengio, 2016) : si un classifieur linéaire y retrouve les classes, l'information y est, facile à lire. Sa taille est celle d'une couche dense (ch. 16) :
 
 $$\text{paramètres de la tête} = d \times K + K.$$
 
-Sur ResNet-50 ($d = 2048$), une tête à $K = 5$ classes a $2048 \times 5 + 5 = 10\,245$ paramètres, 0,04 % du réseau : l'overfitting reste modéré même avec quelques centaines d'images. Le plus simple est scikit-learn (ch. 15) :
+Sur ResNet-50 ($d = 2048$), une tête à $K = 5$ classes a $2048 \times 5 + 5 = 10\ 245$ paramètres, 0,04 % du réseau : l'overfitting reste modéré même avec quelques centaines d'images. Le plus simple est scikit-learn (ch. 15) :
 
 ```python
 from sklearn.linear_model import LogisticRegression
@@ -291,7 +291,7 @@ La standardisation aide le solveur ; `C` règle la régularisation L2 (ch. 9 et 
 
 ### Les k plus proches voisins sur des embeddings
 
-Un bon embedding place les images semblables **près** les unes des autres : on peut classer une image par ses k plus proches voisins (ch. 13), sans rien entraîner. La mesure est presque toujours la **similarité cosinus** (0B), $\cos(\mathbf{a}, \mathbf{b}) = \mathbf{a} \cdot \mathbf{b} / (\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert)$ : elle compare des **directions** et ignore les longueurs, qui portent surtout des informations étrangères à la classe (contraste, taille de l'objet).
+Un bon embedding place les images semblables **près** les unes des autres : on peut classer une image par ses k plus proches voisins (ch. 13), sans rien entraîner. La mesure est presque toujours la **similarité cosinus** (0B), $\cos(\mathbf{a}, \mathbf{b}) = \mathbf{a} \cdot \mathbf{b} / (\lVert\mathbf{a}\rVert\thinspace\lVert\mathbf{b}\rVert)$ : elle compare des **directions** et ignore les longueurs, qui portent surtout des informations étrangères à la classe (contraste, taille de l'objet).
 
 > ✋ **Arrête-toi — cosinus ou distance** — Une requête $\mathbf{q} = (2, 1, 1)$ et deux images de référence, $\mathbf{a} = (4, 2, 2)$ et $\mathbf{b} = (2, 1, 0)$. Laquelle est la plus proche au sens du cosinus ? Et en distance euclidienne ?
 > Écris ta réponse avant de lire la suite.
@@ -377,7 +377,7 @@ Le danger est maximal au début : la tête neuve est **aléatoire**, et les grad
 
 Les premières couches sont les plus générales (201.1) : on veut les bouger le moins. J. Howard et S. Ruder l'ont systématisé en 2018 (ULMFiT, pour le texte) avec les **learning rates discriminatifs** (*discriminative learning rates*) : chaque groupe de paramètres a son learning rate, qui **décroît géométriquement** de la tête vers l'entrée. Avec $L$ groupes numérotés de l'entrée ($\ell = 1$) à la tête ($\ell = L$) :
 
-$$\eta_\ell = \eta_{\text{tête}}\,\gamma^{L-\ell}, \qquad 0 < \gamma < 1.$$
+$$\eta_\ell = \eta_{\text{tête}} \cdot \gamma^{L-\ell}, \qquad 0 < \gamma < 1.$$
 
 ULMFiT divisait par 2,6 d'une couche à la précédente ($\gamma \approx 0{,}38$) ; en vision, on voit souvent $\gamma$ entre 0,1 et 0,5. En PyTorch, un optimiseur accepte une liste de **groupes de paramètres** (*param groups*), chacun avec ses réglages :
 
@@ -395,7 +395,7 @@ Un bloc absent des groupes n'est jamais mis à jour, même avec `requires_grad` 
 
 Le planning du ch. 19 s'applique **à chaque groupe**. Le warmup linéaire sur $t_{\text{warmup}}$ pas s'écrit
 
-$$\eta_t = \eta_{\max}\,\min\!\left(1, \frac{t}{t_{\text{warmup}}}\right),$$
+$$\eta_t = \eta_{\max} \cdot \min\left(1, \frac{t}{t_{\text{warmup}}}\right),$$
 
 avec $\eta_{\max}$ le learning rate de pointe du groupe ; une décroissance en cosinus prend ensuite le relais. Avec l'exemple précédent et $t_{\text{warmup}} = 4$, la tête reçoit 0, puis 0,5, 1, 1,5 et $2 \times 10^{-3}$ aux pas 0 à 4, et `layer3` quatre fois moins à chaque pas. `LambdaLR` (ch. 23) s'en charge pour tous les groupes à la fois, car sa fonction rend un **facteur** qui multiplie le learning rate initial de **chaque** groupe ; ici le planning avance **à chaque mini-batch** (au ch. 23, à chaque epoch), et le learning rate vaut 0 au pas 0, comme `cosine_lr` au ch. 19. Le ✏️ B1.3 te fait suivre chaque groupe pas à pas.
 
@@ -453,7 +453,7 @@ Le weight decay tire chaque poids vers 0 ; la pénalité **L2-SP** tire les poid
 
 Le weight decay d'AdamW tire chaque poids vers **0**. Pour un réseau pré-entraîné, 0 n'a rien de spécial : ce sont les poids **de départ** qui portent le savoir. X. Li, Y. Grandvalet et F. Davoine (2018) tirent donc les poids vers leurs valeurs pré-entraînées $\theta_0$ : c'est la pénalité **L2-SP** (*L2 – starting point*) :
 
-$$\Omega(\theta) = \frac{\lambda}{2}\,\lVert\theta - \theta_0\rVert^2, \qquad \nabla\Omega = \lambda\,(\theta - \theta_0).$$
+$$\Omega(\theta) = \frac{\lambda}{2} \cdot \lVert\theta - \theta_0\rVert^2, \qquad \nabla\Omega = \lambda \cdot (\theta - \theta_0).$$
 
 On l'ajoute à la loss pour les poids du backbone ; la tête neuve, sans valeur de départ, garde une pénalité L2 ordinaire. Le gradient est une force de rappel proportionnelle à l'écart (∂ B1.6). En code : une copie détachée des poids de départ (`theta0 = [p.detach().clone() for p in params]`), le terme ajouté à la loss, et `weight_decay=0` pour ces groupes, sinon AdamW les tirerait aussi vers 0.
 
@@ -579,7 +579,7 @@ L'augmentation du ch. 24 marche aussi en fine-tuning, et compte d'autant plus qu
 
 À l'extrême, on n'a que **quelques exemples par classe** (1, 5, 16) : c'est le **few-shot** (*à quelques exemples*). Avec un bon embedding, la méthode la plus simple est aussi l'une des plus solides : représenter chaque classe $c$ par la **moyenne** des embeddings de ses exemples, son **prototype** :
 
-$$\mathbf{m}_c = \frac{1}{|S_c|}\sum_{\mathbf{x} \in S_c} \phi(\mathbf{x}),$$
+$$\mathbf m_c = \frac{1}{|S_c|}\sum_{\mathbf{x} \in S_c} \phi(\mathbf{x}),$$
 
 où $S_c$ est l'ensemble des exemples étiquetés de la classe $c$ (le *support*). Une nouvelle image va dans la classe du **prototype le plus proche**, au sens du cosinus : c'est le classifieur des *Prototypical Networks* (J. Snell et coll., 2017) ; normaliser les embeddings avant la moyenne l'améliore souvent.
 
@@ -641,7 +641,7 @@ Après un fine-tuning, le réseau est bon sur la nouvelle tâche ; mais qu'est d
 
 ![Fine-tuning d'un ResNet-18 ImageNet sur CIFAR-10, pas après pas : pour le portrait de Grace Hopper, la classe ImageNet « uniforme militaire » (43 %) glisse hors du top-5 lu par la tête d'origine, pendant que l'accuracy sur CIFAR-10 monte de 11 % à 64 %](figures/anim_oubli.gif)
 
-*Regarde la barre orange quitter le top-5 pendant que la courbe bleue monte : le réseau apprend CIFAR-10 en oubliant ce qu'il savait d'ImageNet (fine-tuning complet, un seul learning rate de $2 \times 10^{-5}$, 1 000 images). — [version fixe](figures/anim_oubli.png) : la dernière image, où « uniforme militaire » est sorti du top-5 (19ᵉ) · [pas à pas](figures/anim_oubli_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
+*Regarde la barre orange quitter le top-5 pendant que la courbe bleue monte : le réseau apprend CIFAR-10 en oubliant ce qu'il savait d'ImageNet (fine-tuning complet, un seul learning rate de* $2 \times 10^{-5}$*, 1 000 images). — [version fixe](figures/anim_oubli.png) : la dernière image, où « uniforme militaire » est sorti du top-5 (19ᵉ) · [pas à pas](figures/anim_oubli_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Pour le **mesurer**, on remet l'ancienne tête sur le backbone fine-tuné et l'on compare ses prédictions à celles du modèle d'origine, sur les mêmes images : la part d'images où elles coïncident (l'accord top-1) dit ce qui reste (🔬 B1.23). Pour le **limiter** : un petit learning rate et peu d'epochs ; des learning rates discriminatifs et le gel des premiers blocs ; la pénalité L2-SP, ou sa cousine **EWC** (J. Kirkpatrick et coll., 2017), qui pondère le rappel par l'importance de chaque poids ; LP-FT ; ou **deux modèles**, ou un backbone gelé partagé et une tête par tâche.
 
@@ -674,9 +674,9 @@ CLIP (A. Radford et coll., OpenAI, 2021) entraîne **deux encodeurs**, un pour l
 >
 > </details>
 
-CLIP classe ensuite des images dans des classes qu'on ne lui a jamais apprises comme telles, sans un seul exemple : c'est le **zéro-shot** (*zero-shot*, sans exemple). On écrit une phrase par classe à partir d'un **gabarit** (*prompt template*), « a photo of a {classe} » ; l'encodeur de texte en tire un vecteur $\mathbf{v}_c$ par classe, l'encodeur d'image tire $\mathbf{u}_x$ de l'image, et la probabilité de chaque classe est une softmax (ch. 17) des cosinus multipliés par $s$ :
+CLIP classe ensuite des images dans des classes qu'on ne lui a jamais apprises comme telles, sans un seul exemple : c'est le **zéro-shot** (*zero-shot*, sans exemple). On écrit une phrase par classe à partir d'un **gabarit** (*prompt template*), « a photo of a {classe} » ; l'encodeur de texte en tire un vecteur $\mathbf v_c$ par classe, l'encodeur d'image tire $\mathbf u_x$ de l'image, et la probabilité de chaque classe est une softmax (ch. 17) des cosinus multipliés par $s$ :
 
-$$p(c \mid \mathbf{x}) = \frac{\exp\big(s \cos(\mathbf{u}_x, \mathbf{v}_c)\big)}{\sum_{c'} \exp\big(s \cos(\mathbf{u}_x, \mathbf{v}_{c'})\big)}.$$
+$$p(c \mid \mathbf{x}) = \frac{\exp\big(s \cos(\mathbf u_x, \mathbf v_c)\big)}{\sum_{c'} \exp\big(s \cos(\mathbf u_x, \mathbf v_{c'})\big)}.$$
 
 Les vecteurs de texte jouent le rôle des lignes de $\mathbf{W}$ d'un linear probe : CLIP fabrique une tête **à partir de mots**.
 
@@ -686,7 +686,7 @@ Exemple : des cosinus 0,31, 0,27 et 0,22 avec « a photo of a cat », « … dog
 
 ![Zéro-shot de CLIP : l'image et trois phrases « a photo of a … » donnent des cosinus 0,31, 0,27 et 0,22 ; multipliés par s = 100 puis passés dans une softmax, ils donnent 0,982, 0,018 et 0,0001](figures/clip_zero_shot.png)
 
-*À regarder : les trois cosinus sont presque égaux ; c'est la multiplication par $s = 100$ qui les sépare avant la softmax.*
+*À regarder : les trois cosinus sont presque égaux ; c'est la multiplication par* $s = 100$ *qui les sépare avant la softmax.*
 
 <details>
 <summary>📚 Pour aller plus loin — le zéro-shot de CLIP en code, avec transformers 5 (≈ 1 min)</summary>

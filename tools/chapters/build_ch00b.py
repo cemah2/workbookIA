@@ -654,7 +654,7 @@ print(k_small, math.log(0.01) / math.log(0.99))   # 0.99 ** k < 0.01  <=>  k > l
                      "C'est exactement ce qui arrive à un gradient multiplié par le même facteur à chaque couche (ch. 18 et 22) : "
                      "entre 0,9 et 1,1, tout se joue. Sans `ipywidgets`, la cellule affiche quatre valeurs de $q$ côte à côte."),
               ("code", WIDGET_GEOMETRIC)],
-       note="$0{,}99^{1000} \\approx 4 \\times 10^{-5}$ alors que $1{,}01^{1000} \\approx 21\\,000$ : une petite "
+       note="$0{,}99^{1000} \\approx 4 \\times 10^{-5}$ alors que $1{,}01^{1000} \\approx 21\\ 000$ : une petite "
             "différence de raison, répétée mille fois, devient énorme. C'est le cœur des gradients qui "
             "s'évanouissent ou explosent (ch. 22). Pour f, $0{,}99 \\times 1{,}01 = 0{,}9999$ : les deux effets se "
             "compensent presque. En g, $k > \\frac{\\ln 0{,}01}{\\ln 0{,}99} \\approx 458{,}2$, donc $k = 459$ : "
@@ -1149,7 +1149,7 @@ wb.record("0B.41e", distances[-1], decimals=2)''',
        note="La distance classe en premier le texte « mixed », simplement parce qu'il est court comme la "
             "requête ; le texte long sur les manchots est loin, alors qu'il parle du même sujet. La similarité "
             "cosinus ne regarde que la direction (les proportions des mots) : répéter un texte ne la change pas. "
-            "Après normalisation, les deux critères donnent le même classement ($\\|\\mathbf{a} - \\mathbf{b}\\|^2 "
+            "Après normalisation, les deux critères donnent le même classement ($\\Vert\\mathbf{a} - \\mathbf{b}\\Vert^2 "
             "= 2 - 2\\cos$, 0B.19) : c'est pourquoi on normalise les embeddings (0B.E2, B2 et B4)."),
 
     Ex("0B.42", "🔨", 2, 20, "`linalg_basics` (3) : forme, transposée, identité, matrice × vecteur",
@@ -1224,7 +1224,7 @@ wb.record("0B.43b", lb.shape(lb.matmul(A20, B20)), mistakes={"(m, n) × (n, p) �
 wb.record("0B.43c", lb.matmul(A20, C20))
 wb.record("0B.43d", error_name(lb.matmul, C20, A20), mistakes={"C est (2, 2) et A (3, 2) : 2 ≠ 3, le produit n'existe pas ; vérifie les formes AVANT de calculer": "no error"})''',
        note="Ta fonction fait exactement $m \\times n \\times p$ multiplications (0B.20 h), comme la formule "
-            "$(\\mathbf{A}\\mathbf{B})_{ij} = \\sum_k A_{ik} B_{kj}$. NumPy fait le même calcul, mais découpé en "
+            "$(\\mathbf{A}\\mathbf{B})_ {ij} = \\sum_k A_{ik} B_{kj}$. NumPy fait le même calcul, mais découpé en "
             "blocs qui tiennent dans la mémoire cache du processeur, et en parallèle : le résultat est identique, "
             "la vitesse sans commune mesure (0B.54)."),
 
@@ -1233,7 +1233,7 @@ wb.record("0B.43d", error_name(lb.matmul, C20, A20), mistakes={"C est (2, 2) et 
        "Ex 0B.43 · fiche §101.4.3", tracks="R, M, C", hypothesis=True,
        body=r"""**Sans calculer**, prédis `True` (toujours vrai) ou `False` (faux en général) pour des matrices carrées $\mathbf{A}$, $\mathbf{B}$, $\mathbf{C}$ quelconques de même taille :
 
-a) $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ · b) $(\mathbf{A}\mathbf{B})^\top = \mathbf{A}^\top\mathbf{B}^\top$ · c) $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top$ · d) $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$ · e) $\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ · f) pour deux matrices **diagonales** $\mathbf{D}_1$ et $\mathbf{D}_2$ (des zéros hors de la diagonale) : $\mathbf{D}_1\mathbf{D}_2 = \mathbf{D}_2\mathbf{D}_1$.
+a) $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ · b) $(\mathbf{A}\mathbf{B})^\top = \mathbf{A}^\top\mathbf{B}^\top$ · c) $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top$ · d) $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$ · e) $\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ · f) pour deux matrices **diagonales** $\mathbf D_1$ et $\mathbf D_2$ (des zéros hors de la diagonale) : $\mathbf D_1\mathbf D_2 = \mathbf D_2\mathbf D_1$.
 
 Puis la cellule suivante, l'**Expérience**, ne tourne qu'une fois tes six prédictions écrites : elle teste chaque égalité sur 1 000 triplets de matrices $3 \times 3$ aléatoires à coefficients entiers (des entiers, pour que les égalités soient exactes) et compare. Un seul contre-exemple suffit à réfuter une règle ; des milliers d'exemples qui la vérifient ne la démontrent pas, mais donnent confiance.""",
        todo=r'''prediction_0B_44a = ...   # a) AB = BA: True or False
@@ -1261,7 +1261,7 @@ wb.record("0B.44e", prediction_0B_44e)
 wb.record("0B.44f", prediction_0B_44f, mistakes={"multiplie deux matrices diagonales 2 × 2 à la main : que devient chaque élément de la diagonale ?": False})''',
        after=[("solution", EXP44)],
        note="La non-commutativité est la règle, la commutativité l'exception (matrices diagonales, identité, une "
-            "matrice et elle-même…). c) se démontre à partir de la formule $(\\mathbf{A}\\mathbf{B})_{ij} = \\sum_k "
+            "matrice et elle-même…). c) se démontre à partir de la formule $(\\mathbf{A}\\mathbf{B})_ {ij} = \\sum_k "
             "A_{ik} B_{kj}$ ; b) n'a même pas de sens en général pour des matrices rectangulaires, car les formes ne "
             "s'emboîtent pas. Retiens : pour transposer un produit, on transpose chaque facteur **et** on inverse "
             "l'ordre : on met les chaussettes puis les chaussures, on enlève les chaussures puis les chaussettes."),
@@ -1373,7 +1373,7 @@ b) `M_inv` : $\mathbf{M}^{-1}$ avec `np.linalg.inv` (2 décimales) ; vérifie da
 c) `x_2` : la solution de $3x + y = 5$, $4x + 2y = 6$ avec `np.linalg.solve`.
 d) `singular_error` : le nom (court) de l'exception levée par `np.linalg.inv` sur la matrice `singular46` de 0B.21 d, par exemple avec `error_name` (partie A).
 e) `x_3` : la solution du système $2x + y - z = 8$, $-3x - y + 2z = -11$, $-2x + y + 2z = -3$ (écris la matrice des coefficients et le second membre).
-f) Pour le système aléatoire `A_big` ($500 \times 500$) et `b_big` : `solve_is_accurate`, l'écart $\|\mathbf{A}\mathbf{x} - \mathbf{b}\|$ de `np.linalg.solve` est-il inférieur à $10^{-8}$ ? Dans ta copie, compare aussi avec `np.linalg.inv(A_big) @ b_big` : écarts et temps (`measure`). Lequel choisir ?""",
+f) Pour le système aléatoire `A_big` ($500 \times 500$) et `b_big` : `solve_is_accurate`, l'écart $\Vert\mathbf{A}\mathbf{x} - \mathbf{b}\Vert$ de `np.linalg.solve` est-il inférieur à $10^{-8}$ ? Dans ta copie, compare aussi avec `np.linalg.inv(A_big) @ b_big` : écarts et temps (`measure`). Lequel choisir ?""",
        given=r'''M46 = np.array([[3.0, 1.0], [4.0, 2.0]])
 singular46 = np.array([[2.0, 4.0], [1.0, 2.0]])
 rng_46 = np.random.default_rng(0)
@@ -1719,7 +1719,7 @@ wb.record("0B.50f", best_angle_big, mistakes={"refais la recherche avec un pas d
               ("code", WIDGET_LR)],
        note="Le pas le long de la ligne de niveau change $f$ d'environ $10^{-4}$, près de 400 fois moins que les "
             "autres : à cette échelle, $f$ ne varie qu'au second ordre. Pour un petit pas, la meilleure direction est "
-            "225°, exactement $-\\nabla f$, et la baisse vaut environ $0{,}01 \\times \\|\\nabla f\\| \\approx 0{,}057$ : "
+            "225°, exactement $-\\nabla f$, et la baisse vaut environ $0{,}01 \\times \\Vert\\nabla f\\Vert \\approx 0{,}057$ : "
             "la norme du gradient mesure la pente la plus forte (fiche §101.6.3). Pour un pas de 0,5, la meilleure "
             "direction tourne vers le minimum (220°) : le gradient ne donne que la meilleure direction **locale**. "
             "D'où les petits pas (le learning rate) et les pas répétés de la descente de gradient (ch. 5)."),
@@ -1731,7 +1731,7 @@ wb.record("0B.50f", best_angle_big, mistakes={"refais la recherche avec un pas d
 
 b) Partie A de 0B.29 : $z = u^2 + uv$ avec $u = 2x$ et $v = x^2$ (fournie : `z_of_x`). Écris `dz_dx_paths(x)`, la dérivée par la **somme sur les chemins**, avec les dérivées locales de ton graphe de 0B.29 (calcule d'abord $u$ et $v$, puis ajoute les deux chemins). La vérification la compare à la pente centrée de `z_of_x` en plusieurs points, puis regarde b) `dz_dx_paths(1)` (2 décimales).
 
-c) à e) Partie B de 0B.29 : la loss `loss51(w, b)` $= (w \cdot 1 + b - 3)^2 + (w \cdot 2 + b - 4)^2$ est fournie. Écris `grad_paths(w, b)`, qui renvoie `[∂L/∂w, ∂L/∂b]` sous forme de sommes sur les chemins (à travers $\hat{y}_1$ et $\hat{y}_2$), puis `one_step(w, b, eta)`, qui renvoie le point `[w, b]` après un pas de descente de gradient. Vérifications : c) `numerical_gradient(loss51, 1, 0)` (2 décimales) · d) `grad_paths` coïncide-t-elle avec le gradient numérique, en 20 points au hasard ? · e) la loss après un pas depuis $(1, 0)$ avec $\eta = 0{,}1$ (2 décimales).""",
+c) à e) Partie B de 0B.29 : la loss `loss51(w, b)` $= (w \cdot 1 + b - 3)^2 + (w \cdot 2 + b - 4)^2$ est fournie. Écris `grad_paths(w, b)`, qui renvoie `[∂L/∂w, ∂L/∂b]` sous forme de sommes sur les chemins (à travers $\hat y_1$ et $\hat y_2$), puis `one_step(w, b, eta)`, qui renvoie le point `[w, b]` après un pas de descente de gradient. Vérifications : c) `numerical_gradient(loss51, 1, 0)` (2 décimales) · d) `grad_paths` coïncide-t-elle avec le gradient numérique, en 20 points au hasard ? · e) la loss après un pas depuis $(1, 0)$ avec $\eta = 0{,}1$ (2 décimales).""",
        given=r'''def g51(x, y):
     return x ** 2 * y + y ** 3
 
@@ -1847,10 +1847,10 @@ PART_D = Part("D", "Probabilités simulées et défi final",
     Ex("0B.52", "🔬", 2, 25, "Simuler des dés : fréquences, indépendance, loi des grands nombres",
        "estimer des probabilités par simulation, tester une indépendance et voir la loi des grands nombres à l'œuvre.",
        "Ex 0B.26 · 0A (`default_rng`, masques) · fiche §101.7.1, §101.7.2, §101.7.5", thread="synthétique", tracks="R, M, C",
-       body=r"""On simule $n = 100\,000$ lancers de deux dés, **exactement** ainsi : `rng = np.random.default_rng(0)`, puis `rolls = rng.integers(1, 7, size=(n, 2))`, `d1 = rolls[:, 0]` et `d2 = rolls[:, 1]`. La fréquence d'un événement est la moyenne d'un masque booléen (par exemple `(d1 == 1).mean()`).
+       body=r"""On simule $n = 100\ 000$ lancers de deux dés, **exactement** ainsi : `rng = np.random.default_rng(0)`, puis `rolls = rng.integers(1, 7, size=(n, 2))`, `d1 = rolls[:, 0]` et `d2 = rolls[:, 1]`. La fréquence d'un événement est la moyenne d'un masque booléen (par exemple `(d1 == 1).mean()`).
 
 a) `freq_sum_7` : la fréquence de « la somme vaut 7 » (3 décimales) ; compare avec $\frac{1}{6}$.
-b) `gaps` : avec $A$ = « le premier dé est pair », $B$ = « la somme vaut 7 » et $C$ = « la somme vaut 8 », la liste des deux écarts $f(A \cap B) - f(A)\,f(B)$ et $f(A \cap C) - f(A)\,f(C)$ ($f$ désigne la fréquence ; 3 décimales). Compare avec 0B.26 : lequel est presque nul ?
+b) `gaps` : avec $A$ = « le premier dé est pair », $B$ = « la somme vaut 7 » et $C$ = « la somme vaut 8 », la liste des deux écarts $f(A \cap B) - f(A) \cdot f(B)$ et $f(A \cap C) - f(A) \cdot f(C)$ ($f$ désigne la fréquence ; 3 décimales). Compare avec 0B.26 : lequel est presque nul ?
 c) `running_6` : la fréquence des 6 sur le premier dé après $k$ lancers, pour $k = 1, 2, \dots, n$ (un array de $n$ valeurs : `np.cumsum` et `np.arange`). La vérification regarde ses valeurs après 100, 1 000 et 100 000 lancers (3 décimales) et trace la courbe.
 d) On peut aussi mesurer **à quelle vitesse** la fréquence se rapproche de $\frac{1}{6}$. Avec un second générateur, `rng2 = np.random.default_rng(1)`, et pour chaque nombre de lancers `n_rolls` de la liste `[100, 400, 1600, 6400]`, **dans cet ordre** : `freqs = (rng2.integers(1, 7, size=(200, n_rolls)) == 6).mean(axis=1)` (200 expériences de $n$ lancers), puis l'écart-type de ces 200 fréquences (`freqs.std()`). `ratios` : la liste des 3 rapports entre deux écarts-types successifs, arrondis à l'unité. Que se passe-t-il quand on multiplie le nombre de lancers par 4 ?""",
        todo=r'''freq_sum_7 = ...   # a)
@@ -1912,7 +1912,7 @@ wb.record("0B.52d", ratios, mistakes={"un rapport entre deux écarts-types succe
        "Ex 0B.27, Ex 0B.52 · fiche §101.7.3, §101.7.4, §101.7.5", thread="synthétique", tracks="R, M, C",
        body=r"""a) et b) Écris `expectation(values, probs)` et `variance(values, probs)` (avec la formule $\mathbb{E}[X^2] - \mathbb{E}[X]^2$) pour une variable discrète donnée par deux arrays : ses valeurs et leurs probabilités. Vérifications, sur la loi de 0B.27 (`values_53`, `probs_53`) : a) $\mathbb{E}[X]$ · b) $\mathrm{Var}(X)$ · c) la variance de $3X + 2$, avec ta fonction `variance` appliquée aux valeurs transformées `3 * values_53 + 2` (2 décimales) : compare avec 0B.27 f.
 
-Simule ensuite $n = 100\,000$ tirages, exactement ainsi : `n = 100_000`, `rng = np.random.default_rng(0)`, `x = rng.choice(values_53, size=n, p=probs_53)`, puis `y = rng.choice(values_53, size=n, p=probs_53)` (une deuxième variable de même loi, **indépendante** de la première).
+Simule ensuite $n = 100\ 000$ tirages, exactement ainsi : `n = 100_000`, `rng = np.random.default_rng(0)`, `x = rng.choice(values_53, size=n, p=probs_53)`, puis `y = rng.choice(values_53, size=n, p=probs_53)` (une deuxième variable de même loi, **indépendante** de la première).
 
 d) `sample_stats` : la moyenne et la variance (`.var()`) des tirages `x` (2 décimales) ; proches de a) et b) ?
 e) `var_sum_indep` : la variance de `x + y` (2 décimales) ; compare avec $\mathrm{Var}(X) + \mathrm{Var}(Y)$.
@@ -1964,7 +1964,7 @@ wb.record("0B.53f", var_sum_same, decimals=2, mistakes={"c'est la valeur théori
        note="La simulation donne 1,20 et 2,14 au lieu de 1,2 et 2,16 : l'écart diminue comme "
             "$\\frac{1}{\\sqrt{n}}$ quand le nombre de tirages grandit. Pour des variables **indépendantes**, les variances s'additionnent "
             "($\\approx 4{,}32$ ; démontré au ch. 16). Pour $X + X = 2X$, la règle $\\mathrm{Var}(aX) = "
-            "a^2\\,\\mathrm{Var}(X)$ donne $4 \\times 2{,}16 = 8{,}64$ : deux fois plus que la somme des variances, "
+            "a^2\\ \\mathrm{Var}(X)$ donne $4 \\times 2{,}16 = 8{,}64$ : deux fois plus que la somme des variances, "
             "car les deux termes varient ensemble. L'espérance, elle, s'additionne toujours."),
 
     Ex("0B.54", "🏆", 3, 40, "L'ordre des produits : calculer A·B·C·v des dizaines de fois plus vite",
@@ -1974,13 +1974,13 @@ wb.record("0B.53f", var_sum_same, decimals=2, mistakes={"c'est la valeur théori
 
 a) Écris `left_to_right(A, B, C, v)`, qui calcule $((\mathbf{A}\mathbf{B})\mathbf{C})\mathbf{v}$, et `right_to_left(A, B, C, v)`, qui calcule $\mathbf{A}(\mathbf{B}(\mathbf{C}\mathbf{v}))$, avec `@`. Vérification a) : les deux résultats sont-ils égaux (`np.allclose`) ?
 
-b) Écris `matmul_cost(shape_a, shape_b)` : le nombre de multiplications d'un produit $(m, n) \times (n, p)$, soit $m\,n\,p$ ; un vecteur de forme `(n,)` compte comme une matrice $(n, 1)$. Puis `chain_costs(n)`, qui renvoie `[coût de gauche à droite, coût de droite à gauche]` pour des matrices $n \times n$ et un vecteur de dimension $n$ : additionne les coûts des trois produits de chaque ordre, en suivant les formes des résultats intermédiaires. Vérification b) : `chain_costs(1000)` (compare avec 0B.30).
+b) Écris `matmul_cost(shape_a, shape_b)` : le nombre de multiplications d'un produit $(m, n) \times (n, p)$, soit $m \cdot n \cdot p$ ; un vecteur de forme `(n,)` compte comme une matrice $(n, 1)$. Puis `chain_costs(n)`, qui renvoie `[coût de gauche à droite, coût de droite à gauche]` pour des matrices $n \times n$ et un vecteur de dimension $n$ : additionne les coûts des trois produits de chaque ordre, en suivant les formes des résultats intermédiaires. Vérification b) : `chain_costs(1000)` (compare avec 0B.30).
 
 c) La cellule de vérification mesure les deux temps (le meilleur de 3 essais) et calcule `speedup` = temps de gauche à droite / temps de droite à gauche. 🏆 Objectif atteint si `speedup >= 20`.
 
 d) Dans ta copie : le gain en temps est-il aussi grand que le gain en nombre de multiplications ? Pourquoi ? (Indice : un produit matrice-vecteur lit toute la matrice en mémoire pour très peu de calcul, alors qu'un produit matriciel réutilise chaque nombre lu des centaines de fois.)
 
-e) Bonus : un réseau de trois couches **linéaires** (sans fonction d'activation) calcule $\mathbf{X}\mathbf{W}_1\mathbf{W}_2\mathbf{W}_3$, avec $\mathbf{X}$ de forme $(64, 784)$ (un mini-batch d'images MNIST), $\mathbf{W}_1$ $(784, 512)$, $\mathbf{W}_2$ $(512, 512)$ et $\mathbf{W}_3$ $(512, 10)$. `network_costs` : la liste `[coût de gauche à droite, coût de X(W1(W2 W3))]`, avec `matmul_cost`. Dans ta copie : pourquoi ce regroupement n'est-il plus possible dès qu'une fonction d'activation s'intercale entre les couches (ch. 16 et 17) ?""",
+e) Bonus : un réseau de trois couches **linéaires** (sans fonction d'activation) calcule $\mathbf{X}\mathbf W_1\mathbf W_2\mathbf W_3$, avec $\mathbf{X}$ de forme $(64, 784)$ (un mini-batch d'images MNIST), $\mathbf W_1$ $(784, 512)$, $\mathbf W_2$ $(512, 512)$ et $\mathbf W_3$ $(512, 10)$. `network_costs` : la liste `[coût de gauche à droite, coût de X(W1(W2 W3))]`, avec `matmul_cost`. Dans ta copie : pourquoi ce regroupement n'est-il plus possible dès qu'une fonction d'activation s'intercale entre les couches (ch. 16 et 17) ?""",
        given=r'''rng_54 = np.random.default_rng(0)
 N54 = 1000 if FAST_MODE else 2000
 A54, B54, C54 = (rng_54.normal(size=(N54, N54)) for _ in range(3))
@@ -2062,9 +2062,9 @@ wb.record("0B.54e", network_costs)''',
             "100 fois plus rapide selon la machine : un produit matrice-vecteur est limité par la vitesse de la "
             "mémoire (chaque nombre lu ne sert qu'une fois), alors qu'un produit matriciel réutilise chaque nombre "
             "et exploite à fond le processeur. En e, regrouper les poids divise le coût par 6 : un réseau linéaire "
-            "équivaut à **une seule** matrice $\\mathbf{W}_1\\mathbf{W}_2\\mathbf{W}_3$, ce qui montre qu'empiler "
+            "équivaut à **une seule** matrice $\\mathbf W_1\\mathbf W_2\\mathbf W_3$, ce qui montre qu'empiler "
             "des couches linéaires n'apporte rien. Dès qu'une activation non linéaire s'intercale, "
-            "$f(\\mathbf{X}\\mathbf{W}_1)\\mathbf{W}_2 \\neq \\mathbf{X}(\\mathbf{W}_1\\mathbf{W}_2)$ : on ne peut plus "
+            "$f(\\mathbf{X}\\mathbf W_1)\\mathbf W_2 \\neq \\mathbf{X}(\\mathbf W_1\\mathbf W_2)$ : on ne peut plus "
             "regrouper, et c'est justement ce qui donne sa puissance au réseau (ch. 16 et 17). La rétropropagation "
             "applique l'idée de a à c : partir d'un nombre (la loss) et n'enchaîner que des produits "
             "vecteur-matrice (ch. 18)."),

@@ -94,7 +94,7 @@ Exprime chaque borne en nombre d'écarts-types au-dessus ou au-dessous de 170 cm
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : 163 et 177 cm, c'est $170 \pm 7$, soit ± 1 écart-type, donc environ 68 % des adultes. 2 : combien d'écarts-types de part et d'autre de 170 ? 3 : ce qui sort de l'intervalle de la question 2 se partage à parts égales des deux côtés, soit $\frac{100\,\% - \text{(réponse 2)}}{2}$. 4 : le même calcul avec l'intervalle à ± 3 écarts-types. 5 : la fiche présente la règle comme une propriété de quelle loi (§2.3.2 et son encadré ⚠️) ? 6 : l'écart-type est la racine d'une moyenne d'écarts **au carré** ; quelle unité pour chacun des deux ?
+Question 1 : 163 et 177 cm, c'est $170 \pm 7$, soit ± 1 écart-type, donc environ 68 % des adultes. 2 : combien d'écarts-types de part et d'autre de 170 ? 3 : ce qui sort de l'intervalle de la question 2 se partage à parts égales des deux côtés, soit la moitié de 100 % moins la réponse 2. 4 : le même calcul avec l'intervalle à ± 3 écarts-types. 5 : la fiche présente la règle comme une propriété de quelle loi (§2.3.2 et son encadré ⚠️) ? 6 : l'écart-type est la racine d'une moyenne d'écarts **au carré** ; quelle unité pour chacun des deux ?
 
 </details>
 
@@ -125,12 +125,12 @@ L'espérance est une moyenne pondérée par les probabilités (fiche §2.3.5, 0B
 </details>
 <details><summary>Indice 2</summary>
 
-Pour le dé à 4 faces, les quatre probabilités valent $\frac{1}{4}$. Pour la question 4, utilise la linéarité de l'espérance vue en 0B : $\mathbb{E}[aX + b] = a\,\mathbb{E}[X] + b$.
+Pour le dé à 4 faces, les quatre probabilités valent $\frac{1}{4}$. Pour la question 4, utilise la linéarité de l'espérance vue en 0B : $\mathbb{E}[aX + b] = a \cdot \mathbb{E}[X] + b$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : $\mathbb{E}[X] = \frac{2 + 4 + 6 + 8}{4} = 5$, qui n'est pas une face : on ne peut pas la tirer. 2 : le même calcul, $0 \times 0{,}7 + 1 \times 0{,}3$, puis compare aux valeurs que la variable peut prendre. 3 : relis tes réponses 1 et 2 avant de trancher. 4 : par linéarité, $2\,\mathbb{E}[X] + 1$, avec $\mathbb{E}[X] = 5$. 5 : relis 0B (101.7.5) ; vers quel nombre tend la moyenne de tirages de plus en plus nombreux, et quel nom porte ce résultat ?
+Question 1 : $\mathbb{E}[X] = \frac{2 + 4 + 6 + 8}{4} = 5$, qui n'est pas une face : on ne peut pas la tirer. 2 : le même calcul, $0 \times 0{,}7 + 1 \times 0{,}3$, puis compare aux valeurs que la variable peut prendre. 3 : relis tes réponses 1 et 2 avant de trancher. 4 : par linéarité, $2 \cdot \mathbb{E}[X] + 1$, avec $\mathbb{E}[X] = 5$. 5 : relis 0B (101.7.5) ; vers quel nombre tend la moyenne de tirages de plus en plus nombreux, et quel nom porte ce résultat ?
 
 </details>
 
@@ -300,7 +300,7 @@ Moyenne : somme des 9 salaires divisée par 9. Médiane : la 5ᵉ valeur de la l
 </details>
 <details><summary>Indice 3</summary>
 
-a) La somme des neuf salaires vaut 31 700 €, donc la moyenne vaut $\frac{31\,700}{9} \approx 3\,522{,}2$, soit 3 522 €. Pour les autres : b) et c) trie d'abord les neuf salaires ; la médiane est la 5ᵉ valeur de la liste triée, le mode la seule valeur qui y figure deux fois ; d) compare chaque salaire à la moyenne de a ; e) avec 30 000 € au lieu de 12 000 €, la somme augmente de 18 000 € : divise la nouvelle somme par 9 ; f) dans la liste triée, le salaire de la directrice change-t-il de place ?
+a) La somme des neuf salaires vaut 31 700 €, donc la moyenne vaut $\frac{31\ 700}{9} \approx 3 \times 522{,}2$, soit 3 522 €. Pour les autres : b) et c) trie d'abord les neuf salaires ; la médiane est la 5ᵉ valeur de la liste triée, le mode la seule valeur qui y figure deux fois ; d) compare chaque salaire à la moyenne de a ; e) avec 30 000 € au lieu de 12 000 €, la somme augmente de 18 000 € : divise la nouvelle somme par 9 ; f) dans la liste triée, le salaire de la directrice change-t-il de place ?
 
 </details>
 
@@ -349,7 +349,7 @@ Fais un tableau à trois colonnes : la valeur, son écart à la moyenne, le carr
 </details>
 <details><summary>Indice 2</summary>
 
-La somme des carrés se divise par $n = 5$ (ddof = 0) ou par $n - 1 = 4$ (ddof = 1) ; l'écart-type est la racine de la variance. Pour h et i, relis la règle de 0B : $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$, donc l'écart-type est multiplié par $|a|$.
+La somme des carrés se divise par $n = 5$ (ddof = 0) ou par $n - 1 = 4$ (ddof = 1) ; l'écart-type est la racine de la variance. Pour h et i, relis la règle de 0B : $\mathrm{Var}(aX + b) = a^2\ \mathrm{Var}(X)$, donc l'écart-type est multiplié par $|a|$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -362,7 +362,7 @@ a) $\frac{4 + 7 + 6 + 3 + 10}{5} = 6$. Pour les autres : b) les écarts à 6 son
 
 <details><summary>Indice 1</summary>
 
-Toutes les questions se ramènent à $\mathbb{E}[X] = \sum_k x_k\,p_k$ (fiche §2.3.5), sauf b (la variance d'une loi de Bernoulli, fiche §2.3.3) et f (un codage one-hot, fiche §2.3.4).
+Toutes les questions se ramènent à $\mathbb{E}[X] = \sum_k x_k \cdot p_k$ (fiche §2.3.5), sauf b (la variance d'une loi de Bernoulli, fiche §2.3.3) et f (un codage one-hot, fiche §2.3.4).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -408,7 +408,7 @@ Covariance : somme des produits des écarts divisée par $n$ (ddof = 0). Écart-
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\bar{x} = \frac{1 + 2 + 3 + 4 + 5}{5} = 3$ et $\bar{y} = \frac{2 + 3 + 5 + 4 + 6}{5} = 4$, soit [3 ; 4]. Pour les autres : b) les écarts de $x$ sont −2, −1, 0, 1, 2 et ceux de $y$ −2, −1, 1, 0, 2 : multiplie-les deux à deux, puis additionne ; c) et d) divise la somme de b par 5, puis par 4 ; e) $\sigma_x = \sqrt{\frac{1}{5}\sum_i (x_i - \bar{x})^2}$, et de même pour $y$ ; f) $r = \frac{\mathrm{Cov}(x, y)}{\sigma_x\,\sigma_y}$, avec la covariance de c et les écarts-types de e (le même ddof partout) ; g) et h) applique la règle de la fiche §2.8 (ou de 2.8) : $x$ est multiplié par 60, $y$ ne change pas.
+a) $\bar{x} = \frac{1 + 2 + 3 + 4 + 5}{5} = 3$ et $\bar{y} = \frac{2 + 3 + 5 + 4 + 6}{5} = 4$, soit [3 ; 4]. Pour les autres : b) les écarts de $x$ sont −2, −1, 0, 1, 2 et ceux de $y$ −2, −1, 1, 0, 2 : multiplie-les deux à deux, puis additionne ; c) et d) divise la somme de b par 5, puis par 4 ; e) $\sigma_x = \sqrt{\frac{1}{5}\sum_i (x_i - \bar{x})^2}$, et de même pour $y$ ; f) $r = \frac{\mathrm{Cov}(x, y)}{\sigma_x \cdot \sigma_y}$, avec la covariance de c et les écarts-types de e (le même ddof partout) ; g) et h) applique la règle de la fiche §2.8 (ou de 2.8) : $x$ est multiplié par 60, $y$ ne change pas.
 
 </details>
 
@@ -416,7 +416,7 @@ a) $\bar{x} = \frac{1 + 2 + 3 + 4 + 5}{5} = 3$ et $\bar{y} = \frac{2 + 3 + 5 + 4
 
 <details><summary>Indice 1</summary>
 
-Tout repose sur une propriété de Σ (0B, 101.1.3) : $\sum_i (a\,x_i + b) = a\sum_i x_i + n\,b$.
+Tout repose sur une propriété de Σ (0B, 101.1.3) : $\sum_i (a \cdot x_i + b) = a\sum_i x_i + n \cdot b$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -426,7 +426,7 @@ Divise l'égalité précédente par $n$ pour la question 1. Remplace ensuite $u_
 </details>
 <details><summary>Indice 3</summary>
 
-Question 5 : $r(u, v) = \frac{a\,c\,\mathrm{Cov}(x, y)}{|a|\,\sigma_x\,|c|\,\sigma_y}$, et $\frac{a\,c}{|a|\,|c|}$ vaut +1 ou −1 selon les signes. Question 7 : le $\frac{1}{n}$ du numérateur et ceux des deux écarts-types se simplifient ; il reste un produit scalaire divisé par deux normes.
+Question 5 : $r(u, v) = \frac{a \cdot c\ \mathrm{Cov}(x, y)}{|a| \cdot \sigma_x\thinspace|c| \cdot \sigma_y}$, et $\frac{a \cdot c}{|a|\thinspace|c|}$ vaut +1 ou −1 selon les signes. Question 7 : le $\frac{1}{n}$ du numérateur et ceux des deux écarts-types se simplifient ; il reste un produit scalaire divisé par deux normes.
 
 </details>
 
@@ -466,7 +466,7 @@ A : qu'est-ce qui fait qu'un quartier a beaucoup d'incendies **et** beaucoup d'i
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 (A) : une variable de confusion, la taille ou la densité du quartier (plus d'habitants et de bâtiments, donc plus d'incendies **et** plus d'interventions) ; et une causalité inversée, puisque ce sont les incendies qui font venir les pompiers. 2 : l'intervalle bootstrap mesure le hasard du tirage de **quel** échantillon, dans **quelle** population ? Les utilisateurs d'une application de sport, montre au poignet la nuit, ressemblent-ils aux Français ? Avec $n = 50\,000$, que vaut à peu près $\frac{1}{\sqrt{n}}$ ? Que peut-on alors affirmer honnêtement, et sur qui ? 3 : à partir de quoi le modèle a-t-il appris ce qu'est un « bon » CV ? Qui pratiquait le rugby en club parmi les embauchés d'il y a dix ans, et qui en était le plus souvent absent ? 4 : pense à ce que tu mesurerais sur le modèle, à ce que tu retirerais des données, à qui décide en dernier et à ce que tu écrirais ; puis cherche dans quelle catégorie de risque l'AI Act range le recrutement.
+Question 1 (A) : une variable de confusion, la taille ou la densité du quartier (plus d'habitants et de bâtiments, donc plus d'incendies **et** plus d'interventions) ; et une causalité inversée, puisque ce sont les incendies qui font venir les pompiers. 2 : l'intervalle bootstrap mesure le hasard du tirage de **quel** échantillon, dans **quelle** population ? Les utilisateurs d'une application de sport, montre au poignet la nuit, ressemblent-ils aux Français ? Avec $n = 50\ 000$, que vaut à peu près $\frac{1}{\sqrt{n}}$ ? Que peut-on alors affirmer honnêtement, et sur qui ? 3 : à partir de quoi le modèle a-t-il appris ce qu'est un « bon » CV ? Qui pratiquait le rugby en club parmi les embauchés d'il y a dix ans, et qui en était le plus souvent absent ? 4 : pense à ce que tu mesurerais sur le modèle, à ce que tu retirerais des données, à qui décide en dernier et à ce que tu écrirais ; puis cherche dans quelle catégorie de risque l'AI Act range le recrutement.
 
 </details>
 
@@ -479,12 +479,12 @@ Le nombre d'images possibles, c'est le nombre de valeurs possibles d'un pixel, �
 </details>
 <details><summary>Indice 2</summary>
 
-Pour passer d'une puissance de 2 à une puissance de 10 : $2^{10} \approx 10^3$, donc $2^{k} \approx 10^{0{,}3\,k}$. Pour la mémoire : nombre de valeurs × octets par valeur ; 1 Mo ≈ $10^6$ octets.
+Pour passer d'une puissance de 2 à une puissance de 10 : $2^{10} \approx 10^3$, donc $2^{k} \approx 10^{0{,}3 \cdot k}$. Pour la mémoire : nombre de valeurs × octets par valeur ; 1 Mo ≈ $10^6$ octets.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : une image de MNIST a $28 \times 28 = 784$ dimensions, la photo $4\,000 \times 3\,000 \times 3 = 3{,}6 \times 10^7$. 2 : $2^{784}$ ; écris $784 = 78 \times 10 + 4$ pour utiliser $2^{10} \approx 10^3$, ou $2^k = 10^{k \log_{10} 2}$ avec $\log_{10} 2 \approx 0{,}301$. 3 : $256^{784} = (2^8)^{784} = 2^{8 \times 784}$, puis la même méthode. 4 : compare l'exposant de 3 à 80, puis divise $7 \times 10^4$ par le résultat de 3 en soustrayant les exposants. 5 : 784 nombres × 4 octets pour une image, puis × 70 000 pour le dataset (1 Mo ≈ $10^6$ octets), et de même avec 1 octet par nombre. 6 : pense à ce qu'est une image « au hasard », chaque pixel tiré séparément (du bruit), comparée à un vrai chiffre écrit à la main.
+Question 1 : une image de MNIST a $28 \times 28 = 784$ dimensions, la photo $4\ 000 \times 3\ 000 \times 3 = 3{,}6 \times 10^7$. 2 : $2^{784}$ ; écris $784 = 78 \times 10 + 4$ pour utiliser $2^{10} \approx 10^3$, ou $2^k = 10^{k \log_{10} 2}$ avec $\log_{10} 2 \approx 0{,}301$. 3 : $256^{784} = (2^8)^{784} = 2^{8 \times 784}$, puis la même méthode. 4 : compare l'exposant de 3 à 80, puis divise $7 \times 10^4$ par le résultat de 3 en soustrayant les exposants. 5 : 784 nombres × 4 octets pour une image, puis × 70 000 pour le dataset (1 Mo ≈ $10^6$ octets), et de même avec 1 octet par nombre. 6 : pense à ce qu'est une image « au hasard », chaque pixel tiré séparément (du bruit), comparée à un vrai chiffre écrit à la main.
 
 </details>
 
@@ -502,7 +502,7 @@ Pour la question 2, fais le tableau des écarts à la moyenne comme en 2.4. Pour
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : Anscombe s'attaque à l'idée reçue selon laquelle les calculs sont exacts et les graphiques approximatifs, si bien qu'un bon statisticien calculerait plutôt qu'il ne regarderait. 2 : $\bar{x} = \frac{10 + 8 + 13 + 9 + 11 + 14 + 6 + 4 + 12 + 7 + 5}{11}$, puis le tableau des écarts à cette moyenne et de leurs carrés ; divise la somme des carrés par 11 (ddof = 0), puis par 10 (ddof = 1), et compare avec 11 et avec $3{,}16^2$. 3 : décris d'abord la forme générale des points, puis ce qui s'en écarte ; une droite résume bien un nuage quand les écarts des points à la droite ne dessinent aucune forme. 4 : sans ce point, les dix valeurs de $x$ valent 8 ; calcule $\sigma_x$, puis regarde le dénominateur de $r = \frac{\mathrm{Cov}(x, y)}{\sigma_x\,\sigma_y}$. 5 : relis la fin de la fiche §2.9 et son encadré 🕰️.
+Question 1 : Anscombe s'attaque à l'idée reçue selon laquelle les calculs sont exacts et les graphiques approximatifs, si bien qu'un bon statisticien calculerait plutôt qu'il ne regarderait. 2 : $\bar{x} = \frac{10 + 8 + 13 + 9 + 11 + 14 + 6 + 4 + 12 + 7 + 5}{11}$, puis le tableau des écarts à cette moyenne et de leurs carrés ; divise la somme des carrés par 11 (ddof = 0), puis par 10 (ddof = 1), et compare avec 11 et avec $3{,}16^2$. 3 : décris d'abord la forme générale des points, puis ce qui s'en écarte ; une droite résume bien un nuage quand les écarts des points à la droite ne dessinent aucune forme. 4 : sans ce point, les dix valeurs de $x$ valent 8 ; calcule $\sigma_x$, puis regarde le dénominateur de $r = \frac{\mathrm{Cov}(x, y)}{\sigma_x \cdot \sigma_y}$. 5 : relis la fin de la fiche §2.9 et son encadré 🕰️.
 
 </details>
 
@@ -722,7 +722,7 @@ Des bâtons côte à côte : `ax.bar(positions - 0.2, probabilities, width=0.4)`
 </details>
 <details><summary>Indice 2</summary>
 
-Un masque booléen « $|x_i - \bar{x}| < k\,\sigma$ » (écart-type de ddof = 0), puis la proportion de `True` : c'est sa moyenne. a) Les tirages : `np.random.default_rng(0).standard_normal(100_000)`, puis la liste des trois proportions. b) et d) : la même chose sur `adelie_flipper` et sur `flipper`. c) Un masque « strictement plus de 203 mm » et sa somme.
+Un masque booléen « $|x_i - \bar{x}| < k \cdot \sigma$ » (écart-type de ddof = 0), puis la proportion de `True` : c'est sa moyenne. a) Les tirages : `np.random.default_rng(0).standard_normal(100_000)`, puis la liste des trois proportions. b) et d) : la même chose sur `adelie_flipper` et sur `flipper`. c) Un masque « strictement plus de 203 mm » et sa somme.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -798,7 +798,7 @@ Avec remise : `rng.integers(0, n, size)` ; sans remise : `rng.permutation(n)[:si
 </details>
 <details><summary>Indice 2</summary>
 
-`size = n if sample_size is None else sample_size` ; `values = np.empty(n_boot)` ; dans la boucle, `idx = rng.integers(0, n, size=size)` et `values[b] = statistic(x[idx])`. Pour un intervalle à 95 %, les percentiles 2,5 et 97,5 ; à 80 %, 10 et 90 : c'est $50\,(1 - c)$ et $50\,(1 + c)$.
+`size = n if sample_size is None else sample_size` ; `values = np.empty(n_boot)` ; dans la boucle, `idx = rng.integers(0, n, size=size)` et `values[b] = statistic(x[idx])`. Pour un intervalle à 95 %, les percentiles 2,5 et 97,5 ; à 80 %, 10 et 90 : c'est $50 \cdot (1 - c)$ et $50 \cdot (1 + c)$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -918,7 +918,7 @@ La matrice de covariance range les covariances de toutes les paires de colonnes 
 </details>
 <details><summary>Indice 2</summary>
 
-`Xc = X - mean(X, axis=0)` (ta fonction de 2.13), puis `Xc.T @ Xc / (n - ddof)` : $(p, n) \times (n, p)$ donne $(p, p)$. Corrélation : `s = np.sqrt(np.diag(C))`, puis `C / np.outer(s, s)` divise la case $(j, k)$ par $s_j\,s_k$ ; mets des 1 sur la diagonale (`np.fill_diagonal`).
+`Xc = X - mean(X, axis=0)` (ta fonction de 2.13), puis `Xc.T @ Xc / (n - ddof)` : $(p, n) \times (n, p)$ donne $(p, p)$. Corrélation : `s = np.sqrt(np.diag(C))`, puis `C / np.outer(s, s)` divise la case $(j, k)$ par $s_j \cdot s_k$ ; mets des 1 sur la diagonale (`np.fill_diagonal`).
 
 </details>
 <details><summary>Indice 3</summary>
@@ -995,6 +995,6 @@ Suis les quatre étapes de l'énoncé une par une, en affichant après chacune l
 </details>
 <details><summary>Indice 3</summary>
 
-4. Avec ddof = 1, la variance vaut 11 quand l'écart-type **avec ddof = 0** vaut $\sqrt{11\,(n - 1) / n}$ : `x = 9 + np.sqrt(11 * (n - 1) / n) * zx`, et de même pour `y`, avec 7,5 et 4,125.
+4. Avec ddof = 1, la variance vaut 11 quand l'écart-type **avec ddof = 0** vaut $\sqrt{11 \cdot (n - 1) / n}$ : `x = 9 + np.sqrt(11 * (n - 1) / n) * zx`, et de même pour `y`, avec 7,5 et 4,125.
 
 </details>

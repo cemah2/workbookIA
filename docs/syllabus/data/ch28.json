@@ -99,15 +99,15 @@
   "perplexité"
  ],
  "formulas": [
-  "$\\mathbf{x} \\leftarrow \\mathbf{x} + \\eta\\, \\nabla_{\\mathbf{x}}\\, a(\\mathbf{x})$ (montée de gradient, poids du réseau fixes)",
+  "$\\mathbf{x} \\leftarrow \\mathbf{x} + \\eta \\cdot \\nabla_{\\mathbf{x}} a(\\mathbf{x})$ (montée de gradient, poids du réseau fixes)",
   "$a(\\mathbf{x}) = \\frac{1}{HW}\\sum_{h,w} A_{c,h,w}(\\mathbf{x})^2$ (activation d'un filtre $c$ ; somme sur les canaux pour une couche)",
-  "$L_{\\text{dream}} = \\sum_{\\ell} w_\\ell\\, \\lVert A^\\ell(\\mathbf{x}) \\rVert^2$",
+  "$L_{\\text{dream}} = \\sum_{\\ell} w_\\ell \\cdot \\lVert A^\\ell(\\mathbf{x}) \\rVert^2$",
   "$G^\\ell_{ij} = \\frac{1}{C_\\ell H_\\ell W_\\ell}\\sum_{k} F^\\ell_{ik} F^\\ell_{jk}$ avec $F^\\ell \\in \\mathbb{R}^{C_\\ell \\times H_\\ell W_\\ell}$",
   "$L_c = \\sum_{\\ell \\in \\mathcal{C}} \\lVert F^\\ell(\\mathbf{x}) - F^\\ell(\\mathbf{c}) \\rVert^2$",
-  "$L_s = \\sum_{\\ell \\in \\mathcal{S}} w_\\ell\\, \\lVert G^\\ell(\\mathbf{x}) - G^\\ell(\\mathbf{s}) \\rVert_F^2$",
+  "$L_s = \\sum_{\\ell \\in \\mathcal{S}} w_\\ell \\cdot \\lVert G^\\ell(\\mathbf{x}) - G^\\ell(\\mathbf{s}) \\rVert_F^2$",
   "$L_{TV} = \\sum_{i,j} (x_{i+1,j} - x_{i,j})^2 + (x_{i,j+1} - x_{i,j})^2$",
   "$L = \\alpha L_c + \\beta L_s + \\lambda L_{TV}$ (livre : $\\alpha = 0{,}025$, $\\beta = 1$, $\\lambda \\approx 10^{-4}$)",
-  "$\\frac{\\partial}{\\partial F}\\lVert F F^\\top - G \\rVert_F^2 = 4\\,(F F^\\top - G)\\,F$ ($G$ symétrique)",
+  "$\\frac{\\partial}{\\partial F}\\lVert F F^\\top - G \\rVert_F^2 = 4 \\cdot (F F^\\top - G) \\cdot F$ ($G$ symétrique)",
   "$p_i = \\frac{e^{z_i / T}}{\\sum_j e^{z_j / T}},\\quad \\text{PPL} = e^{L_{CE}}$"
  ],
  "examples": [

@@ -168,11 +168,11 @@ L'idée : empêcher un neurone de se **spécialiser** sur un détail des donnée
 
 **La version qu'utilisent les bibliothèques** est le **dropout inversé** (*inverted dropout*). Pour chaque activation $a_i$, on tire un masque $m_i$ qui vaut 1 avec la probabilité $1 - p$ et 0 avec la probabilité $p$ (une variable de Bernoulli, ch. 2), puis :
 
-$$\tilde a_i = \frac{a_i\,m_i}{1 - p}, \qquad \mathbb{E}[\tilde a_i] = \frac{a_i\,(1 - p)}{1 - p} = a_i .$$
+$$\tilde a_i = \frac{a_i \cdot m_i}{1 - p}, \qquad \mathbb{E}[\tilde a_i] = \frac{a_i \cdot (1 - p)}{1 - p} = a_i .$$
 
 La division par $1 - p$ garde l'**espérance** de chaque activation : la couche suivante reçoit en moyenne ce qu'elle recevrait sans dropout, et rien n'est à corriger en évaluation, où le dropout est l'identité. (L'article d'origine ne divisait pas par $1 - p$ pendant l'entraînement, et multipliait les poids par $1 - p$ au test ; ∂ 20.5 compare les deux.) Dans la passe arrière, le gradient passe par le **même** masque : $\partial L/\partial a_i = m_i/(1-p) \cdot \partial L/\partial \tilde a_i$.
 
-> ⚠️ **Piège classique — un tirage par epoch** — On lit parfois que le dropout tire les neurones coupés « au début de chaque epoch » et les rétablit à la fin. Les bibliothèques, et l'article de Srivastava et coll., tirent un **nouveau masque à chaque passe avant**, donc à chaque mini-batch, et indépendamment pour chaque exemple du mini-batch (l'animation) : sur une epoch de 1 000 mini-batches, chaque neurone est coupé environ $1\,000\,p$ fois. Un masque calculé une fois et réutilisé est un bug.
+> ⚠️ **Piège classique — un tirage par epoch** — On lit parfois que le dropout tire les neurones coupés « au début de chaque epoch » et les rétablit à la fin. Les bibliothèques, et l'article de Srivastava et coll., tirent un **nouveau masque à chaque passe avant**, donc à chaque mini-batch, et indépendamment pour chaque exemple du mini-batch (l'animation) : sur une epoch de 1 000 mini-batches, chaque neurone est coupé environ $1\ 000 \cdot p$ fois. Un masque calculé une fois et réutilisé est un bug.
 
 > 🕰️ **Mise à jour (2026) — le dropout aujourd'hui** — **En 2018 :** une couche qui coupe des neurones, partout. · **Aujourd'hui :** `nn.Dropout(p)` tire ses zéros « indépendamment à chaque passe avant », multiplie les autres valeurs par $1/(1-p)$ en entraînement, et calcule l'identité après `model.eval()`. Il reste courant dans les MLP et les Transformers (0,1 dans BERT et GPT-2), a presque disparu des réseaux de convolution qui ont une batchnorm, et beaucoup de grands modèles de langage n'en utilisent pas pendant leur préentraînement. · **Faut-il quand même l'apprendre ?** Oui : une question d'entretien classique, surtout sur `model.eval()`. · *Source :* [documentation de `torch.nn.Dropout`](https://docs.pytorch.org/docs/2.11/generated/torch.nn.Dropout.html)
 
@@ -209,13 +209,13 @@ Les sorties ont pour moyenne $\beta = 1$ et pour écart-type $\gamma = 2$ : la c
 
 **Les formules des bibliothèques.** Pour une feature $j$ et un mini-batch de $m$ exemples, avec la moyenne $\mu_j$ et la variance **biaisée** $\sigma_j^2 = \frac1m\sum_i (x_{ij} - \mu_j)^2$ :
 
-$$\hat x_{ij} = \frac{x_{ij} - \mu_j}{\sqrt{\sigma_j^2 + \epsilon}}, \qquad y_{ij} = \gamma_j\,\hat x_{ij} + \beta_j .$$
+$$\hat x_{ij} = \frac{x_{ij} - \mu_j}{\sqrt{\sigma_j^2 + \epsilon}}, \qquad y_{ij} = \gamma_j \cdot \hat x_{ij} + \beta_j .$$
 
 $\epsilon$ (`eps`, $10^{-5}$ par défaut dans PyTorch) évite une division par zéro. $\gamma_j$ et $\beta_j$ sont des **paramètres appris** par la rétropropagation, comme des poids : ils rendent au réseau la liberté de choisir l'échelle et la moyenne de chaque feature (avec $\gamma_j = \sqrt{\sigma_j^2 + \epsilon}$ et $\beta_j = \mu_j$, il peut même annuler la normalisation). Une couche de 64 features a donc 128 paramètres. Pour des images, `nn.BatchNorm2d` normalise **chaque canal** sur les exemples **et** sur tous les pixels : les statistiques portent sur tous les axes sauf celui des canaux.
 
 **Entraînement et évaluation.** En évaluation, on ne veut pas que la prédiction d'une image dépende des autres images du mini-batch (ni qu'il faille un mini-batch). La couche tient donc à jour, pendant l'entraînement, une **moyenne mobile exponentielle** (ch. 19) des statistiques de chaque feature :
 
-$$\mu^{\text{run}} \leftarrow (1 - \rho)\,\mu^{\text{run}} + \rho\,\mu_j, \qquad \sigma^{2,\text{run}} \leftarrow (1 - \rho)\,\sigma^{2,\text{run}} + \rho\,\tfrac{n}{n-1}\,\sigma_j^2,$$
+$$\mu^{\text{run}} \leftarrow (1 - \rho) \cdot \mu^{\text{run}} + \rho \cdot \mu_j, \qquad \sigma^{2,\text{run}} \leftarrow (1 - \rho) \cdot \sigma^{2,\text{run}} + \rho \cdot \tfrac{n}{n-1} \cdot \sigma_j^2,$$
 
 où $\rho$ est le `momentum` de PyTorch (0,1 par défaut ; rien à voir avec le momentum des optimiseurs) et $n$ le nombre de valeurs par feature ($m$ pour une couche dense, $N \times H \times W$ pour une image) ; la variance glissante utilise la version **non biaisée** (le facteur $\frac{n}{n-1}$ : $n$ pour normaliser, $n - 1$ pour estimer, ch. 2 ; NumPy divise par $n$ par défaut, `torch.var` par $n - 1$). En évaluation, la couche normalise avec ces statistiques glissantes, fixes. C'est pourquoi `model.train()` et `model.eval()` changent le comportement d'un réseau qui contient une batchnorm.
 
@@ -238,7 +238,7 @@ où $\rho$ est le `momentum` de PyTorch (0,1 par défaut ; rien à voir avec le 
 
 ### 20.4.5 à 20.4.7 · Convolution, pooling, couches récurrentes : le tableau des couches
 
-La convolution, le pooling et les couches récurrentes ont leurs chapitres (21 et 22) ; ici, il te suffit de savoir ce qu'ils font à la **forme** d'un tenseur et s'ils ont des paramètres. Une **convolution** fait glisser sur l'image un petit **filtre** (*kernel*) de $k \times k$ poids, qui cherche un motif (un bord, une texture) **partout** ; une couche de $C_{out}$ filtres sur $C_{in}$ canaux a $(k^2 C_{in} + 1)\,C_{out}$ paramètres, quelle que soit la taille de l'image (32 filtres 5 × 5 sur une image en couleur : $(25 \times 3 + 1) \times 32 = 2\,432$). Un **pooling** découpe l'image en blocs $k \times k$ et garde de chacun le maximum ou la moyenne : une image $H \times W$ devient $\lfloor H/k \rfloor \times \lfloor W/k \rfloor$, un bloc incomplet au bord est perdu. Une **cellule récurrente** garde un état qu'elle met à jour à chaque élément d'une séquence : une **mémoire**, que la couche dense n'a pas. Faux ami : la **récurrence** (répéter la même opération à chaque pas de temps) n'est pas la **récursion** (une fonction qui s'appelle elle-même).
+La convolution, le pooling et les couches récurrentes ont leurs chapitres (21 et 22) ; ici, il te suffit de savoir ce qu'ils font à la **forme** d'un tenseur et s'ils ont des paramètres. Une **convolution** fait glisser sur l'image un petit **filtre** (*kernel*) de $k \times k$ poids, qui cherche un motif (un bord, une texture) **partout** ; une couche de $C_{out}$ filtres sur $C_{in}$ canaux a $(k^2 C_{in} + 1) \cdot C_{out}$ paramètres, quelle que soit la taille de l'image (32 filtres 5 × 5 sur une image en couleur : $(25 \times 3 + 1) \times 32 = 2\ 432$). Un **pooling** découpe l'image en blocs $k \times k$ et garde de chacun le maximum ou la moyenne : une image $H \times W$ devient $\lfloor H/k \rfloor \times \lfloor W/k \rfloor$, un bloc incomplet au bord est perdu. Une **cellule récurrente** garde un état qu'elle met à jour à chaque élément d'une séquence : une **mémoire**, que la couche dense n'a pas. Faux ami : la **récurrence** (répéter la même opération à chaque pas de temps) n'est pas la **récursion** (une fonction qui s'appelle elle-même).
 
 | Couche | En PyTorch | Ce qu'elle fait à la forme | Paramètres appris | Chapitre |
 |---|---|---|---|---|
@@ -274,7 +274,7 @@ Les **couches utilitaires** sont des transformations sans neurones que l'on empi
 
 *À regarder : la batchnorm partage ses statistiques le long d'une colonne (tout le mini-batch), la layer norm le long d'une ligne (un exemple seul).*
 
-$$\hat x_{ij} = \frac{x_{ij} - \mu_i}{\sqrt{\sigma_i^2 + \epsilon}}, \qquad \mu_i = \frac1D\sum_j x_{ij},\quad \sigma_i^2 = \frac1D\sum_j (x_{ij} - \mu_i)^2, \qquad y_{ij} = \gamma_j\,\hat x_{ij} + \beta_j .$$
+$$\hat x_{ij} = \frac{x_{ij} - \mu_i}{\sqrt{\sigma_i^2 + \epsilon}}, \qquad \mu_i = \frac1D\sum_j x_{ij},\quad \sigma_i^2 = \frac1D\sum_j (x_{ij} - \mu_i)^2, \qquad y_{ij} = \gamma_j \cdot \hat x_{ij} + \beta_j .$$
 
 Chaque exemple est normalisé seul : la couche ne dépend pas des autres exemples du mini-batch, n'a pas de statistiques glissantes, et fait **le même calcul en entraînement et en évaluation**, même sur un seul exemple. C'est la normalisation des Transformers, souvent utilisée aussi dans les réseaux récurrents. En PyTorch : `nn.LayerNorm(D)`.
 

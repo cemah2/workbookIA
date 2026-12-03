@@ -192,7 +192,7 @@ a) Phrase 1 : des membres entraînés indépendamment, c'est le bagging : **B**.
 
 <details><summary>Indice 1</summary>
 
-Relis la formule $F_0 = \bar y$, $r_i = y_i - F_{m-1}(\mathbf{x}_i)$, $F_m = F_{m-1} + \eta\, h_m$.
+Relis la formule $F_0 = \bar y$, $r_i = y_i - F_{m-1}(\mathbf x_i)$, $F_m = F_{m-1} + \eta \cdot h_m$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -224,7 +224,7 @@ La sigmoïde vérifie $\sigma'(z) = \hat p(1 - \hat p)$ ; la règle de la chaîn
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\partial \ell / \partial z = \hat p - y = 0{,}8 - 1$. b) Même formule avec $y = 0$. c) Au départ, $\hat p = \sigma(0)$ pour les trois exemples ; additionne les trois $(\hat p - y)\,x$, puis divise par 3. d) Les poids des classes valent 6, 3 et 4 : calcule les proportions sur 13. e) Les proportions changent-elles si tous les poids doublent ?
+a) $\partial \ell / \partial z = \hat p - y = 0{,}8 - 1$. b) Même formule avec $y = 0$. c) Au départ, $\hat p = \sigma(0)$ pour les trois exemples ; additionne les trois $(\hat p - y) \cdot x$, puis divise par 3. d) Les poids des classes valent 6, 3 et 4 : calcule les proportions sur 13. e) Les proportions changent-elles si tous les poids doublent ?
 
 </details>
 
@@ -338,7 +338,7 @@ Pour 3 et 4, annule la dérivée par rapport à la constante. Pour 5, la dériv�
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\frac{\partial}{\partial F_i} \frac12 (y_i - F_i)^2 = -(y_i - F_i)$ par la règle de la chaîne. 2. Écris $F_i \leftarrow F_i - \eta\, \partial L/\partial F_i$, puis demande-toi quelle valeur ce pas donne à un exemple qui n'est pas dans la somme. 3. $\frac{d}{dc}\sum_i (y_i - c)^2 = -2\sum_i (y_i - c)$. 4. Pose $r_i = y_i - F_i$ et reconnais le problème 3. 5. Quand $c$ augmente d'un petit $\delta$, chaque point au-dessus de $c$ rapproche de $\delta$, chaque point en dessous éloigne de $\delta$ : quand l'équilibre est-il atteint ? 6. Une feuille par exemple prédit exactement son résidu : que vaut $F_1$ ? 7. Écris $\ell$ comme une fonction de $F$ par $\hat p = \sigma(F)$, et réutilise la dérivée de ∂ 13.8.
+1. $\frac{\partial}{\partial F_i} \frac12 (y_i - F_i)^2 = -(y_i - F_i)$ par la règle de la chaîne. 2. Écris $F_i \leftarrow F_i - \eta \cdot \partial L/\partial F_i$, puis demande-toi quelle valeur ce pas donne à un exemple qui n'est pas dans la somme. 3. $\frac{d}{dc}\sum_i (y_i - c)^2 = -2\sum_i (y_i - c)$. 4. Pose $r_i = y_i - F_i$ et reconnais le problème 3. 5. Quand $c$ augmente d'un petit $\delta$, chaque point au-dessus de $c$ rapproche de $\delta$, chaque point en dessous éloigne de $\delta$ : quand l'équilibre est-il atteint ? 6. Une feuille par exemple prédit exactement son résidu : que vaut $F_1$ ? 7. Écris $\ell$ comme une fonction de $F$ par $\hat p = \sigma(F)$, et réutilise la dérivée de ∂ 13.8.
 
 </details>
 
@@ -620,7 +620,7 @@ c) et d) Écris une petite fonction qui reçoit le tableau booléen et rend `np.
 </details>
 <details><summary>Indice 3</summary>
 
-a) `exact_13 = [float(stats.binom.sf(M // 2, M, Q_13)) for M in MS_13]` : pour $M$ impair, $P(X > \lfloor M/2 \rfloor) = P(X \ge (M + 1)/2)$. Pour les autres : b) parcours `MS_13` et `exact_13` ensemble (`zip`) et garde le premier $M$ dont la valeur atteint 0,9 ; c) et d) applique ta fonction de l'indice 2 à `jury_13(M, Q_13, c)` pour chaque $M$ ; e) `np.corrcoef(right[:, 0], right[:, 1])[0, 1]` sur `right = jury_13(11, Q_13, 0.3)` ; f) quand tous recopient, la majorité suit l'avis commun, juste avec la probabilité $q$ ; quand chacun décide seul, le théorème du jury (fiche §14.2) dit vers quoi tend la probabilité pour $q > 0{,}5$ : pose $c \times (\dots) + (1 - c) \times (\dots)$ et calcule ; g) résous $0{,}3\,q + 0{,}7 \times (\dots) = 0{,}9$.
+a) `exact_13 = [float(stats.binom.sf(M // 2, M, Q_13)) for M in MS_13]` : pour $M$ impair, $P(X > \lfloor M/2 \rfloor) = P(X \ge (M + 1)/2)$. Pour les autres : b) parcours `MS_13` et `exact_13` ensemble (`zip`) et garde le premier $M$ dont la valeur atteint 0,9 ; c) et d) applique ta fonction de l'indice 2 à `jury_13(M, Q_13, c)` pour chaque $M$ ; e) `np.corrcoef(right[:, 0], right[:, 1])[0, 1]` sur `right = jury_13(11, Q_13, 0.3)` ; f) quand tous recopient, la majorité suit l'avis commun, juste avec la probabilité $q$ ; quand chacun décide seul, le théorème du jury (fiche §14.2) dit vers quoi tend la probabilité pour $q > 0{,}5$ : pose $c \times (\dots) + (1 - c) \times (\dots)$ et calcule ; g) résous $0{,}3 \cdot q + 0{,}7 \times (\dots) = 0{,}9$.
 
 </details>
 

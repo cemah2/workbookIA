@@ -22,7 +22,7 @@ b) **Faux** : un autoencodeur ordinaire n'oblige pas ses codes à remplir $\math
 c) **B** : le prior est fixé d'avance, $\mathcal{N}(\mathbf{0}, \mathbf{I})$ ; la gaussienne de l'encodeur est le posterior approché $q(\mathbf{z} \mid \mathbf{x})$, propre à chaque image.
 d) **0,81** : $0 + 0{,}9 \times 0 + 0{,}9^2 \times 1$.
 e) **(16, 4)** : une ligne par case (état), une colonne par direction (action).
-f) **0,5** : quand $p_g = p_{\text{data}}$, $D^* = \frac{p_{\text{data}}}{p_{\text{data}} + p_g} = \frac{1}{2}$ partout.
+f) **0,5** : quand $p_g = p_{\text{data}}$, $D^\ast = \frac{p_{\text{data}}}{p_{\text{data}} + p_g} = \frac{1}{2}$ partout.
 g) **Vrai**.
 h) **(64, 64)** : une ligne et une colonne par canal ; les $14 \times 14 = 196$ positions sont sommées.
 i) **(2, 10, 10)** : pour chaque séquence, une ligne par requête et une colonne par clé, $T \times T$ ; chaque ligne somme à 1 après le softmax (bonus B3).
@@ -37,7 +37,7 @@ $\boldsymbol{\sigma} = e^{\frac{1}{2}\log\boldsymbol{\sigma}^2} = (1 ;\ 0{,}5)$.
 
 a) **[0,4]** $\mathbf{z} = (0{,}5 + 1 \times 1{,}2 ;\ -1 + 0{,}5 \times (-0{,}4)) =$ **[1,7 ; −1,2]**.
 b) **[0,6]** $\mathrm{KL} = \frac{1}{2}(\mu^2 + \sigma^2 - 1 - \ln\sigma^2)$ par latent : $\frac{1}{2}(0{,}25 + 1 - 1 - 0) = 0{,}125$ ; $\frac{1}{2}(1 + 0{,}25 - 1 - \ln 0{,}25) = \frac{1}{2}(0{,}25 + 1{,}3863) = 0{,}8181$ : **[0,1250 ; 0,8181]** (total 0,9431 nat). 0,3 pour la formule, 0,3 pour les valeurs.
-c) **[0,4]** $z_2 = \mu_2 + e^{\frac{1}{2}\log\sigma_2^2}\,\varepsilon_2$, donc $\dfrac{\partial z_2}{\partial \log\sigma_2^2} = \frac{1}{2}\,\sigma_2\,\varepsilon_2 = \frac{1}{2} \times 0{,}5 \times (-0{,}4) =$ **−0,1000**.
+c) **[0,4]** $z_2 = \mu_2 + e^{\frac{1}{2}\log\sigma_2^2} \cdot \varepsilon_2$, donc $\dfrac{\partial z_2}{\partial \log\sigma_2^2} = \frac{1}{2} \cdot \sigma_2 \cdot \varepsilon_2 = \frac{1}{2} \times 0{,}5 \times (-0{,}4) =$ **−0,1000**.
 d) **[0,3]** $\frac{1}{2}(0 + e^{-10} - 1 + 10) \approx$ **4,5000** nats.
 e) **[0,3]** Un tirage $\mathbf{z} \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\sigma}^2)$ n'est pas une fonction dérivable de $\boldsymbol{\mu}$ et $\boldsymbol{\sigma}$ : la rétropropagation ne peut pas le traverser. En tirant $\boldsymbol{\varepsilon}$, qui ne dépend d'aucun poids, $\mathbf{z}$ devient une fonction dérivable de l'encodeur (0,15). d) montre que la KL pénalise lourdement une variance minuscule : sans elle, l'encodeur rendrait $\sigma \to 0$ et le VAE redeviendrait un autoencodeur ordinaire, aux codes isolés (0,15).
 
@@ -46,7 +46,7 @@ e) **[0,3]** Un tirage $\mathbf{z} \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbo
 
 ## CP6.3 — Deux transitions : Q-learning puis SARSA ✏️ · 1,5 point
 
-Règle commune : $Q \leftarrow Q + \alpha\,(y - Q)$.
+Règle commune : $Q \leftarrow Q + \alpha \cdot (y - Q)$.
 
 a) **[0,3]** Cible du Q-learning : $y = 0 + 0{,}9 \times \max(0{,}5 ;\ 0{,}3 ;\ 0{,}8) = 0{,}72$ ; $Q(A, 1) = 0{,}4 + 0{,}5 \times (0{,}72 - 0{,}4) =$ **0,5600**.
 b) **[0,3]** C est terminal : pas d'amorçage, $y = r = 1$ ; $Q(B, 2) = 0{,}8 + 0{,}5 \times 0{,}2 =$ **0,9000**. Amorcer sur la ligne de C (valeur 0,6) donnerait 1,17 : la table « croirait » qu'il reste quelque chose à gagner après la fin de la partie.
@@ -59,25 +59,25 @@ e) **[0,3]** SARSA amorce sur l'action **réellement** choisie par sa politique 
 
 ## CP6.4 — Discriminateur optimal et losses à l'équilibre ∂ · 2 points
 
-a) **[0,7]** $V(D) = \int \bigl[p_{\text{data}}(\mathbf{x}) \ln D(\mathbf{x}) + p_g(\mathbf{x}) \ln(1 - D(\mathbf{x}))\bigr]\,d\mathbf{x}$ : on maximise point par point (0,2). Avec $a = p_{\text{data}}(\mathbf{x})$, $b = p_g(\mathbf{x})$ et $f(y) = a \ln y + b \ln(1 - y)$ : $f'(y) = \frac{a}{y} - \frac{b}{1 - y} = 0 \iff y = \frac{a}{a + b}$ (0,3) ; $f''(y) = -\frac{a}{y^2} - \frac{b}{(1 - y)^2} < 0$, c'est un maximum (0,2).
-b) **[0,4]** $D^* = \frac{1}{2}$ partout : la loss de $D$ vaut $-\ln\frac{1}{2} - \ln\frac{1}{2} = 2\ln 2$, celle de $G$, $-\ln\frac{1}{2} = \ln 2$ : **[1,386 ; 0,693]**.
-c) **[0,3]** $D^* = 0{,}3 / (0{,}3 + 0{,}1) =$ **0,7500**.
+a) **[0,7]** $V(D) = \int \bigl[p_{\text{data}}(\mathbf{x}) \ln D(\mathbf{x}) + p_g(\mathbf{x}) \ln(1 - D(\mathbf{x}))\bigr]\thinspace d\mathbf{x}$ : on maximise point par point (0,2). Avec $a = p_{\text{data}}(\mathbf{x})$, $b = p_g(\mathbf{x})$ et $f(y) = a \ln y + b \ln(1 - y)$ : $f'(y) = \frac{a}{y} - \frac{b}{1 - y} = 0 \iff y = \frac{a}{a + b}$ (0,3) ; $f''(y) = -\frac{a}{y^2} - \frac{b}{(1 - y)^2} < 0$, c'est un maximum (0,2).
+b) **[0,4]** $D^\ast = \frac{1}{2}$ partout : la loss de $D$ vaut $-\ln\frac{1}{2} - \ln\frac{1}{2} = 2\ln 2$, celle de $G$, $-\ln\frac{1}{2} = \ln 2$ : **[1,386 ; 0,693]**.
+c) **[0,3]** $D^\ast = 0{,}3 / (0{,}3 + 0{,}1) =$ **0,7500**.
 d) **[0,3]** Avec $D = \sigma(\ell)$ ($\ell$, le logit), $\frac{\partial}{\partial \ell} \ln(1 - \sigma(\ell)) = -\sigma(\ell) \approx 0$ quand $D \approx 0$ : le générateur, que $D$ rejette facilement au début, ne reçoit presque aucun signal (0,15). La loss non saturante $-\ln D(G(\mathbf{z}))$ a pour dérivée $-(1 - \sigma(\ell)) \approx -1$ : un gradient fort justement quand $G$ est mauvais ; même point fixe, autre dynamique (0,15).
 e) **[0,3]** La loss de $D$ (somme des deux BCE) vaut $2 \ln 2 \approx 1{,}39$ à l'équilibre, pas 0,5 ; 0,5 est la **sortie** de $D$ (0,1). Et la valeur des losses ne mesure pas la qualité : elles oscillent, et un $D$ qui gagne (loss vers 0) peut cacher un $G$ bloqué (0,1). On juge sur des grilles d'échantillons pour un bruit fixé, une mesure comme la distance de Fréchet (FID), la couverture des classes ou des modes (0,1).
 
-**Erreurs fréquentes** : dériver $V$ par rapport à $\mathbf{x}$ au lieu de $D(\mathbf{x})$ ; oublier de vérifier le maximum ; prendre la moyenne des deux BCE pour la loss de $D$ (0,693) ; écrire $D^* = p_g / (p_{\text{data}} + p_g)$ (0,25).
+**Erreurs fréquentes** : dériver $V$ par rapport à $\mathbf{x}$ au lieu de $D(\mathbf{x})$ ; oublier de vérifier le maximum ; prendre la moyenne des deux BCE pour la loss de $D$ (0,693) ; écrire $D^\ast = p_g / (p_{\text{data}} + p_g)$ (0,25).
 **Remédiation** : 27.3, 27.4, 27.5, 27.6, 27.14, 27.18, 27.E1.
 
 ## CP6.5 — Diffusion : un pas DDPM à la main ✏️ · 1 point
 
 Les nombres utiles, à cinq décimales (fiche B5 : « garde cinq décimales dans les calculs intermédiaires ») : $\alpha_3 = 0{,}94$, $\sqrt{\alpha_3} = 0{,}96954$, $\sqrt{\bar\alpha_3} = 0{,}94040$, $\sqrt{1 - \bar\alpha_3} = \sqrt{0{,}115648} = 0{,}34007$.
 
-a) **[0,25]** $\hat{x}_0 = \dfrac{x_3 - \sqrt{1 - \bar\alpha_3}\,\varepsilon_\theta}{\sqrt{\bar\alpha_3}} = \dfrac{0{,}5 - 0{,}34007 \times 0{,}3}{0{,}94040} = \dfrac{0{,}39798}{0{,}94040} =$ **0,4232**.
-b) **[0,3]** $\dfrac{\beta_3}{\sqrt{1 - \bar\alpha_3}} = \dfrac{0{,}06}{0{,}34007} = 0{,}17643$ ; $\mu_\theta = \dfrac{0{,}5 - 0{,}17643 \times 0{,}3}{0{,}96954} = \dfrac{0{,}44707}{0{,}96954} =$ **0,4611**. Par le détour de $\hat{x}_0$ et des coefficients du posterior (0,50322 devant $\hat{x}_0$, 0,49630 devant $x_3$), $0{,}50322 \times 0{,}42320 + 0{,}49630 \times 0{,}5 = 0{,}4611$ aussi : le pas fait la moitié du chemin de $x_3$ vers $\hat{x}_0$.
+a) **[0,25]** $\hat x_0 = \dfrac{x_3 - \sqrt{1 - \bar\alpha_3} \cdot \varepsilon_\theta}{\sqrt{\bar\alpha_3}} = \dfrac{0{,}5 - 0{,}34007 \times 0{,}3}{0{,}94040} = \dfrac{0{,}39798}{0{,}94040} =$ **0,4232**.
+b) **[0,3]** $\dfrac{\beta_3}{\sqrt{1 - \bar\alpha_3}} = \dfrac{0{,}06}{0{,}34007} = 0{,}17643$ ; $\mu_\theta = \dfrac{0{,}5 - 0{,}17643 \times 0{,}3}{0{,}96954} = \dfrac{0{,}44707}{0{,}96954} =$ **0,4611**. Par le détour de $\hat x_0$ et des coefficients du posterior (0,50322 devant $\hat x_0$, 0,49630 devant $x_3$), $0{,}50322 \times 0{,}42320 + 0{,}49630 \times 0{,}5 = 0{,}4611$ aussi : le pas fait la moitié du chemin de $x_3$ vers $\hat x_0$.
 c) **[0,25]** $\tilde\beta_3 = \dfrac{0{,}0592}{0{,}115648} \times 0{,}06 = 0{,}030714$, donc $\sigma_3 = 0{,}17525$ ; $x_2 = 0{,}46112 + 0{,}17525 \times (-0{,}5) =$ **[0,0307 ; 0,3735]** (0,1 pour $\tilde\beta_3$, 0,15 pour $x_2$).
-d) **[0,2]** Au dernier pas, on rend l'image : un bruit ajouté là ne serait plus retiré par aucun pas, il dégraderait le résultat ($z = 0$) (0,1). Avec $T = 1\,000$, il faut 1 000 passes du réseau, **l'une après l'autre** (chaque pas a besoin du précédent), contre **une** pour un GAN (ou le décodeur d'un VAE) : d'où DDIM, la distillation et les modèles en peu de pas (0,1).
+d) **[0,2]** Au dernier pas, on rend l'image : un bruit ajouté là ne serait plus retiré par aucun pas, il dégraderait le résultat ($z = 0$) (0,1). Avec $T = 1\ 000$, il faut 1 000 passes du réseau, **l'une après l'autre** (chaque pas a besoin du précédent), contre **une** pour un GAN (ou le décodeur d'un VAE) : d'où DDIM, la distillation et les modèles en peu de pas (0,1).
 
-**Erreurs fréquentes** : oublier les racines de $\bar\alpha_3$ ou de $1 - \bar\alpha_3$ (0,5262 en a) ; prendre $\bar\alpha_2$ au lieu de $\bar\alpha_3$ (0,4402) ; oublier le facteur $1/\sqrt{\alpha_3}$ (0,4471 en b) ; confondre la moyenne du pas avec $\hat{x}_0$ (0,4232 en b) ; multiplier $z$ par la variance au lieu de l'écart-type (0,4458 en c) ; prendre $\sigma_3^2 = \beta_3$ quand l'énoncé demande $\tilde\beta_3$ (0,3386, une variante correcte de DDPM, mais pas celle demandée) ; croire que la diffusion génère en une passe.
+**Erreurs fréquentes** : oublier les racines de $\bar\alpha_3$ ou de $1 - \bar\alpha_3$ (0,5262 en a) ; prendre $\bar\alpha_2$ au lieu de $\bar\alpha_3$ (0,4402) ; oublier le facteur $1/\sqrt{\alpha_3}$ (0,4471 en b) ; confondre la moyenne du pas avec $\hat x_0$ (0,4232 en b) ; multiplier $z$ par la variance au lieu de l'écart-type (0,4458 en c) ; prendre $\sigma_3^2 = \beta_3$ quand l'énoncé demande $\tilde\beta_3$ (0,3386, une variante correcte de DDPM, mais pas celle demandée) ; croire que la diffusion génère en une passe.
 **Remédiation** : B5.4, B5.2, B5.Q3, B5.Q7, B5.16, B5.17.
 
 ## CP6.6 — Prédire : γ → 0 puis ε = 0 sur Flippers 🔮 · 1 point
@@ -135,10 +135,10 @@ b) **[0,9]** Propriétés vérifiées par la partie B : le pas ne lève pas d'er
 
 0,2 point par item.
 
-a) **0,71 Mo** : $3^9 \times 9 \times 4 = 19\,683 \times 36 = 708\,588$ octets.
-b) **0,20 Mo** : $5\,478 \times 9 \times 4 = 197\,208$ octets.
-c) **2,755 Go** : $3^{16} \times 16 \times 4 = 43\,046\,721 \times 64 \approx 2{,}755 \times 10^9$ octets.
-d) **24 848** : $(48 \times 128 + 128) + (128 \times 128 + 128) + (128 \times 16 + 16) = 6\,272 + 16\,512 + 2\,064$.
+a) **0,71 Mo** : $3^9 \times 9 \times 4 = 19\ 683 \times 36 = 708\ 588$ octets.
+b) **0,20 Mo** : $5\ 478 \times 9 \times 4 = 197\ 208$ octets.
+c) **2,755 Go** : $3^{16} \times 16 \times 4 = 43\ 046\ 721 \times 64 \approx 2{,}755 \times 10^9$ octets.
+d) **24 848** : $(48 \times 128 + 128) + (128 \times 128 + 128) + (128 \times 16 + 16) = 6\ 272 + 16\ 512 + 2\ 064$.
 e) La **généralisation** : des plateaux voisins ont des valeurs voisines, et le réseau en estime pour des plateaux qu'il n'a jamais vus, là où une table n'apprend rien d'une case jamais visitée (au prix de la garantie de convergence du tabulaire).
 
 **Erreurs fréquentes** : $2^9$ au lieu de $3^9$ ; 9 colonnes pour le 4 × 4 ; oublier les 4 octets ; une entrée de 16 valeurs au lieu de 48 ; oublier les biais.
@@ -168,7 +168,7 @@ b) **[0,3]** $32 \times 3 \times 5 \times 5 + 32 =$ **2 432**.
 c) **[0,3]** $(32 - 1) \times 2 - 2 \times 1 + 4 = 64$ : **(1, 16, 64, 64)**.
 d) **[0,4]** $m_1 = 0{,}1 \times 0{,}5 = 0{,}05$, $v_1 = 0{,}001 \times 0{,}25 = 0{,}00025$ ; corrigés : $\hat m_1 = 0{,}05 / 0{,}1 = 0{,}5$, $\hat v_1 = 0{,}00025 / 0{,}001 = 0{,}25$ ; pas $= 0{,}01 \times 0{,}5 / (0{,}5 + 10^{-8}) \approx 0{,}01$ : $w_1 =$ **0,9900**.
 e) **[0,5]** $m_2 = 0{,}9 \times 0{,}05 + 0{,}1 \times (-0{,}1) = 0{,}035$, $v_2 = 0{,}999 \times 0{,}00025 + 0{,}001 \times 0{,}01 = 0{,}00025975$ ; corrigés par $1 - 0{,}9^2 = 0{,}19$ et $1 - 0{,}999^2 = 0{,}001999$ : $\hat m_2 = 0{,}18421$, $\hat v_2 = 0{,}12994$, $\sqrt{\hat v_2} = 0{,}36047$ ; pas $= 0{,}01 \times 0{,}18421 / 0{,}36047 = 0{,}00511$ : $w_2 =$ **0,9849**. Le gradient a changé de signe, mais le momentum garde la direction du premier : le poids continue de baisser.
-f) **[0,2]** Au premier pas, $\hat m_1 = g_1$ et $\hat v_1 = g_1^2$ : le pas vaut $\eta\, g_1 / (|g_1| + \epsilon) \approx \eta \times \operatorname{signe}(g_1)$, quelle que soit la taille de $g_1$.
+f) **[0,2]** Au premier pas, $\hat m_1 = g_1$ et $\hat v_1 = g_1^2$ : le pas vaut $\eta \cdot g_1 / (|g_1| + \epsilon) \approx \eta \times \operatorname{signe}(g_1)$, quelle que soit la taille de $g_1$.
 
 **Erreurs fréquentes** : oublier le padding des deux côtés (30) ou le stride (64) en a) ; oublier les canaux d'entrée en b) ; appliquer la formule de la convolution ordinaire en c) (16) ; oublier la correction du biais (0,9684) ou faire un pas de SGD (0,995) en d) ; corriger le 2ᵉ pas avec $1 - \beta$ au lieu de $1 - \beta^2$ (0,9831) en e).
 **Remédiation** : 21.3, 21.4, 21.6, 25.4, 19.5, 19.8, 19.18.

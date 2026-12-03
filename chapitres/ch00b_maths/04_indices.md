@@ -143,7 +143,7 @@ Le produit scalaire additionne les produits des composantes ; le produit de Hada
 </details>
 <details><summary>Indice 2</summary>
 
-2 : $\sqrt{6^2 + 8^2}$. 4 : $\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|}$ : que deviennent le numérateur et le dénominateur si $\mathbf{a}$ est multiplié par 10 ?
+2 : $\sqrt{6^2 + 8^2}$. 4 : $\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\Vert\mathbf{a}\Vert\thinspace\Vert\mathbf{b}\Vert}$ : que deviennent le numérateur et le dénominateur si $\mathbf{a}$ est multiplié par 10 ?
 
 </details>
 <details><summary>Indice 3</summary>
@@ -179,12 +179,12 @@ $f'(a)$ est une **pente** ; son signe dit si la courbe monte ou descend.
 </details>
 <details><summary>Indice 2</summary>
 
-3 : $(x^n)' = n\,x^{n-1}$. 4 : une fonction dont la dérivée s'annule en 0 peut-elle monter avant **et** après 0 ? Essaie avec des puissances de $x$. 5 : règle de la chaîne, avec $u = 2x$.
+3 : $(x^n)' = n \cdot x^{n-1}$. 4 : une fonction dont la dérivée s'annule en 0 peut-elle monter avant **et** après 0 ? Essaie avec des puissances de $x$. 5 : règle de la chaîne, avec $u = 2x$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : la pente de la tangente à la courbe au point d'abscisse $a$. Pour les autres : 2, une pente négative fait-elle monter ou descendre la courbe ? 3, applique $(x^n)' = n\,x^{n-1}$ avec $n = 3$ ; 4, étudie $f(x) = x^3$ : calcule $f'(0)$, puis regarde si $f$ monte ou descend avant 0 et après 0 ; 5, $(e^u)' = u'\,e^u$ avec $u = 2x$, donc $u' = 2$.
+1 : la pente de la tangente à la courbe au point d'abscisse $a$. Pour les autres : 2, une pente négative fait-elle monter ou descendre la courbe ? 3, applique $(x^n)' = n \cdot x^{n-1}$ avec $n = 3$ ; 4, étudie $f(x) = x^3$ : calcule $f'(0)$, puis regarde si $f$ monte ou descend avant 0 et après 0 ; 5, $(e^u)' = u' \cdot e^u$ avec $u = 2x$, donc $u' = 2$.
 
 </details>
 
@@ -202,7 +202,7 @@ Relis les trois propriétés du gradient en 101.6.3.
 </details>
 <details><summary>Indice 3</summary>
 
-1 est fausse : une fonction de deux variables a **deux** dérivées partielles, et le gradient les range dans un **vecteur**, $\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)$. Pour les autres, compare chaque phrase avec la fiche : 2, la propriété du gradient sur la direction (101.6.3) ; 3, un pas de descente s'écrit $\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$ : regarde le signe devant $\eta$ ; 4, la définition d'une ligne de niveau (101.6.1) ; 5, la façon de calculer une dérivée partielle (101.6.2).
+1 est fausse : une fonction de deux variables a **deux** dérivées partielles, et le gradient les range dans un **vecteur**, $\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)$. Pour les autres, compare chaque phrase avec la fiche : 2, la propriété du gradient sur la direction (101.6.3) ; 3, un pas de descente s'écrit $\mathbf{x} \leftarrow \mathbf{x} - \eta \cdot \nabla f(\mathbf{x})$ : regarde le signe devant $\eta$ ; 4, la définition d'une ligne de niveau (101.6.1) ; 5, la façon de calculer une dérivée partielle (101.6.2).
 
 </details>
 
@@ -210,17 +210,17 @@ Relis les trois propriétés du gradient en 101.6.3.
 
 <details><summary>Indice 1</summary>
 
-Indépendance : $P(A \cap B) = P(A)\,P(B)$. Espérance : moyenne pondérée par les probabilités. Variance : $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$.
+Indépendance : $P(A \cap B) = P(A) \cdot P(B)$. Espérance : moyenne pondérée par les probabilités. Variance : $\mathrm{Var}(aX + b) = a^2\ \mathrm{Var}(X)$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-2 : si $A$ et $B$ sont incompatibles, que vaut $P(A \cap B)$ ? Et $P(A)\,P(B)$ ? 3 : $\frac{1 + 2 + \dots + 6}{6}$. 4 : le $+1$ ne change pas la dispersion.
+2 : si $A$ et $B$ sont incompatibles, que vaut $P(A \cap B)$ ? Et $P(A) \cdot P(B)$ ? 3 : $\frac{1 + 2 + \dots + 6}{6}$. 4 : le $+1$ ne change pas la dispersion.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : $P(A \cap B) = P(A)\,P(B)$ : c'est la définition même de l'indépendance. Pour les autres : 2, calcule les deux membres de cette égalité pour deux événements incompatibles (que vaut $P(A \cap B)$ ? et $P(A)\,P(B)$, si les deux probabilités sont non nulles ?), puis compare ; 3, $\frac{1 + 2 + 3 + 4 + 5 + 6}{6}$ ; 4, $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$, ici avec $a = 3$ ; 5, fiche §101.7.5, première phrase : que devient la **fréquence** d'un événement quand on répète l'expérience un grand nombre de fois ?
+1 : $P(A \cap B) = P(A) \cdot P(B)$ : c'est la définition même de l'indépendance. Pour les autres : 2, calcule les deux membres de cette égalité pour deux événements incompatibles (que vaut $P(A \cap B)$ ? et $P(A) \cdot P(B)$, si les deux probabilités sont non nulles ?), puis compare ; 3, $\frac{1 + 2 + 3 + 4 + 5 + 6}{6}$ ; 4, $\mathrm{Var}(aX + b) = a^2\ \mathrm{Var}(X)$, ici avec $a = 3$ ; 5, fiche §101.7.5, première phrase : que devient la **fréquence** d'un événement quand on répète l'expérience un grand nombre de fois ?
 
 </details>
 
@@ -303,7 +303,7 @@ Trois règles suffisent : $a^m \times a^n = a^{m+n}$, $(a^m)^n = a^{mn}$, $a^{-n
 </details>
 <details><summary>Indice 2</summary>
 
-b : simplifie d'abord le numérateur en une seule puissance de 10. d : $\sqrt{ab} = \sqrt{a}\,\sqrt{b}$. e : $8^{2/3} = (2^3)^{2/3}$. f : multiplie les nombres entre eux, puis les puissances de 10 entre elles.
+b : simplifie d'abord le numérateur en une seule puissance de 10. d : $\sqrt{ab} = \sqrt{a} \cdot \sqrt{b}$. e : $8^{2/3} = (2^3)^{2/3}$. f : multiplie les nombres entre eux, puis les puissances de 10 entre elles.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -375,12 +375,12 @@ Commence par **lister** $A$, $B$ et $C$ en entier : avec 12 éléments, c'est ra
 </details>
 <details><summary>Indice 2</summary>
 
-$A = \{2, 4, 6, 8, 10, 12\}$, $B = \{3, 6, 9, 12\}$. b : $|A \cup B| = |A| + |B| - |A \cap B|$. d : « ni l'un ni l'autre » est le complémentaire de « l'un ou l'autre ».
+$A = \lbrace 2, 4, 6, 8, 10, 12\rbrace$, $B = \lbrace 3, 6, 9, 12\rbrace$. b : $|A \cup B| = |A| + |B| - |A \cap B|$. d : « ni l'un ni l'autre » est le complémentaire de « l'un ou l'autre ».
 
 </details>
 <details><summary>Indice 3</summary>
 
-a : $A \cap B = \{6, 12\}$, donc $|A \cap B| = 2$ (modèle). d : $12 - |A \cup B|$. e : parmi 1, 2 et 3, lesquels sont pairs ? f : $A \cup B$, plus les éléments de $C$ qui n'y sont pas encore.
+a : $A \cap B = \lbrace 6, 12\rbrace$, donc $|A \cap B| = 2$ (modèle). d : $12 - |A \cup B|$. e : parmi 1, 2 et 3, lesquels sont pairs ? f : $A \cup B$, plus les éléments de $C$ qui n'y sont pas encore.
 
 </details>
 
@@ -393,7 +393,7 @@ Pente d'une droite : $\frac{\Delta y}{\Delta x}$, les deux points pris dans le m
 </details>
 <details><summary>Indice 2</summary>
 
-a : $\frac{-3 - 5}{3 - (-1)}$. b : écris $y = a\,x + b$ (101.2.1) avec la pente trouvée en a, puis remplace par le point $(-1, 5)$. c : résous $a\,x + b = 0$. d : pour la parabole, les lettres changent de rôle : ici $a = 2$, $b = -8$, $c = 6$.
+a : $\frac{-3 - 5}{3 - (-1)}$. b : écris $y = a \cdot x + b$ (101.2.1) avec la pente trouvée en a, puis remplace par le point $(-1, 5)$. c : résous $a \cdot x + b = 0$. d : pour la parabole, les lettres changent de rôle : ici $a = 2$, $b = -8$, $c = 6$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -429,7 +429,7 @@ On additionne des vecteurs **composante par composante**. Norme L2 : $\sqrt{\sum
 </details>
 <details><summary>Indice 2</summary>
 
-f : $\mathbf{p}_1 - \mathbf{p}_2 = (-8, -6)$. g : même calcul avec $(-8, -0{,}6)$. h : divise chaque composante de $\mathbf{u}$ par sa norme.
+f : $\mathbf p_1 - \mathbf p_2 = (-8, -6)$. g : même calcul avec $(-8, -0{,}6)$. h : divise chaque composante de $\mathbf{u}$ par sa norme.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -442,7 +442,7 @@ a : $(40 + 48 ; 190 + 196) = (88 ; 386)$ (modèle). b : la moitié de chaque com
 
 <details><summary>Indice 1</summary>
 
-La transposée échange lignes et colonnes : $(\mathbf{A}^\top)_{ij} = \mathbf{A}_{ji}$. Le produit $\mathbf{A}\mathbf{v}$ exige que le nombre de **colonnes** de $\mathbf{A}$ soit égal à la dimension de $\mathbf{v}$.
+La transposée échange lignes et colonnes : $(\mathbf{A}^\top)_ {ij} = \mathbf A_{ji}$. Le produit $\mathbf{A}\mathbf{v}$ exige que le nombre de **colonnes** de $\mathbf{A}$ soit égal à la dimension de $\mathbf{v}$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -452,7 +452,7 @@ c, lecture par lignes : chaque composante du résultat est le produit scalaire d
 </details>
 <details><summary>Indice 3</summary>
 
-a : $\mathbf{A}$ a la forme $(2, 3)$, donc $\mathbf{A}^\top$ a la forme $(3, 2)$ (modèle). b : $(\mathbf{A}^\top)_{31} = \mathbf{A}_{13}$ : lis la ligne 1, colonne 3 de $\mathbf{A}$. c : par lignes, $(2 + 0 - 1,\; -1 + 6 - 2)$ ; par colonnes, $1 \times (2, -1) + 2 \times (0, 3) + (-1) \times (1, 2)$. d : écris $\mathbf{A}^\top$ (les colonnes de $\mathbf{A}$ deviennent ses lignes), puis fais un produit scalaire de chacune de ses lignes avec $\mathbf{t}$. e : compare le nombre de colonnes de $\mathbf{A}$ avec la dimension de $\mathbf{s}$. f : une prédiction par ligne de $\mathbf{X}$, $\hat{y}_1 = 1 \times 0{,}5 + 2 \times 2 + b$, et de même pour les deux autres lignes.
+a : $\mathbf{A}$ a la forme $(2, 3)$, donc $\mathbf{A}^\top$ a la forme $(3, 2)$ (modèle). b : $(\mathbf{A}^\top)_ {31} = \mathbf A_{13}$ : lis la ligne 1, colonne 3 de $\mathbf{A}$. c : par lignes, $(2 + 0 - 1,\  -1 + 6 - 2)$ ; par colonnes, $1 \times (2, -1) + 2 \times (0, 3) + (-1) \times (1, 2)$. d : écris $\mathbf{A}^\top$ (les colonnes de $\mathbf{A}$ deviennent ses lignes), puis fais un produit scalaire de chacune de ses lignes avec $\mathbf{t}$. e : compare le nombre de colonnes de $\mathbf{A}$ avec la dimension de $\mathbf{s}$. f : une prédiction par ligne de $\mathbf{X}$, $\hat y_1 = 1 \times 0{,}5 + 2 \times 2 + b$, et de même pour les deux autres lignes.
 
 </details>
 
@@ -506,7 +506,7 @@ a : 10 choix pour chaque chiffre. b : 10 choix, puis un de moins à chaque fois.
 </details>
 <details><summary>Indice 3</summary>
 
-a : 10 choix pour chacun des 4 chiffres, $10^4 = 10\,000$ (modèle). b : $10 \times 9 \times 8 \times 7$. d : $\frac{6 \times 5}{2}$. e : $\frac{8 \times 7 \times 6}{3 \times 2 \times 1}$. g : $2^5$. h : $10 \times \binom{9}{2}$.
+a : 10 choix pour chacun des 4 chiffres, $10^4 = 10\ 000$ (modèle). b : $10 \times 9 \times 8 \times 7$. d : $\frac{6 \times 5}{2}$. e : $\frac{8 \times 7 \times 6}{3 \times 2 \times 1}$. g : $2^5$. h : $10 \times \binom{9}{2}$.
 
 </details>
 
@@ -514,7 +514,7 @@ a : 10 choix pour chacun des 4 chiffres, $10^4 = 10\,000$ (modèle). b : $10 \ti
 
 <details><summary>Indice 1</summary>
 
-$u_n = u_0\,q^n$ et $\sum_{k=0}^{n-1} q^k = \frac{1 - q^n}{1 - q}$ ; si $|q| < 1$, la somme infinie vaut $\frac{1}{1 - q}$.
+$u_n = u_0 \cdot q^n$ et $\sum_{k=0}^{n-1} q^k = \frac{1 - q^n}{1 - q}$ ; si $|q| < 1$, la somme infinie vaut $\frac{1}{1 - q}$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -532,17 +532,17 @@ a : $u_5 = 1000 \times 0{,}5^5 = \frac{1000}{32} = 31{,}25$ (modèle). d : $\fra
 
 <details><summary>Indice 1</summary>
 
-Écris $S_n$ et $q\,S_n$ l'une sous l'autre, en décalant la seconde d'un cran vers la droite : presque tous les termes se retrouvent en face d'un terme identique.
+Écris $S_n$ et $q \cdot S_n$ l'une sous l'autre, en décalant la seconde d'un cran vers la droite : presque tous les termes se retrouvent en face d'un terme identique.
 
 </details>
 <details><summary>Indice 2</summary>
 
-$q\,S_n = q + q^2 + \dots + q^{n}$. Dans $S_n - q\,S_n$, il ne reste que le premier terme de $S_n$ et le dernier de $q\,S_n$. Puis factorise $S_n$ à gauche.
+$q \cdot S_n = q + q^2 + \dots + q^{n}$. Dans $S_n - q \cdot S_n$, il ne reste que le premier terme de $S_n$ et le dernier de $q \cdot S_n$. Puis factorise $S_n$ à gauche.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : $q\,S_n = q + q^2 + \dots + q^{n-1} + q^n$ : chaque terme de $S_n$ est multiplié par $q$, et les exposants avancent d'un cran (modèle). 2 : écris $S_n - q\,S_n = (1 + q + \dots + q^{n-1}) - (q + \dots + q^{n-1} + q^n)$, barre les termes présents dans les deux parenthèses, factorise $S_n$ à gauche, et justifie la division par $1 - q$. 3 : $1 + 2 + 4 + 8$ d'un côté, $\frac{1 - 2^4}{1 - 2}$ de l'autre. 4 : quand $|q| < 1$, que devient $q^n$ (0B.Q4, 101.1.5) ? Reporte-le dans la formule de 2. 5 : $0{,}9 \times \frac{1}{1 - 0{,}1}$.
+1 : $q \cdot S_n = q + q^2 + \dots + q^{n-1} + q^n$ : chaque terme de $S_n$ est multiplié par $q$, et les exposants avancent d'un cran (modèle). 2 : écris $S_n - q \cdot S_n = (1 + q + \dots + q^{n-1}) - (q + \dots + q^{n-1} + q^n)$, barre les termes présents dans les deux parenthèses, factorise $S_n$ à gauche, et justifie la division par $1 - q$. 3 : $1 + 2 + 4 + 8$ d'un côté, $\frac{1 - 2^4}{1 - 2}$ de l'autre. 4 : quand $|q| < 1$, que devient $q^n$ (0B.Q4, 101.1.5) ? Reporte-le dans la formule de 2. 5 : $0{,}9 \times \frac{1}{1 - 0{,}1}$.
 
 </details>
 
@@ -604,17 +604,17 @@ a : $\sigma(0) = \frac{1}{1 + e^{0}} = \frac{1}{1 + 1} = 0{,}5$ (modèle). b : $
 
 <details><summary>Indice 1</summary>
 
-$\mathbf{a} \cdot \mathbf{b} = \sum_i a_i b_i$ (un nombre) ; $\mathbf{a} \odot \mathbf{b} = (a_1 b_1, a_2 b_2, \dots)$ (un vecteur) ; $\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|}$.
+$\mathbf{a} \cdot \mathbf{b} = \sum_i a_i b_i$ (un nombre) ; $\mathbf{a} \odot \mathbf{b} = (a_1 b_1, a_2 b_2, \dots)$ (un vecteur) ; $\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\Vert\mathbf{a}\Vert\thinspace\Vert\mathbf{b}\Vert}$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-a : $2 + 0 - 2$. c : $\sqrt{1 + 4 + 4}$. e : compare $\mathbf{c}$ et $\mathbf{a}$ composante par composante. f : $\|\mathbf{d}\| = 1$. h : additionne les composantes de $\mathbf{a} \odot \mathbf{c}$.
+a : $2 + 0 - 2$. c : $\sqrt{1 + 4 + 4}$. e : compare $\mathbf{c}$ et $\mathbf{a}$ composante par composante. f : $\Vert\mathbf{d}\Vert = 1$. h : additionne les composantes de $\mathbf{a} \odot \mathbf{c}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a : $1 \times 2 + 2 \times 0 + 2 \times (-1) = 0$ (modèle). d : $2 + 8 + 8$. e : $\frac{\mathbf{a} \cdot \mathbf{c}}{\|\mathbf{a}\|\,\|\mathbf{c}\|}$, avec $\|\mathbf{c}\| = \sqrt{4 + 16 + 16}$ ; pour le « pourquoi », écris $\mathbf{c}$ en fonction de $\mathbf{a}$. f : $\frac{\mathbf{a} \cdot \mathbf{d}}{\|\mathbf{a}\|\,\|\mathbf{d}\|}$, avec ta valeur de c et $\|\mathbf{d}\| = 1$. g : les trois produits $a_i b_i$, rangés dans un vecteur. h : additionne les composantes de $\mathbf{a} \odot \mathbf{c}$, puis compare avec la définition du produit scalaire. i : $\mathbf{a} \cdot (-\mathbf{a}) = -\|\mathbf{a}\|^2$ et $\|-\mathbf{a}\| = \|\mathbf{a}\|$ : remplace dans la formule du cosinus.
+a : $1 \times 2 + 2 \times 0 + 2 \times (-1) = 0$ (modèle). d : $2 + 8 + 8$. e : $\frac{\mathbf{a} \cdot \mathbf{c}}{\Vert\mathbf{a}\Vert\thinspace\Vert\mathbf{c}\Vert}$, avec $\Vert\mathbf{c}\Vert = \sqrt{4 + 16 + 16}$ ; pour le « pourquoi », écris $\mathbf{c}$ en fonction de $\mathbf{a}$. f : $\frac{\mathbf{a} \cdot \mathbf{d}}{\Vert\mathbf{a}\Vert\thinspace\Vert\mathbf{d}\Vert}$, avec ta valeur de c et $\Vert\mathbf{d}\Vert = 1$. g : les trois produits $a_i b_i$, rangés dans un vecteur. h : additionne les composantes de $\mathbf{a} \odot \mathbf{c}$, puis compare avec la définition du produit scalaire. i : $\mathbf{a} \cdot (-\mathbf{a}) = -\Vert\mathbf{a}\Vert^2$ et $\Vert-\mathbf{a}\Vert = \Vert\mathbf{a}\Vert$ : remplace dans la formule du cosinus.
 
 </details>
 
@@ -627,12 +627,12 @@ Le produit scalaire se développe comme un produit de nombres : $(\mathbf{a} - \
 </details>
 <details><summary>Indice 2</summary>
 
-1 : $(\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = \mathbf{a} \cdot \mathbf{a} - \mathbf{a} \cdot \mathbf{b} - \mathbf{b} \cdot \mathbf{a} + \mathbf{b} \cdot \mathbf{b}$. 2 : $\mathbf{a} - \mathbf{b} = (-1, 2, 3)$. 3 : pour des vecteurs unitaires, $\|\mathbf{a}\| = \|\mathbf{b}\| = 1$ et $\mathbf{a} \cdot \mathbf{b} = \cos(\mathbf{a}, \mathbf{b})$.
+1 : $(\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = \mathbf{a} \cdot \mathbf{a} - \mathbf{a} \cdot \mathbf{b} - \mathbf{b} \cdot \mathbf{a} + \mathbf{b} \cdot \mathbf{b}$. 2 : $\mathbf{a} - \mathbf{b} = (-1, 2, 3)$. 3 : pour des vecteurs unitaires, $\Vert\mathbf{a}\Vert = \Vert\mathbf{b}\Vert = 1$ et $\mathbf{a} \cdot \mathbf{b} = \cos(\mathbf{a}, \mathbf{b})$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : regroupe les deux termes du milieu de l'indice 2 grâce à la symétrie $\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$, puis remplace $\mathbf{a} \cdot \mathbf{a}$ par $\|\mathbf{a}\|^2$ et $\mathbf{b} \cdot \mathbf{b}$ par $\|\mathbf{b}\|^2$ : $\|\mathbf{a} - \mathbf{b}\|^2 = \|\mathbf{a}\|^2 + \|\mathbf{b}\|^2 - 2\,\mathbf{a} \cdot \mathbf{b}$ (modèle). 2 : à gauche, $1 + 4 + 9$ ; à droite, $\|\mathbf{a}\|^2 + \|\mathbf{b}\|^2 - 2\,\mathbf{a} \cdot \mathbf{b}$ avec tes valeurs de 0B.18. 3 : remplace $\|\mathbf{a}\|$ et $\|\mathbf{b}\|$ par 1, et $\mathbf{a} \cdot \mathbf{b}$ par $\cos(\mathbf{a}, \mathbf{b})$ ; puis regarde comment varie $2 - 2\cos(\mathbf{a}, \mathbf{b})$ quand le cosinus augmente. 4 : remplace $\mathbf{a} \cdot \mathbf{b}$ par 0 dans la formule de 1, et dessine $\mathbf{a}$, $\mathbf{b}$ et $\mathbf{a} - \mathbf{b}$ : quel théorème relie ainsi trois longueurs ?
+1 : regroupe les deux termes du milieu de l'indice 2 grâce à la symétrie $\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$, puis remplace $\mathbf{a} \cdot \mathbf{a}$ par $\Vert\mathbf{a}\Vert^2$ et $\mathbf{b} \cdot \mathbf{b}$ par $\Vert\mathbf{b}\Vert^2$ : $\Vert\mathbf{a} - \mathbf{b}\Vert^2 = \Vert\mathbf{a}\Vert^2 + \Vert\mathbf{b}\Vert^2 - 2 \cdot \mathbf{a} \cdot \mathbf{b}$ (modèle). 2 : à gauche, $1 + 4 + 9$ ; à droite, $\Vert\mathbf{a}\Vert^2 + \Vert\mathbf{b}\Vert^2 - 2 \cdot \mathbf{a} \cdot \mathbf{b}$ avec tes valeurs de 0B.18. 3 : remplace $\Vert\mathbf{a}\Vert$ et $\Vert\mathbf{b}\Vert$ par 1, et $\mathbf{a} \cdot \mathbf{b}$ par $\cos(\mathbf{a}, \mathbf{b})$ ; puis regarde comment varie $2 - 2\cos(\mathbf{a}, \mathbf{b})$ quand le cosinus augmente. 4 : remplace $\mathbf{a} \cdot \mathbf{b}$ par 0 dans la formule de 1, et dessine $\mathbf{a}$, $\mathbf{b}$ et $\mathbf{a} - \mathbf{b}$ : quel théorème relie ainsi trois longueurs ?
 
 </details>
 
@@ -658,12 +658,12 @@ a : $(3, 2) \times (2, 3)$ : les dimensions intérieures (2 et 2) sont égales, 
 
 <details><summary>Indice 1</summary>
 
-Pour $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ : $\det = ad - bc$, et, si $\det \neq 0$, l'inverse est $\frac{1}{\det}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ (on échange $a$ et $d$, on change le signe de $b$ et $c$).
+Pour $\begin{pmatrix} a & b \cr c & d \end{pmatrix}$ : $\det = ad - bc$, et, si $\det \neq 0$, l'inverse est $\frac{1}{\det}\begin{pmatrix} d & -b \cr -c & a \end{pmatrix}$ (on échange $a$ et $d$, on change le signe de $b$ et $c$).
 
 </details>
 <details><summary>Indice 2</summary>
 
-a : $3 \times 2 - 1 \times 4$. c : le système s'écrit $\mathbf{M}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 5 \\ 6 \end{pmatrix}$, donc $\begin{pmatrix} x \\ y \end{pmatrix} = \mathbf{M}^{-1}\begin{pmatrix} 5 \\ 6 \end{pmatrix}$. d et e : une matrice est inversible si et seulement si son déterminant est non nul.
+a : $3 \times 2 - 1 \times 4$. c : le système s'écrit $\mathbf{M}\begin{pmatrix} x \cr y \end{pmatrix} = \begin{pmatrix} 5 \cr 6 \end{pmatrix}$, donc $\begin{pmatrix} x \cr y \end{pmatrix} = \mathbf{M}^{-1}\begin{pmatrix} 5 \cr 6 \end{pmatrix}$. d et e : une matrice est inversible si et seulement si son déterminant est non nul.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -717,12 +717,12 @@ La variable est $a$ ; les $y_i$ sont des **constantes**. Chaque terme $(y_i - a)
 </details>
 <details><summary>Indice 2</summary>
 
-$\frac{d}{da}(y_i - a)^2 = 2(y_i - a) \times (-1)$. Puis $S'(a) = 0 \iff \sum_i (y_i - a) = 0 \iff \sum_i y_i - n\,a = 0$ (la somme de $n$ fois $a$). 3 : écris $S'(a) = 2n(a - \bar{y})$.
+$\frac{d}{da}(y_i - a)^2 = 2(y_i - a) \times (-1)$. Puis $S'(a) = 0 \iff \sum_i (y_i - a) = 0 \iff \sum_i y_i - n \cdot a = 0$ (la somme de $n$ fois $a$). 3 : écris $S'(a) = 2n(a - \bar{y})$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : $S'(a) = \sum_i 2(y_i - a) \times (-1) = -2\sum_{i=1}^{n} (y_i - a)$ (modèle). 2 : $\sum_i (y_i - a) = \sum_i y_i - n\,a$ : annule cette expression, puis isole $a$. 3 : lis le signe de $S'(a) = 2n(a - \bar{y})$ quand $a < \bar{y}$, puis quand $a > \bar{y}$ ; ou développe $S(a)$ et regarde le signe du coefficient de $a^2$. 4 : $\bar{y} = \frac{2 + 3 + 7}{3}$, puis $S(a) = (2 - a)^2 + (3 - a)^2 + (7 - a)^2$ pour $a = 4$, 3 et 5. 5 : écris l'erreur quadratique moyenne de la baseline, $\frac{S(\bar{y})}{n} = \frac{1}{n}\sum_i (y_i - \bar{y})^2$, et compare-la avec les formules de 101.7.4.
+1 : $S'(a) = \sum_i 2(y_i - a) \times (-1) = -2\sum_{i=1}^{n} (y_i - a)$ (modèle). 2 : $\sum_i (y_i - a) = \sum_i y_i - n \cdot a$ : annule cette expression, puis isole $a$. 3 : lis le signe de $S'(a) = 2n(a - \bar{y})$ quand $a < \bar{y}$, puis quand $a > \bar{y}$ ; ou développe $S(a)$ et regarde le signe du coefficient de $a^2$. 4 : $\bar{y} = \frac{2 + 3 + 7}{3}$, puis $S(a) = (2 - a)^2 + (3 - a)^2 + (7 - a)^2$ pour $a = 4$, 3 et 5. 5 : écris l'erreur quadratique moyenne de la baseline, $\frac{S(\bar{y})}{n} = \frac{1}{n}\sum_i (y_i - \bar{y})^2$, et compare-la avec les formules de 101.7.4.
 
 </details>
 
@@ -730,7 +730,7 @@ $\frac{d}{da}(y_i - a)^2 = 2(y_i - a) \times (-1)$. Puis $S'(a) = 0 \iff \sum_i 
 
 <details><summary>Indice 1</summary>
 
-$\frac{\partial f}{\partial x}$ : dérive par rapport à $x$ en traitant $y$ comme une constante (et inversement). Le gradient est le vecteur des deux dérivées partielles ; un pas de descente : $\mathbf{p} \leftarrow \mathbf{p} - \eta\,\nabla f(\mathbf{p})$.
+$\frac{\partial f}{\partial x}$ : dérive par rapport à $x$ en traitant $y$ comme une constante (et inversement). Le gradient est le vecteur des deux dérivées partielles ; un pas de descente : $\mathbf{p} \leftarrow \mathbf{p} - \eta \cdot \nabla f(\mathbf{p})$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -748,7 +748,7 @@ a : $f(3, 1) = (3 - 1)^2 + 2 \times 1^2 = 4 + 2 = 6$ (modèle). b et c : remplac
 
 <details><summary>Indice 1</summary>
 
-Calcule les deux membres de $P(A \cap B) = P(A)\,P(B)$ séparément, **en fractions**, puis compare-les exactement.
+Calcule les deux membres de $P(A \cap B) = P(A) \cdot P(B)$ séparément, **en fractions**, puis compare-les exactement.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -766,7 +766,7 @@ a : 3 faces paires sur 6 pour le premier dé, quel que soit le second : $\frac{1
 
 <details><summary>Indice 1</summary>
 
-$\mathbb{E}[X] = \sum_k x_k p_k$ ; $\mathbb{E}[X^2] = \sum_k x_k^2 p_k$ ; $\mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$ ; $\mathbb{E}[aX + b] = a\,\mathbb{E}[X] + b$ ; $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$.
+$\mathbb{E}[X] = \sum_k x_k p_k$ ; $\mathbb{E}[X^2] = \sum_k x_k^2 p_k$ ; $\mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$ ; $\mathbb{E}[aX + b] = a \cdot \mathbb{E}[X] + b$ ; $\mathrm{Var}(aX + b) = a^2\ \mathrm{Var}(X)$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -776,7 +776,7 @@ a : $0 \times 0{,}4 + 1 \times 0{,}3 + 2 \times 0{,}2 + 5 \times 0{,}1$. b : mê
 </details>
 <details><summary>Indice 3</summary>
 
-a : $0 \times 0{,}4 + 1 \times 0{,}3 + 2 \times 0{,}2 + 5 \times 0{,}1 = 1{,}2$ (modèle). b : la même somme avec les carrés $0, 1, 4, 25$. c : $\mathbb{E}[X^2] - \mathbb{E}[X]^2$, avec $\mathbb{E}[X^2]$ trouvée en b et $\mathbb{E}[X]$ trouvée en a, élevée au carré avant la soustraction. d : la racine carrée de c. e : $3\,\mathbb{E}[X] + 2$. f : $3^2 \times \mathrm{Var}(X)$, le $+2$ disparaît. g : chaque face a la probabilité $\frac{1}{6}$ : $\frac{1 + 1 + 2 + 3 + 3 + 3}{6}$, garde la fraction. h : $\mathbb{E}[X^2] = \frac{1 + 1 + 4 + 9 + 9 + 9}{6}$, puis retire le carré de la fraction de g, sans arrondir.
+a : $0 \times 0{,}4 + 1 \times 0{,}3 + 2 \times 0{,}2 + 5 \times 0{,}1 = 1{,}2$ (modèle). b : la même somme avec les carrés $0, 1, 4, 25$. c : $\mathbb{E}[X^2] - \mathbb{E}[X]^2$, avec $\mathbb{E}[X^2]$ trouvée en b et $\mathbb{E}[X]$ trouvée en a, élevée au carré avant la soustraction. d : la racine carrée de c. e : $3 \cdot \mathbb{E}[X] + 2$. f : $3^2 \times \mathrm{Var}(X)$, le $+2$ disparaît. g : chaque face a la probabilité $\frac{1}{6}$ : $\frac{1 + 1 + 2 + 3 + 3 + 3}{6}$, garde la fraction. h : $\mathbb{E}[X^2] = \frac{1 + 1 + 4 + 9 + 9 + 9}{6}$, puis retire le carré de la fraction de g, sans arrondir.
 
 </details>
 
@@ -794,7 +794,7 @@ Tout repose sur deux règles des sommes : on peut couper une somme en deux, et s
 </details>
 <details><summary>Indice 3</summary>
 
-1 : $\sum_k (a x_k + b)\,p_k = a \sum_k x_k p_k + b \sum_k p_k = a\,\mu + b \times 1$ (modèle). 2 : après le développement de l'indice 2, tu as trois sommes, $\sum_k x_k^2 p_k$, $-2\mu \sum_k x_k p_k$ et $\mu^2 \sum_k p_k$ : reconnais chacune (101.7.3), puis simplifie. 3 : $\sum_k a^2 (x_k - \mu)^2 p_k$ : sors $a^2$ de la somme. 4 : la variable $3X + 2$ prend les valeurs $2, 5, 8, 17$ ; calcule directement son espérance et sa variance, et compare-les avec $3\mu + 2$ et $9\,\mathrm{Var}(X)$. 5 : quel est le signe de chaque terme $(x_k - \mu)^2\,p_k$ ?
+1 : $\sum_k (a x_k + b) \cdot p_k = a \sum_k x_k p_k + b \sum_k p_k = a \cdot \mu + b \times 1$ (modèle). 2 : après le développement de l'indice 2, tu as trois sommes, $\sum_k x_k^2 p_k$, $-2\mu \sum_k x_k p_k$ et $\mu^2 \sum_k p_k$ : reconnais chacune (101.7.3), puis simplifie. 3 : $\sum_k a^2 (x_k - \mu)^2 p_k$ : sors $a^2$ de la somme. 4 : la variable $3X + 2$ prend les valeurs $2, 5, 8, 17$ ; calcule directement son espérance et sa variance, et compare-les avec $3\mu + 2$ et $9\ \mathrm{Var}(X)$. 5 : quel est le signe de chaque terme $(x_k - \mu)^2 \cdot p_k$ ?
 
 </details>
 
@@ -807,12 +807,12 @@ Un terme par chemin ; le long d'un chemin, on **multiplie** les dérivées local
 </details>
 <details><summary>Indice 2</summary>
 
-A : les arêtes portent $\frac{du}{dx} = 2$, $\frac{dv}{dx} = 2x$, $\frac{\partial z}{\partial u} = 2u + v$ et $\frac{\partial z}{\partial v} = u$. B : $\frac{\partial L}{\partial \hat{y}_1} = 2(\hat{y}_1 - y_1)$, $\frac{\partial \hat{y}_1}{\partial w} = x_1$ et $\frac{\partial \hat{y}_1}{\partial b} = 1$ ; de même pour l'exemple 2.
+A : les arêtes portent $\frac{du}{dx} = 2$, $\frac{dv}{dx} = 2x$, $\frac{\partial z}{\partial u} = 2u + v$ et $\frac{\partial z}{\partial v} = u$. B : $\frac{\partial L}{\partial \hat y_1} = 2(\hat y_1 - y_1)$, $\frac{\partial \hat y_1}{\partial w} = x_1$ et $\frac{\partial \hat y_1}{\partial b} = 1$ ; de même pour l'exemple 2.
 
 </details>
 <details><summary>Indice 3</summary>
 
-A : $\frac{dz}{dx} = (2u + v) \times 2 + u \times 2x$, avec $u = 2$ et $v = 1$ en $x = 1$ ; vérification : $z = 4x^2 + 2x^3$. B : en $w = 1$, $b = 0$ : $\hat{y}_1 = 1$ et $\hat{y}_2 = 2$, donc les écarts valent $-2$ et $-2$ ; $\frac{\partial L}{\partial w} = 2(-2)(1) + 2(-2)(2)$ et $\frac{\partial L}{\partial b} = 2(-2) + 2(-2)$. Le pas : $w - 0{,}1 \times \frac{\partial L}{\partial w}$.
+A : $\frac{dz}{dx} = (2u + v) \times 2 + u \times 2x$, avec $u = 2$ et $v = 1$ en $x = 1$ ; vérification : $z = 4x^2 + 2x^3$. B : en $w = 1$, $b = 0$ : $\hat y_1 = 1$ et $\hat y_2 = 2$, donc les écarts valent $-2$ et $-2$ ; $\frac{\partial L}{\partial w} = 2(-2)(1) + 2(-2)(2)$ et $\frac{\partial L}{\partial b} = 2(-2) + 2(-2)$. Le pas : $w - 0{,}1 \times \frac{\partial L}{\partial w}$.
 
 </details>
 
@@ -824,7 +824,7 @@ A : $\frac{dz}{dx} = (2u + v) \times 2 + u \times 2x$, avec $u = 2$ et $v = 1$ e
 
 <details><summary>Indice 1</summary>
 
-Un produit $(m, n) \times (n, p)$ coûte $m\,n\,p$ multiplications. Arrondis chaque facteur à une puissance de 10 ou à un petit multiple (60 000 ≈ $6 \times 10^4$, 784 ≈ $8 \times 10^2$, 128 ≈ $10^2$).
+Un produit $(m, n) \times (n, p)$ coûte $m \cdot n \cdot p$ multiplications. Arrondis chaque facteur à une puissance de 10 ou à un petit multiple (60 000 ≈ $6 \times 10^4$, 784 ≈ $8 \times 10^2$, 128 ≈ $10^2$).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -834,7 +834,7 @@ Un produit $(m, n) \times (n, p)$ coûte $m\,n\,p$ multiplications. Arrondis cha
 </details>
 <details><summary>Indice 3</summary>
 
-1 : $60\,000 \times 784 \times 128 \approx 6 \times 10^4 \times 8 \times 10^2 \times 1{,}3 \times 10^2 \approx 6 \times 10^9$ multiplications (modèle). 2 : divise ce nombre par chacune des trois vitesses, puis exprime chaque durée dans l'unité la plus parlante (de la milliseconde à l'heure). 3 : écris la forme de chaque résultat intermédiaire, puis le coût $m\,n\,p$ de chaque produit. De gauche à droite, $\mathbf{A}\mathbf{B}$ est un produit $(1000, 1000) \times (1000, 1000)$, puis vient $(\mathbf{A}\mathbf{B})\mathbf{C}$… ; de droite à gauche, $\mathbf{C}\mathbf{v}$ est un produit $(1000, 1000) \times (1000, 1)$, puis vient $\mathbf{B}(\mathbf{C}\mathbf{v})$… ; additionne les trois coûts de chaque ordre. 4 : quelle propriété du produit matriciel permet de déplacer les parenthèses (101.4.3) ? Pour le gain, divise le total de gauche à droite par celui de droite à gauche. 5 : la rétropropagation part de la loss : est-ce un nombre, un vecteur ou une matrice ? Dans $\mathbf{A}(\mathbf{B}(\mathbf{C}\mathbf{v}))$, quel facteur joue ce rôle, et quelle sorte de produits enchaîne-t-on alors ?
+1 : $60\ 000 \times 784 \times 128 \approx 6 \times 10^4 \times 8 \times 10^2 \times 1{,}3 \times 10^2 \approx 6 \times 10^9$ multiplications (modèle). 2 : divise ce nombre par chacune des trois vitesses, puis exprime chaque durée dans l'unité la plus parlante (de la milliseconde à l'heure). 3 : écris la forme de chaque résultat intermédiaire, puis le coût $m \cdot n \cdot p$ de chaque produit. De gauche à droite, $\mathbf{A}\mathbf{B}$ est un produit $(1000, 1000) \times (1000, 1000)$, puis vient $(\mathbf{A}\mathbf{B})\mathbf{C}$… ; de droite à gauche, $\mathbf{C}\mathbf{v}$ est un produit $(1000, 1000) \times (1000, 1)$, puis vient $\mathbf{B}(\mathbf{C}\mathbf{v})$… ; additionne les trois coûts de chaque ordre. 4 : quelle propriété du produit matriciel permet de déplacer les parenthèses (101.4.3) ? Pour le gain, divise le total de gauche à droite par celui de droite à gauche. 5 : la rétropropagation part de la loss : est-ce un nombre, un vecteur ou une matrice ? Dans $\mathbf{A}(\mathbf{B}(\mathbf{C}\mathbf{v}))$, quel facteur joue ce rôle, et quelle sorte de produits enchaîne-t-on alors ?
 
 </details>
 
@@ -910,7 +910,7 @@ Dans un embedding, la direction porte le sens ; la longueur dépend souvent d'au
 </details>
 <details><summary>Indice 3</summary>
 
-Structure : définition du produit scalaire et du cosinus ; pourquoi l'angle compte plus que la longueur ; le lien $\|\mathbf{a} - \mathbf{b}\|^2 = 2 - 2\cos$ pour des vecteurs unitaires ; le côté pratique (un produit scalaire est très rapide à calculer, index de recherche vectorielle).
+Structure : définition du produit scalaire et du cosinus ; pourquoi l'angle compte plus que la longueur ; le lien $\Vert\mathbf{a} - \mathbf{b}\Vert^2 = 2 - 2\cos$ pour des vecteurs unitaires ; le côté pratique (un produit scalaire est très rapide à calculer, index de recherche vectorielle).
 
 </details>
 
@@ -1263,7 +1263,7 @@ b et c : pense aux formes avec des matrices rectangulaires, $(m, n)$ et $(n, p)$
 </details>
 <details><summary>Indice 3</summary>
 
-Teste chaque règle à la main sur de petits exemples : un seul contre-exemple suffit à réfuter une règle. a : calcule $\mathbf{A}\mathbf{B}$ et $\mathbf{B}\mathbf{A}$ pour $\mathbf{A} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ et $\mathbf{B} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, puis compare. b et c : prends $\mathbf{A}$ de forme $(m, n)$ et $\mathbf{B}$ de forme $(n, p)$ ; écris la forme de $(\mathbf{A}\mathbf{B})^\top$, puis demande-toi si chaque membre de droite existe, et avec quelle forme. d : relis les propriétés du produit dans la fiche (101.4.3), et ce que 0B.30 faisait des parenthèses. e : écris l'élément $(i, j)$ de $\mathbf{A}(\mathbf{B} + \mathbf{C})$, $\sum_k A_{ik}(B_{kj} + C_{kj})$, et développe. f : écris le produit de $\begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}$ et $\begin{pmatrix} c & 0 \\ 0 & d \end{pmatrix}$ dans les deux ordres.
+Teste chaque règle à la main sur de petits exemples : un seul contre-exemple suffit à réfuter une règle. a : calcule $\mathbf{A}\mathbf{B}$ et $\mathbf{B}\mathbf{A}$ pour $\mathbf{A} = \begin{pmatrix} 1 & 1 \cr 0 & 1 \end{pmatrix}$ et $\mathbf{B} = \begin{pmatrix} 1 & 0 \cr 1 & 1 \end{pmatrix}$, puis compare. b et c : prends $\mathbf{A}$ de forme $(m, n)$ et $\mathbf{B}$ de forme $(n, p)$ ; écris la forme de $(\mathbf{A}\mathbf{B})^\top$, puis demande-toi si chaque membre de droite existe, et avec quelle forme. d : relis les propriétés du produit dans la fiche (101.4.3), et ce que 0B.30 faisait des parenthèses. e : écris l'élément $(i, j)$ de $\mathbf{A}(\mathbf{B} + \mathbf{C})$, $\sum_k A_{ik}(B_{kj} + C_{kj})$, et développe. f : écris le produit de $\begin{pmatrix} a & 0 \cr 0 & b \end{pmatrix}$ et $\begin{pmatrix} c & 0 \cr 0 & d \end{pmatrix}$ dans les deux ordres.
 
 </details>
 
@@ -1463,6 +1463,6 @@ Les parenthèses décident de l'ordre des calculs : de droite à gauche, chaque 
 </details>
 <details><summary>Indice 3</summary>
 
-a : traduis les parenthèses de l'énoncé telles quelles avec `@` : Python calcule d'abord ce qui est entre les parenthèses les plus intérieures. b : dans `matmul_cost`, la ligne clé, `m, n = shape_a if len(shape_a) == 2 else (shape_a[0], 1)` (une forme `(n,)` devient `(n, 1)`), la même pour `shape_b` avec d'autres noms (par exemple `n_b, p`), puis `m * n * p` ; `chain_costs` additionne trois `matmul_cost` pour chaque ordre, en suivant la forme de chaque résultat intermédiaire. e : de gauche à droite, le premier terme est `matmul_cost((64, 784), (784, 512))`, dont le résultat a la forme `(64, 512)` : continue avec $\mathbf{W}_2$, puis $\mathbf{W}_3$ ; dans l'autre ordre, $\mathbf{W}_2\mathbf{W}_3$ est `(512, 10)`, puis $\mathbf{W}_1(\mathbf{W}_2\mathbf{W}_3)$ est `(784, 10)`, puis $\mathbf{X}(\dots)$ est `(64, 10)`.
+a : traduis les parenthèses de l'énoncé telles quelles avec `@` : Python calcule d'abord ce qui est entre les parenthèses les plus intérieures. b : dans `matmul_cost`, la ligne clé, `m, n = shape_a if len(shape_a) == 2 else (shape_a[0], 1)` (une forme `(n,)` devient `(n, 1)`), la même pour `shape_b` avec d'autres noms (par exemple `n_b, p`), puis `m * n * p` ; `chain_costs` additionne trois `matmul_cost` pour chaque ordre, en suivant la forme de chaque résultat intermédiaire. e : de gauche à droite, le premier terme est `matmul_cost((64, 784), (784, 512))`, dont le résultat a la forme `(64, 512)` : continue avec $\mathbf W_2$, puis $\mathbf W_3$ ; dans l'autre ordre, $\mathbf W_2\mathbf W_3$ est `(512, 10)`, puis $\mathbf W_1(\mathbf W_2\mathbf W_3)$ est `(784, 10)`, puis $\mathbf{X}(\dots)$ est `(64, 10)`.
 
 </details>

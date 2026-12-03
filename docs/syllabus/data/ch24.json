@@ -209,12 +209,12 @@
  "formulas": [
   "$\\text{nombre d'entraînements} = K \\times \\prod_j |V_j|$ (ex. $3 \\times (3 \\cdot 3 \\cdot 2) = 54$)",
   "$\\tilde{\\mathbf{h}} = \\dfrac{\\mathbf{m} \\odot \\mathbf{h}}{1 - p}$, $m_i \\sim \\text{Bernoulli}(1-p)$ ; en évaluation $\\tilde{\\mathbf{h}} = \\mathbf{h}$",
-  "$\\mathbf{w} \\leftarrow \\mathbf{w} \\cdot \\min\\!\\left(1, \\dfrac{c}{\\lVert \\mathbf{w} \\rVert_2}\\right)$ (max-norm, $c = 3$)",
-  "$\\text{MAC}_{\\text{conv}} = H_{out}\\, W_{out}\\, C_{out}\\, C_{in}\\, k_h\\, k_w$",
-  "$x' = \\dfrac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$ et $x = x_{\\min} + x'\\,(x_{\\max} - x_{\\min})$ (min et max du train)",
-  "$\\text{RMSE} = \\sqrt{\\tfrac{1}{N}\\textstyle\\sum_i (y_i - \\hat{y}_i)^2}$",
-  "$s(n) = \\sum_k a_k \\sin\\!\\big(f_k\\,(\\varphi_k + n\\,\\Delta\\theta)\\big)$",
-  "nn.LSTM(batch_first=True) : output $(N, T, n_{dir} H)$, $h_n$ et $c_n$ $(n_{couches}\\, n_{dir}, N, H)$",
+  "$\\mathbf{w} \\leftarrow \\mathbf{w} \\cdot \\min\\left(1, \\dfrac{c}{\\lVert \\mathbf{w} \\rVert_2}\\right)$ (max-norm, $c = 3$)",
+  "$\\text{MAC}_ {\\text{conv}} = H_{out} \\cdot W_{out} \\cdot C_{out} \\cdot C_{in} \\cdot k_h \\cdot k_w$",
+  "$x' = \\dfrac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$ et $x = x_{\\min} + x' \\cdot (x_{\\max} - x_{\\min})$ (min et max du train)",
+  "$\\text{RMSE} = \\sqrt{\\tfrac{1}{N}\\textstyle\\sum_i (y_i - \\hat y_i)^2}$",
+  "$s(n) = \\sum_k a_k \\sin\\big(f_k \\cdot (\\varphi_k + n \\cdot \\Delta\\theta)\\big)$",
+  "nn.LSTM(batch_first=True) : output $(N, T, n_{dir} H)$, $h_n$ et $c_n$ $(n_{couches} \\cdot n_{dir}, N, H)$",
   "$\\mathbf{y} = \\mathcal{F}(\\mathbf{x}) + \\mathbf{x}$ (bloc résiduel)"
  ],
  "examples": [

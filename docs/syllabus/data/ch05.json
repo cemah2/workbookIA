@@ -65,10 +65,10 @@
   "$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}$",
   "$f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h}$ (erreur en $h^2$) ; $f'(x) \\approx \\frac{f(x + h) - f(x)}{h}$ (erreur en $h$)",
   "$f''(x) \\approx \\frac{f(x + h) - 2f(x) + f(x - h)}{h^2}$",
-  "$\\nabla f(\\mathbf{x}) = \\left(\\frac{\\partial f}{\\partial x_1}, \\dots, \\frac{\\partial f}{\\partial x_d}\\right)$ ; $\\frac{\\partial f}{\\partial x_i} \\approx \\frac{f(\\mathbf{x} + h\\mathbf{e}_i) - f(\\mathbf{x} - h\\mathbf{e}_i)}{2h}$",
-  "$\\mathbf{x}_{t+1} = \\mathbf{x}_t - \\eta\\,\\nabla f(\\mathbf{x}_t)$ (montée : $+\\eta\\,\\nabla f$)",
-  "point critique : $\\nabla f(\\mathbf{x}^*) = \\mathbf{0}$",
-  "Rosenbrock : $f(x, y) = (a - x)^2 + b\\,(y - x^2)^2$, minimum en $(a, a^2)$",
+  "$\\nabla f(\\mathbf{x}) = \\left(\\frac{\\partial f}{\\partial x_1}, \\dots, \\frac{\\partial f}{\\partial x_d}\\right)$ ; $\\frac{\\partial f}{\\partial x_i} \\approx \\frac{f(\\mathbf{x} + h\\mathbf e_i) - f(\\mathbf{x} - h\\mathbf e_i)}{2h}$",
+  "$\\mathbf x_{t+1} = \\mathbf x_t - \\eta \\cdot \\nabla f(\\mathbf x_t)$ (montée : $+\\eta \\cdot \\nabla f$)",
+  "point critique : $\\nabla f(\\mathbf{x}^\\ast) = \\mathbf{0}$",
+  "Rosenbrock : $f(x, y) = (a - x)^2 + b \\cdot (y - x^2)^2$, minimum en $(a, a^2)$",
   "selle : $f(x, y) = x^2 - y^2$, $\\nabla f(0, 0) = \\mathbf{0}$, courbure $+2$ selon $x$ et $-2$ selon $y$"
  ],
  "examples": [

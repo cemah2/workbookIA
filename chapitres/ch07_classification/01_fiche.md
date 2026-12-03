@@ -42,7 +42,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 <details>
 <summary>Lire les formules</summary>
 
-$K$ est le nombre de classes, $k$ le nombre de clusters de k-means (`n_clusters` dans scikit-learn), $n$ le nombre d'échantillons et $p$ le nombre de features (la lettre des ch. 2, 9 et 10) ; en géométrie (régions, densité, volumes, distances), on parle de la **dimension** $d$ de l'espace des features, égale à $p$ ; $k$ sert aussi d'indice pour parcourir les classes ou les clusters ($s_k$, $\boldsymbol{\mu}_k$), le contexte dit lequel. Un échantillon est un vecteur $\mathbf{x} \in \mathbb{R}^p$ (en gras), une ligne de la matrice $\mathbf{X}$ de forme $(n, p)$. $\lVert \mathbf{a} - \mathbf{b} \rVert$ est la distance euclidienne entre deux vecteurs (0B) ; $\boldsymbol{\mu}_k$ est un centroïde, la moyenne d'un groupe de vecteurs. Au §7.6, $b$ est le nombre de cases par axe ; ne le confonds pas avec $b(i)$, l'une des deux distances de la silhouette (§7.5). Rien ne dépasse 0B et les ch. 1 à 6 : six encadrés 🧮 apportent les outils nouveaux (le seuil de moindre coût, toutes les distances d'un coup, le centroïde le plus proche, Lloyd, k-means++, la silhouette).
+$K$ est le nombre de classes, $k$ le nombre de clusters de k-means (`n_clusters` dans scikit-learn), $n$ le nombre d'échantillons et $p$ le nombre de features (la lettre des ch. 2, 9 et 10) ; en géométrie (régions, densité, volumes, distances), on parle de la **dimension** $d$ de l'espace des features, égale à $p$ ; $k$ sert aussi d'indice pour parcourir les classes ou les clusters ($s_k$, $\boldsymbol\mu_k$), le contexte dit lequel. Un échantillon est un vecteur $\mathbf{x} \in \mathbb{R}^p$ (en gras), une ligne de la matrice $\mathbf{X}$ de forme $(n, p)$. $\lVert \mathbf{a} - \mathbf{b} \rVert$ est la distance euclidienne entre deux vecteurs (0B) ; $\boldsymbol\mu_k$ est un centroïde, la moyenne d'un groupe de vecteurs. Au §7.6, $b$ est le nombre de cases par axe ; ne le confonds pas avec $b(i)$, l'une des deux distances de la silhouette (§7.5). Rien ne dépasse 0B et les ch. 1 à 6 : six encadrés 🧮 apportent les outils nouveaux (le seuil de moindre coût, toutes les distances d'un coup, le centroïde le plus proche, Lloyd, k-means++, la silhouette).
 
 </details>
 
@@ -118,7 +118,7 @@ Une **méthode à frontière** (*boundary method*) trace une ligne, droite ou co
 
 Dans le troisième cas, les nuages se mêlent : quelle que soit la frontière, des œufs restent du mauvais côté. On raisonne alors en **probabilités** : à chaque point $\mathbf{x}$ du plan, on associe la probabilité $P(\text{fécondé} \mid \mathbf{x})$ qu'un œuf qui tombe là soit fécondé. La règle de Bayes (ch. 4) la donne à partir de trois ingrédients : la part $\pi$ des œufs fécondés (l'a priori), et les densités $f_1$ et $f_0$ des mesures pour chaque classe (deux lois normales, par exemple, ch. 2) :
 
-$$P(\text{fécondé} \mid \mathbf{x}) = \frac{\pi\, f_1(\mathbf{x})}{\pi\, f_1(\mathbf{x}) + (1 - \pi)\, f_0(\mathbf{x})}.$$
+$$P(\text{fécondé} \mid \mathbf{x}) = \frac{\pi \cdot f_1(\mathbf{x})}{\pi \cdot f_1(\mathbf{x}) + (1 - \pi) \cdot f_0(\mathbf{x})}.$$
 
 *Mini-exemple.* Avec $\pi = 0{,}4$, et, en un point donné, $f_1 = 0{,}05$ et $f_0 = 0{,}02$ : $P = \frac{0{,}4 \times 0{,}05}{0{,}4 \times 0{,}05 + 0{,}6 \times 0{,}02} = \frac{0{,}02}{0{,}032} = 0{,}625$.
 
@@ -143,11 +143,11 @@ Où placer la frontière ? Quand les classes se mêlent, aucune frontière n'est
 >
 > **L'idée.** Chaque décision a un coût moyen ; on prend la moins chère. Plus un faux négatif coûte cher, plus on déclare « positif » facilement.
 >
-> **La formule.** Si $p = P(\text{positif} \mid \mathbf{x})$ est **calibrée** (ch. 3), déclarer « positif » coûte en moyenne $(1 - p)\,C_{FP}$ et déclarer « négatif » $p\,C_{FN}$ (une bonne réponse ne coûte rien). On déclare donc « positif » quand
-> $$p \ge t^* = \frac{C_{FP}}{C_{FP} + C_{FN}}$$
+> **La formule.** Si $p = P(\text{positif} \mid \mathbf{x})$ est **calibrée** (ch. 3), déclarer « positif » coûte en moyenne $(1 - p) \cdot C_{FP}$ et déclarer « négatif » $p \cdot C_{FN}$ (une bonne réponse ne coûte rien). On déclare donc « positif » quand
+> $$p \ge t^\ast = \frac{C_{FP}}{C_{FP} + C_{FN}}$$
 > (à égalité, les deux choix coûtent autant).
 >
-> **Sur un exemple.** Garder à tort un œuf non fécondé coûte une place (1) ; jeter un œuf fécondé coûte un poussin (9). Alors $t^* = \frac{1}{1 + 9} = 0{,}1$ : on garde tout œuf dont la probabilité d'être fécondé dépasse 10 %.
+> **Sur un exemple.** Garder à tort un œuf non fécondé coûte une place (1) ; jeter un œuf fécondé coûte un poussin (9). Alors $t^\ast = \frac{1}{1 + 9} = 0{,}1$ : on garde tout œuf dont la probabilité d'être fécondé dépasse 10 %.
 >
 > Le seuil de 0,5 n'est le bon que si les deux erreurs coûtent autant. En pratique, on le choisit sur un jeu de **validation** (ch. 8), jamais sur le test. Dans le notebook, après 7.15, tu fais glisser ce seuil sur une carte d'œufs et tu regardes le coût suivre.
 
@@ -173,7 +173,7 @@ Beaucoup de modèles ne savent répondre qu'à une question binaire : le percept
 
 **Un-contre-tous** (*one-versus-rest*, OvR, qu'on appelle aussi *one-versus-all*, OvA, ou *one-against-all*, OAA) entraîne $K$ classifieurs binaires. Le classifieur $k$ apprend à répondre à la question « est-ce la classe $k$ ? » : on recode les labels en 1 pour la classe $k$ et en 0 pour toutes les autres, et on l'entraîne sur **tous** les échantillons. Pour classer un point, on l'envoie aux $K$ classifieurs et l'on garde la classe dont le **score** est le plus grand (une probabilité, ou un score de décision) :
 
-$$\hat{y} = \arg\max_{k} \, s_k(\mathbf{x}).$$
+$$\hat{y} = \arg\max_{k}  s_k(\mathbf{x}).$$
 
 Le panneau (b) de la figure montre pourquoi on prend le maximum plutôt que de compter les « oui ». Les $K$ frontières, tracées séparément, laissent des zones où plusieurs classifieurs disent « oui » (hachures obliques) et d'autres où **aucun** ne le dit (pointillés). L'argmax tranche partout, même quand tous les scores sont négatifs. Deux précautions :
 - les scores viennent de modèles entraînés séparément : rien ne garantit qu'ils aient la même échelle, ni qu'ils somment à 1. Pour les comparer sans arrière-pensée, il vaut mieux des scores calibrés (ch. 3) ;
@@ -228,7 +228,7 @@ Imagine que chaque groupe étiqueté grandisse jusqu'à toucher ses voisins : ch
 >
 > </details>
 
-> 🧮 **Rappel outil — le classifieur du centroïde le plus proche** — *Entraînement* : pour chaque classe $k$, on calcule son **centroïde** (*centroid*) $\boldsymbol{\mu}_k = \frac{1}{|C_k|} \sum_{i \in C_k} \mathbf{x}_i$, la moyenne des échantillons de la classe ($C_k$ est l'ensemble de leurs indices, $|C_k|$ leur nombre). *Prédiction* : on attribue à $\mathbf{x}$ la classe du centroïde le plus proche, $\hat{y}(\mathbf{x}) = \arg\min_k \lVert \mathbf{x} - \boldsymbol{\mu}_k \rVert^2$ (comparer les carrés des distances donne le même classement, sans racine carrée). Les régions obtenues sont les **cellules de Voronoï** (*Voronoi cells*) des centroïdes : la frontière entre deux classes est un morceau de la **médiatrice** (*perpendicular bisector*) du segment qui joint leurs centroïdes (∂ 7.7 le démontre). *Mini-exemple* : $\boldsymbol{\mu}_0 = (1, 1)$, $\boldsymbol{\mu}_1 = (3, 5)$ et $\mathbf{x} = (6, 0)$. On trouve $\lVert \mathbf{x} - \boldsymbol{\mu}_0 \rVert^2 = 25 + 1 = 26$ et $\lVert \mathbf{x} - \boldsymbol{\mu}_1 \rVert^2 = 9 + 25 = 34$ : on prédit la classe 0. scikit-learn en a une version, `sklearn.neighbors.NearestCentroid`.
+> 🧮 **Rappel outil — le classifieur du centroïde le plus proche** — *Entraînement* : pour chaque classe $k$, on calcule son **centroïde** (*centroid*) $\boldsymbol\mu_k = \frac{1}{|C_k|} \sum_{i \in C_k} \mathbf x_i$, la moyenne des échantillons de la classe ($C_k$ est l'ensemble de leurs indices, $|C_k|$ leur nombre). *Prédiction* : on attribue à $\mathbf{x}$ la classe du centroïde le plus proche, $\hat{y}(\mathbf{x}) = \arg\min_k \lVert \mathbf{x} - \boldsymbol\mu_k \rVert^2$ (comparer les carrés des distances donne le même classement, sans racine carrée). Les régions obtenues sont les **cellules de Voronoï** (*Voronoi cells*) des centroïdes : la frontière entre deux classes est un morceau de la **médiatrice** (*perpendicular bisector*) du segment qui joint leurs centroïdes (∂ 7.7 le démontre). *Mini-exemple* : $\boldsymbol\mu_0 = (1, 1)$, $\boldsymbol\mu_1 = (3, 5)$ et $\mathbf{x} = (6, 0)$. On trouve $\lVert \mathbf{x} - \boldsymbol\mu_0 \rVert^2 = 25 + 1 = 26$ et $\lVert \mathbf{x} - \boldsymbol\mu_1 \rVert^2 = 9 + 25 = 34$ : on prédit la classe 0. scikit-learn en a une version, `sklearn.neighbors.NearestCentroid`.
 
 ![Les régions du centroïde le plus proche pour cinq groupes étiquetés](figures/centroide.png)
 
@@ -239,7 +239,7 @@ Ce classifieur ne retient que les moyennes. La forme et l'étalement des classes
 Pour programmer ce classifieur, et k-means juste après, il faut calculer beaucoup de distances : de chaque point à chaque centre. Une boucle Python sur les paires serait très lente.
 
 > 🧮 **Rappel maths — toutes les distances d'un coup** — Le développement du rappel R3 (0B),
-> $$\lVert \mathbf{a} - \mathbf{b} \rVert^2 = \lVert \mathbf{a} \rVert^2 - 2\,\mathbf{a} \cdot \mathbf{b} + \lVert \mathbf{b} \rVert^2,$$
+> $$\lVert \mathbf{a} - \mathbf{b} \rVert^2 = \lVert \mathbf{a} \rVert^2 - 2 \cdot \mathbf{a} \cdot \mathbf{b} + \lVert \mathbf{b} \rVert^2,$$
 > permet de calculer **toutes** les distances au carré entre les lignes d'une matrice $\mathbf{A}$ de forme $(n_a, p)$ et celles d'une matrice $\mathbf{B}$ de forme $(n_b, p)$ sans boucle. Les normes au carré s'obtiennent par une réduction par axe. Les produits scalaires de toutes les paires forment, d'un seul coup, un produit matriciel. Le broadcasting (0A) assemble les trois termes en une matrice $(n_a, n_b)$. *Mini-exemple* : pour $\mathbf{a} = (1, 2)$ et $\mathbf{b} = (3, 4)$, $5 - 2 \times 11 + 25 = 8$, soit bien $2^2 + 2^2$. Les arrondis des flottants peuvent produire de minuscules valeurs **négatives** pour deux points presque confondus : on les remplace par 0 avant de prendre une racine carrée. (Tu l'écris en 7.13 ; la vérification te montre le cas.)
 
 ### Sans labels : k-means
@@ -265,12 +265,12 @@ Fixer $k$ à l'avance a un prix : k-means rend **toujours** $k$ clusters, qu'ils
 >
 > **L'idée.** On part de $k$ centres et on alterne deux gestes, qui ne peuvent jamais augmenter l'erreur, jusqu'à ce que plus rien ne bouge.
 >
-> **La formule.** À partir des centres $\boldsymbol{\mu}_1, \ldots, \boldsymbol{\mu}_k$, répéter :
-> 1. **affectation** : chaque point rejoint le centre le plus proche, $c_i = \arg\min_j \lVert \mathbf{x}_i - \boldsymbol{\mu}_j \rVert^2$ ;
+> **La formule.** À partir des centres $\boldsymbol\mu_1, \ldots, \boldsymbol\mu_k$, répéter :
+> 1. **affectation** : chaque point rejoint le centre le plus proche, $c_i = \arg\min_j \lVert \mathbf x_i - \boldsymbol\mu_j \rVert^2$ ;
 > 2. **mise à jour** : chaque centre devient la moyenne des points qui l'ont rejoint (un centre que personne n'a rejoint garde sa place dans `mylearn` ; scikit-learn le déplace).
 >
 > On s'arrête quand les affectations ne changent plus, ou après un nombre maximal d'itérations. La qualité d'un découpage est l'**inertie** (*inertia*), la somme des carrés des distances de chaque point à son centre :
-> $$J = \sum_{i=1}^{n} \lVert \mathbf{x}_i - \boldsymbol{\mu}_{c_i} \rVert^2.$$
+> $$J = \sum_{i=1}^{n} \lVert \mathbf x_i - \boldsymbol\mu_{c_i} \rVert^2.$$
 > L'affectation choisit pour chaque point le centre le plus proche ; la moyenne est le point qui rend la somme des carrés des écarts la plus petite (ch. 2 et 0B.24) : aucune étape n'augmente $J$. Comme il n'y a qu'un nombre fini de façons de répartir $n$ points en $k$ groupes, l'algorithme s'arrête, mais sur un **minimum local** (*local minimum*) de $J$, pas forcément le meilleur découpage.
 >
 > <details><summary>Sur un exemple : six points sur une droite, deux itérations</summary>
@@ -392,9 +392,9 @@ Pourquoi ? Une frontière est retenue par les exemples situés de part et d'autr
 
 En dimension $d$, il y a $b^d$ cases, et $n$ échantillons donnent en moyenne
 
-$$\rho = \frac{n}{b^d} \text{ échantillons par case,} \qquad \text{et il en faut } n = \rho\, b^d \text{ pour une densité } \rho.$$
+$$\rho = \frac{n}{b^d} \text{ échantillons par case,} \qquad \text{et il en faut } n = \rho \cdot b^d \text{ pour une densité } \rho.$$
 
-Avec 10 œufs et 5 cases par axe, la densité vaut $\frac{10}{5} = 2$ en dimension 1, $\frac{10}{25} = 0{,}4$ en dimension 2 et $\frac{10}{125} = 0{,}08$ en dimension 3. Dans l'autre sens, garder une densité de 0,5 demande $0{,}5 \times 5^5 \approx 1\,560$ échantillons en dimension 5, et près de 5 millions en dimension 10. La plupart des cases sont vides, et le classifieur doit décider pour elles sans aucun exemple : il devine.
+Avec 10 œufs et 5 cases par axe, la densité vaut $\frac{10}{5} = 2$ en dimension 1, $\frac{10}{25} = 0{,}4$ en dimension 2 et $\frac{10}{125} = 0{,}08$ en dimension 3. Dans l'autre sens, garder une densité de 0,5 demande $0{,}5 \times 5^5 \approx 1\ 560$ échantillons en dimension 5, et près de 5 millions en dimension 10. La plupart des cases sont vides, et le classifieur doit décider pour elles sans aucun exemple : il devine.
 
 ![Densité de 1 000 échantillons et nombre d'échantillons nécessaires, selon le nombre de features](figures/densite.png)
 
@@ -423,7 +423,7 @@ Deux résultats déroutent l'intuition dès que $d$ dépasse 3, et changent des 
 
 $$1 - (1 - \varepsilon)^d.$$
 
-Avec $\varepsilon = 10\,\%$ : $0{,}271$ en dimension 3, $0{,}651$ en dimension 10, $0{,}995$ en dimension 50. En grande dimension, presque tout le volume d'une orange est dans son écorce. Conséquence : des points tirés uniformément dans une boule sont presque tous près de sa surface. De même, les échantillons d'une loi normale en grande dimension sont presque tous loin de son centre, alors que c'est au centre que sa densité est la plus forte : il y a beaucoup plus de volume loin du centre.
+Avec $\varepsilon = 10$ % : $0{,}271$ en dimension 3, $0{,}651$ en dimension 10, $0{,}995$ en dimension 50. En grande dimension, presque tout le volume d'une orange est dans son écorce. Conséquence : des points tirés uniformément dans une boule sont presque tous près de sa surface. De même, les échantillons d'une loi normale en grande dimension sont presque tous loin de son centre, alors que c'est au centre que sa densité est la plus forte : il y a beaucoup plus de volume loin du centre.
 
 ![Part du volume d'une boule dans son écorce, selon la dimension, pour trois épaisseurs](figures/ecorce.png)
 
@@ -439,8 +439,8 @@ Belles curiosités, qu'aucune décision de métier n'attend ; ∂ 7.5, ∂ 7.6 e
 **La boule dans le cube.** On place dans un cube la plus grosse boule qui y tienne, et l'on compare leurs volumes. En dimension 1, la « boule » remplit tout le « cube » (un segment) : rapport 1. En 2D, le disque occupe $\frac{\pi}{4} \approx 0{,}785$ du carré ; en 3D, la boule occupe $\frac{\pi}{6} \approx 0{,}524$ du cube. Ensuite, le rapport s'effondre vers 0 : en grande dimension, presque tout le volume du cube est dans ses **coins**.
 
 > 🧮 **Rappel maths — le volume d'une boule en dimension $d$, par récurrence** — La formule générale utilise une fonction spéciale, hors programme. Une récurrence suffit, et on l'admet (elle vient du découpage de la boule en tranches). Le volume $V_d$ de la boule de rayon 1 en dimension $d$ vérifie
-> $$V_d = \frac{2\pi}{d}\, V_{d-2}, \qquad V_1 = 2 \;(\text{un segment de longueur 2}), \qquad V_2 = \pi \;(\text{le disque}).$$
-> *Vérification* : $V_3 = \frac{2\pi}{3} \times 2 = \frac{4\pi}{3}$, le volume connu de la boule. Une boule de rayon $r$ a pour volume $V_d\, r^d$. La boule de rayon 1 tient dans le cube de côté 2, de volume $2^d$ : le rapport vaut $\frac{V_d}{2^d}$. ∂ 7.6 suit cette récurrence pas à pas.
+> $$V_d = \frac{2\pi}{d} \cdot V_{d-2}, \qquad V_1 = 2 \ (\text{un segment de longueur 2}), \qquad V_2 = \pi \ (\text{le disque}).$$
+> *Vérification* : $V_3 = \frac{2\pi}{3} \times 2 = \frac{4\pi}{3}$, le volume connu de la boule. Une boule de rayon $r$ a pour volume $V_d \cdot r^d$. La boule de rayon 1 tient dans le cube de côté 2, de volume $2^d$ : le rapport vaut $\frac{V_d}{2^d}$. ∂ 7.6 suit cette récurrence pas à pas.
 
 **L'hyper-orange.** Une boîte cubique de côté 4 ; dans chacun de ses $2^d$ coins, un ballon de rayon 1 ; au centre, la plus grosse orange possible, qui touche les ballons. Son rayon vaut $r(d) = \sqrt{d} - 1$ (∂ 7.5 le démontre) :
 
@@ -464,7 +464,7 @@ La demi-largeur de la boîte vaut 2 : dès la dimension 10, l'orange en **sort**
 | Piège | Exemple | Ce qu'il faut faire |
 |---|---|---|
 | confondre multi-classe et multi-étiquette | une softmax pour prédire les genres d'un film | une sortie binaire (sigmoïde) par label |
-| garder le seuil de 0,5 sans réfléchir | le même seuil pour un dépistage et pour un filtre anti-spam | $t^* = \frac{C_{FP}}{C_{FP} + C_{FN}}$, puis réglage sur la validation |
+| garder le seuil de 0,5 sans réfléchir | le même seuil pour un dépistage et pour un filtre anti-spam | $t^\ast = \frac{C_{FP}}{C_{FP} + C_{FN}}$, puis réglage sur la validation |
 | comparer des scores OvR comme des probabilités | « 0,9 pour A contre 0,8 pour B : A est sûr à 90 % » | les scores viennent de modèles séparés : les calibrer, ou prendre un modèle multi-classe natif |
 | oublier les égalités en OvO | un argmax des votes sans règle explicite | fixer la règle (plus petit indice, ou confiance cumulée) et la documenter |
 | lancer k-means sur des features brutes | la masse en grammes écrase la longueur en millimètres | standardiser d'abord |

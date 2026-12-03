@@ -125,7 +125,7 @@ Relis la règle d'or du §15.6 et l'encadré 🧮 sur la mise à l'échelle min-
 </details>
 <details><summary>Indice 2</summary>
 
-Le scaler a appris $m = 20$ et $M = 60$ : toute valeur se transforme par $x' = (x - m)/(M - m)$, et s'inverse par $x = m + (M - m)\,x'$, même si elle sort de l'étendue de l'entraînement.
+Le scaler a appris $m = 20$ et $M = 60$ : toute valeur se transforme par $x' = (x - m)/(M - m)$, et s'inverse par $x = m + (M - m) \cdot x'$, même si elle sort de l'étendue de l'entraînement.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -260,7 +260,7 @@ Triés, les classes sont 0, 0, 0, 1, 0, 1. Un seuil candidat tombe entre deux va
 </details>
 <details><summary>Indice 3</summary>
 
-a) La racine a 2 exemples de la classe 1 sur 6 : $1 - (1/3)^2 - (2/3)^2 = 4/9$. b) Six valeurs distinctes, donc cinq milieux. Premier candidat, 1,5 : à gauche $\{0\}$, Gini 0 ; à droite $\{0, 0, 1, 0, 1\}$, Gini $1 - 0{,}6^2 - 0{,}4^2 = 0{,}48$ ; pondéré : $\frac{5}{6} \times 0{,}48 = 0{,}4$. Fais de même pour 2,5, 3,5, 4,5 et 5,5, et garde le plus petit.
+a) La racine a 2 exemples de la classe 1 sur 6 : $1 - (1/3)^2 - (2/3)^2 = 4/9$. b) Six valeurs distinctes, donc cinq milieux. Premier candidat, 1,5 : à gauche $\lbrace 0\rbrace$, Gini 0 ; à droite $\lbrace 0, 0, 1, 0, 1\rbrace$, Gini $1 - 0{,}6^2 - 0{,}4^2 = 0{,}48$ ; pondéré : $\frac{5}{6} \times 0{,}48 = 0{,}4$. Fais de même pour 2,5, 3,5, 4,5 et 5,5, et garde le plus petit.
 
 </details>
 
@@ -331,12 +331,12 @@ Relis l'encadré 🧮 sur la mise à l'échelle min-max et son inverse (§15.6),
 </details>
 <details><summary>Indice 2</summary>
 
-Ici $x' = (x + 3)/8$ et $y = 10 + 20\,y'$. Pour une valeur de $x$ : transforme-la en $x'$, applique la droite pour obtenir $y'$, puis ramène $y'$ en $y$. La pente d'origine se lit entre les deux extrémités ramenées.
+Ici $x' = (x + 3)/8$ et $y = 10 + 20 \cdot y'$. Pour une valeur de $x$ : transforme-la en $x'$, applique la droite pour obtenir $y'$, puis ramène $y'$ en $y$. La pente d'origine se lit entre les deux extrémités ramenées.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $x' = (1 - (-3))/(5 - (-3)) = 4/8 = 0{,}5$. b) $y' = 0{,}6 \times x' + 0{,}25$. c) $y = 10 + 20\,y'$. d) En $x' = 0$, $y' = 0{,}25$ ; ramène-le. e) En $x' = 1$, $y' = 0{,}6 + 0{,}25$ ; ramène-le. f) La différence des $y$ de d) et e), divisée par l'étendue de $x$. g) Repars de l'extrémité gauche ($x = -3$) avec la pente de f), ou transforme $x = 0$. h) $(11 + 3)/8$ : la valeur sort de $[0, 1]$, et c'est normal. i) Applique la droite à h), puis ramène $y'$. j) Fais le calcul : `inverse_transform` sur le point $(0{,}6 ;\ 0{,}25)$ donne $(-3 + 8 \times 0{,}6 ;\ 10 + 20 \times 0{,}25)$ ; compare à f) et g).
+a) $x' = (1 - (-3))/(5 - (-3)) = 4/8 = 0{,}5$. b) $y' = 0{,}6 \times x' + 0{,}25$. c) $y = 10 + 20 \cdot y'$. d) En $x' = 0$, $y' = 0{,}25$ ; ramène-le. e) En $x' = 1$, $y' = 0{,}6 + 0{,}25$ ; ramène-le. f) La différence des $y$ de d) et e), divisée par l'étendue de $x$. g) Repars de l'extrémité gauche ($x = -3$) avec la pente de f), ou transforme $x = 0$. h) $(11 + 3)/8$ : la valeur sort de $[0, 1]$, et c'est normal. i) Applique la droite à h), puis ramène $y'$. j) Fais le calcul : `inverse_transform` sur le point $(0{,}6 ;\ 0{,}25)$ donne $(-3 + 8 \times 0{,}6 ;\ 10 + 20 \times 0{,}25)$ ; compare à f) et g).
 
 </details>
 
@@ -376,7 +376,7 @@ Une grille de 5 hyperparamètres à 5 valeurs a $5^5$ combinaisons ; chacune co�
 </details>
 <details><summary>Indice 3</summary>
 
-a) $5^5 \times 5 = 3\,125 \times 5 = 15\,625$ entraînements. b) Multiplie par 4 minutes, puis divise par $60 \times 24$. c) Divise b) par 8. d) $60 \times 5 \times 4$ minutes, divisées par 8 cœurs, puis par 60. e) $1 - 0{,}95^{60}$. f) Le plus petit entier $n$ tel que $n \ge \ln 0{,}01 / \ln 0{,}95$. g) Tours : $81 \times \frac{1}{81}$, $27 \times \frac{3}{81}$, $9 \times \frac{9}{81}$, $3 \times \frac{27}{81}$, $1 \times 1$ ; additionne. h) $81$ divisé par g).
+a) $5^5 \times 5 = 3\ 125 \times 5 = 15\ 625$ entraînements. b) Multiplie par 4 minutes, puis divise par $60 \times 24$. c) Divise b) par 8. d) $60 \times 5 \times 4$ minutes, divisées par 8 cœurs, puis par 60. e) $1 - 0{,}95^{60}$. f) Le plus petit entier $n$ tel que $n \ge \ln 0{,}01 / \ln 0{,}95$. g) Tours : $81 \times \frac{1}{81}$, $27 \times \frac{3}{81}$, $9 \times \frac{9}{81}$, $3 \times \frac{27}{81}$, $1 \times 1$ ; additionne. h) $81$ divisé par g).
 
 </details>
 
@@ -407,7 +407,7 @@ Lis l'avertissement de la documentation de `load_boston` (version 1.1) et l'arti
 </details>
 <details><summary>Indice 2</summary>
 
-Pour 1, regarde la forme de la fonction $1\,000\,(B_k - 0{,}63)^2$ : où est son minimum, et que vaut-elle pour deux valeurs de $B_k$ symétriques autour de 0,63 ? Pour 2, demande-toi ce que d'autres colonnes, la cible et l'usage même du dataset en cours transmettent. Pour 4, ouvre `data/cards/california_housing.md`.
+Pour 1, regarde la forme de la fonction $1\ 000 \cdot (B_k - 0{,}63)^2$ : où est son minimum, et que vaut-elle pour deux valeurs de $B_k$ symétriques autour de 0,63 ? Pour 2, demande-toi ce que d'autres colonnes, la cible et l'usage même du dataset en cours transmettent. Pour 4, ouvre `data/cards/california_housing.md`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -842,7 +842,7 @@ b) `MODEL_25.predict_proba(X_VAL_25)[:, 1]` une fois, puis, pour chaque seuil, l
 </details>
 <details><summary>Indice 3</summary>
 
-b) `val_proba = MODEL_25.predict_proba(X_VAL_25)[:, 1]` et `val_costs_25 = [cost_25(Y_VAL_25, (val_proba >= t).astype(int)) for t in THRESHOLDS_25]`. Pour les autres, le calcul à faire : c) le seuil de `THRESHOLDS_25` à la position du plus petit coût ; d) la même règle sur les probabilités du test ; e) résous $10\,p = 1 - p$ ; f) deux `recall_score` sur le test ; g) et h) le `fit` de `TunedThresholdClassifierCV` sur `X_REST_25`, puis son `best_threshold_` et le coût de son `predict` sur le test.
+b) `val_proba = MODEL_25.predict_proba(X_VAL_25)[:, 1]` et `val_costs_25 = [cost_25(Y_VAL_25, (val_proba >= t).astype(int)) for t in THRESHOLDS_25]`. Pour les autres, le calcul à faire : c) le seuil de `THRESHOLDS_25` à la position du plus petit coût ; d) la même règle sur les probabilités du test ; e) résous $10 \cdot p = 1 - p$ ; f) deux `recall_score` sur le test ; g) et h) le `fit` de `TunedThresholdClassifierCV` sur `X_REST_25`, puis son `best_threshold_` et le coût de son `predict` sur le test.
 
 </details>
 

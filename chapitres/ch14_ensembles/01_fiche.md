@@ -102,9 +102,9 @@ Deux autres raisons font de ce chapitre l'un des plus utiles du workbook. Une fo
 > </details>
 
 > 🧮 **Rappel maths — la loi binomiale et le vote majoritaire** — On lance $M$ fois une expérience à deux issues, indépendantes et de même probabilité de succès $q$ (des épreuves de Bernoulli, ch. 2 ; on note $q$ cette probabilité, car $p$ est déjà le nombre de features). Le nombre $X$ de succès suit la **loi binomiale** :
-> $$P(X = j) = \binom{M}{j}\, q^j\, (1 - q)^{M - j}, \qquad \binom{M}{j} = \frac{M!}{j!\,(M - j)!}.$$
+> $$P(X = j) = \binom{M}{j} \cdot q^j \cdot (1 - q)^{M - j}, \qquad \binom{M}{j} = \frac{M!}{j! \cdot (M - j)!}.$$
 > Le **coefficient binomial** $\binom{M}{j}$ compte les façons de choisir les $j$ succès parmi les $M$ épreuves. Appliquée à $M$ votants indépendants qui ont chacun raison avec la probabilité $q$ (à deux classes, $M$ impair), la majorité a raison quand plus de la moitié des votants ont raison :
-> $$P(\text{majorité juste}) = \sum_{j > M/2} \binom{M}{j}\, q^j (1 - q)^{M - j}.$$
+> $$P(\text{majorité juste}) = \sum_{j > M/2} \binom{M}{j} \cdot q^j (1 - q)^{M - j}.$$
 > *Mini-exemple :* sept votants indépendants justes à 80 % : la somme des quatre termes ($j = 4$ à 7) vaut environ $0{,}967$. Ce résultat, connu depuis Condorcet (1785) sous le nom de **théorème du jury**, a sa face sombre : si $q < 0{,}5$, la majorité fait **pire** que chaque votant, et d'autant plus qu'ils sont nombreux. `scipy.stats.binom.sf(M // 2, M, q)` calcule cette somme.
 
 ![(a) Probabilité que la majorité de M votants indépendants ait raison, selon M, pour des votants justes à 42 %, 55 % et 65 % ; (b) variance de la moyenne de M modèles de variance 1, selon M, pour des corrélations ρ = 0, 0,2 et 0,6 : elle ne descend pas sous ρ](figures/vote_majorite.png)
@@ -123,7 +123,7 @@ Deux autres raisons font de ce chapitre l'un des plus utiles du workbook. Une fo
 
 **Le vote pondéré.** Au lieu d'une voix chacun, les membres pèsent plus ou moins, et l'on additionne pour chaque classe les poids des membres qui la désignent ; la classe de plus grand total l'emporte, une classe que personne ne désigne gardant un total nul. Un poids peut même être négatif (il vote **contre**). Avec des poids $w_m$,
 
-$$\hat y(\mathbf{x}) = \arg\max_k \sum_{m=1}^{M} w_m\, \mathbb{1}[h_m(\mathbf{x}) = k].$$
+$$\hat y(\mathbf{x}) = \arg\max_k \sum_{m=1}^{M} w_m \cdot \mathbb{1}[h_m(\mathbf{x}) = k].$$
 
 *Mini-exemple :* quatre membres classent une photo ; deux disent « chat », avec les poids 3 et −0,7, deux disent « chien », avec les poids 1,8 et 1,8. Le total de « chat » vaut $3 - 0{,}7 = 2{,}3$, celui de « chien » $3{,}6$ : « chien » l'emporte. Sans les poids, chaque animal a deux voix, et la règle d'égalité donne « chat », le premier dans l'ordre alphabétique.
 
@@ -165,7 +165,7 @@ predict(x):
 >
 > </details>
 
-> 🧮 **Rappel maths — la limite de $(1 - 1/n)^n$ et le nombre e** — Dans un bootstrap de $n$ tirages parmi $n$ exemples, un exemple donné n'est jamais tiré avec la probabilité $(1 - 1/n)^n$ (les tirages sont indépendants : ch. 3). Quand $n$ grandit, cette probabilité tend vers $e^{-1} \approx 0{,}368$. L'idée tient en une ligne : $\ln\big((1 - 1/n)^n\big) = n \ln(1 - 1/n)$, et $\ln(1 + u) \approx u$ pour $u$ petit (0B), donc $n \ln(1 - 1/n) \approx -1$. La limite est atteinte très vite ($n = 5$ donne déjà $0{,}328$). Par linéarité de l'espérance, un bootstrap contient en moyenne $n\,\big(1 - (1 - 1/n)^n\big) \approx 0{,}632\,n$ exemples **distincts**. ∂ 14.3 te fait démontrer ces résultats.
+> 🧮 **Rappel maths — la limite de $(1 - 1/n)^n$ et le nombre e** — Dans un bootstrap de $n$ tirages parmi $n$ exemples, un exemple donné n'est jamais tiré avec la probabilité $(1 - 1/n)^n$ (les tirages sont indépendants : ch. 3). Quand $n$ grandit, cette probabilité tend vers $e^{-1} \approx 0{,}368$. L'idée tient en une ligne : $\ln\big((1 - 1/n)^n\big) = n \ln(1 - 1/n)$, et $\ln(1 + u) \approx u$ pour $u$ petit (0B), donc $n \ln(1 - 1/n) \approx -1$. La limite est atteinte très vite ($n = 5$ donne déjà $0{,}328$). Par linéarité de l'espérance, un bootstrap contient en moyenne $n \cdot \big(1 - (1 - 1/n)^n\big) \approx 0{,}632 \cdot n$ exemples **distincts**. ∂ 14.3 te fait démontrer ces résultats.
 
 ![(a) Probabilité (1 − 1/n)ⁿ qu'un exemple ne soit jamais tiré dans un bootstrap de taille n, et sa limite e⁻¹ ; (b) nombre de fois qu'un exemple apparaît dans un bootstrap de 1 000 tirages parmi 1 000 : 0 fois pour environ 37 % des exemples, à comparer à la loi de Poisson de moyenne 1](figures/bootstrap.png)
 
@@ -175,9 +175,9 @@ predict(x):
 
 **Pourquoi le bagging marche : la variance.** Un arbre profond a peu de biais mais beaucoup de **variance** (ch. 9, ch. 13) : un autre tirage des données donne un autre arbre. Moyenner de nombreux arbres réduit cette variance, sans toucher au biais. Mais les arbres d'un bagging, entraînés sur des bootstraps du **même** jeu, se ressemblent ; l'encadré suivant dit combien cette ressemblance limite le gain.
 
-> 🧮 **Rappel maths — la variance d'une moyenne de modèles corrélés** — Soient $M$ prédictions de même variance $\sigma^2$, dont chaque paire a la même corrélation $\rho$ (covariance $\rho\,\sigma^2$). La variance de leur moyenne vaut
-> $$\operatorname{Var}\Big(\frac1M \sum_{m} h_m\Big) = \rho\,\sigma^2 + \frac{1 - \rho}{M}\,\sigma^2.$$
-> *Pourquoi :* la variance d'une somme est la somme de toutes les covariances, soit $M$ variances $\sigma^2$ et $M(M - 1)$ covariances $\rho\,\sigma^2$ ; on divise par $M^2$. Avec $\rho = 0$, on retrouve $\sigma^2/M$, qui tend vers 0. Avec $\rho > 0$, le second terme disparaît quand $M$ grandit, mais le premier reste : **aucun nombre d'arbres ne descend sous $\rho\,\sigma^2$**. *Mini-exemple :* $\sigma^2 = 1$ et $\rho = 0{,}5$ : 10 arbres donnent $0{,}55$, une infinité donne 0,5. Pour aller plus bas, il faut **décorréler** les arbres : c'est l'idée de la forêt aléatoire.
+> 🧮 **Rappel maths — la variance d'une moyenne de modèles corrélés** — Soient $M$ prédictions de même variance $\sigma^2$, dont chaque paire a la même corrélation $\rho$ (covariance $\rho \cdot \sigma^2$). La variance de leur moyenne vaut
+> $$\operatorname{Var}\Big(\frac1M \sum_{m} h_m\Big) = \rho \cdot \sigma^2 + \frac{1 - \rho}{M} \cdot \sigma^2.$$
+> *Pourquoi :* la variance d'une somme est la somme de toutes les covariances, soit $M$ variances $\sigma^2$ et $M(M - 1)$ covariances $\rho \cdot \sigma^2$ ; on divise par $M^2$. Avec $\rho = 0$, on retrouve $\sigma^2/M$, qui tend vers 0. Avec $\rho > 0$, le second terme disparaît quand $M$ grandit, mais le premier reste : **aucun nombre d'arbres ne descend sous $\rho \cdot \sigma^2$**. *Mini-exemple :* $\sigma^2 = 1$ et $\rho = 0{,}5$ : 10 arbres donnent $0{,}55$, une infinité donne 0,5. Pour aller plus bas, il faut **décorréler** les arbres : c'est l'idée de la forêt aléatoire.
 
 **Les deux réglages.** La taille de chaque bootstrap : $n$ tirages parmi $n$ (`max_samples=1.0` dans `BaggingClassifier` et ta librairie, `None` dans les forêts) ; de plus petits bootstraps rendent les arbres plus différents et plus rapides, au prix d'arbres moins bons. Le nombre d'arbres : plus on en met, plus la variance baisse (encadré 🧮), jusqu'à un gain négligeable, des **rendements décroissants** ; on en met d'ordinaire **100 à 500** (100 par défaut dans scikit-learn), et le score out-of-bag ou la validation croisée dit quand s'arrêter. Le bagging n'aide que les modèles **instables** : moyenner des régressions linéaires entraînées sur des bootstraps redonne à peu près la même régression linéaire.
 
@@ -268,7 +268,7 @@ predict(x):
 
 Avec les poids des exemples $w_i$ et le learning rate $\eta$ (1 par défaut), les formules s'écrivent
 
-$$\varepsilon_m = \frac{\sum_i w_i\,\mathbb{1}[h_m(\mathbf{x}_i) \ne y_i]}{\sum_i w_i}, \qquad \alpha_m = \eta\left(\ln\frac{1 - \varepsilon_m}{\varepsilon_m} + \ln(K - 1)\right), \qquad w_i \leftarrow w_i\, e^{\alpha_m \mathbb{1}[h_m(\mathbf{x}_i) \ne y_i]}.$$
+$$\varepsilon_m = \frac{\sum_i w_i \cdot \mathbb{1}[h_m(\mathbf x_i) \ne y_i]}{\sum_i w_i}, \qquad \alpha_m = \eta\left(\ln\frac{1 - \varepsilon_m}{\varepsilon_m} + \ln(K - 1)\right), \qquad w_i \leftarrow w_i \cdot e^{\alpha_m \mathbb{1}[h_m(\mathbf x_i) \ne y_i]}.$$
 
 À deux classes, $\ln(K - 1) = 0$, et $e^{\alpha} = (1 - \varepsilon)/\varepsilon$ : c'est la multiplication du ✋ (pour $\varepsilon = 0{,}15$, $\alpha = \ln(0{,}85/0{,}15) \approx 1{,}735$). Beaucoup de textes écrivent $\alpha_m = \frac12 \ln\frac{1 - \varepsilon_m}{\varepsilon_m}$, avec des labels $\pm 1$ : à deux classes, c'est le même algorithme, à un facteur 2 près sur les $\alpha_m$, qui ne change ni les votes ni les poids normalisés. Dans ton arbre, ces poids remplacent les comptes dans les impuretés (`sample_weight`, 🔨 13.25 et 🔁 14.R1). ✏️ 14.6 te fait dérouler plusieurs tours à la main.
 
@@ -295,7 +295,7 @@ $$\varepsilon_m = \frac{\sum_i w_i\,\mathbb{1}[h_m(\mathbf{x}_i) \ne y_i]}{\sum_
 >
 > </details>
 
-$$F_0 = \bar y, \qquad r_i = y_i - F_{m-1}(\mathbf{x}_i), \qquad F_m = F_{m-1} + \eta\, h_m.$$
+$$F_0 = \bar y, \qquad r_i = y_i - F_{m-1}(\mathbf x_i), \qquad F_m = F_{m-1} + \eta \cdot h_m.$$
 
 ```text
 fit(X, y):

@@ -106,7 +106,7 @@ def figure_dqn_loop() -> None:
                                                               "chacune resservira"], light(C[3], 0.12))
     box(ax, 8.4, 3.2, 3.4, 1.6, "Réseau cible $Q_{\\bar\\theta}$", ["copie figée de $Q_\\theta$", "calcule la cible y",
                                                                     "sans gradient (no_grad)"], light(C[6]))
-    box(ax, 8.4, 0.3, 3.4, 1.9, "Loss et mise à jour", ["$y = r + \\gamma\\,(1-d)\\,\\max_{a'} Q_{\\bar\\theta}(s', a')$",
+    box(ax, 8.4, 0.3, 3.4, 1.9, "Loss et mise à jour", ["$y = r + \\gamma \\cdot (1-d) \\cdot \\max_{a'} Q_{\\bar\\theta}(s', a')$",
                                                         "Huber($Q_\\theta(s, a) - y$)", "Adam sur θ seulement"],
         light(C[1]))
     arrow(ax, (2.55, 4.2), (3.95, 4.2), "s", dy=0.05)

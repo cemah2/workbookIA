@@ -147,7 +147,7 @@ d) On oublie `model.eval()` avant de mesurer l'accuracy de validation : (A) elle
 ### 21.R2 — Ch. 18 : le gradient d'un poids utilisé à plusieurs endroits 🔁 ★ ⏱️ 5 min
 *Ch. 18 (fiche, accumulation des gradients) · parcours R, M*
 
-Un même poids $w$ sert à trois sorties : $y_i = w\,x_i$ pour $\mathbf{x} = (1, 2, 3)$.
+Un même poids $w$ sert à trois sorties : $y_i = w \cdot x_i$ pour $\mathbf{x} = (1, 2, 3)$.
 
 a) Si la loss est $L = y_1 + y_2 + y_3$ : la valeur de $\partial L / \partial w$.
 b) Si l'on connaît $\partial L / \partial y_i = (1, -1, 2)$ : la valeur de $\partial L / \partial w$.
@@ -191,7 +191,7 @@ Dans ta copie : pourquoi le pixel blanc obtient-il moins que le jaune pur, alors
 **Objectif :** calculer à la main la sortie d'une couche de convolution, avec et sans padding, et voir ce que change le retournement du noyau.
 **Prérequis :** 0B (produit scalaire) · fiche §21.3, §21.3.1, §21.3.4 · **Parcours :** R, M
 
-$$\mathbf{X} = \begin{pmatrix} 3 & 1 & 0 & 0 & 1 \\ 2 & 0 & 1 & 2 & 0 \\ 4 & 1 & 0 & 1 & 3 \\ 1 & 2 & 2 & 0 & 1 \\ 0 & 3 & 1 & 2 & 2 \end{pmatrix}, \qquad \mathbf{K} = \begin{pmatrix} 1 & 0 & -1 \\ 2 & 0 & -2 \\ 1 & 0 & -1 \end{pmatrix}.$$
+$$\mathbf{X} = \begin{pmatrix} 3 & 1 & 0 & 0 & 1 \cr 2 & 0 & 1 & 2 & 0 \cr 4 & 1 & 0 & 1 & 3 \cr 1 & 2 & 2 & 0 & 1 \cr 0 & 3 & 1 & 2 & 2 \end{pmatrix}, \qquad \mathbf{K} = \begin{pmatrix} 1 & 0 & -1 \cr 2 & 0 & -2 \cr 1 & 0 & -1 \end{pmatrix}.$$
 
 On calcule $\mathbf{Y}$, la corrélation croisée de l'image $\mathbf{X}$ par le noyau $\mathbf{K}$ (ce que calcule `nn.Conv2d`, sans biais), sans padding et avec un stride de 1. $Y_{i,j}$ est la somme des produits de $\mathbf{K}$ et du morceau 3 × 3 de $\mathbf{X}$ dont le coin en haut à gauche est en $(i, j)$.
 
@@ -212,7 +212,7 @@ Dans ta copie : ce noyau est un filtre de Sobel. Quel motif de l'image fait les 
 **Objectif :** appliquer la formule des tailles de sortie à des convolutions et à des convolutions transposées, et vérifier un exemple classique.
 **Prérequis :** Ex 21.2 · 0B (partie entière) · fiche §21.3.4, §21.3.5, §21.4.2, §21.8 · **Parcours :** R, M
 
-Rappel : $H_{out} = \left\lfloor \frac{H + 2p - d(k-1) - 1}{s} \right\rfloor + 1$ pour une convolution, $H_{out} = (H - 1)\,s - 2p + k$ pour une convolution transposée.
+Rappel : $H_{out} = \left\lfloor \frac{H + 2p - d(k-1) - 1}{s} \right\rfloor + 1$ pour une convolution, $H_{out} = (H - 1) \cdot s - 2p + k$ pour une convolution transposée.
 
 Une hiérarchie classique sur une image de 600 × 600 pixels, présentée comme « 600 → 300 → 100 » : 8 filtres 5 × 5, padding 2, stride 2 ; puis 4 filtres 3 × 3, padding 2, stride 3.
 
@@ -267,9 +267,9 @@ Dans ta copie : on lit souvent qu'un filtre du niveau 2 de ce détecteur « rép
 **Objectif :** calculer à la main une convolution transposée de stride 2, par la vue « tampon » et par l'insertion de zéros.
 **Prérequis :** Ex 21.2 · Ex 21.3 · fiche §21.8 · **Parcours :** M
 
-$$\mathbf{x} = \begin{pmatrix} 2 & -1 \\ 1 & 3 \end{pmatrix}, \qquad \mathbf{w} = \begin{pmatrix} 1 & 0 & 2 \\ -1 & 3 & 0 \\ 2 & 1 & -1 \end{pmatrix}.$$
+$$\mathbf{x} = \begin{pmatrix} 2 & -1 \cr 1 & 3 \end{pmatrix}, \qquad \mathbf{w} = \begin{pmatrix} 1 & 0 & 2 \cr -1 & 3 & 0 \cr 2 & 1 & -1 \end{pmatrix}.$$
 
-On calcule la convolution transposée de $\mathbf{x}$ par $\mathbf{w}$ avec un stride de 2, sans padding (`F.conv_transpose2d` de PyTorch, un canal) : chaque pixel $x_{i,j}$ dépose dans la sortie $\mathbf{y}$ le tampon $x_{i,j}\,\mathbf{w}$, avec son coin en haut à gauche en $(2i, 2j)$, et les tampons qui se chevauchent s'additionnent.
+On calcule la convolution transposée de $\mathbf{x}$ par $\mathbf{w}$ avec un stride de 2, sans padding (`F.conv_transpose2d` de PyTorch, un canal) : chaque pixel $x_{i,j}$ dépose dans la sortie $\mathbf{y}$ le tampon $x_{i,j} \cdot \mathbf{w}$, avec son coin en haut à gauche en $(2i, 2j)$, et les tampons qui se chevauchent s'additionnent.
 
 a) La largeur de $\mathbf{y}$.
 b) Le nombre de zéros à insérer entre deux pixels voisins de $\mathbf{x}$ pour calculer la même chose par une convolution ordinaire.
@@ -288,15 +288,15 @@ Dans ta copie : vérifie $y_{0,2}$ par la seconde méthode (insérer les zéros,
 **Objectif :** dériver les gradients d'une convolution par rapport à ses poids, à son biais et à son entrée, et reconnaître une convolution transposée.
 **Prérequis :** ch. 18 (rétropropagation, gradient d'un nœud utilisé plusieurs fois) · Ex 21.2 · fiche §21.7.2 (la rétropropagation d'une convolution) · **Parcours :** M
 
-Une entrée $x_0, \dots, x_{n-1}$, un noyau $w_0, \dots, w_{k-1}$, un biais $b$, sans padding et avec un stride de 1 : $y_i = b + \sum_{u=0}^{k-1} w_u\,x_{i+u}$ pour $i = 0, \dots, m - 1$. On connaît $g_i = \partial L / \partial y_i$. Réponds dans ta copie.
+Une entrée $x_0, \dots, x_{n-1}$, un noyau $w_0, \dots, w_{k-1}$, un biais $b$, sans padding et avec un stride de 1 : $y_i = b + \sum_{u=0}^{k-1} w_u \cdot x_{i+u}$ pour $i = 0, \dots, m - 1$. On connaît $g_i = \partial L / \partial y_i$. Réponds dans ta copie.
 
-1. Que vaut $m$ en fonction de $n$ et $k$ ? Combien de sorties dépendent du poids $w_u$ ? Montre que $\frac{\partial L}{\partial w_u} = \sum_{i=0}^{m-1} g_i\,x_{i+u}$ et que $\frac{\partial L}{\partial b} = \sum_i g_i$. Quelle opération reconnais-tu dans la première formule ?
-2. Pour un pixel $x_j$, quelles sorties $y_i$ en dépendent, et avec quel coefficient ? Montre que $\frac{\partial L}{\partial x_j} = \sum_i g_i\,w_{j-i}$, la somme portant sur les $i$ tels que $0 \le i \le m - 1$ et $0 \le j - i \le k - 1$. Combien de termes a la somme pour $x_0$ ? Pour un pixel du milieu ?
+1. Que vaut $m$ en fonction de $n$ et $k$ ? Combien de sorties dépendent du poids $w_u$ ? Montre que $\frac{\partial L}{\partial w_u} = \sum_{i=0}^{m-1} g_i \cdot x_{i+u}$ et que $\frac{\partial L}{\partial b} = \sum_i g_i$. Quelle opération reconnais-tu dans la première formule ?
+2. Pour un pixel $x_j$, quelles sorties $y_i$ en dépendent, et avec quel coefficient ? Montre que $\frac{\partial L}{\partial x_j} = \sum_i g_i \cdot w_{j-i}$, la somme portant sur les $i$ tels que $0 \le i \le m - 1$ et $0 \le j - i \le k - 1$. Combien de termes a la somme pour $x_0$ ? Pour un pixel du milieu ?
 3. Montre que, si l'on complète $g$ de $k - 1$ zéros de chaque côté, $\partial L / \partial \mathbf{x}$ est la corrélation croisée de ce $g$ complété par le noyau **retourné** $(w_{k-1}, \dots, w_0)$, c'est-à-dire une convolution « pleine » de $g$ par $w$. Vérifie que la taille obtenue est bien $n$.
-4. Application : $\mathbf{x} = (1, 2, -1, 3)$, $\mathbf{w} = (2, -1)$, $b = 0$ et $\mathbf{g} = (1, 0, 2)$. Calcule $\mathbf{y}$, puis $\partial L / \partial \mathbf{w}$, $\partial L / \partial b$ et $\partial L / \partial \mathbf{x}$ par les formules. Vérifie un des gradients de poids par une différence finie centrée à la main, pour la loss linéaire $L = \sum_i g_i\,y_i$.
+4. Application : $\mathbf{x} = (1, 2, -1, 3)$, $\mathbf{w} = (2, -1)$, $b = 0$ et $\mathbf{g} = (1, 0, 2)$. Calcule $\mathbf{y}$, puis $\partial L / \partial \mathbf{w}$, $\partial L / \partial b$ et $\partial L / \partial \mathbf{x}$ par les formules. Vérifie un des gradients de poids par une différence finie centrée à la main, pour la loss linéaire $L = \sum_i g_i \cdot y_i$.
 5. Montre que la formule de la question 2 est exactement celle d'une convolution **transposée** de $g$ par $w$ (de stride 1), au sens de la vue « tampon » de la fiche. Avec un stride $s$ dans la passe avant, que faut-il faire de $g$ avant la convolution pleine ?
 6. Combien de multiplications coûte chacune des trois formules (poids, biais, entrée), comparé à la passe avant ? Retrouve l'ordre de grandeur du ch. 18 (une passe arrière coûte environ deux passes avant).
-7. En deux dimensions avec des canaux, $y_{o,i,j} = b_o + \sum_{c,u,v} W_{o,c,u,v}\,x_{c,i+u,j+v}$. Écris $\partial L / \partial W_{o,c,u,v}$ et $\partial L / \partial x_{c,p,q}$ sans démonstration. Sur quoi somme-t-on en plus pour un mini-batch de $N$ images ?
+7. En deux dimensions avec des canaux, $y_{o,i,j} = b_o + \sum_{c,u,v} W_{o,c,u,v} \cdot x_{c,i+u,j+v}$. Écris $\partial L / \partial W_{o,c,u,v}$ et $\partial L / \partial x_{c,p,q}$ sans démonstration. Sur quoi somme-t-on en plus pour un mini-batch de $N$ images ?
 
 ### Ex 21.8 — Fermi : paramètres, mémoire et calcul de VGG16 🧮 ★★ ⏱️ 25 min
 **Objectif :** estimer le calcul et la mémoire d'une passe avant d'un grand CNN, et voir qu'ils ne se trouvent pas là où sont les paramètres.

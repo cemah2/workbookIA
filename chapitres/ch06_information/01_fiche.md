@@ -45,7 +45,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 <details>
 <summary>Lire les formules</summary>
 
-$P(x)$ est la probabilité d'un événement $x$ ; une **distribution** sur $n$ issues est un vecteur $p = (p_1, \ldots, p_n)$ de nombres positifs de somme 1 (ch. 2). $\log_2$ est le logarithme en base 2, $\ln$ le logarithme népérien (0B). $I(x)$ est l'information (la surprise) d'un événement, $H(p)$ l'entropie d'une distribution, $H(p, q)$ la cross-entropy de $q$ par rapport à $p$, $\mathrm{KL}(p \,\|\, q)$ la divergence de Kullback-Leibler, qui se lit « KL de $p$ par rapport à $q$ ». Dans tout le chapitre, **$p$ décrit les données** (ce qui arrive vraiment) et **$q$ le code ou le modèle** (ce qu'on a prévu). Ces notations sont les usuelles.
+$P(x)$ est la probabilité d'un événement $x$ ; une **distribution** sur $n$ issues est un vecteur $p = (p_1, \ldots, p_n)$ de nombres positifs de somme 1 (ch. 2). $\log_2$ est le logarithme en base 2, $\ln$ le logarithme népérien (0B). $I(x)$ est l'information (la surprise) d'un événement, $H(p)$ l'entropie d'une distribution, $H(p, q)$ la cross-entropy de $q$ par rapport à $p$, $\mathrm{KL}(p \parallel q)$ la divergence de Kullback-Leibler, qui se lit « KL de $p$ par rapport à $q$ ». Dans tout le chapitre, **$p$ décrit les données** (ce qui arrive vraiment) et **$q$ le code ou le modèle** (ce qu'on a prévu). Ces notations sont les usuelles.
 
 </details>
 
@@ -55,7 +55,7 @@ $P(x)$ est la probabilité d'un événement $x$ ; une **distribution** sur $n$ i
 - **calculer** l'information d'un événement en bits et en nats, et le nombre de bits d'un code de longueur fixe ;
 - **calculer** l'entropie d'une distribution, et **dire** quand elle est nulle ou maximale ;
 - **construire** un code de Huffman à la main et en Python, puis **encoder** et **décoder** un texte ;
-- **calculer** une cross-entropy et une divergence KL, **montrer** que $H(p, q) = H(p) + \mathrm{KL}(p \,\|\, q)$, et **expliquer** pourquoi la KL n'est pas symétrique ;
+- **calculer** une cross-entropy et une divergence KL, **montrer** que $H(p, q) = H(p) + \mathrm{KL}(p \parallel q)$, et **expliquer** pourquoi la KL n'est pas symétrique ;
 - **estimer** une distribution de lettres ou de mots avec lissage, et **comparer** l'anglais et le français ;
 - **relier** cross-entropy, log loss et perplexité à l'entraînement des classifieurs et des modèles de langage ;
 - **mesurer** ce que le contexte local fait gagner (bigrammes, compresseurs).
@@ -76,7 +76,7 @@ $P(x)$ est la probabilité d'un événement $x$ ; une **distribution** sur $n$ i
 5. Un **code adaptatif** donne des mots courts aux symboles fréquents (le Morse, le code de **Huffman**). Un code **préfixe** se lit sans séparateur ; le Morse, lui, a besoin de silences.
 6. L'**entropie** $H(p) = -\sum_i p_i \log_2 p_i$ est la surprise **moyenne** d'une distribution : 0 si une issue est certaine, $\log_2 n$ au plus, atteint pour la loi uniforme. Aucun code ne fait mieux en moyenne, et Huffman reste à moins d'un bit au-dessus.
 7. La **cross-entropy** $H(p, q)$ est le coût moyen, en bits par symbole, de données tirées de $p$ envoyées avec un code fait pour $q$. Elle vaut au moins $H(p)$, et elle devient infinie si $q$ juge impossible ce qui arrive.
-8. La **divergence KL** $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$ est le surcoût du mauvais code : toujours positive ou nulle, nulle seulement si $q = p$, et **pas symétrique**.
+8. La **divergence KL** $\mathrm{KL}(p \parallel q) = H(p, q) - H(p)$ est le surcoût du mauvais code : toujours positive ou nulle, nulle seulement si $q = p$, et **pas symétrique**.
 9. Au-delà des bits : les bibliothèques comptent en **nats** ($\ln$) ; la **log loss** d'un classifieur est une cross-entropy, et la **perplexité** d'un modèle de langage vaut $e^{\text{loss}}$, un « nombre de choix équivalent ».
 10. Le **contexte** réduit la surprise : connaître les lettres précédentes fait baisser le nombre de bits par lettre, et un bon modèle de prédiction fait un bon compresseur.
 
@@ -125,7 +125,7 @@ Commence par un jeu. Je pense à un objet parmi plusieurs ; tu ne peux poser que
 >
 > <details><summary>Réponse</summary>
 >
-> 4 questions ($2^4 = 16$ : « plus grand que 8 ? », puis que 12 ou que 4…), et 17 pour 100 000 ($2^{16} = 65\,536 < 100\,000 \le 131\,072 = 2^{17}$). Multiplier le nombre de possibilités par 2 n'ajoute qu'**une** question : l'information croît comme un logarithme.
+> 4 questions ($2^4 = 16$ : « plus grand que 8 ? », puis que 12 ou que 4…), et 17 pour 100 000 ($2^{16} = 65\ 536 < 100\ 000 \le 131\ 072 = 2^{17}$). Multiplier le nombre de possibilités par 2 n'ajoute qu'**une** question : l'information croît comme un logarithme.
 >
 > </details>
 
@@ -142,7 +142,7 @@ Avec $N$ possibilités équiprobables, il faut $\log_2 N$ questions, et chaque r
 
 ![À gauche, la surprise −log₂ p d'un événement selon sa probabilité ; à droite, l'entropie d'une pièce selon la probabilité de pile (§6.7)](figures/surprise.png)
 
-*À regarder, à gauche : la courbe descend d'un bit chaque fois que $p$ double, et grimpe sans limite vers $p = 0$.*
+*À regarder, à gauche : la courbe descend d'un bit chaque fois que* $p$ *double, et grimpe sans limite vers* $p = 0$.
 
 ### La formule
 
@@ -154,7 +154,7 @@ On lui demande quatre propriétés, et $-\log_2$ les a toutes :
 1. un événement **probable** apporte **peu** d'information : $P = 1$ donne $I = 0$ ;
 2. un événement **improbable** en apporte **beaucoup** : $I$ grandit sans limite quand $P$ tend vers 0 ;
 3. l'ordre est respecté : plus $P$ est petite, plus $I$ est grande ;
-4. pour deux événements **indépendants**, les informations **s'additionnent**. Comme $P(x, y) = P(x)\,P(y)$ (ch. 3) et que le logarithme transforme un produit en somme, $I(x, y) = -\log_2 P(x) - \log_2 P(y) = I(x) + I(y)$.
+4. pour deux événements **indépendants**, les informations **s'additionnent**. Comme $P(x, y) = P(x) \cdot P(y)$ (ch. 3) et que le logarithme transforme un produit en somme, $I(x, y) = -\log_2 P(x) - \log_2 P(y) = I(x) + I(y)$.
 
 Le signe « moins » rend $I$ positive, puisque $\log_2 P \le 0$ quand $P \le 1$. Diviser une probabilité par 2 ajoute exactement 1 bit de surprise.
 
@@ -218,7 +218,7 @@ Le code de Huffman (1952) est le meilleur code préfixe symbole par symbole, et 
 2. Retire les deux groupes les moins probables ; donne un `0` de plus, au début, aux mots de code des symboles du premier, et un `1` à ceux du second ; remets dans la liste un groupe qui les réunit, de probabilité la somme des deux.
 3. Quand il ne reste qu'un groupe, chaque symbole a son mot de code.
 
-Les fusions dessinent un arbre, construit des feuilles vers la racine. Le résultat est un code préfixe et complet, et aucun code préfixe symbole par symbole n'a une longueur moyenne $\bar{L} = \sum_i p_i\,\ell_i$ plus courte. Quand deux probabilités sont égales, on peut fusionner dans un ordre ou dans l'autre : les codes diffèrent, leur longueur moyenne non. En Python, une file de priorité (`heapq`, 0A) donne à chaque étape les deux groupes les moins probables (🔨 6.23).
+Les fusions dessinent un arbre, construit des feuilles vers la racine. Le résultat est un code préfixe et complet, et aucun code préfixe symbole par symbole n'a une longueur moyenne $\bar{L} = \sum_i p_i \cdot \ell_i$ plus courte. Quand deux probabilités sont égales, on peut fusionner dans un ordre ou dans l'autre : les codes diffèrent, leur longueur moyenne non. En Python, une file de priorité (`heapq`, 0A) donne à chaque étape les deux groupes les moins probables (🔨 6.23).
 
 *Mini-exemple* (l'animation) : six symboles de probabilités 0,32, 0,26, 0,17, 0,12, 0,08 et 0,05. Les fusions successives donnent les longueurs 2, 2, 2, 3, 4 et 4 : $\bar{L} = 2{,}38$ bits par symbole, contre 3 pour un code fixe, et une entropie (§6.7) de 2,34 bits.
 
@@ -281,7 +281,7 @@ Elle vérifie toujours $H(p, q) \ge H(p)$, avec égalité seulement si $q = p$ (
 
 *Mini-exemple* (les deux villes) : le temps de la ville sèche coûte $H(p) \approx 0{,}92$ bit par jour avec son propre code, mais $H(p, q) \approx 1{,}76$ bit avec le code de la ville pluvieuse. Tu manipules $q$ dans le notebook, avant 6.16 : la cross-entropy est minimale, et vaut $H(p)$, quand le code colle aux données.
 
-**Probabilités nulles et lissage de Laplace.** Une distribution estimée en comptant donne la probabilité 0 à tout ce qui n'a jamais été vu. Le **lissage de Laplace** (*Laplace smoothing*) ajoute un pseudo-compte $\alpha$ (souvent 1) à chaque élément d'un vocabulaire de $V$ éléments : $\hat{p}_i = \frac{n_i + \alpha}{n + \alpha V}$, où $n_i$ est le compte de l'élément $i$ et $n$ le total. Plus rien n'est impossible, et les éléments fréquents ne changent presque pas. Reste à choisir **quelle** distribution lisser, celle des données ou celle du code : c'est la question du 🐛 6.17.
+**Probabilités nulles et lissage de Laplace.** Une distribution estimée en comptant donne la probabilité 0 à tout ce qui n'a jamais été vu. Le **lissage de Laplace** (*Laplace smoothing*) ajoute un pseudo-compte $\alpha$ (souvent 1) à chaque élément d'un vocabulaire de $V$ éléments : $\hat p_i = \frac{n_i + \alpha}{n + \alpha V}$, où $n_i$ est le compte de l'élément $i$ et $n$ le total. Plus rien n'est impossible, et les éléments fréquents ne changent presque pas. Reste à choisir **quelle** distribution lisser, celle des données ou celle du code : c'est la question du 🐛 6.17.
 
 En machine learning, la cross-entropy est la **loss** de la classification : pour un exemple de classe $y$, la « vraie » distribution $p$ met toute sa masse sur $y$ (un vecteur *one-hot*), et le modèle prédit des probabilités $q$. Alors $H(p, q) = -\log q_y$ : la surprise du modèle devant la bonne réponse. La moyenne sur les exemples est la **log loss** (au-delà du livre (1)), que tu écris dès ce chapitre (🔨 6.22).
 
@@ -300,22 +300,22 @@ Combien coûte, **en plus**, le mauvais code ?
 
 La différence entre la cross-entropy et l'entropie s'appelle la **divergence de Kullback-Leibler** (KL), du nom des deux statisticiens qui l'ont introduite en 1951 :
 
-$$\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p) = \sum_i p_i \log_2 \frac{p_i}{q_i}.$$
+$$\mathrm{KL}(p \parallel q) = H(p, q) - H(p) = \sum_i p_i \log_2 \frac{p_i}{q_i}.$$
 
 On la trouve aussi sous les noms d'**entropie relative**, de gain d'information (*information gain* ; celui des arbres de décision, au ch. 13, en est une moyenne) ou d'information de discrimination. Ses propriétés :
 - elle est **positive ou nulle**, et nulle seulement si $q = p$ (∂ 6.7) ;
 - elle est **infinie** si $q$ juge impossible ce que $p$ produit ;
-- elle n'est **pas symétrique** : en général $\mathrm{KL}(p \,\|\, q) \ne \mathrm{KL}(q \,\|\, p)$, car chaque écart est pondéré par la fréquence dans la **première** distribution, celle des données. Ce n'est donc pas une distance : on dit une *divergence*.
+- elle n'est **pas symétrique** : en général $\mathrm{KL}(p \parallel q) \ne \mathrm{KL}(q \parallel p)$, car chaque écart est pondéré par la fréquence dans la **première** distribution, celle des données. Ce n'est donc pas une distance : on dit une *divergence*.
 
 ![À gauche, deux distributions du temps qu'il fait ; à droite, le terme de chaque issue dans les deux KL : leurs sommes diffèrent](figures/cross_entropie.png)
 
 *À regarder, à droite : les barres orange des averses et des orages, qui font presque toute la différence entre les deux sens.*
 
-> ⚠️ **Piège classique — l'ordre des arguments** — Écrire $\mathrm{KL}(q \,\|\, p)$ pour l'envoi des données $p$ avec le code $q$ inverse le sens : c'est l'envoi **inverse**, $q$ avec le code de $p$, qui a un autre coût. Retiens : $\mathrm{KL}(\text{données} \,\|\, \text{code})$, comme $H(\text{données}, \text{code})$ ; dans `mylearn.info`, `kl_divergence(p, q)` dans cet ordre (🔬 6.18).
+> ⚠️ **Piège classique — l'ordre des arguments** — Écrire $\mathrm{KL}(q \parallel p)$ pour l'envoi des données $p$ avec le code $q$ inverse le sens : c'est l'envoi **inverse**, $q$ avec le code de $p$, qui a un autre coût. Retiens : $\mathrm{KL}(\text{données} \parallel \text{code})$, comme $H(\text{données}, \text{code})$ ; dans `mylearn.info`, `kl_divergence(p, q)` dans cet ordre (🔬 6.18).
 
-**Une divergence symétrique : Jensen-Shannon.** Pour comparer deux distributions sans privilégier l'une, on les compare toutes deux à leur **mélange** $m = \frac{p + q}{2}$ : $\mathrm{JS}(p, q) = \frac{1}{2}\mathrm{KL}(p \,\|\, m) + \frac{1}{2}\mathrm{KL}(q \,\|\, m)$. Elle est symétrique, toujours finie (le mélange n'est jamais nul là où $p$ ou $q$ ne l'est pas), et vaut au plus 1 bit, atteint quand $p$ et $q$ n'ont aucune issue en commun. Sa racine carrée est une vraie distance : c'est ce que renvoie `scipy.spatial.distance.jensenshannon`. Tu la retrouveras avec les GAN (ch. 27).
+**Une divergence symétrique : Jensen-Shannon.** Pour comparer deux distributions sans privilégier l'une, on les compare toutes deux à leur **mélange** $m = \frac{p + q}{2}$ : $\mathrm{JS}(p, q) = \frac{1}{2}\mathrm{KL}(p \parallel m) + \frac{1}{2}\mathrm{KL}(q \parallel m)$. Elle est symétrique, toujours finie (le mélange n'est jamais nul là où $p$ ou $q$ ne l'est pas), et vaut au plus 1 bit, atteint quand $p$ et $q$ n'ont aucune issue en commun. Sa racine carrée est une vraie distance : c'est ce que renvoie `scipy.spatial.distance.jensenshannon`. Tu la retrouveras avec les GAN (ch. 27).
 
-> 🕰️ **Mise à jour (2026) — la KL aujourd'hui** — **En 2018 :** la KL se présentait comme le surcoût d'un code inadapté. · **Aujourd'hui :** c'est l'une des quantités les plus utilisées du deep learning. Entraîner $q$ par maximum de vraisemblance, c'est minimiser $\mathrm{KL}(p_{\text{données}} \,\|\, q)$ (∂ 6.7) ; le **VAE** (ch. 25) ajoute une KL vers un prior gaussien ; la **distillation** copie les probabilités adoucies d'un grand modèle ; l'alignement des LLM (**RLHF**, **DPO**) pénalise la KL au modèle de départ, prise dans l'autre sens, $\mathrm{KL}(q_{\text{modèle}} \,\|\, p_{\text{référence}})$. · **Faut-il quand même l'apprendre ?** Oui : savoir lire $\mathrm{KL}(p \,\|\, q)$, dans quel sens et pourquoi, ouvre toutes ces méthodes.
+> 🕰️ **Mise à jour (2026) — la KL aujourd'hui** — **En 2018 :** la KL se présentait comme le surcoût d'un code inadapté. · **Aujourd'hui :** c'est l'une des quantités les plus utilisées du deep learning. Entraîner $q$ par maximum de vraisemblance, c'est minimiser $\mathrm{KL}(p_{\text{données}} \parallel q)$ (∂ 6.7) ; le **VAE** (ch. 25) ajoute une KL vers un prior gaussien ; la **distillation** copie les probabilités adoucies d'un grand modèle ; l'alignement des LLM (**RLHF**, **DPO**) pénalise la KL au modèle de départ, prise dans l'autre sens, $\mathrm{KL}(q_{\text{modèle}} \parallel p_{\text{référence}})$. · **Faut-il quand même l'apprendre ?** Oui : savoir lire $\mathrm{KL}(p \parallel q)$, dans quel sens et pourquoi, ouvre toutes ces méthodes.
 > <details><summary>Détails et sources</summary>
 >
 > Le VAE (Kingma et Welling, 2013) ajoute à sa loss une KL entre la distribution que l'encodeur donne au code latent et un prior gaussien. La distillation (Hinton, Vinyals et Dean, 2015) utilise une cross-entropy avec des cibles « adoucies » par une température, souvent ajoutée à celle des vraies classes, donc, à une constante près, une KL. Le RLHF (Ouyang et coll., 2022) ajoute à la récompense une pénalité de KL par token entre le modèle entraîné et le modèle de départ ; DPO (Rafailov et coll., 2023) résout ce même problème contraint par la KL sans apprentissage par renforcement et sans générer de textes pendant l'entraînement. Dans les deux cas, la KL est estimée sur les textes que le modèle génère lui-même, et elle punit surtout le modèle quand il produit ce que la référence juge très improbable. *Sources :* D. P. Kingma et M. Welling, « Auto-Encoding Variational Bayes » ([arXiv:1312.6114](https://arxiv.org/abs/1312.6114)) ; G. Hinton, O. Vinyals et J. Dean, « Distilling the Knowledge in a Neural Network » ([arXiv:1503.02531](https://arxiv.org/abs/1503.02531)) ; L. Ouyang et coll., « Training language models to follow instructions with human feedback » ([arXiv:2203.02155](https://arxiv.org/abs/2203.02155), section 3.5) ; R. Rafailov et coll., « Direct Preference Optimization » ([arXiv:2305.18290](https://arxiv.org/abs/2305.18290)).
@@ -324,20 +324,20 @@ On la trouve aussi sous les noms d'**entropie relative**, de gain d'information 
 
 ## 6.10 · Bits, nats, log loss et perplexité
 
-**Bits ou nats.** Ce chapitre compte en bits ($\log_2$). Les bibliothèques de machine learning comptent en **nats** ($\ln$), plus commodes à dériver : une cross-entropy de $L$ nats vaut $\frac{L}{\ln 2} \approx 1{,}443\,L$ bits. Rien d'autre ne change : les mêmes formules, une autre unité.
+**Bits ou nats.** Ce chapitre compte en bits ($\log_2$). Les bibliothèques de machine learning comptent en **nats** ($\ln$), plus commodes à dériver : une cross-entropy de $L$ nats vaut $\frac{L}{\ln 2} \approx 1{,}443 \cdot L$ bits. Rien d'autre ne change : les mêmes formules, une autre unité.
 
-> 🕰️ **Mise à jour (2026) — l'unité des losses** — **En 2018 :** tout se mesurait en bits. · **Aujourd'hui :** `torch.nn.CrossEntropyLoss` attend des **logits** (des scores quelconques) et calcule $-\ln \mathrm{softmax}(\text{logits})_y$, en nats ; elle accepte aussi des probabilités comme cibles et un *label smoothing*. `sklearn.metrics.log_loss` utilise aussi $\ln$, et coupe les probabilités à $[\varepsilon ; 1 - \varepsilon]$ : jamais de loss infinie. · **Faut-il quand même l'apprendre ?** Oui : mêmes quantités, et les bits restent l'unité de la compression ; il suffit de convertir (🔨 6.22, 📈 6.20).
+> 🕰️ **Mise à jour (2026) — l'unité des losses** — **En 2018 :** tout se mesurait en bits. · **Aujourd'hui :** `torch.nn.CrossEntropyLoss` attend des **logits** (des scores quelconques) et calcule $-\ln \mathrm{softmax}(\text{logits})_ y$, en nats ; elle accepte aussi des probabilités comme cibles et un *label smoothing*. `sklearn.metrics.log_loss` utilise aussi $\ln$, et coupe les probabilités à $[\varepsilon ; 1 - \varepsilon]$ : jamais de loss infinie. · **Faut-il quand même l'apprendre ?** Oui : mêmes quantités, et les bits restent l'unité de la compression ; il suffit de convertir (🔨 6.22, 📈 6.20).
 > <details><summary>Sources</summary>
 >
 > [Documentation de `torch.nn.CrossEntropyLoss` (PyTorch 2.11)](https://docs.pytorch.org/docs/2.11/generated/torch.nn.CrossEntropyLoss.html) ; [documentation de `sklearn.metrics.log_loss` (scikit-learn 1.6)](https://scikit-learn.org/1.6/modules/generated/sklearn.metrics.log_loss.html) ($\varepsilon$ : la précision machine).
 >
 > </details>
 
-**La log loss.** Pour $n$ exemples de vraies classes $y_1, \ldots, y_n$, et des probabilités prédites $\hat{p}_{i, k}$ :
+**La log loss.** Pour $n$ exemples de vraies classes $y_1, \ldots, y_n$, et des probabilités prédites $\hat p_{i, k}$ :
 
-$$\text{log loss} = -\frac{1}{n} \sum_{i=1}^{n} \ln \hat{p}_{i, y_i},$$
+$$\text{log loss} = -\frac{1}{n} \sum_{i=1}^{n} \ln \hat p_{i, y_i},$$
 
-la moyenne des surprises du modèle devant la bonne réponse. En binaire, avec $\hat{p}_i$ la probabilité de la classe 1, le terme de l'exemple $i$ est $-\left[y_i \ln \hat{p}_i + (1 - y_i) \ln (1 - \hat{p}_i)\right]$. *Mini-exemple* : un modèle qui donnait 0,7 à la bonne classe paie $-\ln 0{,}7 \approx 0{,}357$ nat, soit 0,515 bit ; s'il lui donnait 0,01, il paierait 4,6 nats. Pourquoi cette loss plutôt qu'une autre (💼 E1) ? Elle punit très fort les erreurs **sûres d'elles** ; elle est minimale quand les probabilités prédites sont les vraies, ce qui pousse le modèle à être bien calibré (ch. 3) ; elle est lisse et donne des gradients utiles : avec une softmax en sortie, le gradient de la loss par rapport aux scores qui entrent dans la softmax (les *logits*) vaut simplement $q - p$, l'écart entre les probabilités prédites et la cible (ch. 18 et 20) ; et la minimiser revient à maximiser la vraisemblance des données.
+la moyenne des surprises du modèle devant la bonne réponse. En binaire, avec $\hat p_i$ la probabilité de la classe 1, le terme de l'exemple $i$ est $-\left[y_i \ln \hat p_i + (1 - y_i) \ln (1 - \hat p_i)\right]$. *Mini-exemple* : un modèle qui donnait 0,7 à la bonne classe paie $-\ln 0{,}7 \approx 0{,}357$ nat, soit 0,515 bit ; s'il lui donnait 0,01, il paierait 4,6 nats. Pourquoi cette loss plutôt qu'une autre (💼 E1) ? Elle punit très fort les erreurs **sûres d'elles** ; elle est minimale quand les probabilités prédites sont les vraies, ce qui pousse le modèle à être bien calibré (ch. 3) ; elle est lisse et donne des gradients utiles : avec une softmax en sortie, le gradient de la loss par rapport aux scores qui entrent dans la softmax (les *logits*) vaut simplement $q - p$, l'écart entre les probabilités prédites et la cible (ch. 18 et 20) ; et la minimiser revient à maximiser la vraisemblance des données.
 
 **La perplexité.** Avant la formule, une conversion de tête.
 
@@ -356,7 +356,7 @@ la moyenne des surprises du modèle devant la bonne réponse. En binaire, avec $
 
 Pour un modèle qui a donné les probabilités $q_1, \ldots, q_n$ aux tokens réellement observés,
 
-$$\text{perplexité} = \exp\!\left(-\frac{1}{n}\sum_{t=1}^{n} \ln q_t\right) = 2^{\text{cross-entropy en bits}}.$$
+$$\text{perplexité} = \exp\left(-\frac{1}{n}\sum_{t=1}^{n} \ln q_t\right) = 2^{\text{cross-entropy en bits}}.$$
 
 Elle ne dépend pas de la base choisie, et se lit comme un **nombre de choix équivalent** : un modèle qui hésite uniformément entre $V$ tokens a une perplexité de $V$ ; un modèle parfait, de 1. *Mini-exemple* : un modèle qui donne $\frac{1}{6}$ à chaque face d'un dé, jugé sur des lancers, a une perplexité de 6. Plus elle est basse, mieux le modèle prédit.
 
@@ -399,7 +399,7 @@ Le §6.2 distinguait le contexte global et le contexte local. L'entropie de la d
 | oublier les séparateurs du Morse | comparer des points et des traits à des bits | compter les silences, ou utiliser un code préfixe |
 | calculer $0 \times \log 0$ | `p * np.log2(p)` donne `nan` pour $p = 0$ | ne sommer que sur $p_i > 0$ |
 | comparer une somme de flottants à 1 avec `==` | `[0.6, 0.3, 0.1]` refusée | une tolérance : `abs(p.sum() - 1) <= 1e-6` |
-| inverser les arguments de la KL | `kl(code, données)` | $\mathrm{KL}(\text{données} \,\|\, \text{code})$ |
+| inverser les arguments de la KL | `kl(code, données)` | $\mathrm{KL}(\text{données} \parallel \text{code})$ |
 | une probabilité nulle | cross-entropy infinie (🐛 6.17) | un lissage de Laplace, au bon endroit (🐛 6.17) |
 | comparer des perplexités de tokenizers différents | « mon modèle à 15 bat le leur à 20 » | même tokenizer, mêmes données |
 | juger un modèle sur ses données d'entraînement | un modèle de 4-grammes évalué sur le texte qui l'a construit : il paraît bien meilleur qu'il n'est | un texte qu'il n'a pas vu (ch. 8) |
@@ -453,7 +453,7 @@ Le §6.2 distinguait le contexte global et le contexte local. L'entropie de la d
 
 > ⚠️ **Le livre, corrigé — entropie et organisation : un faux ami** — §6.7 : le livre rapproche l'entropie de l'« organisation » d'un système : plus il y a de structure, plus il y aurait d'information. Pour l'entropie de Shannon, c'est l'inverse qui est vrai à propos d'une source (⚠️ Piège de la §6.7).
 
-> ⚠️ **Le livre, corrigé — l'ordre des arguments** — §6.9 : le livre note correctement $\mathrm{KL}(\text{Treasure Island} \,\|\, \text{Huckleberry Finn})$ l'envoi de *Treasure Island* avec le code de *Huckleberry Finn*, puis décrit ce même envoi une seconde fois en écrivant $\mathrm{KL}(\text{Huckleberry Finn} \,\|\, \text{Treasure Island})$. La seconde notation correspond à l'envoi **inverse** (⚠️ Piège de la §6.9).
+> ⚠️ **Le livre, corrigé — l'ordre des arguments** — §6.9 : le livre note correctement $\mathrm{KL}(\text{Treasure Island} \parallel \text{Huckleberry Finn})$ l'envoi de *Treasure Island* avec le code de *Huckleberry Finn*, puis décrit ce même envoi une seconde fois en écrivant $\mathrm{KL}(\text{Huckleberry Finn} \parallel \text{Treasure Island})$. La seconde notation correspond à l'envoi **inverse** (⚠️ Piège de la §6.9).
 
 **Ce que le livre fait autrement.** Il compte tout en bits et annonce la cross-entropy comme loss pour son ch. 20 (tu l'écris dès 6.22) ; il écrit *Bell Labs Technical Journal* pour l'article de Shannon, paru dans le *Bell System Technical Journal* (📄 6.11).
 

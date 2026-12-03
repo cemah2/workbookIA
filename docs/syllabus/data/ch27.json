@@ -112,14 +112,14 @@
   "absence de garantie de convergence"
  ],
  "formulas": [
-  "$\\min_G \\max_D V(D,G) = \\mathbb{E}_{\\mathbf{x} \\sim p_{\\text{data}}}[\\ln D(\\mathbf{x})] + \\mathbb{E}_{\\mathbf{z} \\sim p_z}[\\ln(1 - D(G(\\mathbf{z})))]$",
+  "$\\min_G \\max_D V(D,G) = \\mathbb E_{\\mathbf{x} \\sim p_{\\text{data}}}[\\ln D(\\mathbf{x})] + \\mathbb E_{\\mathbf{z} \\sim p_z}[\\ln(1 - D(G(\\mathbf{z})))]$",
   "$L_D = -\\left[\\ln D(\\mathbf{x}) + \\ln\\left(1 - D(G(\\mathbf{z}))\\right)\\right]$",
   "$L_G^{\\text{non sat.}} = -\\ln D(G(\\mathbf{z}))$ (au lieu de $\\ln(1 - D(G(\\mathbf{z})))$)",
-  "$D^*(\\mathbf{x}) = \\frac{p_{\\text{data}}(\\mathbf{x})}{p_{\\text{data}}(\\mathbf{x}) + p_g(\\mathbf{x})}$",
+  "$D^\\ast(\\mathbf{x}) = \\frac{p_{\\text{data}}(\\mathbf{x})}{p_{\\text{data}}(\\mathbf{x}) + p_g(\\mathbf{x})}$",
   "à l'équilibre $D = \\tfrac12$ : $L_D = 2\\ln 2 \\approx 1{,}386$ (somme vrai + faux), $L_G = \\ln 2 \\approx 0{,}693$",
   "$W_1(u, v) = \\frac{1}{n}\\sum_{i=1}^{n} \\lvert u_{(i)} - v_{(i)} \\rvert$ (échantillons triés de même taille)",
-  "$d_F^2 = \\lVert \\boldsymbol{\\mu}_1 - \\boldsymbol{\\mu}_2 \\rVert^2 + \\operatorname{Tr}\\left(\\boldsymbol{\\Sigma}_1 + \\boldsymbol{\\Sigma}_2 - 2\\left(\\boldsymbol{\\Sigma}_1 \\boldsymbol{\\Sigma}_2\\right)^{1/2}\\right)$",
-  "$\\operatorname{Tr}\\left((\\boldsymbol{\\Sigma}_1\\boldsymbol{\\Sigma}_2)^{1/2}\\right) = \\sum_i \\sqrt{\\lambda_i(\\boldsymbol{\\Sigma}_1\\boldsymbol{\\Sigma}_2)}$",
+  "$d_F^2 = \\lVert \\boldsymbol\\mu_1 - \\boldsymbol\\mu_2 \\rVert^2 + \\operatorname{Tr}\\left(\\boldsymbol\\Sigma_1 + \\boldsymbol\\Sigma_2 - 2\\left(\\boldsymbol\\Sigma_1 \\boldsymbol\\Sigma_2\\right)^{1/2}\\right)$",
+  "$\\operatorname{Tr}\\left((\\boldsymbol\\Sigma_1\\boldsymbol\\Sigma_2)^{1/2}\\right) = \\sum_i \\sqrt{\\lambda_i(\\boldsymbol\\Sigma_1\\boldsymbol\\Sigma_2)}$",
   "$H_{\\text{out}} = \\left\\lfloor \\frac{H_{\\text{in}} + 2p - k}{s} \\right\\rfloor + 1$ et $H_{\\text{out}} = (H_{\\text{in}} - 1)s - 2p + k + p_{\\text{out}}$ (transposée)"
  ],
  "examples": [

@@ -168,7 +168,7 @@ Un modèle prédit cinq valeurs :
 | $i$ | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | cible $y_i$ | 3 | 5 | 4 | 8 | 10 |
-| prédiction $\hat{y}_i$ | 2 | 5,5 | 5 | 7,5 | 9 |
+| prédiction $\hat y_i$ | 2 | 5,5 | 5 | 7,5 | 9 |
 
 a) La MSE.
 b) La RMSE (3 décimales).
@@ -184,11 +184,11 @@ h) Par combien la MSE a-t-elle été multipliée, et la MAE ? Laquelle de ces de
 **Objectif :** démontrer les formules de la droite des moindres carrés, puis les appliquer.
 **Prérequis :** 0B (dérivées partielles, minimum, produit matriciel) · fiche §9.3 (« Les moindres carrés », et l'annexe « 📚 Pour aller plus loin ») · **Parcours :** M
 
-On ajuste une droite $\hat{y} = a\,x + b$ à $n$ points $(x_i, y_i)$ en minimisant $L(a, b) = \sum_{i=1}^{n} (y_i - a\,x_i - b)^2$.
+On ajuste une droite $\hat{y} = a \cdot x + b$ à $n$ points $(x_i, y_i)$ en minimisant $L(a, b) = \sum_{i=1}^{n} (y_i - a \cdot x_i - b)^2$.
 
-1. (dans ta copie) Calcule $\frac{\partial L}{\partial b}$ et montre que la condition $\frac{\partial L}{\partial b} = 0$ donne $b = \bar{y} - a\,\bar{x}$.
+1. (dans ta copie) Calcule $\frac{\partial L}{\partial b}$ et montre que la condition $\frac{\partial L}{\partial b} = 0$ donne $b = \bar{y} - a \cdot \bar{x}$.
 2. (dans ta copie) Calcule $\frac{\partial L}{\partial a}$, remplace $b$ par l'expression trouvée en 1, et montre que $a = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2}$.
-3. (dans ta copie) Montre qu'avec ces valeurs, la somme des résidus $y_i - \hat{y}_i$ est nulle, et que la droite passe par le point $(\bar{x}, \bar{y})$.
+3. (dans ta copie) Montre qu'avec ces valeurs, la somme des résidus $y_i - \hat y_i$ est nulle, et que la droite passe par le point $(\bar{x}, \bar{y})$.
 
 Application aux cinq points $(0, 1)$, $(1, 3)$, $(2, 2)$, $(3, 5)$ et $(4, 7)$ :
 
@@ -197,25 +197,25 @@ b) L'ordonnée à l'origine $b$.
 c) La somme des résidus.
 d) La somme des carrés des résidus.
 e) La prédiction en $x = 6$.
-f) Sous forme matricielle, avec une colonne de 1 dans $\mathbf{X}$ (première colonne : les 1, seconde : les $x_i$), la matrice $\mathbf{X}^\top\mathbf{X}$ vaut $\begin{pmatrix} n & \sum x_i \\ \sum x_i & \sum x_i^2 \end{pmatrix}$. Que vaut son déterminant ?
+f) Sous forme matricielle, avec une colonne de 1 dans $\mathbf{X}$ (première colonne : les 1, seconde : les $x_i$), la matrice $\mathbf{X}^\top\mathbf{X}$ vaut $\begin{pmatrix} n & \sum x_i \cr \sum x_i & \sum x_i^2 \end{pmatrix}$. Que vaut son déterminant ?
 4. (dans ta copie) Pourquoi ce déterminant serait-il nul si tous les $x_i$ étaient égaux ? Que devient alors le problème ?
 
 ### Ex 9.3 — Ridge en dimension 1 : w* = Σxy / (Σx² + λ) ∂ ★★ ⏱️ 20 min
 **Objectif :** dériver la solution de Ridge en dimension 1 et observer le rétrécissement du poids.
 **Prérequis :** Ex 9.2 · fiche §9.5 (la pénalité L2 : Ridge) · **Parcours :** M
 
-Modèle sans ordonnée à l'origine, $\hat{y} = w\,x$, et loss régularisée $L(w) = \sum_i (y_i - w\,x_i)^2 + \lambda\,w^2$ avec $\lambda \geq 0$.
+Modèle sans ordonnée à l'origine, $\hat{y} = w \cdot x$, et loss régularisée $L(w) = \sum_i (y_i - w \cdot x_i)^2 + \lambda \cdot w^2$ avec $\lambda \geq 0$.
 
-1. (dans ta copie) Montre que $L$ est minimale en $w^* = \frac{\sum_i x_i y_i}{\sum_i x_i^2 + \lambda}$.
-2. (dans ta copie) Montre que $w^*$ tend vers 0 quand $\lambda$ grandit, mais ne vaut jamais exactement 0 si $\sum_i x_i y_i \neq 0$.
+1. (dans ta copie) Montre que $L$ est minimale en $w^\ast = \frac{\sum_i x_i y_i}{\sum_i x_i^2 + \lambda}$.
+2. (dans ta copie) Montre que $w^\ast$ tend vers 0 quand $\lambda$ grandit, mais ne vaut jamais exactement 0 si $\sum_i x_i y_i \neq 0$.
 
 Données : $x = (-2, -1, 0, 1, 2)$ et $y = (-3, -1, 0, 2, 2)$.
 
-a) $w^*$ pour $\lambda = 0$.
-b) $w^*$ pour $\lambda = 2{,}5$.
-c) $w^*$ pour $\lambda = 5$ (4 décimales).
-d) Pour quelle valeur de $\lambda$ le poids $w^*$ vaut-il exactement la moitié de sa valeur sans pénalité ?
-e) Pour cette valeur de $\lambda$, la somme des carrés des résidus $\sum_i (y_i - w^* x_i)^2$, **sans** la pénalité (3 décimales).
+a) $w^\ast$ pour $\lambda = 0$.
+b) $w^\ast$ pour $\lambda = 2{,}5$.
+c) $w^\ast$ pour $\lambda = 5$ (4 décimales).
+d) Pour quelle valeur de $\lambda$ le poids $w^\ast$ vaut-il exactement la moitié de sa valeur sans pénalité ?
+e) Pour cette valeur de $\lambda$, la somme des carrés des résidus $\sum_i (y_i - w^\ast x_i)^2$, **sans** la pénalité (3 décimales).
 f) Vrai ou faux : sur ces données, la somme des carrés des résidus augmente quand $\lambda$ augmente.
 
 ### Ex 9.4 — Biais² et variance à partir d'un tableau de prédictions ✏️ ★★ ⏱️ 20 min
@@ -267,28 +267,28 @@ h) Quel risque prend-on avec une patience trop petite ? Et trop grande ? (dans t
 **Objectif :** dériver le seuillage doux, et comprendre pourquoi la pénalité L1 met des poids exactement à zéro.
 **Prérequis :** Ex 9.3 · 0B (valeur absolue) · fiche §9.5 (le Lasso et le seuillage doux) · **Parcours :** M · *facultatif : démonstration (étude par cas) ; la formule du seuillage doux est donnée en 9.23, qui n'en dépend pas*
 
-On minimise $g(w) = \frac{1}{2}(w - z)^2 + \gamma\,|w|$, avec $\gamma > 0$.
+On minimise $g(w) = \frac{1}{2}(w - z)^2 + \gamma\thinspace|w|$, avec $\gamma > 0$.
 
 1. (dans ta copie) Sur $w > 0$, $g$ est dérivable : trouve où sa dérivée s'annule, et montre que ce point n'est dans $w > 0$ que si $z > \gamma$. Fais de même sur $w < 0$.
 2. (dans ta copie) Si $|z| \leq \gamma$, montre que $g(w) \geq g(0)$ pour tout $w$ (compare $\frac{1}{2}(w - z)^2 + \gamma|w|$ à $\frac{1}{2}z^2$). Conclus que le minimum vaut $S(z, \gamma) = \operatorname{signe}(z)\max(|z| - \gamma, 0)$.
-3. (dans ta copie) Le Lasso de scikit-learn en dimension 1, sans ordonnée à l'origine, minimise $\frac{1}{2n}\sum_i (y_i - w\,x_i)^2 + \alpha\,|w|$. Montre que sa solution est $w^* = S(\rho, \alpha)/z$ avec $\rho = \frac{1}{n}\sum_i x_i y_i$ et $z = \frac{1}{n}\sum_i x_i^2$.
+3. (dans ta copie) Le Lasso de scikit-learn en dimension 1, sans ordonnée à l'origine, minimise $\frac{1}{2n}\sum_i (y_i - w \cdot x_i)^2 + \alpha\thinspace|w|$. Montre que sa solution est $w^\ast = S(\rho, \alpha)/z$ avec $\rho = \frac{1}{n}\sum_i x_i y_i$ et $z = \frac{1}{n}\sum_i x_i^2$.
 
 a) $S(2{,}5 ;\ 1)$.
 b) $S(-0{,}4 ;\ 0{,}5)$.
 c) $S(-3 ;\ 0{,}5)$.
 Données de l'exercice 9.3 : $x = (-2, -1, 0, 1, 2)$ et $y = (-3, -1, 0, 2, 2)$.
 d) La valeur de $\rho$.
-e) $w^*$ pour $\alpha = 0{,}6$.
-f) $w^*$ pour $\alpha = 1{,}3$.
-g) La plus petite valeur de $\alpha$ pour laquelle $w^* = 0$.
-h) Vrai ou faux : sur ces données, aucune valeur finie de $\lambda$ ne donne $w^* = 0$ avec Ridge (exercice 9.3).
+e) $w^\ast$ pour $\alpha = 0{,}6$.
+f) $w^\ast$ pour $\alpha = 1{,}3$.
+g) La plus petite valeur de $\alpha$ pour laquelle $w^\ast = 0$.
+h) Vrai ou faux : sur ces données, aucune valeur finie de $\lambda$ ne donne $w^\ast = 0$ avec Ridge (exercice 9.3).
 4. (dans ta copie) Avec plusieurs features, pourquoi le Lasso donne-t-il des modèles plus faciles à expliquer qu'une régression Ridge ? Quel est le risque quand deux features sont presque identiques ?
 
 ### Ex 9.7 — Mise à jour bayésienne d'une droite sur une grille 3 × 3 ✏️ ★★★ ⏱️ 30 min
 **Objectif :** appliquer à la main la règle de Bayes à des droites : prior, vraisemblance, posterior, puis un second point.
 **Prérequis :** ch. 4 (règle de Bayes, posterior et prior) · Ex 9.2 · fiche §9.7 · **Parcours :** M · *facultatif : l'ajustement bayésien d'une droite est replié en « Pour aller plus loin » ; rien n'en dépend avant le ch. 25*
 
-On ne considère que neuf droites $y = a\,x + b$, avec une pente $a$ et une ordonnée $b$ dans $\{-1, 0, 1\}$. Le prior donne le poids 4 à la droite $(a, b) = (0, 0)$, le poids 2 aux quatre droites où une seule des deux valeurs est nulle, et le poids 1 aux quatre droites restantes ; on normalise pour que la somme fasse 1. Pour simplifier les calculs, la vraisemblance d'une droite pour un point $(x_0, y_0)$ ne dépend que de l'écart $r = y_0 - (a\,x_0 + b)$ : elle vaut 1 si $r = 0$, 0,5 si $|r| = 1$, 0,1 si $|r| = 2$ et 0 au-delà.
+On ne considère que neuf droites $y = a \cdot x + b$, avec une pente $a$ et une ordonnée $b$ dans $\lbrace-1, 0, 1\rbrace$. Le prior donne le poids 4 à la droite $(a, b) = (0, 0)$, le poids 2 aux quatre droites où une seule des deux valeurs est nulle, et le poids 1 aux quatre droites restantes ; on normalise pour que la somme fasse 1. Pour simplifier les calculs, la vraisemblance d'une droite pour un point $(x_0, y_0)$ ne dépend que de l'écart $r = y_0 - (a \cdot x_0 + b)$ : elle vaut 1 si $r = 0$, 0,5 si $|r| = 1$, 0,1 si $|r| = 2$ et 0 au-delà.
 
 a) La probabilité a priori de la droite $(a, b) = (0, 0)$.
 On observe le point $P_1 = (1, 1)$.

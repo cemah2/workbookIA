@@ -67,7 +67,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 4. Le **schéma déroulé** dessine une copie de la cellule par pas de temps ; ces copies partagent les mêmes poids. Une couche `nn.RNN` qui lit $D$ valeurs par pas, avec un état de $H$ valeurs, a $H(D + H) + 2H$ paramètres (deux vecteurs de biais) ; un LSTM en a 4 fois plus. Ce nombre ne dépend pas de la longueur de la séquence.
 5. Les données entrent en `(échantillons, pas de temps, features)` : `batch_first=True` dans PyTorch, dont le format par défaut est `(T, N, D)`.
 6. On entraîne un RNN par **rétropropagation dans le temps** (*backpropagation through time*, BPTT) : la rétropropagation du réseau déroulé, où le gradient d'un poids partagé est la somme de ses contributions à tous les pas.
-7. En remontant le temps, le gradient est multiplié à chaque pas par une jacobienne (ch. 17) $\operatorname{diag}(1 - h_k^2)\,W_{hh}^\top$ : il **s'évanouit** si ces facteurs sont petits, **explose** s'ils sont grands, et les **dépendances lointaines** deviennent difficiles à apprendre. Le **gradient clipping** limite l'explosion.
+7. En remontant le temps, le gradient est multiplié à chaque pas par une jacobienne (ch. 17) $\operatorname{diag}(1 - h_k^2) \cdot W_{hh}^\top$ : il **s'évanouit** si ces facteurs sont petits, **explose** s'ils sont grands, et les **dépendances lointaines** deviennent difficiles à apprendre. Le **gradient clipping** limite l'explosion.
 8. Une **porte** multiplie une valeur par un nombre entre 0 et 1, calculé par une sigmoïde. Le **LSTM** a une mémoire de cellule $c_t$ et trois portes (oubli $f$, entrée $i$, sortie $o$) : $c_t = f_t \odot c_{t-1} + i_t \odot g_t$ et $h_t = o_t \odot \tanh(c_t)$.
 9. Le chemin $c_{t-1} \to c_t$ est **additif** : sa dérivée vaut $f_t$, sans poids ni tanh, et le gradient peut traverser des dizaines de pas si les portes d'oubli restent proches de 1. Le **GRU** obtient le même effet avec deux portes et sans mémoire séparée.
 10. Pour générer du texte, on prédit le caractère suivant, on l'ajoute à la fenêtre et on recommence ; on le **tire au sort** dans une softmax divisée par une **température** $T$ (petite : prudent et répétitif, grande : varié puis incohérent), plutôt que de prendre toujours le plus probable.
@@ -129,7 +129,7 @@ La même règle de mise à jour sert à chaque ligne ; la même facture n'aurait
 
 La cellule travaille en deux temps : l'entrée et l'état courant sont **combinés** (une simple addition, après des poids), puis le résultat devient à la fois la **sortie** et le **nouvel état**. Un petit carré noir, le **délai** (*delay*), tient l'état entre deux pas : l'état calculé maintenant ne servira qu'à l'entrée suivante. Avec une activation, on obtient la cellule d'**Elman** (1990), la cellule RNN « simple ».
 
-> ✋ **Arrête-toi — deux fois la même entrée** — Une cellule à une seule valeur, $h_t = \tanh(0{,}7\,x_t + 0{,}3\,h_{t-1})$, part de $h_0 = 0$ et reçoit deux fois l'entrée 1. Son deuxième état $h_2$ est-il plus grand que $h_1$, égal, ou plus petit ?
+> ✋ **Arrête-toi — deux fois la même entrée** — Une cellule à une seule valeur, $h_t = \tanh(0{,}7 \cdot x_t + 0{,}3 \cdot h_{t-1})$, part de $h_0 = 0$ et reçoit deux fois l'entrée 1. Son deuxième état $h_2$ est-il plus grand que $h_1$, égal, ou plus petit ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -142,7 +142,7 @@ La cellule travaille en deux temps : l'entrée et l'état courant sont **combin�
 
 *Suis l'état vert d'une case à l'autre : chaque pas réutilise le précédent, la formule se remplit de ses nombres ; puis les mêmes trois valeurs dans un autre ordre donnent un autre état final. — [version fixe](figures/anim_cellule_scalaire.png) · [pas à pas](figures/anim_cellule_scalaire_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
-$$h_t = \tanh\!\big(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}\big), \qquad t = 1, \dots, T,$$
+$$h_t = \tanh\big(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}\big), \qquad t = 1, \dots, T,$$
 avec un état de départ $h_0$ (des zéros, le plus souvent) ; vecteurs lignes et formes des matrices : voir l'encadré des conventions au §22.4.1. La sortie de la cellule au pas $t$ est $h_t$ lui-même ; si l'on veut autre chose (une prédiction, des probabilités), on ajoute une couche dense **après** la cellule. La tanh compte : sans elle, la cellule serait un simple filtre linéaire, une somme des entrées passées multipliées par des puissances de $W_{hh}$.
 
 **Enroulé et déroulé.** Le schéma **enroulé** (*rolled*) montre la cellule une fois, avec sa boucle ; le schéma **déroulé** (*unrolled*) dessine une copie par **pas de temps** (*time step*) : les valeurs successives d'une feature (la carte du chapitre, après « L'essentiel »). Ces copies sont **la même cellule**, avec **les mêmes poids** : déroulé, un RNN est un réseau profond de $T$ couches qui partagent leurs poids, ce qui lui permet de lire une séquence de n'importe quelle longueur avec un nombre fixe de paramètres.
@@ -153,9 +153,9 @@ En vrai, l'entrée, l'état et la sortie sont des vecteurs. Pour un agent conver
 
 **Compter les paramètres.** Avec une entrée de $D$ valeurs et un état de $H$ valeurs, $W_{ih}$ a la forme $(D, H)$, $W_{hh}$ la forme $(H, H)$, et PyTorch ajoute **deux** vecteurs de biais de $H$ valeurs, $b_{ih}$ et $b_{hh}$ (un seul suffirait mathématiquement : leur somme seule compte dans une cellule RNN ; PyTorch les garde pour la compatibilité avec la bibliothèque cuDNN de NVIDIA, et `mylearn` aussi, pour pouvoir copier ses poids ; dans le GRU, ils ne se fusionnent plus, §22.7.2). Une couche `nn.RNN` a donc
 $$H(D + H) + 2H \text{ paramètres.}$$
-Exemple : $D = 50$, $H = 20$ : $20 \times 70 + 40 = 1\,440$. Une cellule peut aussi être organisée autrement, avec un groupe de neurones pour la sortie et un seul vecteur de biais pour l'état : ✏️ 22.3 te fait compter une telle cellule, puis celle de PyTorch.
+Exemple : $D = 50$, $H = 20$ : $20 \times 70 + 40 = 1\ 440$. Une cellule peut aussi être organisée autrement, avec un groupe de neurones pour la sortie et un seul vecteur de biais pour l'état : ✏️ 22.3 te fait compter une telle cellule, puis celle de PyTorch.
 
-> 📐 **Conventions de la fiche** — On reprend les noms de PyTorch : $N$ exemples (notés $n$ ailleurs), $T$ pas de temps, $D$ features par pas (notées $p$ ailleurs), $H$ valeurs d'état ; et, comme dans le code, les vecteurs et les matrices ne sont pas en gras. Un vecteur d'entrée $x_t$ et un état $h_t$ sont des **lignes** ; un mini-batch empile $N$ lignes : $X_t$ de forme $(N, D)$, et la matrice des états, de forme $(N, H)$. Quelques lettres servent deux fois, comme dans les bibliothèques : $h$ est l'horizon d'une fenêtre (§22.2) et $h_t$ l'état ; $T$ est la longueur d'une séquence, et la température au §22.9 ; $z$ sont les logits au §22.9 et $z_t$ la porte du GRU ; $\sigma$ est la sigmoïde des portes, et $\sigma_{\max}(W)$, dans ∂ 22.6, la plus grande valeur singulière de $W$. Le contexte dit toujours laquelle. Les poids suivent la convention de `mylearn` (ch. 16), $z = x W + b$ avec $W$ de forme $(n_{in}, n_{out})$ ; PyTorch range ses matrices dans l'autre sens : nos $W_{ih}$ sont les `weight_ih.T` de PyTorch. Le symbole $\odot$ (0B) est le produit **élément par élément** de deux vecteurs de même taille : $(a \odot b)_j = a_j b_j$.
+> 📐 **Conventions de la fiche** — On reprend les noms de PyTorch : $N$ exemples (notés $n$ ailleurs), $T$ pas de temps, $D$ features par pas (notées $p$ ailleurs), $H$ valeurs d'état ; et, comme dans le code, les vecteurs et les matrices ne sont pas en gras. Un vecteur d'entrée $x_t$ et un état $h_t$ sont des **lignes** ; un mini-batch empile $N$ lignes : $X_t$ de forme $(N, D)$, et la matrice des états, de forme $(N, H)$. Quelques lettres servent deux fois, comme dans les bibliothèques : $h$ est l'horizon d'une fenêtre (§22.2) et $h_t$ l'état ; $T$ est la longueur d'une séquence, et la température au §22.9 ; $z$ sont les logits au §22.9 et $z_t$ la porte du GRU ; $\sigma$ est la sigmoïde des portes, et $\sigma_{\max}(W)$, dans ∂ 22.6, la plus grande valeur singulière de $W$. Le contexte dit toujours laquelle. Les poids suivent la convention de `mylearn` (ch. 16), $z = x W + b$ avec $W$ de forme $(n_{in}, n_{out})$ ; PyTorch range ses matrices dans l'autre sens : nos $W_{ih}$ sont les `weight_ih.T` de PyTorch. Le symbole $\odot$ (0B) est le produit **élément par élément** de deux vecteurs de même taille : $(a \odot b)_ j = a_j b_j$.
 
 ### 22.4.2 · Que représentent les valeurs de l'état ?
 
@@ -178,7 +178,7 @@ Un dataset de séquences a **trois** axes, rangés en `(échantillons, pas de te
 ## 22.6 · Entraîner un RNN ⏩
 
 Une fois déroulé sur $T$ pas, un RNN est un réseau ordinaire, à une particularité près : toutes ses couches ont les mêmes poids. On l'entraîne donc par rétropropagation (ch. 18), en faisant remonter les gradients de la loss à travers les $T$ copies : c'est la **rétropropagation dans le temps** (*backpropagation through time*, BPTT). Comme au ch. 21 pour un filtre de convolution, le gradient d'un **poids partagé** est la **somme** de ses contributions à tous les pas :
-$$\frac{\partial L}{\partial W_{hh}} = \sum_{t=1}^{T} \frac{\partial L}{\partial W_{hh}}\bigg|_{\text{pas } t} .$$
+$$\frac{\partial L}{\partial W_{hh}} = \sum_{t=1}^{T} \frac{\partial L}{\partial W_{hh}}\bigg|_ {\text{pas } t} .$$
 
 > ✋ **Arrête-toi — un produit de vingt facteurs** — En remontant d'un pas, le gradient est multiplié par un facteur d'environ 0,7. Après 20 pas, il vaut à peu près : (A) 0,1 ; (B) $10^{-3}$ ; (C) $10^{-7}$ de ce qu'il était ?
 > Écris ta réponse avant de lire la suite.
@@ -193,9 +193,9 @@ $$\frac{\partial L}{\partial W_{hh}} = \sum_{t=1}^{T} \frac{\partial L}{\partial
 
 *Regarde les trois rangées remonter ensemble : les barres bleues fondent, les orange crèvent le plafond, les vertes du LSTM descendent à peine. — [version fixe](figures/anim_gradient_fond.png) · [pas à pas](figures/anim_gradient_fond_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
-**Le gradient qui s'évanouit.** Le problème vient de la façon dont le gradient remonte d'un pas à l'autre. Avec $h_k = \tanh(a_k)$ et $a_k = x_k W_{ih} + h_{k-1} W_{hh} + b$, la règle de la chaîne donne, d'un pas au précédent, la jacobienne (ch. 17) $J_k = \frac{\partial h_k}{\partial h_{k-1}} = \operatorname{diag}(1 - h_k^2)\,W_{hh}^\top$ (ses lignes sont les composantes de $h_k$, ses colonnes celles de $h_{k-1}$) ; d'un pas $t$ au pas $T$, on multiplie $T - t$ de ces matrices, dans l'ordre :
-$$\frac{\partial h_T}{\partial h_t} = J_T\,J_{T-1} \cdots J_{t+1}, \qquad J_k = \operatorname{diag}\!\big(1 - h_k^2\big)\, W_{hh}^\top .$$
-Avec une seule valeur d'état, $J_k = (1 - h_k^2)\,w_{hh}$ est un simple nombre : pour $w_{hh} = 0{,}8$ et $h_k \approx 0{,}5$, $J_k = 0{,}75 \times 0{,}8 = 0{,}6$ à chaque pas, et $0{,}6^{20} \approx 4 \times 10^{-5}$.
+**Le gradient qui s'évanouit.** Le problème vient de la façon dont le gradient remonte d'un pas à l'autre. Avec $h_k = \tanh(a_k)$ et $a_k = x_k W_{ih} + h_{k-1} W_{hh} + b$, la règle de la chaîne donne, d'un pas au précédent, la jacobienne (ch. 17) $J_k = \frac{\partial h_k}{\partial h_{k-1}} = \operatorname{diag}(1 - h_k^2) \cdot W_{hh}^\top$ (ses lignes sont les composantes de $h_k$, ses colonnes celles de $h_{k-1}$) ; d'un pas $t$ au pas $T$, on multiplie $T - t$ de ces matrices, dans l'ordre :
+$$\frac{\partial h_T}{\partial h_t} = J_T \cdot J_{T-1} \cdots J_{t+1}, \qquad J_k = \operatorname{diag}\big(1 - h_k^2\big) \cdot W_{hh}^\top .$$
+Avec une seule valeur d'état, $J_k = (1 - h_k^2) \cdot w_{hh}$ est un simple nombre : pour $w_{hh} = 0{,}8$ et $h_k \approx 0{,}5$, $J_k = 0{,}75 \times 0{,}8 = 0{,}6$ à chaque pas, et $0{,}6^{20} \approx 4 \times 10^{-5}$.
 Le gradient de la loss, un vecteur ligne, remonte d'un pas en se multipliant à droite : $\frac{\partial L}{\partial h_{k-1}} = \frac{\partial L}{\partial h_k} J_k$, plus ce que la loss doit directement à $h_{k-1}$.
 Chaque facteur $1 - h_k^2$ est entre 0 et 1 (la dérivée de tanh, ch. 17), plus petit encore quand la cellule sature. Avec des facteurs d'environ 0,7, ce que la sortie au pas $T$ doit à une entrée lointaine ne laisse plus qu'une trace infime dans le gradient : c'est le **gradient évanescent** (*vanishing gradient*). À l'inverse, des facteurs d'environ 1,2 donnent, du pas 20 au pas 1 (19 facteurs), $1{,}2^{19} \approx 32$ : le gradient **explose** (*exploding gradient*), et un seul pas de descente peut projeter les poids très loin.
 
@@ -231,7 +231,7 @@ Trois usages. **Oublier** : multiplier la mémoire par une porte, pour en efface
 ### 22.7.2 · Le LSTM ⏩
 
 Le LSTM avance en trois étapes, dans l'ordre de PyTorch. On calcule d'abord en une fois les quatre pré-activations, en $4H$ colonnes :
-$$[\,a_i \mid a_f \mid a_g \mid a_o\,] = x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh},$$
+$$[\thinspace a_i \mid a_f \mid a_g \mid a_o\thinspace] = x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh},$$
 avec $W_{ih}$ de forme $(D, 4H)$ et $W_{hh}$ de forme $(H, 4H)$. Puis :
 $$i_t = \sigma(a_i), \quad f_t = \sigma(a_f), \quad g_t = \tanh(a_g), \quad o_t = \sigma(a_o),$$
 $$c_t = f_t \odot c_{t-1} + i_t \odot g_t, \qquad h_t = o_t \odot \tanh(c_t).$$
@@ -260,9 +260,9 @@ ni matrice de poids, ni dérivée de tanh. Avec des portes d'oubli proches de 1,
 
 > 🕰️ **Mise à jour (2026) — l'initialisation de la porte d'oubli** — **En 2018 :** on la laissait souvent au défaut. · **Aujourd'hui :** Jozefowicz et coll. (2015) conseillent un biais d'oubli de 1 ou 2 ; PyTorch initialise tous ses poids et biais uniformément, sans traitement particulier : on le fait soi-même après avoir créé la couche (la porte voit $b_{ih} + b_{hh}$ : on met à 1 la tranche `[H:2H]` de `bias_ih_l0` et à 0 celle de `bias_hh_l0`, pour chaque couche). · **Faut-il quand même l'apprendre ?** Oui, c'est un détail qui compte sur de longues séquences. · *Source :* [Jozefowicz et coll., ICML 2015](https://proceedings.mlr.press/v37/jozefowicz15.html).
 
-**Le GRU.** Le **GRU** (*gated recurrent unit*, K. Cho et coll., 2014) est une variante plus légère : pas de mémoire séparée, deux portes, une porte de **mise à jour** $z_t$, qui joue à la fois l'oubli et l'entrée, et une porte de **réinitialisation** $r_t$. Dans l'ordre de PyTorch, avec trois blocs de $H$ colonnes $[\,r \mid z \mid n\,]$ :
+**Le GRU.** Le **GRU** (*gated recurrent unit*, K. Cho et coll., 2014) est une variante plus légère : pas de mémoire séparée, deux portes, une porte de **mise à jour** $z_t$, qui joue à la fois l'oubli et l'entrée, et une porte de **réinitialisation** $r_t$. Dans l'ordre de PyTorch, avec trois blocs de $H$ colonnes $[\thinspace r \mid z \mid n\thinspace]$ :
 $$r_t = \sigma(x_t W_{ir} + b_{ir} + h_{t-1} W_{hr} + b_{hr}), \qquad z_t = \sigma(x_t W_{iz} + b_{iz} + h_{t-1} W_{hz} + b_{hz}),$$
-$$n_t = \tanh\!\big(x_t W_{in} + b_{in} + r_t \odot (h_{t-1} W_{hn} + b_{hn})\big), \qquad h_t = (1 - z_t) \odot n_t + z_t \odot h_{t-1}.$$
+$$n_t = \tanh\big(x_t W_{in} + b_{in} + r_t \odot (h_{t-1} W_{hn} + b_{hn})\big), \qquad h_t = (1 - z_t) \odot n_t + z_t \odot h_{t-1}.$$
 La porte $r_t$ multiplie le biais $b_{hn}$ avec le reste : dans le GRU, $b_{in}$ et $b_{hn}$ ne se fusionnent donc pas. Attention : certains textes inversent le rôle de $z$ (annexe « Pour aller plus loin »).
 
 ![Le LSTM et le GRU côte à côte, mêmes couleurs : le LSTM a un tube de mémoire et trois portes f, i, o ; le GRU n'a pas de tube et deux portes, z et r](figures/lstm_gru.png)
@@ -274,8 +274,8 @@ La porte $r_t$ multiplie le biais $b_{hn}$ avec le reste : dans le GRU, $b_{in}$
 | Couche | Blocs | Paramètres | $D = 50$, $H = 20$ |
 |---|---|---|---|
 | `nn.RNN` | 1 | $H(D + H) + 2H$ | 1 440 |
-| `nn.GRU` | 3 | $3\,\big(H(D + H) + 2H\big)$ | 4 320 |
-| `nn.LSTM` | 4 | $4\,\big(H(D + H) + 2H\big)$ | 5 760 |
+| `nn.GRU` | 3 | $3 \cdot \big(H(D + H) + 2H\big)$ | 4 320 |
+| `nn.LSTM` | 4 | $4 \cdot \big(H(D + H) + 2H\big)$ | 5 760 |
 
 **LSTM ou GRU ?** Les comparaisons empiriques (Chung et coll., 2014 ; Jozefowicz et coll., 2015) ne désignent pas de vainqueur général : les résultats sont souvent proches ; le GRU est un peu plus léger et plus rapide ; un LSTM dont le biais d'oubli vaut 1 le rattrape. Le conseil : essayer les deux.
 

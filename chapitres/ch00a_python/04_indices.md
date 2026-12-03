@@ -296,7 +296,7 @@ Recopie les masses par espèce : Adelie (lignes 0, 1, 5), Gentoo (2, 4, 7), Chin
 </details>
 <details><summary>Indice 3</summary>
 
-a : $(5200 + 4650 + 5550) / 3 = 15\,400 / 3 \approx 5133{,}3$. b : $(3750 + 3400 + 3900) / 3$. c : compte les lignes dont l'île est Dream. d : parmi ces mêmes lignes, la plus grande masse. f : calcule aussi la moyenne des Chinstrap, puis compare les trois moyennes ; `idxmin` renvoie le **nom** de l'espèce dont la moyenne est la plus petite, pas la valeur.
+a : $(5200 + 4650 + 5550) / 3 = 15\ 400 / 3 \approx 5133{,}3$. b : $(3750 + 3400 + 3900) / 3$. c : compte les lignes dont l'île est Dream. d : parmi ces mêmes lignes, la plus grande masse. f : calcule aussi la moyenne des Chinstrap, puis compare les trois moyennes ; `idxmin` renvoie le **nom** de l'espèce dont la moyenne est la plus petite, pas la valeur.
 
 </details>
 

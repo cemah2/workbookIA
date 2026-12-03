@@ -256,7 +256,7 @@ def figure_positions() -> None:
     ax.axvline(0, color=wbplot.GRID, lw=0.8, zorder=0)
     ax.set_xlabel("coordonnée $i$")
     ax.set_ylabel("coordonnée $i + d_h/2$")
-    ax.set_title("RoPE : une paire tournée de $m\\,\\theta_i$ ($\\theta_i$ = 0,5 rad)", fontsize=10.5)
+    ax.set_title("RoPE : une paire tournée de $m \\cdot \\theta_i$ ($\\theta_i$ = 0,5 rad)", fontsize=10.5)
     save(fig, "positions.png")
 
 
@@ -346,7 +346,7 @@ def figure_costs() -> None:
         ax.semilogx(Ts, 100 * share, color=col, label=f"$d$ = {d:,}".replace(",", " "))
         ax.plot([12 * d], [50], "o", color=col)
     ax.axhline(50, color=MUTED, lw=0.8, ls="--")
-    ax.text(110, 53, "la moitié du calcul, à $T = 12\\,d$", fontsize=8.5, color=MUTED)
+    ax.text(110, 53, "la moitié du calcul, à $T = 12 \\cdot d$", fontsize=8.5, color=MUTED)
     ax.set_xlabel("longueur $T$ (tokens)")
     ax.set_ylabel("part de l'attention (%)")
     ax.set_ylim(0, 100)

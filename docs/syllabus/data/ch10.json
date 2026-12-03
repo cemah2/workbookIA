@@ -67,10 +67,10 @@
  "formulas": [
   "$z = \\sum_{j=1}^{n} w_j x_j + b = \\mathbf{w}\\cdot\\mathbf{x} + b$",
   "$\\hat{y} = +1$ si $z > 0$, sinon $-1$",
-  "$\\tilde{\\mathbf{x}} = (1, x_1, \\dots, x_n), \\; \\tilde{\\mathbf{w}} = (b, w_1, \\dots, w_n), \\; z = \\tilde{\\mathbf{w}}\\cdot\\tilde{\\mathbf{x}}$",
+  "$\\tilde{\\mathbf{x}} = (1, x_1, \\dots, x_n), \\  \\tilde{\\mathbf{w}} = (b, w_1, \\dots, w_n), \\  z = \\tilde{\\mathbf{w}}\\cdot\\tilde{\\mathbf{x}}$",
   "$a = f(\\mathbf{w}\\cdot\\mathbf{x} + b)$",
-  "Si $y_i(\\mathbf{w}\\cdot\\mathbf{x}_i + b) \\le 0$ : $\\mathbf{w} \\leftarrow \\mathbf{w} + \\eta\\, y_i \\mathbf{x}_i$, $\\; b \\leftarrow b + \\eta\\, y_i$",
-  "Nombre d'erreurs $\\le (R/\\gamma)^2$ avec $R = \\max_i \\lVert \\mathbf{x}_i \\rVert$ et $\\gamma$ la marge (Novikoff)",
+  "Si $y_i(\\mathbf{w}\\cdot\\mathbf x_i + b) \\le 0$ : $\\mathbf{w} \\leftarrow \\mathbf{w} + \\eta \\cdot y_i \\mathbf x_i$, $\\  b \\leftarrow b + \\eta \\cdot y_i$",
+  "Nombre d'erreurs $\\le (R/\\gamma)^2$ avec $R = \\max_i \\lVert \\mathbf x_i \\rVert$ et $\\gamma$ la marge (Novikoff)",
   "Couche (un exemple par ligne) : $\\mathbf{Z} = \\mathbf{X}\\mathbf{W} + \\mathbf{b}$, $\\mathbf{W} \\in \\mathbb{R}^{n_{in} \\times n_{out}}$, $W_{jk}$ = poids de l'entrée $j$ vers le neurone $k$"
  ],
  "examples": [

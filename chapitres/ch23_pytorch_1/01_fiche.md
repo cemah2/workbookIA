@@ -209,7 +209,7 @@ Un tenseur est rangé en mémoire comme une seule **liste de valeurs**, lue dans
 
 Pour une forme $(D_1, D_2, D_3)$, l'élément $(i, j, k)$ est donc à la position
 
-$$\text{indice plat}(i, j, k) = i\,D_2 D_3 + j\,D_3 + k.$$
+$$\text{indice plat}(i, j, k) = i \cdot D_2 D_3 + j \cdot D_3 + k.$$
 
 ```python
 import torch
@@ -355,11 +355,11 @@ Trois remarques : chaque `nn.Linear` demande sa taille d'**entrée** (`nn.LazyLi
 >
 > <details><summary>Réponse</summary>
 >
-> **15 050** : une matrice de $300 \times 50 = 15\,000$ poids, plus 50 biais. Une ReLU n'apprend rien : **0**.
+> **15 050** : une matrice de $300 \times 50 = 15\ 000$ poids, plus 50 biais. Une ReLU n'apprend rien : **0**.
 >
 > </details>
 
-Une couche de $n_{in}$ entrées et $n_{out}$ neurones a $(n_{in} + 1)\,n_{out}$ paramètres : un poids par couple (entrée, neurone) et un biais par neurone (ch. 16) ; une ReLU, un `Flatten` ou un dropout n'en ont aucun. Le MLP de référence a ainsi plus de 600 000 paramètres, presque tous dans sa première couche (✏️ 23.3). L'entrée n'est pas une couche : on ne la compte pas.
+Une couche de $n_{in}$ entrées et $n_{out}$ neurones a $(n_{in} + 1) \cdot n_{out}$ paramètres : un poids par couple (entrée, neurone) et un biais par neurone (ch. 16) ; une ReLU, un `Flatten` ou un dropout n'en ont aucun. Le MLP de référence a ainsi plus de 600 000 paramètres, presque tous dans sa première couche (✏️ 23.3). L'entrée n'est pas une couche : on ne la compte pas.
 
 ### 23.6.3 · « Compiler » le modèle ⏩
 
@@ -383,7 +383,7 @@ L'optimiseur reçoit `model.parameters()` : c'est ainsi qu'il sait quels tenseur
 
 La cross-entropy d'un exemple de label $y$ et de logits $\mathbf{z} = (z_0, \dots, z_{K-1})$ vaut
 
-$$L = -\ln \operatorname{softmax}(\mathbf{z})_y = -z_y + \ln \sum_{j} e^{z_j},$$
+$$L = -\ln \operatorname{softmax}(\mathbf{z})_ y = -z_y + \ln \sum_{j} e^{z_j},$$
 
 et `nn.CrossEntropyLoss` rend la **moyenne** de ces valeurs sur le mini-batch. Elle fait elle-même la softmax, de façon stable (le terme $\ln \sum_j e^{z_j}$, calculé sans débordement, ch. 17). Si le modèle se termine déjà par une softmax, la loss en applique une **seconde** à des valeurs entre 0 et 1 : rien ne plante, mais la loss ne peut presque plus descendre et l'entraînement se traîne (✏️ 23.4 en calcule un exemple).
 
@@ -402,7 +402,7 @@ Une epoch voit chaque exemple une fois, par mini-batches de $B$ exemples, et cha
 >
 > <details><summary>Réponse</summary>
 >
-> $50\,000 / 128 = 390{,}6$ : **391** mini-batches (le dernier n'a que 80 images), donc 391 mises à jour ; **390** sans le dernier.
+> $50\ 000 / 128 = 390{,}6$ : **391** mini-batches (le dernier n'a que 80 images), donc 391 mises à jour ; **390** sans le dernier.
 >
 > </details>
 
@@ -602,7 +602,7 @@ Le learning rate de l'epoch $e$ vaut
 
 $$\eta_e = \eta_0 \cdot \lambda(e),$$
 
-où $e$ compte les appels à `scheduler.step()` déjà faits. Un planning linéaire avec plancher, $\lambda(e) = \max(0{,}1 ;\ 1 - 0{,}01\,e)$, part de $\eta_0$ et descend jusqu'à $0{,}1\,\eta_0$ (✏️ 23.7). On appelle `scheduler.step()` **une fois par epoch**, **après** les `optimizer.step()` de l'epoch ; `scheduler.get_last_lr()` rend le learning rate en cours.
+où $e$ compte les appels à `scheduler.step()` déjà faits. Un planning linéaire avec plancher, $\lambda(e) = \max(0{,}1 ;\ 1 - 0{,}01 \cdot e)$, part de $\eta_0$ et descend jusqu'à $0{,}1 \cdot \eta_0$ (✏️ 23.7). On appelle `scheduler.step()` **une fois par epoch**, **après** les `optimizer.step()` de l'epoch ; `scheduler.get_last_lr()` rend le learning rate en cours.
 
 ```python
 optimizer = torch.optim.SGD(model.parameters(), lr=1.0, momentum=0.9)
@@ -647,7 +647,7 @@ model.load_state_dict(torch.load("best.pt", weights_only=True))    # back to the
 
 > ⚠️ **Piège classique — s'arrêter ne suffit pas** — À l'arrêt, le modèle a les poids de la **dernière** epoch entraînée, `patience` epochs après la meilleure. Sans recharger le meilleur checkpoint (ce que Keras appelle `restore_best_weights`), on livre un modèle déjà en train de surapprendre.
 
-> 🧮 **Rappel maths — combien de calculs par epoch ?** — La passe avant coûte environ 2 opérations (une multiplication, une addition) par poids et par exemple, la passe arrière environ le double : $\text{FLOP}_{\text{epoch}} \approx 6 \times P \times N$ pour $P$ paramètres et $N$ exemples. Exemple : $10^5$ paramètres sur $10^4$ exemples, $6 \times 10^9$ opérations, une seconde ou deux sur un CPU (🧮 23.8).
+> 🧮 **Rappel maths — combien de calculs par epoch ?** — La passe avant coûte environ 2 opérations (une multiplication, une addition) par poids et par exemple, la passe arrière environ le double : $\text{FLOP}_ {\text{epoch}} \approx 6 \times P \times N$ pour $P$ paramètres et $N$ exemples. Exemple : $10^5$ paramètres sur $10^4$ exemples, $6 \times 10^9$ opérations, une seconde ou deux sur un CPU (🧮 23.8).
 
 ## 23.11 · La reproductibilité
 

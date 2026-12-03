@@ -90,8 +90,8 @@ On donne $\Phi(1) = 0{,}8413$ (la fonction de répartition de $\mathcal{N}(0, 1)
 a) La valeur de $\mathrm{SiLU}(-0{,}5)$ (4 décimales).
 b) Vrai ou faux : SiLU est croissante sur toute la droite réelle.
 c) La valeur de $\mathrm{GELU}(1)$ (4 décimales).
-d) On note $\mathrm{swish}_\beta(z) = z\,\sigma(\beta z)$. Quand $\beta \to +\infty$, $\mathrm{swish}_\beta$ tend vers : (A) ReLU ; (B) l'identité ; (C) la marche de Heaviside ; (D) $z \mapsto z/2$.
-e) Pour $\beta = 0$, $\mathrm{swish}_\beta$ vaut (mêmes choix) : (A) ReLU ; (B) l'identité ; (C) la marche de Heaviside ; (D) $z \mapsto z/2$.
+d) On note $\mathrm{swish}_ \beta(z) = z \cdot \sigma(\beta z)$. Quand $\beta \to +\infty$, $\mathrm{swish}_ \beta$ tend vers : (A) ReLU ; (B) l'identité ; (C) la marche de Heaviside ; (D) $z \mapsto z/2$.
+e) Pour $\beta = 0$, $\mathrm{swish}_ \beta$ vaut (mêmes choix) : (A) ReLU ; (B) l'identité ; (C) la marche de Heaviside ; (D) $z \mapsto z/2$.
 
 ### 17.Q10 — Reconnaître six courbes de la galerie 🧠 ⏱️ 3 min
 *Fiche §17.7 (la carte du chapitre)*
@@ -159,9 +159,9 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 **Prérequis :** 0B (produit matriciel) · ch. 16 (passe avant, $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$) · fiche §17.2 (encadré sur la composition) · **Parcours :** R, M
 
 Un réseau 3-2-2-1 n'a aucune activation. Dans la convention du ch. 16 (une ligne $\mathbf{x}$, $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$), ses paramètres sont
-$$\mathbf{W}_1 = \begin{pmatrix} 1 & -2 \\ 0 & 1 \\ 3 & 1 \end{pmatrix}, \quad \mathbf{b}_1 = (1 ;\ -1), \quad \mathbf{W}_2 = \begin{pmatrix} 2 & 1 \\ -1 & 3 \end{pmatrix}, \quad \mathbf{b}_2 = (0 ;\ 2), \quad \mathbf{W}_3 = \begin{pmatrix} 1 \\ -2 \end{pmatrix}, \quad b_3 = 0{,}5.$$
+$$\mathbf W_1 = \begin{pmatrix} 1 & -2 \cr 0 & 1 \cr 3 & 1 \end{pmatrix}, \quad \mathbf b_1 = (1 ;\ -1), \quad \mathbf W_2 = \begin{pmatrix} 2 & 1 \cr -1 & 3 \end{pmatrix}, \quad \mathbf b_2 = (0 ;\ 2), \quad \mathbf W_3 = \begin{pmatrix} 1 \cr -2 \end{pmatrix}, \quad b_3 = 0{,}5.$$
 
-a) Les trois poids du neurone unique équivalent, $\mathbf{W}_1\mathbf{W}_2\mathbf{W}_3$ (une liste de trois nombres).
+a) Les trois poids du neurone unique équivalent, $\mathbf W_1\mathbf W_2\mathbf W_3$ (une liste de trois nombres).
 b) Son biais.
 c) La sortie du réseau pour $\mathbf{x} = (1 ;\ 2 ;\ -1)$.
 d) On ajoute ReLU après **chacune** des deux couches cachées (pas en sortie). La sortie pour le même $\mathbf{x}$.
@@ -188,9 +188,9 @@ Dans ta copie : quelles fonctions sont égales en $z = 1{,}5$, et pourquoi ? Laq
 
 Une application $g : \mathbb{R}^{n} \to \mathbb{R}^{m}$ est **affine** s'il existe une matrice $\mathbf{W}$ de forme $(n, m)$ et un vecteur $\mathbf{b}$ de taille $m$ tels que $g(\mathbf{x}) = \mathbf{x}\mathbf{W} + \mathbf{b}$ pour toute ligne $\mathbf{x}$. Réponds dans ta copie.
 
-1. Montre que la composée de deux applications affines $\mathbf{x} \mapsto \mathbf{x}\mathbf{W}_1 + \mathbf{b}_1$ puis $\mathbf{h} \mapsto \mathbf{h}\mathbf{W}_2 + \mathbf{b}_2$ est affine, et donne sa matrice et son vecteur, avec leurs formes.
-2. Montre par récurrence qu'un réseau de $L$ couches sans activation est affine, et écris son biais équivalent en fonction des $\mathbf{b}_\ell$ et des $\mathbf{W}_\ell$.
-3. Montre qu'une fonction $f : \mathbb{R} \to \mathbb{R}$ est affine si et seulement si $f(u + v) = f(u) + f(v) - f(0)$ pour tous $u, v$ et $f(\lambda u) - f(0) = \lambda\,(f(u) - f(0))$ pour tout réel $\lambda$. Trouve deux nombres $u$ et $v$ qui montrent que ReLU n'est pas affine.
+1. Montre que la composée de deux applications affines $\mathbf{x} \mapsto \mathbf{x}\mathbf W_1 + \mathbf b_1$ puis $\mathbf{h} \mapsto \mathbf{h}\mathbf W_2 + \mathbf b_2$ est affine, et donne sa matrice et son vecteur, avec leurs formes.
+2. Montre par récurrence qu'un réseau de $L$ couches sans activation est affine, et écris son biais équivalent en fonction des $\mathbf b_\ell$ et des $\mathbf W_\ell$.
+3. Montre qu'une fonction $f : \mathbb{R} \to \mathbb{R}$ est affine si et seulement si $f(u + v) = f(u) + f(v) - f(0)$ pour tous $u, v$ et $f(\lambda u) - f(0) = \lambda \cdot (f(u) - f(0))$ pour tout réel $\lambda$. Trouve deux nombres $u$ et $v$ qui montrent que ReLU n'est pas affine.
 4. Une leaky ReLU de pente $\alpha$ : pour quelles valeurs de $\alpha$ est-elle affine ?
 5. Un réseau a une entrée $x$, une couche cachée de $k$ neurones ReLU et une sortie sans activation. Montre que sa sortie est une fonction continue de $x$, affine par morceaux, avec au plus $k + 1$ morceaux. Où sont les coudes ?
 6. La composée de deux fonctions continues affines par morceaux est-elle continue et affine par morceaux ? Qu'en déduis-tu pour un réseau ReLU de plusieurs couches cachées, d'une entrée ? (Pense aux sommes pondérées : une combinaison linéaire de fonctions continues affines par morceaux l'est aussi.)
@@ -201,11 +201,11 @@ Une application $g : \mathbb{R}^{n} \to \mathbb{R}^{m}$ est **affine** s'il exis
 
 Réponds dans ta copie.
 
-1. Montre que $\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$.
-2. Montre que $\tanh(z) = 2\sigma(2z) - 1$, puis que $\tanh'(z) = 1 - \tanh^2(z)$ et que $\tanh'(z) = 4\,\sigma'(2z)$.
+1. Montre que $\sigma'(z) = \sigma(z) \cdot (1 - \sigma(z))$.
+2. Montre que $\tanh(z) = 2\sigma(2z) - 1$, puis que $\tanh'(z) = 1 - \tanh^2(z)$ et que $\tanh'(z) = 4 \cdot \sigma'(2z)$.
 3. Montre que $\mathrm{softplus}'(z) = \sigma(z)$.
-4. Montre que $\sigma''(z) = \sigma'(z)\,(1 - 2\sigma(z))$, et déduis-en où $\sigma'$ atteint son maximum, et sa valeur.
-5. Montre que $\mathrm{SiLU}'(z) = \sigma(z)\,\big(1 + z\,(1 - \sigma(z))\big)$.
+4. Montre que $\sigma''(z) = \sigma'(z) \cdot (1 - 2\sigma(z))$, et déduis-en où $\sigma'$ atteint son maximum, et sa valeur.
+5. Montre que $\mathrm{SiLU}'(z) = \sigma(z) \cdot \big(1 + z \cdot (1 - \sigma(z))\big)$.
 
 Vérifications numériques (les valeurs sont exactes ; $\sigma(\ln 3) = 3/4$, par exemple) :
 
@@ -222,13 +222,13 @@ f) $\mathrm{SiLU}'(\ln 3)$ (4 décimales).
 
 a) Le maxout des trois droites $-2z - 1$, $0{,}5z - 0{,}5$ et $3z - 4$ forme une cuvette penchée. Les abscisses de ses deux coudes, dans l'ordre croissant (une liste).
 b) La valeur minimale de ce maxout.
-c) La bosse « chapeau » $h(z) = \max(0,\ 1 - |z|)$ s'écrit $h(z) = a\,\mathrm{ReLU}(z + 1) + b\,\mathrm{ReLU}(z) + c\,\mathrm{ReLU}(z - 1)$. Les trois coefficients $[a, b, c]$ (une liste).
+c) La bosse « chapeau » $h(z) = \max(0,\ 1 - |z|)$ s'écrit $h(z) = a\ \mathrm{ReLU}(z + 1) + b\ \mathrm{ReLU}(z) + c\ \mathrm{ReLU}(z - 1)$. Les trois coefficients $[a, b, c]$ (une liste).
 d) Vrai ou faux : un maxout d'une seule variable peut reproduire la bosse $h$.
 
 Dans ta copie :
 1. Donne deux droites dont le maxout est $|z|$, puis écris $|z|$ avec deux ReLU.
 2. Trace la cuvette de a), en marquant ses trois morceaux et leurs coudes.
-3. Montre qu'un maximum de fonctions affines est convexe (pour $0 \le t \le 1$, compare la valeur au point $tu + (1 - t)v$ avec $t\,f(u) + (1 - t)\,f(v)$), et déduis-en la réponse à d).
+3. Montre qu'un maximum de fonctions affines est convexe (pour $0 \le t \le 1$, compare la valeur au point $tu + (1 - t)v$ avec $t \cdot f(u) + (1 - t) \cdot f(v)$), et déduis-en la réponse à d).
 4. Avec quoi, dans un réseau, peut-on quand même obtenir une bosse ?
 
 ### Ex 17.6 — Softmax à la main : translation, température, rapports ✏️ ★★ ⏱️ 20 min
@@ -252,12 +252,12 @@ Dans ta copie : compare a) avec l'estimation « un peu moins de 2 fois » qu'on 
 
 On note $\mathbf{p} = \mathrm{softmax}(\mathbf{z})$ pour $\mathbf{z} \in \mathbb{R}^K$, et $S = \sum_j e^{z_j}$. Réponds dans ta copie.
 
-1. Avec la règle du quotient, montre que $\partial p_i / \partial z_i = p_i\,(1 - p_i)$ et que $\partial p_i / \partial z_j = -p_i\,p_j$ pour $j \ne i$.
+1. Avec la règle du quotient, montre que $\partial p_i / \partial z_i = p_i \cdot (1 - p_i)$ et que $\partial p_i / \partial z_j = -p_i \cdot p_j$ pour $j \ne i$.
 2. Écris la Jacobienne sous la forme $\mathbf{J} = \mathrm{diag}(\mathbf{p}) - \mathbf{p}^\top\mathbf{p}$. Montre qu'elle est symétrique et que chacune de ses lignes somme à 0. Relie cette dernière propriété à l'invariance par décalage de la softmax. $\mathbf{J}$ est-elle inversible ?
 3. Pour $K = 2$, montre que $p_1 = \sigma(z_1 - z_2)$, et relie $J_{11}$ à la dérivée de la sigmoïde.
 4. La loss d'un exemple de classe $y$ est $\mathcal{L} = -\log p_y$. Montre de deux façons que $\partial \mathcal{L} / \partial z_j = p_j - \mathbb{1}[j = y]$ : avec la règle de la chaîne et $\mathbf{J}$, puis directement à partir de $\mathcal{L} = -z_y + \log S$.
 5. Calcule $\mathbf{p}$ et $\mathbf{J}$ pour $\mathbf{z} = (0 ;\ \ln 2 ;\ \ln 3)$, en fractions.
-6. Un modèle de langage a un vocabulaire de $K = 50\,000$ tokens. Combien de cases a $\mathbf{J}$ pour un seul exemple ? Combien d'opérations faut-il, à un facteur près, pour calculer le produit $\mathbf{g}\,\mathbf{J}$ d'un vecteur ligne $\mathbf{g}$ par $\mathbf{J}$, sans former $\mathbf{J}$ ? (Écris $\mathbf{g}\,\mathbf{J}$ avec $\mathbf{p}$ et le nombre $\mathbf{g}\cdot\mathbf{p}$.)
+6. Un modèle de langage a un vocabulaire de $K = 50\ 000$ tokens. Combien de cases a $\mathbf{J}$ pour un seul exemple ? Combien d'opérations faut-il, à un facteur près, pour calculer le produit $\mathbf{g}\mathbf{J}$ d'un vecteur ligne $\mathbf{g}$ par $\mathbf{J}$, sans former $\mathbf{J}$ ? (Écris $\mathbf{g}\mathbf{J}$ avec $\mathbf{p}$ et le nombre $\mathbf{g}\cdot\mathbf{p}$.)
 
 ### Ex 17.8 — Fermi : une activation coûte-t-elle cher face au produit matriciel ? 🧮 ★★ ⏱️ 15 min
 **Objectif :** estimer ce que coûtent une activation et le produit matriciel qui la précède, en opérations et en temps.
@@ -300,7 +300,7 @@ Lis l'article de D. Hendrycks et K. Gimpel, [« Gaussian Error Linear Units (GEL
 1. Comment les auteurs définissent-ils GELU ? Explique leur motivation probabiliste (le masque aléatoire et son espérance), et ce qui la rapproche du dropout et de ReLU.
 2. Quelles approximations proposent-ils ? Calcule, avec la formule exacte et l'approximation par tanh, $\mathrm{GELU}(1)$ et l'écart entre les deux (prends $\Phi(1) = 0{,}841345$).
 3. Sur quelles tâches comparent-ils GELU à ReLU et à ELU ? Que concluent-ils ? Quel conseil pratique donnent-ils sur l'optimiseur ?
-4. Que dit l'article de la SiLU ($x\,\sigma(x)$), et de son histoire avec swish ?
+4. Que dit l'article de la SiLU ($x \cdot \sigma(x)$), et de son histoire avec swish ?
 5. Quelles limites vois-tu à ces expériences ? Qu'est-ce qui a fait de GELU l'activation des Transformers (l'encadré 🕰️ de la fiche t'aide à répondre) ?
 
 <a id="entretien"></a>

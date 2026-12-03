@@ -244,7 +244,7 @@ def figure_q_update() -> None:
     row(1.9, q_next, "ligne de $s'$", best, C[0], "la meilleure action de $s'$ : $a_2$, une autre colonne")
     ax.add_patch(FancyArrowPatch((4.1, 2.55), (2.6, 3.35), arrowstyle="-|>", mutation_scale=14, color=C[0], lw=1.4,
                                  connectionstyle="arc3,rad=0.25"))
-    ax.text(0.2, 1.05, f"cible  $y = r + \\gamma\\,\\max_{{a'}} Q(s', a')$ = {fr(r, 1)} + {fr(gamma, 1)} × "
+    ax.text(0.2, 1.05, f"cible  $y = r + \\gamma \\cdot \\max_{{a'}} Q(s', a')$ = {fr(r, 1)} + {fr(gamma, 1)} × "
             f"{fr(max(q_next), 1)} = {fr(target, 1)}", ha="left", va="center", fontsize=10.5, color=INK)
     ax.text(0.2, 0.45, f"$Q(s, a_1) \\leftarrow$ {fr(q_s[a], 1)} + {fr(alpha, 1)} × ({fr(target, 1)} − "
             f"{fr(q_s[a], 1)}) = {fr(new, 2)}        ($r$ = {fr(r, 1)}, $\\gamma$ = {fr(gamma, 1)}, "

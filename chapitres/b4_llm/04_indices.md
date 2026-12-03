@@ -197,12 +197,12 @@ Relis « LoRA », « Ce que dit chaque morceau » et « Fusionner l'adaptateur �
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathbf{W}' = \mathbf{W} + \frac{\alpha}{r}\mathbf{B}\mathbf{A}$, $\mathbf{W}$ gelée, $\mathbf{B}_0 = 0$ ; une matrice $d \times k$ reçoit $r(d + k)$ paramètres entraînables. La fusion calcule $\mathbf{W}'$ une fois pour toutes.
+$\mathbf{W}' = \mathbf{W} + \frac{\alpha}{r}\mathbf{B}\mathbf{A}$, $\mathbf{W}$ gelée, $\mathbf B_0 = 0$ ; une matrice $d \times k$ reçoit $r(d + k)$ paramètres entraînables. La fusion calcule $\mathbf{W}'$ une fois pour toutes.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **B** : $\mathbf{W}$ est gelée ; seuls $\mathbf{A}$ et $\mathbf{B}$ reçoivent des gradients. Pour b), que vaut $\mathbf{B}_0\mathbf{A}_0$ ? Pour c), calcule $4 \times (512 + 512)$. Pour d), que devient la branche après la fusion ? Pour e), calcule $\alpha/r$ avec les valeurs de la question.
+a) **B** : $\mathbf{W}$ est gelée ; seuls $\mathbf{A}$ et $\mathbf{B}$ reçoivent des gradients. Pour b), que vaut $\mathbf B_0\mathbf A_0$ ? Pour c), calcule $4 \times (512 + 512)$. Pour d), que devient la branche après la fusion ? Pour e), calcule $\alpha/r$ avec les valeurs de la question.
 
 </details>
 
@@ -273,7 +273,7 @@ Relis au ch. 13 les k plus proches voisins et leurs distances, puis « La recher
 </details>
 <details><summary>Indice 2</summary>
 
-$\cos(\mathbf{a}, \mathbf{b}) = \mathbf{a} \cdot \mathbf{b} / (\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert)$ ; la distance euclidienne est la racine de la somme des carrés des écarts. Un produit scalaire de dimension $d$ demande $d$ multiplications.
+$\cos(\mathbf{a}, \mathbf{b}) = \mathbf{a} \cdot \mathbf{b} / (\lVert\mathbf{a}\rVert\thinspace\lVert\mathbf{b}\rVert)$ ; la distance euclidienne est la racine de la somme des carrés des écarts. Un produit scalaire de dimension $d$ demande $d$ multiplications.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -300,7 +300,7 @@ La table des tokens a $V \times d$ paramètres, comptée une fois avec des poids
 </details>
 <details><summary>Indice 3</summary>
 
-a) $49\,152 \times 576 =$ **28 311 552**. Pour b), divise a) par $N$ et multiplie par 100. Pour c), d) et e), multiplie $N$ par 4, 2 et 0,5, puis divise par $10^6$. Pour f), calcule $2 \times 30 \times (3 \times 64) \times 2$. Pour g), multiplie f) par 8 192 tokens. Pour h), compare g) et d). Pour i), calcule $(2 \times 10^9 - 2N) / (\text{f)} \times 8\,192)$ et garde la partie entière. Pour j), calcule $\frac{64}{8{,}4} \times \frac{1\,976\,131\,328}{4N}$. Pour k), compare c) à 1 000 Mo.
+a) $49\ 152 \times 576 =$ **28 311 552**. Pour b), divise a) par $N$ et multiplie par 100. Pour c), d) et e), multiplie $N$ par 4, 2 et 0,5, puis divise par $10^6$. Pour f), calcule $2 \times 30 \times (3 \times 64) \times 2$. Pour g), multiplie f) par 8 192 tokens. Pour h), compare g) et d). Pour i), calcule $(2 \times 10^9 - 2N) / (\text{f)} \times 8\ 192)$ et garde la partie entière. Pour j), calcule $\frac{64}{8{,}4} \times \frac{1\ 976\ 131\ 328}{4N}$. Pour k), compare c) à 1 000 Mo.
 
 </details>
 
@@ -336,7 +336,7 @@ Une matrice $d \times k$ (sorties × entrées) reçoit $r(d + k)$ paramètres. F
 </details>
 <details><summary>Indice 3</summary>
 
-a) $8 \times (896 + 896) =$ **14 336**. Pour b), divise par $896^2$. Pour c), calcule $8 \times (128 + 896)$, puis divise par $128 \times 896$. Pour d), additionne les quatre matrices. Pour e), multiplie par 24. Pour f), calcule $100 \times \text{e)} / (494\,032\,768 + \text{e)})$. Pour g), ajoute à d) trois matrices du MLP, $896 \to 4\,864$ ou l'inverse, puis multiplie par 24. Pour h), regarde comment $r(d + k)$ dépend de $r$. Pour i), multiplie e) par 4 octets. Pour j), résous $r \times 1\,792 \ge 896^2$. Pour k), compare b) et c).
+a) $8 \times (896 + 896) =$ **14 336**. Pour b), divise par $896^2$. Pour c), calcule $8 \times (128 + 896)$, puis divise par $128 \times 896$. Pour d), additionne les quatre matrices. Pour e), multiplie par 24. Pour f), calcule $100 \times \text{e)} / (494\ 032\ 768 + \text{e)})$. Pour g), ajoute à d) trois matrices du MLP, $896 \to 4\ 864$ ou l'inverse, puis multiplie par 24. Pour h), regarde comment $r(d + k)$ dépend de $r$. Pour i), multiplie e) par 4 octets. Pour j), résous $r \times 1\ 792 \ge 896^2$. Pour k), compare b) et c).
 
 </details>
 
@@ -367,7 +367,7 @@ Relis « De TF-IDF à BM25 », ses quatre idées et l'exemple chiffré (§204.6)
 </details>
 <details><summary>Indice 2</summary>
 
-Calcule une fois pour toutes $N$, $\overline{|d|}$, $n_t$ et l'idf de chaque terme de la requête. Pour chaque document et chaque terme présent, calcule le dénominateur $f + k_1(1 - b + b\,|d|/\overline{|d|})$, puis la contribution $\operatorname{idf} \times f(k_1 + 1)/\text{dénominateur}$ ; additionne les contributions des deux termes.
+Calcule une fois pour toutes $N$, $\overline{|d|}$, $n_t$ et l'idf de chaque terme de la requête. Pour chaque document et chaque terme présent, calcule le dénominateur $f + k_1(1 - b + b\thinspace|d|/\overline{|d|})$, puis la contribution $\operatorname{idf} \times f(k_1 + 1)/\text{dénominateur}$ ; additionne les contributions des deux termes.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -385,12 +385,12 @@ Relis l'encadré 🧮 sur le rang et « LoRA » (§204.8), le rappel de l'énonc
 </details>
 <details><summary>Indice 2</summary>
 
-Pour 1, la colonne $j$ de $\mathbf{B}\mathbf{A}$ vaut $\mathbf{B}$ fois la colonne $j$ de $\mathbf{A}$. Pour 3, la branche est $\mathbf{h}_2 = s\,\mathbf{B}\mathbf{u}$ avec $\mathbf{u} = \mathbf{A}\mathbf{x}$ : applique le rappel à $\mathbf{B}$ (avec $s\,\mathbf{u}$), puis à $\mathbf{u}$, puis à $\mathbf{A}$. Pour 4 et 5, remplace $\mathbf{B}$ par 0 dans tes formules. Pour 6 (c), la variance d'une somme de $r$ termes indépendants est la somme de leurs variances (ch. 2).
+Pour 1, la colonne $j$ de $\mathbf{B}\mathbf{A}$ vaut $\mathbf{B}$ fois la colonne $j$ de $\mathbf{A}$. Pour 3, la branche est $\mathbf h_2 = s \cdot \mathbf{B}\mathbf{u}$ avec $\mathbf{u} = \mathbf{A}\mathbf{x}$ : applique le rappel à $\mathbf{B}$ (avec $s \cdot \mathbf{u}$), puis à $\mathbf{u}$, puis à $\mathbf{A}$. Pour 4 et 5, remplace $\mathbf{B}$ par 0 dans tes formules. Pour 6 (c), la variance d'une somme de $r$ termes indépendants est la somme de leurs variances (ch. 2).
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. La colonne $j$ de $\mathbf{B}\mathbf{A}$ est $\sum_{i=1}^{r} A_{ij}\,\mathbf{b}_i$, une combinaison des $r$ colonnes $\mathbf{b}_1, \dots, \mathbf{b}_r$ de $\mathbf{B}$ : toutes les colonnes vivent dans un espace engendré par $r$ vecteurs, donc le rang est au plus $r$ ; multiplier par $s$ ne le change pas. Pour la condition, compare $r(d + k)$ et $dk$. Pour 2, remplace $\mathbf{B}$ par 0 dans $\mathbf{h}$, puis dans les gradients de la question 3. Pour 3, pose $\partial L/\partial \mathbf{B} = s\,\mathbf{g}\,\mathbf{u}^\top$ et $\partial L/\partial \mathbf{u} = s\,\mathbf{B}^\top\mathbf{g}$, puis applique le rappel à $\mathbf{u} = \mathbf{A}\mathbf{x}$. Pour 4, écris $\mathbf{B}_1 = \mathbf{B}_0 - \eta\,\partial L/\partial \mathbf{B}$ et multiplie par $s\,\mathbf{A}_0$. Pour 5, commence par $\mathbf{A}_0\mathbf{x}$ et $s$. Pour 6, (a) regarde la puissance de $s$ dans la question 4 ; (b) si $\Delta\mathbf{B}$ ne dépend plus de $s$, combien de facteurs $s$ restent ? (c) l'écart-type d'une somme de $r$ termes de même variance grandit comme une puissance de $r$ : laquelle ?
+1. La colonne $j$ de $\mathbf{B}\mathbf{A}$ est $\sum_{i=1}^{r} A_{ij} \cdot \mathbf b_i$, une combinaison des $r$ colonnes $\mathbf b_1, \dots, \mathbf b_r$ de $\mathbf{B}$ : toutes les colonnes vivent dans un espace engendré par $r$ vecteurs, donc le rang est au plus $r$ ; multiplier par $s$ ne le change pas. Pour la condition, compare $r(d + k)$ et $dk$. Pour 2, remplace $\mathbf{B}$ par 0 dans $\mathbf{h}$, puis dans les gradients de la question 3. Pour 3, pose $\partial L/\partial \mathbf{B} = s \cdot \mathbf{g}\mathbf{u}^\top$ et $\partial L/\partial \mathbf{u} = s \cdot \mathbf{B}^\top\mathbf{g}$, puis applique le rappel à $\mathbf{u} = \mathbf{A}\mathbf{x}$. Pour 4, écris $\mathbf B_1 = \mathbf B_0 - \eta \cdot \partial L/\partial \mathbf{B}$ et multiplie par $s \cdot \mathbf A_0$. Pour 5, commence par $\mathbf A_0\mathbf{x}$ et $s$. Pour 6, (a) regarde la puissance de $s$ dans la question 4 ; (b) si $\Delta\mathbf{B}$ ne dépend plus de $s$, combien de facteurs $s$ restent ? (c) l'écart-type d'une somme de $r$ termes de même variance grandit comme une puissance de $r$ : laquelle ?
 
 </details>
 
@@ -403,12 +403,12 @@ Relis « Les coûts » (§204.10), « Vitesse sur CPU » (§204.2), les quatre �
 </details>
 <details><summary>Indice 2</summary>
 
-Tokens par question $=$ consignes $+ k \times$ (mots par passage $\times$ fertilité) $+$ question ; par mois, multiplie par le nombre de questions. Coût $=$ millions de tokens d'entrée $\times$ prix d'entrée $+$ millions de tokens de sortie $\times$ prix de sortie. Latence locale $=$ tokens d'entrée / vitesse de prefill $+$ tokens de sortie / vitesse de génération. Capacité $= 3\,600$ s / latence.
+Tokens par question $=$ consignes $+ k \times$ (mots par passage $\times$ fertilité) $+$ question ; par mois, multiplie par le nombre de questions. Coût $=$ millions de tokens d'entrée $\times$ prix d'entrée $+$ millions de tokens de sortie $\times$ prix de sortie. Latence locale $=$ tokens d'entrée / vitesse de prefill $+$ tokens de sortie / vitesse de génération. Capacité $= 3\ 600$ s / latence.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. Un passage fait $200 \times 1{,}3 = 260$ tokens : l'entrée vaut $200 + 5 \times 260 + 40 = 1\,540$ tokens, la sortie 120 ; il y a $3\,000 \times 21 = 63\,000$ questions par mois. Pour 2, applique les deux tarifs aux totaux mensuels. Pour 3, API : $0{,}5 + 120/60$ ; local : $1\,540/150 + 120/8$. Pour 4, divise 3 600 s par la latence locale, puis le débit demandé (questions par heure) par ce résultat ; une VM de 8 cœurs a une latence 4 fois plus petite ; coût $= 0{,}40 \times$ heures. Pour 5, refais l'entrée avec 3 passages. Pour 6 et 7, pense aux données, à la disponibilité et à ce que l'on n'a pas compté (ingénieurs, essais, embeddings, pics).
+1. Un passage fait $200 \times 1{,}3 = 260$ tokens : l'entrée vaut $200 + 5 \times 260 + 40 = 1\ 540$ tokens, la sortie 120 ; il y a $3\ 000 \times 21 = 63\ 000$ questions par mois. Pour 2, applique les deux tarifs aux totaux mensuels. Pour 3, API : $0{,}5 + 120/60$ ; local : $1\ 540/150 + 120/8$. Pour 4, divise 3 600 s par la latence locale, puis le débit demandé (questions par heure) par ce résultat ; une VM de 8 cœurs a une latence 4 fois plus petite ; coût $= 0{,}40 \times$ heures. Pour 5, refais l'entrée avec 3 passages. Pour 6 et 7, pense aux données, à la disponibilité et à ce que l'on n'a pas compté (ingénieurs, essais, embeddings, pics).
 
 </details>
 
@@ -479,12 +479,12 @@ Lis d'abord le résumé et la figure 1 ; la fiche (§204.8) suit l'article pour 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour les comptes, reprends ta méthode de ✏️ B4.3 : GPT-3 a 96 couches de $d_{\text{model}} = 12\,288$, et l'article traite chaque matrice d'attention comme $d_{\text{model}} \times d_{\text{model}}$. Un facteur de réduction est un rapport ; une « accélération » de l'entraînement se lit sur le temps par token, l'inverse du débit.
+Pour les comptes, reprends ta méthode de ✏️ B4.3 : GPT-3 a 96 couches de $d_{\text{model}} = 12\ 288$, et l'article traite chaque matrice d'attention comme $d_{\text{model}} \times d_{\text{model}}$. Un facteur de réduction est un rapport ; une « accélération » de l'entraînement se lit sur le temps par token, l'inverse du débit.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. Chaque tâche demanderait sa copie complète de 175 milliards de paramètres ; les adaptateurs ajoutent des couches traitées l'une après l'autre (de la latence), l'optimisation du prompt est difficile et prend une partie de la séquence. Pour le tableau 1, regarde la colonne où le batch et la séquence sont les plus petits. Pour 2, relis le deuxième paragraphe de l'introduction. Pour 3, relis les deux paragraphes qui suivent l'équation (3). Pour 4, calcule $2 \times 96 \times 12\,288 \times 8$, puis multiplie par 2 octets. Pour 5, divise 175 255,8 millions par le budget de la question 4 ; calcule le rapport et l'écart relatif des deux débits. Pour 6, relis la fin de l'annexe D.4. Pour 7, relis la phrase sous le tableau 6 et la note 6. Pour 8, divise $\lVert\Delta\mathbf{W}_q\rVert_F$ par $\lVert\mathbf{U}^\top\mathbf{W}_q\mathbf{V}^\top\rVert_F$ pour $r = 4$. Pour 9, compare à la fiche : `target_modules`, `lora_alpha`, rsLoRA, DoRA, QLoRA.
+1. Chaque tâche demanderait sa copie complète de 175 milliards de paramètres ; les adaptateurs ajoutent des couches traitées l'une après l'autre (de la latence), l'optimisation du prompt est difficile et prend une partie de la séquence. Pour le tableau 1, regarde la colonne où le batch et la séquence sont les plus petits. Pour 2, relis le deuxième paragraphe de l'introduction. Pour 3, relis les deux paragraphes qui suivent l'équation (3). Pour 4, calcule $2 \times 96 \times 12\ 288 \times 8$, puis multiplie par 2 octets. Pour 5, divise 175 255,8 millions par le budget de la question 4 ; calcule le rapport et l'écart relatif des deux débits. Pour 6, relis la fin de l'annexe D.4. Pour 7, relis la phrase sous le tableau 6 et la note 6. Pour 8, divise $\lVert\Delta\mathbf W_q\rVert_F$ par $\lVert\mathbf{U}^\top\mathbf W_q\mathbf{V}^\top\rVert_F$ pour $r = 4$. Pour 9, compare à la fiche : `target_modules`, `lora_alpha`, rsLoRA, DoRA, QLoRA.
 
 </details>
 
@@ -542,7 +542,7 @@ La formule, puis les trois économies : les paramètres entraînables ($r(d + k)
 </details>
 <details><summary>Indice 3</summary>
 
-Commence par : « On gèle les poids pré-entraînés et on apprend seulement une modification de rang faible, $\Delta\mathbf{W} = \frac{\alpha}{r}\mathbf{B}\mathbf{A}$. » Puis : $\mathbf{B}$ nulle au départ ; un exemple de compte (une matrice $4\,096 \times 4\,096$ avec $r = 8$) ; 16 octets par paramètre entraîné contre 2 pour un paramètre gelé ; un adaptateur de quelques Mo ; la fusion sans latence ; les limites (tâches très éloignées, choix de $r$ et des modules).
+Commence par : « On gèle les poids pré-entraînés et on apprend seulement une modification de rang faible, $\Delta\mathbf{W} = \frac{\alpha}{r}\mathbf{B}\mathbf{A}$. » Puis : $\mathbf{B}$ nulle au départ ; un exemple de compte (une matrice $4\ 096 \times 4\ 096$ avec $r = 8$) ; 16 octets par paramètre entraîné contre 2 pour un paramètre gelé ; un adaptateur de quelques Mo ; la fusion sans latence ; les limites (tâches très éloignées, choix de $r$ et des modules).
 
 </details>
 
@@ -729,7 +729,7 @@ Relis « Découper » et « De TF-IDF à BM25 » (§204.6) et ✏️ B4.5. Le d�
 
 - `chunk_text` : vérifie d'abord les arguments ; les unités sont `text.split()` (mot) ou `list(text)` (caractère), et l'on recolle avec `" ".join` ou `"".join` ; la fenêtre commence à 0, puis avance de `chunk_size - overlap` ; on s'arrête dès qu'une fenêtre atteint la fin (`start + chunk_size >= n`), ce qui donne un seul chunk pour un texte d'exactement `chunk_size` unités ; un texte vide donne une liste vide.
 - `BM25.fit` : `Counter(doc)` pour chaque document (`term_freqs_`), la fréquence de document $n_t$ (un `Counter` sur les ensembles de termes), `doc_len_` en tableau NumPy, `avgdl_` sa moyenne, l'idf de chaque terme par la formule de la docstring.
-- `get_scores` : pour chaque terme de la requête connu du corpus, ajoute $\text{idf} \cdot f (k_1 + 1) / (f + k_1(1 - b + b\,|d|/\overline{|d|}))$ aux documents où $f > 0$ seulement : c'est ce qui évite le 0/0.
+- `get_scores` : pour chaque terme de la requête connu du corpus, ajoute $\text{idf} \cdot f (k_1 + 1) / (f + k_1(1 - b + b\thinspace|d|/\overline{|d|}))$ aux documents où $f > 0$ seulement : c'est ce qui évite le 0/0.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -943,7 +943,7 @@ def run_24(model, defense):
 
 <details><summary>Indice 1</summary>
 
-Relis « LoRA » (§204.8 : la formule, $\mathbf{B}_0 = 0$, $\alpha/r$) et l'exemple NumPy de la fiche, qui calcule déjà la branche et la matrice fusionnée pour des entrées en lignes. En PyTorch, un poids appris est un `nn.Parameter` rangé comme attribut du module ; un poids gelé garde `requires_grad=False`.
+Relis « LoRA » (§204.8 : la formule, $\mathbf B_0 = 0$, $\alpha/r$) et l'exemple NumPy de la fiche, qui calcule déjà la branche et la matrice fusionnée pour des entrées en lignes. En PyTorch, un poids appris est un `nn.Parameter` rangé comme attribut du module ; un poids gelé garde `requires_grad=False`.
 
 </details>
 <details><summary>Indice 2</summary>

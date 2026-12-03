@@ -133,7 +133,7 @@ Une usine a deux machines : A fabrique 60 % des pièces, dont 2 % sont défectue
 ### 5.R2 — Ch. 2 : où la courbe en cloche atteint-elle son maximum ? 🔁 ★ ⏱️ 5 min
 *Ch. 2 (loi normale) · 0B (règle de la chaîne) · parcours R, M*
 
-La densité de la loi normale de moyenne $\mu$ et d'écart-type $\sigma$ est $f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x - \mu)^2}{2\sigma^2}}$.
+La densité de la loi normale de moyenne $\mu$ et d'écart-type $\sigma$ est $f(x) = \frac{1}{\sigma\sqrt{2\pi}} \cdot e^{-\frac{(x - \mu)^2}{2\sigma^2}}$.
 1. Calcule $f'(x)$ avec la règle de la chaîne.
 2. En quel $x$ la dérivée s'annule-t-elle ? Quel est son signe avant et après ? Conclus.
 3. Que vaut le maximum de $f$ pour $\sigma = 2$ (3 décimales) ?
@@ -188,12 +188,12 @@ g) Fais un dessin à main levée : le point $P$, la flèche du gradient, la dire
 **Objectif :** faire des pas de descente et de montée de gradient, et trouver pour quels learning rates la descente converge.
 **Prérequis :** Ex 5.1 · fiche §5.3 (suivre la pente) · **Fil rouge :** synthétique · **Parcours :** R, M
 
-On cherche le minimum de $f(x) = 2(x - 1)^2$ par descente de gradient, $x_{t+1} = x_t - \eta\, f'(x_t)$, en partant de $x_0 = 5$ avec $\eta = 0{,}125$.
+On cherche le minimum de $f(x) = 2(x - 1)^2$ par descente de gradient, $x_{t+1} = x_t - \eta \cdot f'(x_t)$, en partant de $x_0 = 5$ avec $\eta = 0{,}125$.
 
 a) $f'(5)$.
 b) Les trois points suivants, $[x_1, x_2, x_3]$ (valeurs exactes).
 c) Les valeurs $[f(x_0), f(x_1), f(x_2), f(x_3)]$ (valeurs exactes).
-d) **Montée** : on cherche le maximum de $g(x) = 4x - x^2$, avec $x_{t+1} = x_t + \eta\, g'(x_t)$, en partant de $x_0 = -1$ avec $\eta = 0{,}25$. Donne $[x_1, x_2, x_3]$ (valeurs exactes).
+d) **Montée** : on cherche le maximum de $g(x) = 4x - x^2$, avec $x_{t+1} = x_t + \eta \cdot g'(x_t)$, en partant de $x_0 = -1$ avec $\eta = 0{,}25$. Donne $[x_1, x_2, x_3]$ (valeurs exactes).
 e) Retour à $f$, en partant de $x_0 = 5$ mais avec $\eta = 0{,}5$ : donne $[x_1, x_2]$. Que se passe-t-il ensuite ?
 f) Montre dans ta copie que $x_{t+1} - 1 = (1 - 4\eta)(x_t - 1)$. Pour quels $\eta > 0$ la descente se rapproche-t-elle du minimum à chaque pas ? Donne la borne supérieure de ces $\eta$.
 g) Le learning rate qui atteint le minimum en un seul pas, quel que soit le départ.
@@ -245,7 +245,7 @@ Soit $f(x) = x^3$ et un point $a$ ; $f'(a) = 3a^2$. On note $D_+(h) = \frac{f(a 
 **Objectif :** calculer le gradient de la fonction de Rosenbrock, trouver son unique point critique et comprendre pourquoi sa vallée est difficile à descendre.
 **Prérequis :** Ex 5.2 · 0B (règle de la chaîne, dérivées partielles) · fiche §5.4 · **Fil rouge :** Rosenbrock · **Parcours :** M
 
-Soit $f(x, y) = (a - x)^2 + b\,(y - x^2)^2$, avec $a$ et $b > 0$ des constantes.
+Soit $f(x, y) = (a - x)^2 + b \cdot (y - x^2)^2$, avec $a$ et $b > 0$ des constantes.
 1. Calcule $\frac{\partial f}{\partial x}$ et $\frac{\partial f}{\partial y}$ (règle de la chaîne pour le second terme).
 2. Résous $\nabla f = (0, 0)$ : commence par $\frac{\partial f}{\partial y} = 0$. Montre que l'unique point critique est $(a, a^2)$.
 3. Pourquoi $f(x, y) \ge 0$ partout ? Déduis-en que $(a, a^2)$ est le minimum global.

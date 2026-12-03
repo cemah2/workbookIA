@@ -35,7 +35,7 @@ Relis le §28.2.2 de la fiche et l'encadré 🧮 « dériver par rapport à une 
 </details>
 <details><summary>Indice 2</summary>
 
-La formule $\mathbf{x} \leftarrow \mathbf{x} + \eta\,\nabla_{\mathbf{x}}\, a(\mathbf{x})$ dit ce qui bouge. Un optimiseur de PyTorch ne fait que des descentes : comment s'en servir pour monter ? Pour e), demande-toi ce que `requires_grad_(False)` coupe exactement, et ce qu'il laisse.
+La formule $\mathbf{x} \leftarrow \mathbf{x} + \eta \cdot \nabla_{\mathbf{x}} a(\mathbf{x})$ dit ce qui bouge. Un optimiseur de PyTorch ne fait que des descentes : comment s'en servir pour monter ? Pour e), demande-toi ce que `requires_grad_(False)` coupe exactement, et ce qu'il laisse.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -264,7 +264,7 @@ Les convolutions gardent la taille ; seuls les poolings la divisent par 2. Le bl
 </details>
 <details><summary>Indice 3</summary>
 
-a) $64 \times 224 \times 224 = 3\,211\,264$. Pour b), le bloc 4 travaille sur des cartes de $224 / 8$ pixels, avec 512 filtres. Pour c), une matrice $C \times C$. Pour d), divise le nombre de valeurs de l'activation du bloc 1 par $64^2$. Pour e), une matrice symétrique $n \times n$ a $\frac{n(n+1)}{2}$ coefficients distincts. Pour f), le bloc 5 vient après quatre poolings. Pour g), de quoi dépend $C$ ?
+a) $64 \times 224 \times 224 = 3\ 211\ 264$. Pour b), le bloc 4 travaille sur des cartes de $224 / 8$ pixels, avec 512 filtres. Pour c), une matrice $C \times C$. Pour d), divise le nombre de valeurs de l'activation du bloc 1 par $64^2$. Pour e), une matrice symétrique $n \times n$ a $\frac{n(n+1)}{2}$ coefficients distincts. Pour f), le bloc 5 vient après quatre poolings. Pour g), de quoi dépend $C$ ?
 
 </details>
 
@@ -282,7 +282,7 @@ Le coefficient $(i, j)$ de $F F^\top$ est le produit scalaire des lignes $i$ et 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $(1, 0, 2, 1) \cdot (0, 3, 1, 1) = 0 + 0 + 2 + 1 = 3$. Pour b), le produit scalaire de la ligne 2 avec elle-même. Pour c) et d), calcule le produit scalaire puis divise par 12. Pour e), calcule les six coefficients distincts, compte deux fois ceux hors de la diagonale, et divise par 12. Pour f), la normalisation se simplifie : $\frac{(FF^\top)_{12}}{\sqrt{(FF^\top)_{11}(FF^\top)_{22}}}$. Pour g), un retournement réordonne-t-il les positions de la même façon pour les trois cartes ?
+a) $(1, 0, 2, 1) \cdot (0, 3, 1, 1) = 0 + 0 + 2 + 1 = 3$. Pour b), le produit scalaire de la ligne 2 avec elle-même. Pour c) et d), calcule le produit scalaire puis divise par 12. Pour e), calcule les six coefficients distincts, compte deux fois ceux hors de la diagonale, et divise par 12. Pour f), la normalisation se simplifie : $\frac{(FF^\top)_ {12}}{\sqrt{(FF^\top)_ {11}(FF^\top)_ {22}}}$. Pour g), un retournement réordonne-t-il les positions de la même façon pour les trois cartes ?
 
 </details>
 
@@ -295,12 +295,12 @@ Relis le §28.4.1 de la fiche (ce que la matrice de Gram oublie) et la figure de
 </details>
 <details><summary>Indice 2</summary>
 
-1. Écris $(FP)_{ik} = \sum_m F_{im} P_{mk}$ et utilise le fait que la colonne $k$ de $P$ n'a qu'un seul 1. 2. $(AB)^\top = B^\top A^\top$. 4. Cherche deux filtres qui s'allument à la même position, puis déplace l'activation d'un seul. 5. La moyenne des carrés, la variance et la moyenne sont liées par une identité.
+1. Écris $(FP)_ {ik} = \sum_m F_{im} P_{mk}$ et utilise le fait que la colonne $k$ de $P$ n'a qu'un seul 1. 2. $(AB)^\top = B^\top A^\top$. 4. Cherche deux filtres qui s'allument à la même position, puis déplace l'activation d'un seul. 5. La moyenne des carrés, la variance et la moyenne sont liées par une identité.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. La colonne $k$ de $FP$ est une colonne de $F$ ; pour $PP^\top$, calcule $\sum_k P_{ik} P_{jk}$ en distinguant $i = j$ et $i \ne j$. 2. $G(FP) = \frac{1}{CN} F (PP^\top) F^\top$ : conclus avec 1. 3. Quelle propriété de $P$ le calcul utilise-t-il, et une matrice orthogonale l'a-t-elle ? Que fait une rotation aux valeurs ? 4. Prends deux filtres allumés à la même position, puis déplace l'activation d'un seul. 5. $C\,G_{ii} = \frac{1}{N}\sum_k F_{ik}^2$, et $\sigma^2 = \overline{F^2} - \mu^2$ ; pour la seconde question, cherche deux canaux de même moyenne des carrés et de moyennes différentes. 6. Qu'est-ce que la loss de style impose, et qu'est-ce qui décide de la disposition ?
+1. La colonne $k$ de $FP$ est une colonne de $F$ ; pour $PP^\top$, calcule $\sum_k P_{ik} P_{jk}$ en distinguant $i = j$ et $i \ne j$. 2. $G(FP) = \frac{1}{CN} F (PP^\top) F^\top$ : conclus avec 1. 3. Quelle propriété de $P$ le calcul utilise-t-il, et une matrice orthogonale l'a-t-elle ? Que fait une rotation aux valeurs ? 4. Prends deux filtres allumés à la même position, puis déplace l'activation d'un seul. 5. $C \cdot G_{ii} = \frac{1}{N}\sum_k F_{ik}^2$, et $\sigma^2 = \overline{F^2} - \mu^2$ ; pour la seconde question, cherche deux canaux de même moyenne des carrés et de moyennes différentes. 6. Qu'est-ce que la loss de style impose, et qu'est-ce qui décide de la disposition ?
 
 </details>
 
@@ -336,7 +336,7 @@ $\frac{\partial F_{ik}}{\partial F_{ab}} = \delta_{ia}\delta_{kb}$. Dérive le p
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\delta_{ia} F_{jb} + F_{ib}\,\delta_{ja}$. 2. $\frac{\partial E}{\partial F_{ab}} = \sum_{i,j} 2 D_{ij} \frac{\partial D_{ij}}{\partial F_{ab}}$ ; chaque $\delta$ fait disparaître une somme ; reconnais deux produits matriciels, puis utilise $D^\top = D$. 3. $\bigl\lVert \frac{1}{N'} F F^\top - G(\mathbf{s}) \bigr\rVert_F^2 = \frac{1}{N'^2}\bigl\lVert F F^\top - N' G(\mathbf{s}) \bigr\rVert_F^2$ : applique 2 avec $S = N' G(\mathbf{s})$. 4. Reprends la matrice d'écart de l'Ex 28.4 d). 5. Que vaut un produit par $F = 0$ ? Que vaut la dérivée d'une ReLU là où son entrée est négative ? Quels filtres une image uniforme laisse-t-elle éteints ? 6. Comment le gradient passe-t-il des activations aux pixels ?
+1. $\delta_{ia} F_{jb} + F_{ib} \cdot \delta_{ja}$. 2. $\frac{\partial E}{\partial F_{ab}} = \sum_{i,j} 2 D_{ij} \frac{\partial D_{ij}}{\partial F_{ab}}$ ; chaque $\delta$ fait disparaître une somme ; reconnais deux produits matriciels, puis utilise $D^\top = D$. 3. $\bigl\lVert \frac{1}{N'} F F^\top - G(\mathbf{s}) \bigr\rVert_F^2 = \frac{1}{N'^2}\bigl\lVert F F^\top - N' G(\mathbf{s}) \bigr\rVert_F^2$ : applique 2 avec $S = N' G(\mathbf{s})$. 4. Reprends la matrice d'écart de l'Ex 28.4 d). 5. Que vaut un produit par $F = 0$ ? Que vaut la dérivée d'une ReLU là où son entrée est négative ? Quels filtres une image uniforme laisse-t-elle éteints ? 6. Comment le gradient passe-t-il des activations aux pixels ?
 
 </details>
 
@@ -367,12 +367,12 @@ Relis le §28.5 de la fiche et, au ch. 22, le compte des paramètres d'un LSTM.
 </details>
 <details><summary>Indice 2</summary>
 
-Une couche dense de $n$ entrées et $m$ sorties a $(n + 1)\,m$ paramètres ; un embedding de $V$ mots en dimension $d$, $V d$. Pour le LSTM, applique la formule de l'énoncé avec la bonne dimension d'entrée pour chaque couche.
+Une couche dense de $n$ entrées et $m$ sorties a $(n + 1) \cdot m$ paramètres ; un embedding de $V$ mots en dimension $d$, $V d$. Pour le LSTM, applique la formule de l'énoncé avec la bonne dimension d'entrée pour chaque couche.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $(128 + 1) \times 10\,300 = 1\,328\,700$. Pour 2, la première couche reçoit les vecteurs de l'embedding ($d = 100$), la seconde les sorties de la première ($d = 128$). Pour 3, additionne et calcule la part de la sortie. Pour 4, divise le nombre de mots par le nombre de paramètres. Pour 5, les 5 000 mots, plus le token `<unk>`, puis le calcul de la formule. Pour 6, la cross-entropy d'une distribution uniforme sur $V$ mots est $\ln V$ ; que vaut alors $e^{L_{CE}}$ ?
+1. $(128 + 1) \times 10\ 300 = 1\ 328\ 700$. Pour 2, la première couche reçoit les vecteurs de l'embedding ($d = 100$), la seconde les sorties de la première ($d = 128$). Pour 3, additionne et calcule la part de la sortie. Pour 4, divise le nombre de mots par le nombre de paramètres. Pour 5, les 5 000 mots, plus le token `<unk>`, puis le calcul de la formule. Pour 6, la cross-entropy d'une distribution uniforme sur $V$ mots est $\ln V$ ; que vaut alors $e^{L_{CE}}$ ?
 
 </details>
 

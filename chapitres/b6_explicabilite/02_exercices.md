@@ -3,7 +3,7 @@
 > Écris tes réponses dans **ta copie** `mon_travail/b6_explicabilite/06_mes_reponses.md` (créée par `python tools/start_chapter.py B6`), jamais dans ce fichier : il est mis à jour par Claude.
 > Les réponses courtes des **quiz**, des **rappels** et des exercices ✏️ B6.1, B6.3, B6.4 et B6.5 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les dérivations ∂ B6.2 et B6.6, l'estimation 🧮 B6.7, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`.
 > Formats de réponse : un nombre (`0.3` ou `"0,3"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), une liste de nombres pour un vecteur (`[0.5, -1.25]`). Un taux s'écrit comme une proportion (`0.25`), pas en pourcentage.
-> Conventions du chapitre (fiche, encadré 📐) : dans les formules, les features sont numérotées **de 1 à $M$** ; dans le code (ta librairie, shap, scikit-learn), ce sont les **colonnes 0 à $M - 1$** : la feature 1 est la colonne 0, et `phi[0]` est $\phi_1$. Les canaux d'une couche s'écrivent $A^1, A^2, \dots$ dans les formules et `A[0], A[1], …` dans le code. $v(S)$ est la valeur de la coalition $S$ ; $v(\varnothing)$, la valeur de base. Pour l'équité, $\hat{y} \in \{0, 1\}$ est la décision, $y$ la vérité, $p$ un taux de base. Les références juridiques sont un repère de culture professionnelle, pas un conseil juridique.
+> Conventions du chapitre (fiche, encadré 📐) : dans les formules, les features sont numérotées **de 1 à $M$** ; dans le code (ta librairie, shap, scikit-learn), ce sont les **colonnes 0 à $M - 1$** : la feature 1 est la colonne 0, et `phi[0]` est $\phi_1$. Les canaux d'une couche s'écrivent $A^1, A^2, \dots$ dans les formules et `A[0], A[1], …` dans le code. $v(S)$ est la valeur de la coalition $S$ ; $v(\varnothing)$, la valeur de base. Pour l'équité, $\hat{y} \in \lbrace 0, 1\rbrace$ est la décision, $y$ la vérité, $p$ un taux de base. Les références juridiques sont un repère de culture professionnelle, pas un conseil juridique.
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ 🧮 Papier-crayon](#papier) · [🗣️ ⚖️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
 
@@ -38,7 +38,7 @@ e) Un modèle a un R² de validation de 0,83. Après cinq mélanges de la colonn
 
 a) Le modèle $f(x_1, x_2) = x_1 x_2$ ; $x_2$ vaut $-1$ pour la moitié des exemples, $+1$ pour l'autre moitié. La dépendance partielle de $x_1$ est : (A) une droite de pente 1 ; (B) une droite de pente $-1$ ; (C) plate.
 b) Combien de pentes différentes ont les courbes ICE de $x_1$ dans le cas a) ?
-c) Le modèle $f(\mathbf{x}) = 3x_1 + x_2^2$ ; $x_2$ prend les valeurs 0, 1 et 2, chacune pour un tiers des exemples. Que vaut $\operatorname{PD}_1(2)$, la dépendance partielle de $x_1$ en $v = 2$, à 2 décimales ?
+c) Le modèle $f(\mathbf{x}) = 3x_1 + x_2^2$ ; $x_2$ prend les valeurs 0, 1 et 2, chacune pour un tiers des exemples. Que vaut $\operatorname{PD}_ 1(2)$, la dépendance partielle de $x_1$ en $v = 2$, à 2 décimales ?
 d) Vrai ou faux : avec `centered=True`, des courbes ICE parallèles se superposent toutes en une seule courbe.
 e) La surface et le nombre de pièces d'un logement sont très corrélés. La dépendance partielle de la surface en 200 m² fait la moyenne des prédictions sur : (A) tous les logements, mis à 200 m² en gardant chacun son nombre de pièces, parfois 2 ; (B) les seuls logements de 190 à 210 m² ; (C) tous les logements, mis à 200 m² avec un nombre de pièces ajusté à cette surface.
 
@@ -141,7 +141,7 @@ f) Vrai ou faux : le point 5 b) vise aussi la notation de crédit des entreprise
 a) Une image de trois pixels $\mathbf{x} = (0{,}40 ;\ 0{,}98 ;\ 0{,}10)$, dans $[0, 1]$, et le gradient de la loss $\nabla_{\mathbf{x}} L = (-0{,}7 ;\ 0{,}2 ;\ 0)$. Donne l'image attaquée par FGSM avec $\varepsilon = 0{,}03$, pixels ramenés dans $[0, 1]$, sous la forme d'une liste de trois nombres à 2 décimales.
 b) Vrai ou faux : la passe arrière de FGSM (ch. 21) donne une carte de saillance si l'on y dérive le score de la classe au lieu de la loss, et si l'on garde la valeur absolue du gradient au lieu de son signe.
 c) La maximisation d'activation modifie, pas à pas : (A) les poids du réseau, par descente de gradient ; (B) les pixels d'une image ; (C) les labels des images d'entraînement.
-d) Un score linéaire $\mathbf{w}^\top\mathbf{x}$ sur 3 072 pixels, avec $\lvert w_j \rvert = 0{,}01$ pour tous. De combien la perturbation $\varepsilon\,\operatorname{sign}(\mathbf{w})$, avec $\varepsilon = 0{,}01$, change-t-elle le score, à 2 décimales ?
+d) Un score linéaire $\mathbf{w}^\top\mathbf{x}$ sur 3 072 pixels, avec $\lvert w_j \rvert = 0{,}01$ pour tous. De combien la perturbation $\varepsilon\ \operatorname{sign}(\mathbf{w})$, avec $\varepsilon = 0{,}01$, change-t-elle le score, à 2 décimales ?
 e) Vrai ou faux : la montée de gradient qui visualise un filtre part d'un bruit et cherche un minimum de l'activation.
 
 ### B6.R2 — Ch. 14 : feature_importances_ contre importance par permutation 🔁 ★ ⏱️ 5 min
@@ -179,9 +179,9 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 Un score $f(\mathbf{x}) = 2x_1 + x_1x_3 + x_2$, un client $\mathbf{x} = (2, 1, 3)$ et un fond de deux lignes, $\mathbf{b}^{(1)} = (0, 2, 0)$ et $\mathbf{b}^{(2)} = (2, 2, 2)$. Une coalition $S$ vaut $v(S)$, la moyenne de $f$ sur les deux lignes du fond où les features de $S$ prennent les valeurs du client.
 
 a) $v(\varnothing)$, la valeur de base.
-b) $v(\{1\})$.
-c) $v(\{1, 3\})$.
-d) Le poids de Shapley de la coalition $\{3\}$ dans le calcul de $\phi_1$, à 2 décimales.
+b) $v(\lbrace 1\rbrace)$.
+c) $v(\lbrace 1, 3\rbrace)$.
+d) Le poids de Shapley de la coalition $\lbrace 3\rbrace$ dans le calcul de $\phi_1$, à 2 décimales.
 e) $\phi_1$, à 1 décimale.
 f) $\phi_2$.
 g) $\phi_3$, à 1 décimale.
@@ -196,11 +196,11 @@ Dans ta copie : dresse le tableau des huit coalitions (masque, $v(S)$) et, pour 
 **Objectif :** démontrer la formule des valeurs de Shapley d'un modèle linéaire, puis voir ce qu'elle devient avec une interaction.
 **Prérequis :** Ex B6.1 · ch. 2 (moyenne) · fiche §206.3 (fonction de valeur avec un fond, poids de Shapley, le cas linéaire) · **Parcours :** M
 
-Un modèle linéaire $f(\mathbf{x}) = w_0 + \sum_{j=1}^{M} w_j x_j$ et un fond de $B$ lignes $\mathbf{b}^{(1)}, \dots, \mathbf{b}^{(B)}$ ; $\bar b_j = \frac{1}{B}\sum_k b^{(k)}_j$ est la moyenne de la feature $j$ sur le fond (le $\mathbb{E}[x_j]$ de la formule). Deux faits sont admis : **(i)** la moyenne est linéaire, $\frac{1}{B}\sum_k (a + c\,u_k) = a + c\,\bar u$ ; **(ii)** pour une feature $i$ fixée, les poids de Shapley $\frac{|S|!\,(M - |S| - 1)!}{M!}$ des $2^{M-1}$ coalitions qui ne contiennent pas $i$ somment à 1 (encadré 🧮 de 206.3). Réponds dans ta copie.
+Un modèle linéaire $f(\mathbf{x}) = w_0 + \sum_{j=1}^{M} w_j x_j$ et un fond de $B$ lignes $\mathbf{b}^{(1)}, \dots, \mathbf{b}^{(B)}$ ; $\bar b_j = \frac{1}{B}\sum_k b^{(k)}_ j$ est la moyenne de la feature $j$ sur le fond (le $\mathbb{E}[x_j]$ de la formule). Deux faits sont admis : **(i)** la moyenne est linéaire, $\frac{1}{B}\sum_k (a + c \cdot u_k) = a + c \cdot \bar u$ ; **(ii)** pour une feature $i$ fixée, les poids de Shapley $\frac{|S|! \cdot (M - |S| - 1)!}{M!}$ des $2^{M-1}$ coalitions qui ne contiennent pas $i$ somment à 1 (encadré 🧮 de 206.3). Réponds dans ta copie.
 
-1. **Une ligne du fond.** Écris $f(\mathbf{x}_S, \mathbf{b}_{\bar S})$ pour une ligne $\mathbf{b}$, en séparant les features de $S$ des autres. Déduis-en $v(S)$ avec (i).
-2. **La contribution marginale.** Pour $i \notin S$, calcule $v(S \cup \{i\}) - v(S)$. De quoi dépend-elle, et de quoi ne dépend-elle pas ?
-3. **La formule.** Conclus avec (ii) : $\phi_i = w_i\,(x_i - \bar b_i)$.
+1. **Une ligne du fond.** Écris $f(\mathbf x_S, \mathbf b_{\bar S})$ pour une ligne $\mathbf{b}$, en séparant les features de $S$ des autres. Déduis-en $v(S)$ avec (i).
+2. **La contribution marginale.** Pour $i \notin S$, calcule $v(S \cup \lbrace i\rbrace) - v(S)$. De quoi dépend-elle, et de quoi ne dépend-elle pas ?
+3. **La formule.** Conclus avec (ii) : $\phi_i = w_i \cdot (x_i - \bar b_i)$.
 4. **L'efficacité.** Montre que $v(\varnothing) = f(\bar{\mathbf{b}})$, la prédiction de la ligne moyenne, puis que $\sum_i \phi_i = f(\mathbf{x}) - v(\varnothing)$. Pourquoi ✏️ B6.1 a) ne vérifiait-il pas $v(\varnothing) = f(\bar{\mathbf{b}})$ ?
 5. **Application.** $w_0 = 1$, $\mathbf{w} = (0{,}5 ;\ -2 ;\ 0)$, client $\mathbf{x} = (4, 1, 7)$, fond de trois lignes $(2, 0, 1)$, $(4, 1, 5)$, $(0, 2, 3)$. Calcule les trois $\phi_i$, la valeur de base et $f(\mathbf{x})$. Quelles features reçoivent 0, et pour deux raisons différentes ?
 6. **Un fond corrélé.** On remplace le fond par trois lignes de mêmes moyennes, mais où $x_1$ et $x_2$ montent ensemble. Les $\phi_i$ changent-ils ? Qu'est-ce que le Shapley interventionnel ignore du fond ?
@@ -217,16 +217,16 @@ a) Le gradient $\nabla f(\mathbf{x})$, sous la forme d'une liste de deux nombres
 b) Gradient × entrée en $\mathbf{x}$, une liste de deux nombres.
 c) L'écart à expliquer, $f(\mathbf{x}) - f(\mathbf{x}')$.
 d) Les gradients intégrés exacts (l'intégrale calculée exactement), une liste de deux nombres.
-e) $\operatorname{IG}_1$ par la règle 'left' avec $n = 5$, à 1 décimale.
-f) $\operatorname{IG}_1$ par la règle 'right' avec $n = 5$, à 1 décimale.
-g) $\operatorname{IG}_1$ par la règle 'trapezoid' avec $n = 5$, à 1 décimale.
-h) Avec la règle 'left', le plus petit $n$ pour lequel l'erreur de complétude, $\lvert f(\mathbf{x}) - f(\mathbf{x}') - (\operatorname{IG}_1 + \operatorname{IG}_2) \rvert$, vaut au plus 0,03.
-i) Avec la référence $\mathbf{x}' = (1, 0)$ : $\operatorname{IG}_1$ exact.
+e) $\operatorname{IG}_ 1$ par la règle 'left' avec $n = 5$, à 1 décimale.
+f) $\operatorname{IG}_ 1$ par la règle 'right' avec $n = 5$, à 1 décimale.
+g) $\operatorname{IG}_ 1$ par la règle 'trapezoid' avec $n = 5$, à 1 décimale.
+h) Avec la règle 'left', le plus petit $n$ pour lequel l'erreur de complétude, $\lvert f(\mathbf{x}) - f(\mathbf{x}') - (\operatorname{IG}_ 1 + \operatorname{IG}_ 2) \rvert$, vaut au plus 0,03.
+i) Avec la référence $\mathbf{x}' = (1, 0)$ : $\operatorname{IG}_ 1$ exact.
 j) Avec la référence $\mathbf{x}' = (1, 0)$ : la somme des deux attributions exactes.
-k) captum compte des **points** : son `riemann_trapezoid` avec 6 points, sur ce modèle et avec la référence $\mathbf{0}$, donne quelle valeur de $\operatorname{IG}_1$, à 2 décimales ?
-l) Quel appel de ta librairie calcule e) (et son $\operatorname{IG}_2$) ? (A) `integrated_gradients(grad_fn, [2.0, -1.0], n_steps=6, method="left")` ; (B) `integrated_gradients(grad_fn, [2.0, -1.0], n_steps=5, method="right")` ; (C) `integrated_gradients(grad_fn, [2.0, -1.0], n_steps=5, method="left")`.
+k) captum compte des **points** : son `riemann_trapezoid` avec 6 points, sur ce modèle et avec la référence $\mathbf{0}$, donne quelle valeur de $\operatorname{IG}_ 1$, à 2 décimales ?
+l) Quel appel de ta librairie calcule e) (et son $\operatorname{IG}_ 2$) ? (A) `integrated_gradients(grad_fn, [2.0, -1.0], n_steps=6, method="left")` ; (B) `integrated_gradients(grad_fn, [2.0, -1.0], n_steps=5, method="right")` ; (C) `integrated_gradients(grad_fn, [2.0, -1.0], n_steps=5, method="left")`.
 
-Dans ta copie : pourquoi la règle des trapèzes est-elle exacte ici, quel que soit $n$, alors que 'left' et 'right' se trompent dans des sens opposés ? Pourquoi $\operatorname{IG}_2$ est-il exact avec toutes les règles ? Avec la référence de i), la somme j) est-elle le signe que les features ne comptent pas ? Que dit b) de gradient × entrée, comparé à c) ?
+Dans ta copie : pourquoi la règle des trapèzes est-elle exacte ici, quel que soit $n$, alors que 'left' et 'right' se trompent dans des sens opposés ? Pourquoi $\operatorname{IG}_ 2$ est-il exact avec toutes les règles ? Avec la référence de i), la somme j) est-elle le signe que les features ne comptent pas ? Que dit b) de gradient × entrée, comparé à c) ?
 
 ### Ex B6.4 — Grad-CAM à la main : deux cartes 3×3 et leurs gradients ✏️ ★★ ⏱️ 15 min
 **Objectif :** calculer à la main les poids des canaux, la carte Grad-CAM avant et après le ReLU, sa normalisation, et voir qu'une autre classe éclaire une autre région.
@@ -234,7 +234,7 @@ Dans ta copie : pourquoi la règle des trapèzes est-elle exacte ici, quel que s
 
 Une couche a deux canaux de 3 × 3. Ses activations, et les gradients du score $y^k$ d'une classe $k$ par rapport à elles :
 
-$$A^1 = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 3 & 2 & 1 \end{pmatrix},\quad A^2 = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix};\qquad \frac{\partial y^k}{\partial A^1} = \begin{pmatrix} 0 & 1 & 2 \\ 1 & 1 & 1 \\ 2 & 1 & 0 \end{pmatrix},\quad \frac{\partial y^k}{\partial A^2} = \begin{pmatrix} -1 & -1 & -1 \\ 0 & 0 & 0 \\ -1 & -0{,}5 & 0 \end{pmatrix}.$$
+$$A^1 = \begin{pmatrix} 1 & 0 & 0 \cr 2 & 1 & 0 \cr 3 & 2 & 1 \end{pmatrix},\quad A^2 = \begin{pmatrix} 0 & 1 & 2 \cr 0 & 0 & 1 \cr 0 & 0 & 0 \end{pmatrix};\qquad \frac{\partial y^k}{\partial A^1} = \begin{pmatrix} 0 & 1 & 2 \cr 1 & 1 & 1 \cr 2 & 1 & 0 \end{pmatrix},\quad \frac{\partial y^k}{\partial A^2} = \begin{pmatrix} -1 & -1 & -1 \cr 0 & 0 & 0 \cr -1 & -0{,}5 & 0 \end{pmatrix}.$$
 
 La normalisation est celle de ta `grad_cam` : chaque carte divisée par sa plus grande valeur absolue.
 
@@ -245,7 +245,7 @@ d) Combien de cases le ReLU met-il à 0 ?
 e) La valeur de la carte normalisée (après ReLU) dans la case du centre, à 2 décimales.
 f) Où est le maximum de la carte de la classe $k$ ? (A) en haut à gauche ; (B) en bas à gauche ; (C) en haut à droite.
 g) Sans le ReLU (`relu=False`), la carte normalisée dans la case en haut à droite, à 2 décimales.
-h) Pour une autre classe $k'$, les poids valent $\alpha'_1 = -0{,}5$ et $\alpha'_2 = 1$. Où est le maximum de sa carte ? (A) en haut à gauche ; (B) en bas à gauche ; (C) en haut à droite.
+h) Pour une autre classe $k'$, les poids valent $\alpha'_ 1 = -0{,}5$ et $\alpha'_ 2 = 1$. Où est le maximum de sa carte ? (A) en haut à gauche ; (B) en bas à gauche ; (C) en haut à droite.
 i) Vrai ou faux : si l'on multiplie les activations $A^1$ et $A^2$ par 10, sans toucher aux gradients, la carte normalisée change.
 j) La carte de 3 × 3 est agrandie à une image de 72 × 72 pixels. Une convention d'alignement (`align_corners`) différente pour la carte et pour l'image décale la carte d'un demi-pixel de la couche : combien de pixels de l'image ?
 
@@ -296,7 +296,7 @@ Dans un groupe de $n$ personnes, de taux de base $p$ (avec $0 < p < 1$), un clas
 **Objectif :** chiffrer en ordres de grandeur ce que coûtent les trois façons de calculer des valeurs de Shapley, et en tirer quand utiliser chacune.
 **Prérequis :** Ex B6.1 · fiche §206.3 (« Combien ça coûte »), §206.4 (KernelSHAP, TreeSHAP) · **Parcours :** M
 
-Hypothèses (des ordres de grandeur) : un gradient boosting de $T = 100$ arbres d'au plus $L = 31$ feuilles prédit environ 150 000 lignes par seconde sur les deux cœurs du workbook ; le fond a $B = 50$ lignes ; KernelSHAP de shap 0.54.1 tire par défaut $2M + 2\,048$ coalitions, mais jamais plus que les $2^M - 2$ coalitions qui ne sont ni vide ni pleine (il les prend alors toutes), chacune évaluée sur les $B$ lignes du fond ; TreeSHAP interventionnel fait de l'ordre de $T \times L \times B$ pas élémentaires par ligne expliquée, à une dizaine de nanosecondes chacun. Réponds dans ta copie, avec des ordres de grandeur ; des fourchettes sont bienvenues.
+Hypothèses (des ordres de grandeur) : un gradient boosting de $T = 100$ arbres d'au plus $L = 31$ feuilles prédit environ 150 000 lignes par seconde sur les deux cœurs du workbook ; le fond a $B = 50$ lignes ; KernelSHAP de shap 0.54.1 tire par défaut $2M + 2\ 048$ coalitions, mais jamais plus que les $2^M - 2$ coalitions qui ne sont ni vide ni pleine (il les prend alors toutes), chacune évaluée sur les $B$ lignes du fond ; TreeSHAP interventionnel fait de l'ordre de $T \times L \times B$ pas élémentaires par ligne expliquée, à une dizaine de nanosecondes chacun. Réponds dans ta copie, avec des ordres de grandeur ; des fourchettes sont bienvenues.
 
 1. **Shapley exact.** Pour $M = 10$, 20 et 50 : combien de prédictions par ligne expliquée, et combien de temps ? Exprime le cas $M = 50$ dans une unité parlante. Et pour expliquer 1 000 lignes (un beeswarm) ?
 2. **Le seuil.** À partir de quel $M$ le calcul exact d'une seule ligne dépasse-t-il une minute ?
@@ -357,7 +357,7 @@ Un audit interne trouve que le département est la 3ᵉ feature par moyenne des 
 Lis S. Lundberg et S.-I. Lee, « A Unified Approach to Interpreting Model Predictions » ([arXiv:1705.07874](https://arxiv.org/abs/1705.07874v2), version 2 de novembre 2017, NIPS 2017) : le résumé, les sections 1 à 4 et les figures 1, 2 et 4, puis la section 5. Réponds dans ta copie.
 
 1. **Le problème** (résumé, section 1). Quelle tension les auteurs veulent-ils résoudre ? Quelles sont les deux « composantes nouvelles » annoncées dans le résumé ?
-2. **La définition** (section 2, définition 1, équation 1). Que sont $z'$ et l'application $h_x$ ? Fais le lien avec les coalitions et la valeur de base de la fiche : que vaut $z'$ pour la coalition $\{1, 3\}$ de ✏️ B6.1, et que vaut $g$ en $z' = (0, 0, 0)$ ?
+2. **La définition** (section 2, définition 1, équation 1). Que sont $z'$ et l'application $h_x$ ? Fais le lien avec les coalitions et la valeur de base de la fiche : que vaut $z'$ pour la coalition $\lbrace 1, 3\rbrace$ de ✏️ B6.1, et que vaut $g$ en $z' = (0, 0, 0)$ ?
 3. **Les six méthodes** (sections 2.1 à 2.4). Nomme-les. Pour chacune, comment représente-t-elle une feature « absente » ? Laquelle demande de **réentraîner** un modèle par sous-ensemble de features, et combien de modèles pour $M = 10$ ?
 4. **Les trois propriétés** (section 3, équations 5 à 7, théorème 1). Traduis la précision locale, l'absence et la cohérence en mots simples. Laquelle correspond à l'efficacité de la fiche ? Pourquoi les auteurs disent-ils que la propriété d'absence est nécessaire ici, alors que la théorie des jeux classique s'en passe ?
 5. **Les valeurs SHAP** (section 4, équations 9 à 12). Quelle hypothèse fait passer de l'équation 10 à l'équation 11, et laquelle de 11 à 12 ? Laquelle correspond au $v(S)$ de la fiche et de ta `shapley_values` ? Montre avec ✏️ B6.1 que 11 et 12 donnent des valeurs de base différentes, et avec ∂ B6.2 qu'elles coïncident pour un modèle linéaire.

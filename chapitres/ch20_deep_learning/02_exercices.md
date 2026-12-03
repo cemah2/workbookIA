@@ -124,7 +124,7 @@ Des questions sur les chapitres précédents, pour ne pas oublier.
 ### 20.R1 — Ch. 19 : le weight decay d'AdamW, et où va ε 🔁 ★ ⏱️ 5 min
 *Ch. 19 (fiche §19.5.5 et §19.7) et fiche §20.4.4 · parcours R*
 
-`torch.optim.AdamW` commence chaque pas par $w \leftarrow w\,(1 - \eta\lambda)$, puis fait le pas d'Adam.
+`torch.optim.AdamW` commence chaque pas par $w \leftarrow w \cdot (1 - \eta\lambda)$, puis fait le pas d'Adam.
 
 a) Au premier pas (les moyennes $m$ et $v$ d'Adam valent 0), un poids vaut $w = 2$ et son gradient est nul ; $\eta = 0{,}01$ et $\lambda = 0{,}1$ (`weight_decay=0.1`). La valeur de $w$ après ce pas d'AdamW (avec $m = v = 0$ et un gradient nul, le pas d'Adam est nul).
 b) Vrai ou faux : dans AdamW, le weight decay passe par les moyennes mobiles $m$ et $v$.
@@ -208,7 +208,7 @@ Dans ta copie : avec ces mêmes $\mathbf{u}$, quels neurones garderait-on avec $
 **Prérequis :** ch. 12 (standardisation) · ch. 19 (moyenne mobile exponentielle) · fiche §20.4.4 · **Parcours :** M
 
 Un mini-batch de 4 exemples à 2 features :
-$$\mathbf{X} = \begin{pmatrix} 1 & 10 \\ 3 & 14 \\ 5 & 6 \\ 7 & 10 \end{pmatrix},\qquad \boldsymbol{\gamma} = (2 ;\ 0{,}5),\qquad \boldsymbol{\beta} = (0 ;\ 1).$$
+$$\mathbf{X} = \begin{pmatrix} 1 & 10 \cr 3 & 14 \cr 5 & 6 \cr 7 & 10 \end{pmatrix},\qquad \boldsymbol{\gamma} = (2 ;\ 0{,}5),\qquad \boldsymbol{\beta} = (0 ;\ 1).$$
 La couche est neuve : ses statistiques glissantes valent $\mu^{\text{run}} = (0, 0)$ et $\sigma^{2,\text{run}} = (1, 1)$, comme dans PyTorch. On prend $\epsilon = 0$.
 
 a) La moyenne de la feature 1 sur le mini-batch.
@@ -229,19 +229,19 @@ Dans ta copie : la sortie de k) est loin de ce qu'aurait donné la normalisation
 **Objectif :** démontrer les propriétés du dropout inversé et comparer la règle de l'article d'origine.
 **Prérequis :** Ex 20.3 · ch. 2 (espérance, variance, Bernoulli) · fiche §20.4.3 · **Parcours :** M
 
-Une activation $a$ fixée, un masque $m \sim \mathrm{Bernoulli}(1 - p)$ avec $0 \le p < 1$, et $\tilde a = a\,m/(1 - p)$. Réponds dans ta copie.
+Une activation $a$ fixée, un masque $m \sim \mathrm{Bernoulli}(1 - p)$ avec $0 \le p < 1$, et $\tilde a = a \cdot m/(1 - p)$. Réponds dans ta copie.
 
-1. Montre que $\mathbb{E}[\tilde a] = a$ et que $\mathrm{Var}[\tilde a] = a^2\,\frac{p}{1 - p}$. Que devient la variance quand $p \to 1$ ? Quand $p = 0{,}5$ ?
+1. Montre que $\mathbb{E}[\tilde a] = a$ et que $\mathrm{Var}[\tilde a] = a^2 \cdot \frac{p}{1 - p}$. Que devient la variance quand $p \to 1$ ? Quand $p = 0{,}5$ ?
 2. Une couche de $n$ neurones avec dropout : combien de masques différents existe-t-il ? Explique pourquoi on dit que le dropout entraîne un très grand nombre de **sous-réseaux** qui partagent leurs poids. Ordre de grandeur pour $n = 100$ ?
-3. L'article d'origine (Srivastava et coll., 2014) ne divise pas par $1 - p$ pendant l'entraînement, et multiplie les poids sortants par $1 - p$ au test. La couche suivante est linéaire : $z = \sum_i w_i\,a_i\,m_i$ en entraînement. Montre que $\mathbb{E}[z] = (1 - p)\sum_i w_i a_i$, donc que la règle du test donne exactement l'espérance de $z$.
-4. Montre que, pour des poids correspondants ($w'_i = (1 - p)\,w_i$ pour le dropout inversé), les deux méthodes calculent la même fonction pour chaque masque pendant l'entraînement, et la même au test. Les deux entraînements sont-ils pour autant identiques avec le même learning rate ?
+3. L'article d'origine (Srivastava et coll., 2014) ne divise pas par $1 - p$ pendant l'entraînement, et multiplie les poids sortants par $1 - p$ au test. La couche suivante est linéaire : $z = \sum_i w_i \cdot a_i \cdot m_i$ en entraînement. Montre que $\mathbb{E}[z] = (1 - p)\sum_i w_i a_i$, donc que la règle du test donne exactement l'espérance de $z$.
+4. Montre que, pour des poids correspondants ($w'_ i = (1 - p) \cdot w_i$ pour le dropout inversé), les deux méthodes calculent la même fonction pour chaque masque pendant l'entraînement, et la même au test. Les deux entraînements sont-ils pour autant identiques avec le même learning rate ?
 5. Si une non-linéarité suit, la règle du test n'est plus exacte. Avec la convention de la question 3, deux activations $a_1 = 1$, $a_2 = -1$, des poids $w_1 = w_2 = 1$, $p = 0{,}5$ et $h(z) = \max(0, z)$ (ReLU), calcule l'espérance de $h(z)$ sur les quatre masques et compare-la à $h(\mathbb{E}[z])$. Quel résultat général (inégalité) explique l'écart ?
 
 ### Ex 20.6 — Compter les 138 millions de paramètres de VGG16 ✏️ ★★ ⏱️ 20 min
 **Objectif :** compter les paramètres d'un vrai réseau, couche par couche, et voir où ils se concentrent.
 **Prérequis :** ch. 16 (compter les paramètres d'une couche dense) · fiche §20.4.5, §20.6 · **Parcours :** M · *facultatif : VGG16, un réseau de 2014, est repris au ch. 21 avec torchvision ; le ch. 20 reste « PyTorch, régularisation, résiduel »*
 
-VGG16 reçoit des images en couleur de 224 × 224 pixels. Ses 13 convolutions ont toutes des filtres 3 × 3 avec un biais par filtre et un zero-padding de 1 ; elles forment 5 blocs de 64, 64 | 128, 128 | 256, 256, 256 | 512, 512, 512 | 512, 512, 512 filtres, chaque bloc suivi d'un max pooling 2 × 2. Viennent ensuite un aplatissement et trois couches denses de 4 096, 4 096 et 1 000 neurones. Rappel : une convolution de $C_{out}$ filtres $k \times k$ sur $C_{in}$ canaux a $(k^2 C_{in} + 1)\,C_{out}$ paramètres.
+VGG16 reçoit des images en couleur de 224 × 224 pixels. Ses 13 convolutions ont toutes des filtres 3 × 3 avec un biais par filtre et un zero-padding de 1 ; elles forment 5 blocs de 64, 64 | 128, 128 | 256, 256, 256 | 512, 512, 512 | 512, 512, 512 filtres, chaque bloc suivi d'un max pooling 2 × 2. Viennent ensuite un aplatissement et trois couches denses de 4 096, 4 096 et 1 000 neurones. Rappel : une convolution de $C_{out}$ filtres $k \times k$ sur $C_{in}$ canaux a $(k^2 C_{in} + 1) \cdot C_{out}$ paramètres.
 
 a) La largeur de l'image après les 5 max poolings.
 b) Le nombre de paramètres de la première convolution (3 canaux en entrée, 64 filtres).
@@ -278,15 +278,15 @@ Dans ta copie : un bloc résiduel dont la branche a une dérivée de $-0{,}5$ fa
 **Objectif :** dériver la passe arrière de la batchnorm, celle que tu programmeras en 🔨 20.22.
 **Prérequis :** Ex 20.4 · ch. 18 (rétropropagation, gradient d'une somme) · fiche §20.4.4 · **Parcours :** M
 
-Une seule feature, un mini-batch de $m$ valeurs $x_1, \dots, x_m$. On note $\mu = \frac1m\sum_i x_i$, $\sigma^2 = \frac1m\sum_i(x_i - \mu)^2$, $s = (\sigma^2 + \epsilon)^{-1/2}$, $\hat x_i = (x_i - \mu)\,s$ et $y_i = \gamma\hat x_i + \beta$. On connaît $g_i = \partial L/\partial y_i$. Réponds dans ta copie.
+Une seule feature, un mini-batch de $m$ valeurs $x_1, \dots, x_m$. On note $\mu = \frac1m\sum_i x_i$, $\sigma^2 = \frac1m\sum_i(x_i - \mu)^2$, $s = (\sigma^2 + \epsilon)^{-1/2}$, $\hat x_i = (x_i - \mu) \cdot s$ et $y_i = \gamma\hat x_i + \beta$. On connaît $g_i = \partial L/\partial y_i$. Réponds dans ta copie.
 
-1. Montre que $\partial L/\partial\beta = \sum_i g_i$ et $\partial L/\partial\gamma = \sum_i g_i\,\hat x_i$.
-2. Montre que $\sum_i \hat x_i = 0$ et que $\sum_i \hat x_i^2 = m\,\sigma^2 s^2$ (qui vaut $m$ quand $\epsilon = 0$ et $\sigma^2 > 0$).
+1. Montre que $\partial L/\partial\beta = \sum_i g_i$ et $\partial L/\partial\gamma = \sum_i g_i \cdot \hat x_i$.
+2. Montre que $\sum_i \hat x_i = 0$ et que $\sum_i \hat x_i^2 = m \cdot \sigma^2 s^2$ (qui vaut $m$ quand $\epsilon = 0$ et $\sigma^2 > 0$).
 3. Calcule $\partial\mu/\partial x_j$, $\partial\sigma^2/\partial x_j$ (montre que le terme qui vient de $\mu$ s'annule), puis $\partial\hat x_i/\partial x_j$. On note $\delta_{ij}$ le symbole de Kronecker.
 4. Déduis-en la formule, exacte pour tout $\epsilon \ge 0$ (avec $\sigma^2 > 0$ si $\epsilon = 0$) :
-$$\frac{\partial L}{\partial x_j} = \frac{\gamma\,s}{m}\left(m\,g_j - \sum_i g_i - \hat x_j\sum_i g_i\,\hat x_i\right) = \frac{\gamma\,s}{m}\left(m\,g_j - \frac{\partial L}{\partial\beta} - \hat x_j\,\frac{\partial L}{\partial\gamma}\right).$$
+$$\frac{\partial L}{\partial x_j} = \frac{\gamma \cdot s}{m}\left(m \cdot g_j - \sum_i g_i - \hat x_j\sum_i g_i \cdot \hat x_i\right) = \frac{\gamma \cdot s}{m}\left(m \cdot g_j - \frac{\partial L}{\partial\beta} - \hat x_j \cdot \frac{\partial L}{\partial\gamma}\right).$$
 Quel est l'ordre de grandeur de son coût pour les $m$ valeurs ($O(m)$ ou $O(m^2)$), comparé à celui de la matrice des $\partial\hat x_i/\partial x_j$ ?
-5. Montre que $\sum_j \partial L/\partial x_j = 0$, et que, pour $\epsilon = 0$, $\sum_j \hat x_j\,\partial L/\partial x_j = 0$. Interprète : quelles modifications de l'entrée la batchnorm rend-elle invisibles à la loss ?
+5. Montre que $\sum_j \partial L/\partial x_j = 0$, et que, pour $\epsilon = 0$, $\sum_j \hat x_j \cdot \partial L/\partial x_j = 0$. Interprète : quelles modifications de l'entrée la batchnorm rend-elle invisibles à la loss ?
 6. En évaluation, $\mu$ et $\sigma^2$ sont les statistiques glissantes, des constantes. Quel est alors $\partial L/\partial x_j$ ?
 7. Pourquoi ce calcul n'a-t-il pas de sens pour $m = 1$ ?
 8. Pour une image (forme $(N, C, H, W)$), la batchnorm calcule une moyenne et une variance par canal sur $N \times H \times W$ valeurs. Que deviennent $m$ et les sommes de la question 4 ?

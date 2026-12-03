@@ -84,7 +84,7 @@ a) 38 000 g vaut dix fois les autres masses, bien au-delà des 3 à 5 kg d'un Ad
 
 <details><summary>Indice 1</summary>
 
-Le min-max divise par l'étendue, qui ne dépend que du minimum et du maximum ; la standardisation divise par l'écart-type. Écris chacune sous la forme $a\,x + b$.
+Le min-max divise par l'étendue, qui ne dépend que du minimum et du maximum ; la standardisation divise par l'écart-type. Écris chacune sous la forme $a \cdot x + b$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -94,7 +94,7 @@ Pour a), calcule l'étendue, puis place les petites valeurs. Pour b), imagine un
 </details>
 <details><summary>Indice 3</summary>
 
-a) L'étendue vaut $1\,000 - 1 = 999$ : la valeur 4 devient $3/999$. Placent-elles les quatre premières valeurs régulièrement entre 0 et 1, ou toutes près de 0 ? b) Avec $n$ valeurs ordinaires et une seule très éloignée, l'écart-type ne vaut qu'environ $1/\sqrt{n}$ de l'écart entre cette valeur et la moyenne : que devient son z-score quand $n = 1\,000$ ? c) et d) Les z-scores de 1, 1, 1, 1 et 10 valent $-0{,}5$ quatre fois et $2$ : la forme a-t-elle changé ? Que dire alors d'une feature très asymétrique ?
+a) L'étendue vaut $1\ 000 - 1 = 999$ : la valeur 4 devient $3/999$. Placent-elles les quatre premières valeurs régulièrement entre 0 et 1, ou toutes près de 0 ? b) Avec $n$ valeurs ordinaires et une seule très éloignée, l'écart-type ne vaut qu'environ $1/\sqrt{n}$ de l'écart entre cette valeur et la moyenne : que devient son z-score quand $n = 1\ 000$ ? c) et d) Les z-scores de 1, 1, 1, 1 et 10 valent $-0{,}5$ quatre fois et $2$ : la forme a-t-elle changé ? Que dire alors d'une feature très asymétrique ?
 
 </details>
 
@@ -166,7 +166,7 @@ Pour a) et b), relis comment la première composante est définie, puis la deuxi
 </details>
 <details><summary>Indice 3</summary>
 
-a) La première composante est, par définition, la direction unitaire qui maximise la variance des projections des données centrées : **Vrai**. b) Comment cherche-t-on la deuxième composante par rapport à la première ? c) La méthode reçoit-elle `y` ? d) Une composante est-elle une somme pondérée ? e) La variance est multipliée par $1\,000^2$ : vers quelle feature la direction de variance maximale tourne-t-elle ? f) Pense à deux classes allongées côte à côte, séparées seulement dans la petite direction.
+a) La première composante est, par définition, la direction unitaire qui maximise la variance des projections des données centrées : **Vrai**. b) Comment cherche-t-on la deuxième composante par rapport à la première ? c) La méthode reçoit-elle `y` ? d) Une composante est-elle une somme pondérée ? e) La variance est multipliée par $1\ 000^2$ : vers quelle feature la direction de variance maximale tourne-t-elle ? f) Pense à deux classes allongées côte à côte, séparées seulement dans la petite direction.
 
 </details>
 
@@ -224,7 +224,7 @@ $Q \leftarrow Q + \frac{1}{N}(R - Q)$, où $N$ compte la nouvelle récompense. P
 </details>
 <details><summary>Indice 3</summary>
 
-a) $4 + \frac{8 - 4}{4} = 5$. b) La cinquième récompense : $N = 5$, pose $5 + \frac{0 - 5}{5}$. c) Pose $10 + \frac{3\,000}{4\,000}\,(2 - 10)$, ou la moyenne pondérée des deux morceaux. d) Sur quels nombres le modèle a-t-il appris ? Que devient un même nombre si la moyenne du scaler bouge ?
+a) $4 + \frac{8 - 4}{4} = 5$. b) La cinquième récompense : $N = 5$, pose $5 + \frac{0 - 5}{5}$. c) Pose $10 + \frac{3\ 000}{4\ 000} \cdot (2 - 10)$, ou la moyenne pondérée des deux morceaux. d) Sur quels nombres le modèle a-t-il appris ? Que devient un même nombre si la moyenne du scaler bouge ?
 
 </details>
 
@@ -232,17 +232,17 @@ a) $4 + \frac{8 - 4}{4} = 5$. b) La cinquième récompense : $N = 5$, pose $5 + 
 
 <details><summary>Indice 1</summary>
 
-La prédiction contient le terme $w\,x$ ; la pénalité contient $\alpha\,w^2$. Change d'unité dans le premier, puis regarde ce que devient le second.
+La prédiction contient le terme $w \cdot x$ ; la pénalité contient $\alpha \cdot w^2$. Change d'unité dans le premier, puis regarde ce que devient le second.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour garder les mêmes prédictions, il faut $w'\,x' = w\,x$ avec $x' = 100\,x$. Une fois $w'$ trouvé, calcule $w'^2$ en fonction de $w^2$. Pour d), que valent les z-scores de $100\,x$ comparés à ceux de $x$ ?
+Pour garder les mêmes prédictions, il faut $w' \cdot x' = w \cdot x$ avec $x' = 100 \cdot x$. Une fois $w'$ trouvé, calcule $w'^2$ en fonction de $w^2$. Pour d), que valent les z-scores de $100 \cdot x$ comparés à ceux de $x$ ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $w'\,x' = w\,x$ et $x' = 100\,x$ donnent $w' \times 100\,x = w\,x$, d'où $w' = w / 100$ : c'est **C**. b) Élève ce $w'$ au carré et compare à $w^2$. c) Une pénalité plus petite pour le même effet sur les prédictions : la feature est-elle plus ou moins freinée ? d) Le z-score de $100\,x$ est $\frac{100\,x - 100\,\mu}{100\,\sigma}$ : simplifie.
+a) $w' \cdot x' = w \cdot x$ et $x' = 100 \cdot x$ donnent $w' \times 100 \cdot x = w \cdot x$, d'où $w' = w / 100$ : c'est **C**. b) Élève ce $w'$ au carré et compare à $w^2$. c) Une pénalité plus petite pour le même effet sur les prédictions : la feature est-elle plus ou moins freinée ? d) Le z-score de $100 \cdot x$ est $\frac{100 \cdot x - 100 \cdot \mu}{100 \cdot \sigma}$ : simplifie.
 
 </details>
 
@@ -250,17 +250,17 @@ a) $w'\,x' = w\,x$ et $x' = 100\,x$ donnent $w' \times 100\,x = w\,x$, d'où $w'
 
 <details><summary>Indice 1</summary>
 
-Le gradient de $x^2 + 100\,y^2$ se calcule terme par terme ; un pas de descente remplace chaque coordonnée par elle-même moins $\eta$ fois sa dérivée.
+Le gradient de $x^2 + 100 \cdot y^2$ se calcule terme par terme ; un pas de descente remplace chaque coordonnée par elle-même moins $\eta$ fois sa dérivée.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Un pas fait $y \leftarrow y - \eta \times 200\,y = (1 - 200\,\eta)\,y$ : la descente converge sur $y$ quand le facteur est strictement entre $-1$ et $1$. Pour $x$, fais le même calcul avec la dérivée de $x^2$. Pour d), réécris $f$ avec $y'$, puis refais le même raisonnement.
+Un pas fait $y \leftarrow y - \eta \times 200 \cdot y = (1 - 200 \cdot \eta) \cdot y$ : la descente converge sur $y$ quand le facteur est strictement entre $-1$ et $1$. Pour $x$, fais le même calcul avec la dérivée de $x^2$. Pour d), réécris $f$ avec $y'$, puis refais le même raisonnement.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\nabla f(x, y) = (2x,\ 200\,y)$, soit $(2, 200)$ en $(1, 1)$. b) Résous $-1 < 1 - 200\,\eta < 1$ pour $\eta > 0$ et garde la borne supérieure. c) Calcule $1 - 2 \times 0{,}009$. d) Avec $f = x^2 + y'^2$, le facteur de chaque coordonnée vaut $1 - 2\eta$ : résous $-1 < 1 - 2\eta < 1$. e) Compare les bornes de b) et de d).
+a) $\nabla f(x, y) = (2x,\ 200 \cdot y)$, soit $(2, 200)$ en $(1, 1)$. b) Résous $-1 < 1 - 200 \cdot \eta < 1$ pour $\eta > 0$ et garde la borne supérieure. c) Calcule $1 - 2 \times 0{,}009$. d) Avec $f = x^2 + y'^2$, le facteur de chaque coordonnée vaut $1 - 2\eta$ : résous $-1 < 1 - 2\eta < 1$. e) Compare les bornes de b) et de d).
 
 </details>
 
@@ -295,7 +295,7 @@ Le min-max a besoin du minimum et du maximum ; le z-score de la moyenne et de l'
 </details>
 <details><summary>Indice 2</summary>
 
-L'écart-type avec ddof = 0 est la racine de la moyenne des carrés des écarts à la moyenne ; avec ddof = 1 (pandas), on divise la somme des carrés par $n - 1$ au lieu de $n$. Vers $[a, b]$ : $x' = a + (b - a)\,\frac{x - \min}{\max - \min}$.
+L'écart-type avec ddof = 0 est la racine de la moyenne des carrés des écarts à la moyenne ; avec ddof = 1 (pandas), on divise la somme des carrés par $n - 1$ au lieu de $n$. Vers $[a, b]$ : $x' = a + (b - a) \cdot \frac{x - \min}{\max - \min}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -331,7 +331,7 @@ Deux transformateurs : un pour la température (appris sur −18 à 12), un pour
 </details>
 <details><summary>Indice 2</summary>
 
-L'aller : $x' = \frac{x - \min}{\max - \min}$, avec le minimum et le maximum appris. Le retour : $x = \min + x'\,(\max - \min)$. Pour g) et h), mêmes idées avec $z = (x - \mu)/\sigma$ et $x = \mu + z\,\sigma$.
+L'aller : $x' = \frac{x - \min}{\max - \min}$, avec le minimum et le maximum appris. Le retour : $x = \min + x' \cdot (\max - \min)$. Pour g) et h), mêmes idées avec $z = (x - \mu)/\sigma$ et $x = \mu + z \cdot \sigma$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -380,17 +380,17 @@ a) A : $\log_{10}(1 + \text{revenu})$ ne lit que le revenu de la ligne, donc pas
 
 <details><summary>Indice 1</summary>
 
-Utilise les deux règles de 0B : la moyenne d'une transformation affine $a\,x + b$ vaut $a$ fois la moyenne plus $b$ ; sa variance vaut $a^2$ fois la variance. Écris $z_i$ sous la forme $a\,x_i + b$.
+Utilise les deux règles de 0B : la moyenne d'une transformation affine $a \cdot x + b$ vaut $a$ fois la moyenne plus $b$ ; sa variance vaut $a^2$ fois la variance. Écris $z_i$ sous la forme $a \cdot x_i + b$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-$z_i = \frac{1}{\sigma}\,x_i - \frac{\mu}{\sigma}$, avec $a = 1/\sigma$ et $b = -\mu/\sigma$. Pour 3, écris $\sigma_1^2$ (ddof = 1) en fonction de $\sigma_0^2$ (ddof = 0) : les deux ont la même somme de carrés. Pour 4, écris la moyenne et l'écart-type des $x'_i$ en fonction de $\mu$ et $\sigma$. Pour 5, une fonction affine croissante conserve l'ordre et les rapports d'écarts. Pour 6, qu'arrive-t-il quand on divise par 0 ?
+$z_i = \frac{1}{\sigma} \cdot x_i - \frac{\mu}{\sigma}$, avec $a = 1/\sigma$ et $b = -\mu/\sigma$. Pour 3, écris $\sigma_1^2$ (ddof = 1) en fonction de $\sigma_0^2$ (ddof = 0) : les deux ont la même somme de carrés. Pour 4, écris la moyenne et l'écart-type des $x'_ i$ en fonction de $\mu$ et $\sigma$. Pour 5, une fonction affine croissante conserve l'ordre et les rapports d'écarts. Pour 6, qu'arrive-t-il quand on divise par 0 ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. La moyenne des $z_i$ vaut $\frac{1}{n}\sum_i \frac{x_i - \mu}{\sigma} = \frac{1}{\sigma}\left(\frac{1}{n}\sum_i x_i - \mu\right) = \frac{\mu - \mu}{\sigma} = 0$. 2. Pose $\frac{1}{n}\sum_i z_i^2$ (la moyenne est nulle) et fais sortir $\frac{1}{\sigma^2}$ de la somme. 3. La variance (ddof = 0) des $z_i$ vaut $\sigma_0^2/\sigma_1^2$, et $\sigma_1^2 = \frac{n}{n - 1}\,\sigma_0^2$ : simplifie, puis évalue pour $n = 5$. 4. La moyenne des $x'_i$ vaut $a\mu + b$ et leur écart-type $|a|\,\sigma$ : écris $z'_i$ et simplifie ; regarde le signe quand $a < 0$. 5. Évalue $x'$ en $m$ et en $M$, puis écris $x'_i - x'_j$ en fonction de $x_i - x_j$. 6. Tous les écarts à la moyenne sont nuls : que devient le numérateur avec le dénominateur remplacé par 1 ?
+1. La moyenne des $z_i$ vaut $\frac{1}{n}\sum_i \frac{x_i - \mu}{\sigma} = \frac{1}{\sigma}\left(\frac{1}{n}\sum_i x_i - \mu\right) = \frac{\mu - \mu}{\sigma} = 0$. 2. Pose $\frac{1}{n}\sum_i z_i^2$ (la moyenne est nulle) et fais sortir $\frac{1}{\sigma^2}$ de la somme. 3. La variance (ddof = 0) des $z_i$ vaut $\sigma_0^2/\sigma_1^2$, et $\sigma_1^2 = \frac{n}{n - 1} \cdot \sigma_0^2$ : simplifie, puis évalue pour $n = 5$. 4. La moyenne des $x'_ i$ vaut $a\mu + b$ et leur écart-type $|a| \cdot \sigma$ : écris $z'_ i$ et simplifie ; regarde le signe quand $a < 0$. 5. Évalue $x'$ en $m$ et en $M$, puis écris $x'_ i - x'_ j$ en fonction de $x_i - x_j$. 6. Tous les écarts à la moyenne sont nuls : que devient le numérateur avec le dénominateur remplacé par 1 ?
 
 </details>
 
@@ -403,12 +403,12 @@ Suis les étapes de la PCA (fiche §12.7.1) : centrer, matrice de covariance, di
 </details>
 <details><summary>Indice 2</summary>
 
-Centre les cinq points (retire le point moyen) ; la covariance est la somme des produits des écarts divisée par $n - 1 = 4$. Un vecteur propre vérifie $\boldsymbol{\Sigma}\,\mathbf{v} = \lambda\,\mathbf{v}$. La variance totale est la somme de la diagonale, égale à la somme des deux valeurs propres. La coordonnée d'un point centré sur $\mathbf{u}$ est un produit scalaire ; la reconstruction est $\boldsymbol{\mu} + t\,\mathbf{u}$ ; le whitening divise $t$ par $\sqrt{\lambda}$.
+Centre les cinq points (retire le point moyen) ; la covariance est la somme des produits des écarts divisée par $n - 1 = 4$. Un vecteur propre vérifie $\boldsymbol{\Sigma}\mathbf{v} = \lambda \cdot \mathbf{v}$. La variance totale est la somme de la diagonale, égale à la somme des deux valeurs propres. La coordonnée d'un point centré sur $\mathbf{u}$ est un produit scalaire ; la reconstruction est $\boldsymbol{\mu} + t \cdot \mathbf{u}$ ; le whitening divise $t$ par $\sqrt{\lambda}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) La moyenne des abscisses vaut $(1 + 3 + 4 + 5 + 7)/5 = 4$, celle des ordonnées $(1 + 3 + 3 + 5 + 3)/5 = 3$ : le point moyen est $(4, 3)$. b) Points centrés : A devient $(-3, -2)$ ; calcule les quatre autres, puis $\sum x^2$, $\sum y^2$ et $\sum xy$, divisés par 4. c) Multiplie la matrice de b) par $(2, 1)$, ligne par ligne. d) Compare le produit à $(2, 1)$. e) Additionne la diagonale de b). f) Divise d) par e). g) $t = \frac{2x_c + y_c}{\sqrt{5}}$ pour chaque point centré. h) Somme des carrés des $t$, divisée par 4. i) Pose $\boldsymbol{\mu} + t_D\,\mathbf{u}$. j) Distance entre D et i). k) $t_D / \sqrt{\lambda}$. l) $\frac{-x_c + 2y_c}{\sqrt{5}}$ pour chaque point, puis la variance (ddof = 1). m) Que devient la variance de la première feature, et vers quelle feature la direction principale tourne-t-elle ?
+a) La moyenne des abscisses vaut $(1 + 3 + 4 + 5 + 7)/5 = 4$, celle des ordonnées $(1 + 3 + 3 + 5 + 3)/5 = 3$ : le point moyen est $(4, 3)$. b) Points centrés : A devient $(-3, -2)$ ; calcule les quatre autres, puis $\sum x^2$, $\sum y^2$ et $\sum xy$, divisés par 4. c) Multiplie la matrice de b) par $(2, 1)$, ligne par ligne. d) Compare le produit à $(2, 1)$. e) Additionne la diagonale de b). f) Divise d) par e). g) $t = \frac{2x_c + y_c}{\sqrt{5}}$ pour chaque point centré. h) Somme des carrés des $t$, divisée par 4. i) Pose $\boldsymbol{\mu} + t_D \cdot \mathbf{u}$. j) Distance entre D et i). k) $t_D / \sqrt{\lambda}$. l) $\frac{-x_c + 2y_c}{\sqrt{5}}$ pour chaque point, puis la variance (ddof = 1). m) Que devient la variance de la première feature, et vers quelle feature la direction principale tourne-t-elle ?
 
 </details>
 
@@ -416,17 +416,17 @@ a) La moyenne des abscisses vaut $(1 + 3 + 4 + 5 + 7)/5 = 4$, celle des ordonné
 
 <details><summary>Indice 1</summary>
 
-Tout se ramène au produit matriciel : $\sum_i t_i^2 = \mathbf{t}^\top \mathbf{t}$ et $(\mathbf{X}_c\,\mathbf{u})^\top = \mathbf{u}^\top \mathbf{X}_c^\top$. Pour les questions suivantes, développe $\mathbf{u}^\top \boldsymbol{\Sigma}\,\mathbf{u}$ coordonnée par coordonnée, puis utilise $u_1^2 + u_2^2 = 1$.
+Tout se ramène au produit matriciel : $\sum_i t_i^2 = \mathbf{t}^\top \mathbf{t}$ et $(\mathbf X_c\mathbf{u})^\top = \mathbf{u}^\top \mathbf X_c^\top$. Pour les questions suivantes, développe $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u}$ coordonnée par coordonnée, puis utilise $u_1^2 + u_2^2 = 1$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-1. La moyenne des $t_i$ est une somme pondérée des moyennes des colonnes de $\mathbf{X}_c$. 2. Remplace $u_2^2$ par $1 - u_1^2$ : la variance devient une fonction de $u_1^2$ seul, qui varie entre 0 et 1. 3. Que devient cette fonction quand $a = b$ ? 4. Même idée avec $u_1^2 + u_2^2 + u_3^2 = 1$ ; pour la deuxième composante, impose $u_1 = 0$. 5. $\lVert \mathbf{v} \rVert^2 = \mathbf{v}^\top \mathbf{v}$ ; ramène-toi à la question 2 avec $\mathbf{v}$. 6. Développe les deux formes quadratiques avec $\mathbf{u} = (c, s)$ et $\mathbf{w} = (-s, c)$.
+1. La moyenne des $t_i$ est une somme pondérée des moyennes des colonnes de $\mathbf X_c$. 2. Remplace $u_2^2$ par $1 - u_1^2$ : la variance devient une fonction de $u_1^2$ seul, qui varie entre 0 et 1. 3. Que devient cette fonction quand $a = b$ ? 4. Même idée avec $u_1^2 + u_2^2 + u_3^2 = 1$ ; pour la deuxième composante, impose $u_1 = 0$. 5. $\lVert \mathbf{v} \rVert^2 = \mathbf{v}^\top \mathbf{v}$ ; ramène-toi à la question 2 avec $\mathbf{v}$. 6. Développe les deux formes quadratiques avec $\mathbf{u} = (c, s)$ et $\mathbf{w} = (-s, c)$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. La moyenne des $t_i = \sum_j x_{c,ij}\,u_j$ vaut $\sum_j u_j \times (\text{moyenne de la colonne } j \text{ de } \mathbf{X}_c) = 0$, puisque chaque colonne est centrée. Puis la variance vaut $\frac{1}{n - 1}\,\mathbf{t}^\top \mathbf{t} = \frac{1}{n - 1}\,\mathbf{u}^\top \mathbf{X}_c^\top \mathbf{X}_c\,\mathbf{u}$ : reconnais $\boldsymbol{\Sigma}$. 2. Développe $(u_1, u_2)\begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \end{pmatrix}$, remplace $u_2^2$, puis cherche les valeurs extrêmes de $b + (a - b)\,u_1^2$ quand $u_1^2$ va de 0 à 1. 3. Pose $a = b$ dans l'expression de 2. 4. Écris $a u_1^2 + b u_2^2 + c u_3^2 \le a(u_1^2 + u_2^2 + u_3^2)$ et cherche le cas d'égalité ; puis recommence avec $u_1 = 0$. 5. $\mathbf{v}^\top \mathbf{v} = \mathbf{u}^\top \mathbf{R}\,\mathbf{R}^\top \mathbf{u}$ (admets que $\mathbf{R}\,\mathbf{R}^\top = \mathbf{I}$ aussi) ; puis $\mathbf{u}^\top \boldsymbol{\Sigma}\,\mathbf{u} = (\mathbf{R}^\top \mathbf{u})^\top \mathrm{diag}(a, b)\,(\mathbf{R}^\top \mathbf{u})$ ; d'après la question 2, pour quel $\mathbf{v}$ le maximum est-il atteint ? Déduis-en $\mathbf{u}$, puis calcule $\boldsymbol{\Sigma}\,\mathbf{u}$. 6. Écris les deux formes avec $\Sigma_{11}$, $\Sigma_{12}$ et $\Sigma_{22}$, additionne, et utilise $c^2 + s^2 = 1$.
+1. La moyenne des $t_i = \sum_j x_{c,ij} \cdot u_j$ vaut $\sum_j u_j \times (\text{moyenne de la colonne } j \text{ de } \mathbf X_c) = 0$, puisque chaque colonne est centrée. Puis la variance vaut $\frac{1}{n - 1} \cdot \mathbf{t}^\top \mathbf{t} = \frac{1}{n - 1} \cdot \mathbf{u}^\top \mathbf X_c^\top \mathbf X_c\mathbf{u}$ : reconnais $\boldsymbol{\Sigma}$. 2. Développe $(u_1, u_2)\begin{pmatrix} a & 0 \cr 0 & b \end{pmatrix}\begin{pmatrix} u_1 \cr u_2 \end{pmatrix}$, remplace $u_2^2$, puis cherche les valeurs extrêmes de $b + (a - b) \cdot u_1^2$ quand $u_1^2$ va de 0 à 1. 3. Pose $a = b$ dans l'expression de 2. 4. Écris $a u_1^2 + b u_2^2 + c u_3^2 \le a(u_1^2 + u_2^2 + u_3^2)$ et cherche le cas d'égalité ; puis recommence avec $u_1 = 0$. 5. $\mathbf{v}^\top \mathbf{v} = \mathbf{u}^\top \mathbf{R}\mathbf{R}^\top \mathbf{u}$ (admets que $\mathbf{R}\mathbf{R}^\top = \mathbf{I}$ aussi) ; puis $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u} = (\mathbf{R}^\top \mathbf{u})^\top \mathrm{diag}(a, b) \cdot (\mathbf{R}^\top \mathbf{u})$ ; d'après la question 2, pour quel $\mathbf{v}$ le maximum est-il atteint ? Déduis-en $\mathbf{u}$, puis calcule $\boldsymbol{\Sigma}\mathbf{u}$. 6. Écris les deux formes avec $\Sigma_{11}$, $\Sigma_{12}$ et $\Sigma_{22}$, additionne, et utilise $c^2 + s^2 = 1$.
 
 </details>
 
@@ -766,7 +766,7 @@ def fit(self, X, y=None):
 
 <details><summary>Indice 1</summary>
 
-La règle de Tukey (fiche §12.4) : les quartiles de `np.percentile`, l'écart interquartile, puis l'intervalle $[Q_1 - 1{,}5\,\mathrm{IQR} ;\ Q_3 + 1{,}5\,\mathrm{IQR}]$, calculés sur l'entraînement. Pour b) et c), chaque transformateur s'ajuste sur `X_train_19` et s'applique à `X_test_19`.
+La règle de Tukey (fiche §12.4) : les quartiles de `np.percentile`, l'écart interquartile, puis l'intervalle $[Q_1 - 1{,}5\ \mathrm{IQR} ;\ Q_3 + 1{,}5\ \mathrm{IQR}]$, calculés sur l'entraînement. Pour b) et c), chaque transformateur s'ajuste sur `X_train_19` et s'applique à `X_test_19`.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -894,7 +894,7 @@ Pour c), la standardisation donne une variance 1 à **chaque** pixel. Que devien
 </details>
 <details><summary>Indice 2</summary>
 
-a) les noms `SEL_25.columns[~masque]` ; b) le nombre de `False` du masque ; c) une masse en kilogrammes vaut la masse en grammes divisée par 1 000 : sa variance est divisée par $1\,000^2$ ; d) `SelectKBest(f_classif, k=2).fit(SEL_25[NUMERIC_25], Y_25)` ; e) `cross_val_score(make_pipeline(...), SEL_25[NUMERIC_25], Y_25, cv=CV_25).mean()`, avec `from sklearn.pipeline import make_pipeline`.
+a) les noms `SEL_25.columns[~masque]` ; b) le nombre de `False` du masque ; c) une masse en kilogrammes vaut la masse en grammes divisée par 1 000 : sa variance est divisée par $1\ 000^2$ ; d) `SelectKBest(f_classif, k=2).fit(SEL_25[NUMERIC_25], Y_25)` ; e) `cross_val_score(make_pipeline(...), SEL_25[NUMERIC_25], Y_25, cv=CV_25).mean()`, avec `from sklearn.pipeline import make_pipeline`.
 
 </details>
 <details><summary>Indice 3</summary>

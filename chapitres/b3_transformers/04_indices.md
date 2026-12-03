@@ -40,7 +40,7 @@ Les trois rôles d'un token viennent de **trois** projections différentes. Un s
 </details>
 <details><summary>Indice 3</summary>
 
-a) **B** : une moyenne des valeurs pondérée par la ressemblance de la requête à chaque clé ; rien n'est choisi seul. Pour b), combien de matrices $\mathbf{W}$ transforment $\mathbf{x}_i$ ? Pour c), calcule $1 \times 2 + 3 \times 2$, puis divise par $\sqrt{2}$. Pour d), calcule $e^0$, $e^0$ et $e^{\ln 3}$, puis la part de la troisième. Pour e), quelle est la forme de $\sum_j \alpha_j \mathbf{v}_j$ ?
+a) **B** : une moyenne des valeurs pondérée par la ressemblance de la requête à chaque clé ; rien n'est choisi seul. Pour b), combien de matrices $\mathbf{W}$ transforment $\mathbf x_i$ ? Pour c), calcule $1 \times 2 + 3 \times 2$, puis divise par $\sqrt{2}$. Pour d), calcule $e^0$, $e^0$ et $e^{\ln 3}$, puis la part de la troisième. Pour e), quelle est la forme de $\sum_j \alpha_j \mathbf v_j$ ?
 
 </details>
 
@@ -89,7 +89,7 @@ Relis « Auto-attention et attention croisée » (§203.3) et « L'encodeur-déc
 </details>
 <details><summary>Indice 2</summary>
 
-Dans l'attention croisée, $\mathbf{Q} = \mathbf{Y}\mathbf{W}_Q$ vient de la séquence qui « demande », $\mathbf{K}$ et $\mathbf{V}$ de celle qu'on regarde. La carte d'attention a une ligne par requête et une colonne par clé. Les arguments de `multi_head_attention` sont, dans l'ordre, `query`, `key`, `value`.
+Dans l'attention croisée, $\mathbf{Q} = \mathbf{Y}\mathbf W_Q$ vient de la séquence qui « demande », $\mathbf{K}$ et $\mathbf{V}$ de celle qu'on regarde. La carte d'attention a une ligne par requête et une colonne par clé. Les arguments de `multi_head_attention` sont, dans l'ordre, `query`, `key`, `value`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -148,7 +148,7 @@ Compare les deux formules de §203.6 : en pré-LN, la layer norm est à l'entré
 </details>
 <details><summary>Indice 3</summary>
 
-a) La formule pré-LN est $\mathbf{h} = \mathbf{x} + \operatorname{MHA}(\operatorname{LN}_1(\mathbf{x}))$ : c'est **C**. Pour b), suis le chemin qui va de l'entrée à la sortie sans entrer dans les branches. Pour c), relis le paragraphe sur Xiong et coll. Pour d), calcule $dF + F + Fd + d$. Pour e), relis ce que la connexion résiduelle garde pour le gradient.
+a) La formule pré-LN est $\mathbf{h} = \mathbf{x} + \operatorname{MHA}(\operatorname{LN}_ 1(\mathbf{x}))$ : c'est **C**. Pour b), suis le chemin qui va de l'entrée à la sortie sans entrer dans les branches. Pour c), relis le paragraphe sur Xiong et coll. Pour d), calcule $dF + F + Fd + d$. Pour e), relis ce que la connexion résiduelle garde pour le gradient.
 
 </details>
 
@@ -220,7 +220,7 @@ La matrice des poids a $T^2$ cases par tête. FlashAttention garde le même calc
 </details>
 <details><summary>Indice 3</summary>
 
-a) La mémoire varie comme $T^2$ : multiplier $T$ par 8 la multiplie par $8^2 =$ **64**. Pour b), relis la phrase « une attention exacte (pas une approximation) ». Pour c), que deviennent la mémoire et le nombre de FLOPs avec FlashAttention ? Pour d), résous $2Td = 24d^2$ en $T$, avec $d = 768$. Pour e), compare 100 000 au seuil $12d$ pour $d = 4\,096$.
+a) La mémoire varie comme $T^2$ : multiplier $T$ par 8 la multiplie par $8^2 =$ **64**. Pour b), relis la phrase « une attention exacte (pas une approximation) ». Pour c), que deviennent la mémoire et le nombre de FLOPs avec FlashAttention ? Pour d), résous $2Td = 24d^2$ en $T$, avec $d = 768$. Pour e), compare 100 000 au seuil $12d$ pour $d = 4\ 096$.
 
 </details>
 
@@ -255,7 +255,7 @@ Relis « Le goulot » et « Et si l'on supprimait les RNN ? » (§203.1), et ce 
 </details>
 <details><summary>Indice 2</summary>
 
-Deux raisons au goulot : la **capacité** (la taille de $\mathbf{c}$ ne dépend pas de la phrase) et le **chemin** (le gradient qui remonte $k$ pas traverse $k$ jacobiennes : il est multiplié par un produit de $k$ facteurs). Un RNN calcule $\mathbf{h}_t$ à partir de $\mathbf{h}_{t-1}$.
+Deux raisons au goulot : la **capacité** (la taille de $\mathbf{c}$ ne dépend pas de la phrase) et le **chemin** (le gradient qui remonte $k$ pas traverse $k$ jacobiennes : il est multiplié par un produit de $k$ facteurs). Un RNN calcule $\mathbf h_t$ à partir de $\mathbf h_{t-1}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -295,12 +295,12 @@ Relis « La formule » et son exemple chiffré (§203.2), puis la softmax stable
 </details>
 <details><summary>Indice 2</summary>
 
-Calcule d'abord $\mathbf{Q} = \mathbf{X}\mathbf{W}_Q$, $\mathbf{K} = \mathbf{X}\mathbf{W}_K$ et $\mathbf{V} = \mathbf{X}\mathbf{W}_V$, ligne par ligne : la ligne $i$ de $\mathbf{X}\mathbf{W}$ est $\mathbf{x}_i \mathbf{W}$. Puis les scores de la requête 2 face aux trois clés, divisés par $\sqrt{2}$ ; leurs exponentielles ; chaque exponentielle divisée par leur somme ; enfin la somme des $\alpha_{2j}\mathbf{v}_j$. Garde toutes les décimales jusqu'au bout.
+Calcule d'abord $\mathbf{Q} = \mathbf{X}\mathbf W_Q$, $\mathbf{K} = \mathbf{X}\mathbf W_K$ et $\mathbf{V} = \mathbf{X}\mathbf W_V$, ligne par ligne : la ligne $i$ de $\mathbf{X}\mathbf{W}$ est $\mathbf x_i \mathbf{W}$. Puis les scores de la requête 2 face aux trois clés, divisés par $\sqrt{2}$ ; leurs exponentielles ; chaque exponentielle divisée par leur somme ; enfin la somme des $\alpha_{2j}\mathbf v_j$. Garde toutes les décimales jusqu'au bout.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\mathbf{q}_2 = (1, 1)\,\mathbf{W}_Q = (0 + 1 ;\ 1 + 1) =$ **[1, 2]**. Pour b), calcule $\mathbf{k}_1 = (0, 1)\,\mathbf{W}_K$, puis $\mathbf{q}_2 \cdot \mathbf{k}_1 / \sqrt{2}$. Pour c), calcule les trois scores $s_{2,0}$, $s_{2,1}$, $s_{2,2}$, puis $e^{s_{2,1}} / (e^{s_{2,0}} + e^{s_{2,1}} + e^{s_{2,2}})$. Pour d), calcule $\alpha_{2,0}\mathbf{v}_0 + \alpha_{2,1}\mathbf{v}_1 + \alpha_{2,2}\mathbf{v}_2$. Pour e), refais c) pour la clé 2 avec les produits scalaires bruts. Pour f), compare $\mathbf{q}_0 \cdot \mathbf{k}_1$ et $\mathbf{q}_0 \cdot \mathbf{k}_2$. Pour g), calcule les lignes 0 et 1 de la carte comme en c), puis additionne leurs poids de la colonne 0 avec $\alpha_{2,0}$.
+a) $\mathbf q_2 = (1, 1) \cdot \mathbf W_Q = (0 + 1 ;\ 1 + 1) =$ **[1, 2]**. Pour b), calcule $\mathbf k_1 = (0, 1) \cdot \mathbf W_K$, puis $\mathbf q_2 \cdot \mathbf k_1 / \sqrt{2}$. Pour c), calcule les trois scores $s_{2,0}$, $s_{2,1}$, $s_{2,2}$, puis $e^{s_{2,1}} / (e^{s_{2,0}} + e^{s_{2,1}} + e^{s_{2,2}})$. Pour d), calcule $\alpha_{2,0}\mathbf v_0 + \alpha_{2,1}\mathbf v_1 + \alpha_{2,2}\mathbf v_2$. Pour e), refais c) pour la clé 2 avec les produits scalaires bruts. Pour f), compare $\mathbf q_0 \cdot \mathbf k_1$ et $\mathbf q_0 \cdot \mathbf k_2$. Pour g), calcule les lignes 0 et 1 de la carte comme en c), puis additionne leurs poids de la colonne 0 avec $\alpha_{2,0}$.
 
 </details>
 
@@ -318,7 +318,7 @@ Une case masquée reçoit un score $-\infty$, donc une exponentielle nulle : la 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le triangle $3 \times 3$ a $1 + 2 + 3 =$ **6** cases vraies. Pour b), la ligne 1 garde les scores $s_{1,0}$ et $s_{1,1}$ de ✏️ B3.1 et met $-\infty$ en $s_{1,2}$ : recalcule la softmax sur deux scores. Pour c), combine $\mathbf{v}_0$ et $\mathbf{v}_1$ avec ces poids. Pour d), combien de clés la requête 0 voit-elle ? Pour e), la ligne 2 du masque cache-t-elle une clé ? Pour f) et g), compte les `True` de la première ligne de chacun des deux masques $(2, 3)$. Pour h), écris la ligne 2 de `np.triu(np.ones((3, 3)))`.
+a) Le triangle $3 \times 3$ a $1 + 2 + 3 =$ **6** cases vraies. Pour b), la ligne 1 garde les scores $s_{1,0}$ et $s_{1,1}$ de ✏️ B3.1 et met $-\infty$ en $s_{1,2}$ : recalcule la softmax sur deux scores. Pour c), combine $\mathbf v_0$ et $\mathbf v_1$ avec ces poids. Pour d), combien de clés la requête 0 voit-elle ? Pour e), la ligne 2 du masque cache-t-elle une clé ? Pour f) et g), compte les `True` de la première ligne de chacun des deux masques $(2, 3)$. Pour h), écris la ligne 2 de `np.triu(np.ones((3, 3)))`.
 
 </details>
 
@@ -336,7 +336,7 @@ Une couche dense change seulement le dernier axe. `split_heads` : $(N, T, d) \to
 </details>
 <details><summary>Indice 3</summary>
 
-a) La projection change le dernier axe de 384 en 384 : **"(4, 10, 384)"**. Pour b), calcule $d_h = 384 / 6$ et place les têtes juste après $N$. Pour c), une carte $(L, S)$ par séquence et par tête. Pour d), multiplie les quatre dimensions de c). Pour e), compte quatre matrices $(384, 384)$ et quatre biais. Pour f), où apparaît $H$ dans ton calcul de e) ? Pour g), empile trois matrices dans la convention de PyTorch. Pour h), compte $\mathbf{W}_Q$ et $\mathbf{W}_O$ comme en e), puis $\mathbf{W}_K$ et $\mathbf{W}_V$ de forme $(384, 128)$ avec un biais de 128 valeurs chacune. Pour i), $L = 10$ requêtes et $S = 25$ clés.
+a) La projection change le dernier axe de 384 en 384 : **"(4, 10, 384)"**. Pour b), calcule $d_h = 384 / 6$ et place les têtes juste après $N$. Pour c), une carte $(L, S)$ par séquence et par tête. Pour d), multiplie les quatre dimensions de c). Pour e), compte quatre matrices $(384, 384)$ et quatre biais. Pour f), où apparaît $H$ dans ton calcul de e) ? Pour g), empile trois matrices dans la convention de PyTorch. Pour h), compte $\mathbf W_Q$ et $\mathbf W_O$ comme en e), puis $\mathbf W_K$ et $\mathbf W_V$ de forme $(384, 128)$ avec un biais de 128 valeurs chacune. Pour i), $L = 10$ requêtes et $S = 25$ clés.
 
 </details>
 
@@ -349,12 +349,12 @@ Relis « L'encodage sinusoïdal (2017) » et « Pourquoi des sinus et des cosinu
 </details>
 <details><summary>Indice 2</summary>
 
-Avec $d = 8$ : $\omega_0 = 1$, $\omega_1 = 0{,}1$, $\omega_2 = 0{,}01$, $\omega_3 = 0{,}001$. La colonne $2i$ est $\sin(p\,\omega_i)$, la colonne $2i + 1$ est $\cos(p\,\omega_i)$. Une horloge de fréquence angulaire $\omega$ a une période $2\pi / \omega$. Un décalage de $k$ positions tourne la paire $i$ d'un angle $k\,\omega_i$, par la matrice de la fiche. $PE_p \cdot PE_{p'} = \sum_i \cos\big((p - p')\,\omega_i\big)$.
+Avec $d = 8$ : $\omega_0 = 1$, $\omega_1 = 0{,}1$, $\omega_2 = 0{,}01$, $\omega_3 = 0{,}001$. La colonne $2i$ est $\sin(p \cdot \omega_i)$, la colonne $2i + 1$ est $\cos(p \cdot \omega_i)$. Une horloge de fréquence angulaire $\omega$ a une période $2\pi / \omega$. Un décalage de $k$ positions tourne la paire $i$ d'un angle $k \cdot \omega_i$, par la matrice de la fiche. $PE_p \cdot PE_{p'} = \sum_i \cos\big((p - p') \cdot \omega_i\big)$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) La paire 2 a $\omega_2 = 0{,}01$, donc une période $2\pi / 0{,}01 \approx 628{,}3$, soit **628** positions. Pour b), calcule $\sin(25 \times 1)$ en radians. Pour c) et d), la paire 1 a l'angle $25 \times 0{,}1$. Pour e) et f), l'angle du décalage vaut $10 \times \omega_1$ ; multiplie la matrice $\begin{pmatrix} \cos & \sin \\ -\sin & \cos \end{pmatrix}$ de cet angle par le vecteur $(0{,}6 ;\ 0{,}8)$. Pour g), additionne $\cos(2\,\omega_i)$ pour $i = 0$ à 3. Pour h), de quoi dépend $PE_p \cdot PE_{p'}$ ?
+a) La paire 2 a $\omega_2 = 0{,}01$, donc une période $2\pi / 0{,}01 \approx 628{,}3$, soit **628** positions. Pour b), calcule $\sin(25 \times 1)$ en radians. Pour c) et d), la paire 1 a l'angle $25 \times 0{,}1$. Pour e) et f), l'angle du décalage vaut $10 \times \omega_1$ ; multiplie la matrice $\begin{pmatrix} \cos & \sin \cr -\sin & \cos \end{pmatrix}$ de cet angle par le vecteur $(0{,}6 ;\ 0{,}8)$. Pour g), additionne $\cos(2 \cdot \omega_i)$ pour $i = 0$ à 3. Pour h), de quoi dépend $PE_p \cdot PE_{p'}$ ?
 
 </details>
 
@@ -372,7 +372,7 @@ Un bloc avec biais : attention $4d^2 + 4d$, MLP $8d^2 + 5d$ (avec $F = 4d$), deu
 </details>
 <details><summary>Indice 3</summary>
 
-a) $4 \times 768^2 + 4 \times 768 = 2\,359\,296 + 3\,072 =$ **2 362 368**. Pour b), calcule $8 \times 768^2 + 5 \times 768$. Pour c), additionne a), b) et $4 \times 768$. Pour d), multiplie c) par 12. Pour e), additionne $50\,257 \times 768$ et $1\,024 \times 768$. Pour f), additionne d), e) et $2 \times 768$. Pour g), retire de f) les deux tables. Pour h), calcule $100 \times (f - 117\,000\,000) / 117\,000\,000$. Pour i), ajoute à f) une matrice de sortie de la forme de la table des tokens. Pour j), refais c), d), e) et f) avec 4 blocs, $d = 128$, $V = 88$ et 128 positions.
+a) $4 \times 768^2 + 4 \times 768 = 2\ 359\ 296 + 3\ 072 =$ **2 362 368**. Pour b), calcule $8 \times 768^2 + 5 \times 768$. Pour c), additionne a), b) et $4 \times 768$. Pour d), multiplie c) par 12. Pour e), additionne $50\ 257 \times 768$ et $1\ 024 \times 768$. Pour f), additionne d), e) et $2 \times 768$. Pour g), retire de f) les deux tables. Pour h), calcule $100 \times (f - 117\ 000\ 000) / 117\ 000\ 000$. Pour i), ajoute à f) une matrice de sortie de la forme de la table des tokens. Pour j), refais c), d), e) et f) avec 4 blocs, $d = 128$, $V = 88$ et 128 positions.
 
 </details>
 
@@ -385,12 +385,12 @@ Relis l'encadré 🧮 sur la variance du produit de deux variables indépendante
 </details>
 <details><summary>Indice 2</summary>
 
-Pour 1, utilise $\mathbb{E}[XY] = \mathbb{E}[X]\,\mathbb{E}[Y]$ et $\mathbb{E}[X^2 Y^2] = \mathbb{E}[X^2]\,\mathbb{E}[Y^2]$ pour des variables indépendantes. Pour 4, $\mathbb{E}[X^2] = \operatorname{Var}(X) + \mathbb{E}[X]^2 = 1 + \mu^2$. Pour 5, divise numérateur et dénominateur de $e^s / (e^s + e^0)$ par $e^s$, puis dérive la sigmoïde (ch. 17).
+Pour 1, utilise $\mathbb{E}[XY] = \mathbb{E}[X] \cdot \mathbb{E}[Y]$ et $\mathbb{E}[X^2 Y^2] = \mathbb{E}[X^2] \cdot \mathbb{E}[Y^2]$ pour des variables indépendantes. Pour 4, $\mathbb{E}[X^2] = \operatorname{Var}(X) + \mathbb{E}[X]^2 = 1 + \mu^2$. Pour 5, divise numérateur et dénominateur de $e^s / (e^s + e^0)$ par $e^s$, puis dérive la sigmoïde (ch. 17).
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\mathbb{E}[q_c k_c] = \mathbb{E}[q_c]\,\mathbb{E}[k_c] = 0 \times 0 = 0$ ; puis $\operatorname{Var}(q_c k_c) = \mathbb{E}[q_c^2 k_c^2] - 0^2 = \mathbb{E}[q_c^2]\,\mathbb{E}[k_c^2] = 1 \times 1 = 1$. Pour 2, additionne les espérances, puis les variances des $d_k$ termes indépendants, et applique $\operatorname{Var}(aX) = a^2\operatorname{Var}(X)$ avec $a = 1/\sqrt{d_k}$. Pour 3, refais 1 avec $\mathbb{E}[q_c^2] = \sigma_q^2$. Pour 4, calcule $\mathbb{E}[q_c^2 k_c^2] - \mathbb{E}[q_c k_c]^2$ avec $\mathbb{E}[q_c^2] = 1 + \mu^2$, puis demande-toi ce que fait $\operatorname{softmax}(\mathbf{s} + c)$. Pour 5, calcule $\sigma(8)$, $\sigma(1)$ et les deux produits $p(1 - p)$. Pour 6, l'écart-type de $\mathbf{q} \cdot \mathbf{k} / d_k$ vaut $\sqrt{d_k}/d_k$. Pour 7, pense à l'initialisation et aux premiers pas de l'entraînement.
+1. $\mathbb{E}[q_c k_c] = \mathbb{E}[q_c] \cdot \mathbb{E}[k_c] = 0 \times 0 = 0$ ; puis $\operatorname{Var}(q_c k_c) = \mathbb{E}[q_c^2 k_c^2] - 0^2 = \mathbb{E}[q_c^2] \cdot \mathbb{E}[k_c^2] = 1 \times 1 = 1$. Pour 2, additionne les espérances, puis les variances des $d_k$ termes indépendants, et applique $\operatorname{Var}(aX) = a^2\operatorname{Var}(X)$ avec $a = 1/\sqrt{d_k}$. Pour 3, refais 1 avec $\mathbb{E}[q_c^2] = \sigma_q^2$. Pour 4, calcule $\mathbb{E}[q_c^2 k_c^2] - \mathbb{E}[q_c k_c]^2$ avec $\mathbb{E}[q_c^2] = 1 + \mu^2$, puis demande-toi ce que fait $\operatorname{softmax}(\mathbf{s} + c)$. Pour 5, calcule $\sigma(8)$, $\sigma(1)$ et les deux produits $p(1 - p)$. Pour 6, l'écart-type de $\mathbf{q} \cdot \mathbf{k} / d_k$ vaut $\sqrt{d_k}/d_k$. Pour 7, pense à l'initialisation et aux premiers pas de l'entraînement.
 
 </details>
 
@@ -408,7 +408,7 @@ Pour 1 : $\langle R_{m\theta} \mathbf{q}, R_{n\theta} \mathbf{k} \rangle = (R_{m
 </details>
 <details><summary>Indice 3</summary>
 
-1. $(R_{m\theta}\mathbf{q})^\top (R_{n\theta}\mathbf{k}) = \mathbf{q}^\top R_{m\theta}^\top R_{n\theta} \mathbf{k} = \mathbf{q}^\top R_{-m\theta} R_{n\theta} \mathbf{k} = \mathbf{q}^\top R_{(n-m)\theta}\mathbf{k} = \langle \mathbf{q}, R_{(n-m)\theta}\mathbf{k}\rangle$. Pour 2, $R_\varphi\mathbf{k} = (k_1\cos\varphi - k_2\sin\varphi ;\ k_1\sin\varphi + k_2\cos\varphi)$ : fais le produit scalaire avec $\mathbf{q}$ et regroupe les termes en $\cos\varphi$ et en $\sin\varphi$. Pour 3, calcule $\mathbf{q} \cdot \mathbf{k}$ et $q_2 k_1 - q_1 k_2$, puis l'angle $\varphi = (n - m)\,\pi/6$ de chaque couple. Pour 4, applique 1 à chaque bloc et additionne. Pour 5, utilise $\lVert \mathbf{x} \rVert^2 = \mathbf{x}^\top\mathbf{x}$ et $R^\top R = \mathbf{I}$, bloc par bloc. Pour 6, écris les quatre produits et regarde de quelles positions dépend chacun. Pour 7, de quoi dépend la clé rangée $R_{n\theta} \mathbf{k}$ ?
+1. $(R_{m\theta}\mathbf{q})^\top (R_{n\theta}\mathbf{k}) = \mathbf{q}^\top R_{m\theta}^\top R_{n\theta} \mathbf{k} = \mathbf{q}^\top R_{-m\theta} R_{n\theta} \mathbf{k} = \mathbf{q}^\top R_{(n-m)\theta}\mathbf{k} = \langle \mathbf{q}, R_{(n-m)\theta}\mathbf{k}\rangle$. Pour 2, $R_\varphi\mathbf{k} = (k_1\cos\varphi - k_2\sin\varphi ;\ k_1\sin\varphi + k_2\cos\varphi)$ : fais le produit scalaire avec $\mathbf{q}$ et regroupe les termes en $\cos\varphi$ et en $\sin\varphi$. Pour 3, calcule $\mathbf{q} \cdot \mathbf{k}$ et $q_2 k_1 - q_1 k_2$, puis l'angle $\varphi = (n - m) \cdot \pi/6$ de chaque couple. Pour 4, applique 1 à chaque bloc et additionne. Pour 5, utilise $\lVert \mathbf{x} \rVert^2 = \mathbf{x}^\top\mathbf{x}$ et $R^\top R = \mathbf{I}$, bloc par bloc. Pour 6, écris les quatre produits et regarde de quelles positions dépend chacun. Pour 7, de quoi dépend la clé rangée $R_{n\theta} \mathbf{k}$ ?
 
 </details>
 
@@ -426,7 +426,7 @@ Tokens vus $=$ itérations $\times$ séquences par batch $\times$ longueur. FLOP
 </details>
 <details><summary>Indice 3</summary>
 
-1. Mode rapide : $600 \times 32 \times 128 = 2\,457\,600$ tokens, puis $6 \times N \times 2{,}46 \times 10^6$ avec le $N$ de ✏️ B3.5 j), et divise par $10^{11}$ FLOP/s ; refais avec 5 000 itérations. Pour 2, calcule $128 / (12 \times 128)$. Pour 3, calcule $6 \times 1{,}75 \times 10^{11} \times 3 \times 10^{11}$, puis divise par $3 \times 10^{13}$ FLOP/s, et par 1 000 GPU ; convertis en jours ou en années. Pour 4, $D = 20 \times 175 \times 10^9$. Pour 5, applique la formule avec $L = 4$, $T = 128$, $d = 128$ et 4 octets. Pour 6, $n_{kv} d_h = 8 \times 128$, 2 octets, 36 couches ; divise la mémoire libre par la mémoire d'un token. Pour 7, pense à ce qui se passe en dehors des produits matriciels.
+1. Mode rapide : $600 \times 32 \times 128 = 2\ 457\ 600$ tokens, puis $6 \times N \times 2{,}46 \times 10^6$ avec le $N$ de ✏️ B3.5 j), et divise par $10^{11}$ FLOP/s ; refais avec 5 000 itérations. Pour 2, calcule $128 / (12 \times 128)$. Pour 3, calcule $6 \times 1{,}75 \times 10^{11} \times 3 \times 10^{11}$, puis divise par $3 \times 10^{13}$ FLOP/s, et par 1 000 GPU ; convertis en jours ou en années. Pour 4, $D = 20 \times 175 \times 10^9$. Pour 5, applique la formule avec $L = 4$, $T = 128$, $d = 128$ et 4 octets. Pour 6, $n_{kv} d_h = 8 \times 128$, 2 octets, 36 couches ; divise la mémoire libre par la mémoire d'un token. Pour 7, pense à ce qui se passe en dehors des produits matriciels.
 
 </details>
 
@@ -484,7 +484,7 @@ Les chiffres sont aux sections 3.1 (couches), 3.2.2 (têtes), 3.3 (MLP), 5.1 à 
 </details>
 <details><summary>Indice 3</summary>
 
-1. Un réseau récurrent calcule $\mathbf{h}_t$ à partir de $\mathbf{h}_{t-1}$ : les positions d'un exemple se calculent l'une après l'autre ; pour le matériel et la durée, relis la dernière phrase de la section 1. Pour 2, relis la section 3.1 (« LayerNorm(x + Sublayer(x)) »). Pour 3, relis les deux paragraphes qui suivent l'équation (1). Pour 4, calcule $4 \times 512^2 + 4 \times 512$. Pour 5, la condition est écrite dans la section 4. Pour 6, relis la fin de la section 3.4 et la section 3.5. Pour 7, l'équation (3) atteint son maximum quand ses deux termes sont égaux, à `step_num = warmup_steps`. Pour 8, calcule $9{,}5 \times 10^{12} \times 8 \times 12 \times 3\,600$ ; pour le compte, une couche d'encodeur a une attention, un MLP et deux layer norms, une couche de décodeur deux attentions, un MLP et trois layer norms. Pour 9, compare au tableau de l'encadré 🕰️ du §203.6.
+1. Un réseau récurrent calcule $\mathbf h_t$ à partir de $\mathbf h_{t-1}$ : les positions d'un exemple se calculent l'une après l'autre ; pour le matériel et la durée, relis la dernière phrase de la section 1. Pour 2, relis la section 3.1 (« LayerNorm(x + Sublayer(x)) »). Pour 3, relis les deux paragraphes qui suivent l'équation (1). Pour 4, calcule $4 \times 512^2 + 4 \times 512$. Pour 5, la condition est écrite dans la section 4. Pour 6, relis la fin de la section 3.4 et la section 3.5. Pour 7, l'équation (3) atteint son maximum quand ses deux termes sont égaux, à `step_num = warmup_steps`. Pour 8, calcule $9{,}5 \times 10^{12} \times 8 \times 12 \times 3\ 600$ ; pour le compte, une couche d'encodeur a une attention, un MLP et deux layer norms, une couche de décodeur deux attentions, un MLP et trois layer norms. Pour 9, compare au tableau de l'encadré 🕰️ du §203.6.
 
 </details>
 
@@ -524,7 +524,7 @@ Suis le chemin : trois projections, les scores, la mise à l'échelle, le masque
 </details>
 <details><summary>Indice 3</summary>
 
-Commence par : « Chaque token produit trois vecteurs par des projections apprises : une requête, une clé, une valeur. » Puis : scores $\mathbf{Q}\mathbf{K}^\top / \sqrt{d_k}$ (pourquoi la racine), masque à $-\infty$, softmax sur les clés, sortie $= $ poids $\times\ \mathbf{V}$ ; $H$ têtes de taille $d/H$, concaténées, mélangées par $\mathbf{W}_O$ ; $4d^2$ paramètres, un coût en $T^2$.
+Commence par : « Chaque token produit trois vecteurs par des projections apprises : une requête, une clé, une valeur. » Puis : scores $\mathbf{Q}\mathbf{K}^\top / \sqrt{d_k}$ (pourquoi la racine), masque à $-\infty$, softmax sur les clés, sortie $=$ poids $\times\ \mathbf{V}$ ; $H$ têtes de taille $d/H$, concaténées, mélangées par $\mathbf W_O$ ; $4d^2$ paramètres, un coût en $T^2$.
 
 </details>
 
@@ -643,12 +643,12 @@ Relis ∂ B3.6 : la variance du produit scalaire de deux vecteurs aléatoires in
 </details>
 <details><summary>Indice 2</summary>
 
-Avec la division, le score de la clé copiée est $\lVert\mathbf{q}\rVert^2 / \sqrt{d_k}$, avec $\mathbb{E}\lVert\mathbf{q}\rVert^2 = d_k$ ; les scores des autres clés sont centrés, de variance 1 (∂ B3.6). Pour un score gaussien $Z$ de variance $\sigma^2$, $\mathbb{E}[e^{Z}] = e^{\sigma^2 / 2}$ (la moyenne d'une loi log-normale) : la somme des $S - 1$ autres exponentielles vaut environ $(S - 1)\,\mathbb{E}[e^{Z}]$. La clé copiée garde plus de la moitié du poids tant que son exponentielle dépasse cette somme. Sans la division, refais le raisonnement avec des scores $\sqrt{d_k}$ fois plus grands : le score copié et l'écart-type des autres changent tous les deux. Avec un écart-type de 8, $(S - 1)\,\mathbb{E}[e^{Z}]$ surestime beaucoup la somme typique de $S \le 10^5$ tirages (le plus grand terme domine, et il reste loin de la moyenne) ; mais une surestimation suffit ici : si même elle reste sous l'exponentielle du score copié, la vraie somme aussi.
+Avec la division, le score de la clé copiée est $\lVert\mathbf{q}\rVert^2 / \sqrt{d_k}$, avec $\mathbb{E}\lVert\mathbf{q}\rVert^2 = d_k$ ; les scores des autres clés sont centrés, de variance 1 (∂ B3.6). Pour un score gaussien $Z$ de variance $\sigma^2$, $\mathbb{E}[e^{Z}] = e^{\sigma^2 / 2}$ (la moyenne d'une loi log-normale) : la somme des $S - 1$ autres exponentielles vaut environ $(S - 1) \cdot \mathbb{E}[e^{Z}]$. La clé copiée garde plus de la moitié du poids tant que son exponentielle dépasse cette somme. Sans la division, refais le raisonnement avec des scores $\sqrt{d_k}$ fois plus grands : le score copié et l'écart-type des autres changent tous les deux. Avec un écart-type de 8, $(S - 1) \cdot \mathbb{E}[e^{Z}]$ surestime beaucoup la somme typique de $S \le 10^5$ tirages (le plus grand terme domine, et il reste loin de la moyenne) ; mais une surestimation suffit ici : si même elle reste sous l'exponentielle du score copié, la vraie somme aussi.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Pose l'égalité $e^{s_0} = (S - 1)\,\mathbb{E}[e^{Z}]$ avec les valeurs typiques de l'indice 2, et résous-la en $S$, une fois avec la division ($s_0 \approx d_k/\sqrt{d_k}$, $\sigma^2 = 1$), une fois sans ($s_0 \approx d_k$, $\sigma^2 = d_k$). Compare le premier $S$ aux puissances de 10 de la question a), le second à 100 000 pour b). La médiane sur 200 requêtes suit le cas typique, $\lVert\mathbf{q}\rVert^2 \approx d_k$.
+Pose l'égalité $e^{s_0} = (S - 1) \cdot \mathbb{E}[e^{Z}]$ avec les valeurs typiques de l'indice 2, et résous-la en $S$, une fois avec la division ($s_0 \approx d_k/\sqrt{d_k}$, $\sigma^2 = 1$), une fois sans ($s_0 \approx d_k$, $\sigma^2 = d_k$). Compare le premier $S$ aux puissances de 10 de la question a), le second à 100 000 pour b). La médiane sur 200 requêtes suit le cas typique, $\lVert\mathbf{q}\rVert^2 \approx d_k$.
 
 </details>
 

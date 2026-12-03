@@ -74,10 +74,10 @@
   "tableau de résultats, fiche modèle"
  ],
  "formulas": [
-  "$\\operatorname{SE}(\\hat p) = \\sqrt{\\hat p(1 - \\hat p)/n}$ ; intervalle approché $\\hat p \\pm 1{,}96\\,\\operatorname{SE}$",
-  "intervalle bootstrap percentile : $[q_{\\alpha/2}, q_{1 - \\alpha/2}]$ des $B$ valeurs $m(\\mathbf{y}^{*b}, \\hat{\\mathbf{y}}^{*b})$",
-  "McNemar : $\\chi^2 = \\frac{(|b - c| - 1)^2}{b + c}$ (1 degré de liberté) ; exact : $p = \\min\\big(1, 2\\,P(\\operatorname{Bin}(b + c, \\tfrac12) \\le \\min(b, c))\\big)$",
-  "t apparié : $t = \\frac{\\bar d}{s_d/\\sqrt{k}}$ ; corrigé (Nadeau et Bengio) : $t = \\frac{\\bar d}{\\sqrt{(\\frac1k + \\frac{n_{\\text{test}}}{n_{\\text{train}}})\\,s_d^2}}$",
+  "$\\operatorname{SE}(\\hat p) = \\sqrt{\\hat p(1 - \\hat p)/n}$ ; intervalle approché $\\hat p \\pm 1{,}96\\ \\operatorname{SE}$",
+  "intervalle bootstrap percentile : $[q_{\\alpha/2}, q_{1 - \\alpha/2}]$ des $B$ valeurs $m(\\mathbf{y}^{\\ast b}, \\hat{\\mathbf{y}}^{\\ast b})$",
+  "McNemar : $\\chi^2 = \\frac{(|b - c| - 1)^2}{b + c}$ (1 degré de liberté) ; exact : $p = \\min\\big(1, 2 \\cdot P(\\operatorname{Bin}(b + c, \\tfrac12) \\le \\min(b, c))\\big)$",
+  "t apparié : $t = \\frac{\\bar d}{s_d/\\sqrt{k}}$ ; corrigé (Nadeau et Bengio) : $t = \\frac{\\bar d}{\\sqrt{(\\frac1k + \\frac{n_{\\text{test}}}{n_{\\text{train}}}) \\cdot s_d^2}}$",
   "$n = \\frac{\\left(z_{1-\\alpha/2}\\sqrt{2\\bar p\\bar q} + z_{1-\\beta}\\sqrt{p_1q_1 + p_2q_2}\\right)^2}{(p_2 - p_1)^2}$ par groupe",
   "Bonferroni : $P(\\text{au moins un faux positif}) = 1 - (1 - \\alpha)^m \\le m\\alpha$ ; seuil $\\alpha/m$"
  ],

@@ -2278,8 +2278,8 @@ PART_B = Part("B", "Des filtres faits main, les convolutions 1D et 1 × 1, et un
 
 **Contrat**
 - `blur_19(x)` : un flou « boîte » 3 × 3 de **chaque** canal (la moyenne des 9 pixels de la fenêtre), en **un** appel à `F.conv2d` avec `groups=3` ; il rend un tenseur de la forme de `x` ;
-- `sobel_19(x)` : le gradient horizontal de la **luminance** $0{,}299\,R + 0{,}587\,G + 0{,}114\,B$ (`LUMA_19`) par le noyau de Sobel $\begin{pmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{pmatrix}$, positif là où l'image s'éclaire vers la droite, en **un** appel à `F.conv2d` avec un poids de forme `(1, 3, 3, 3)` ; il rend `(N, 1, H, W)` ;
-- `sharpen_19(x)` : chaque canal passé par le noyau $\begin{pmatrix} 0 & -1 & 0 \\ -1 & 5 & -1 \\ 0 & -1 & 0 \end{pmatrix}$ (`groups=3`), puis ramené dans $[0, 1]$ ; il rend la forme de `x` ;
+- `sobel_19(x)` : le gradient horizontal de la **luminance** $0{,}299 \cdot R + 0{,}587 \cdot G + 0{,}114 \cdot B$ (`LUMA_19`) par le noyau de Sobel $\begin{pmatrix} -1 & 0 & 1 \cr -2 & 0 & 2 \cr -1 & 0 & 1 \end{pmatrix}$, positif là où l'image s'éclaire vers la droite, en **un** appel à `F.conv2d` avec un poids de forme `(1, 3, 3, 3)` ; il rend `(N, 1, H, W)` ;
+- `sharpen_19(x)` : chaque canal passé par le noyau $\begin{pmatrix} 0 & -1 & 0 \cr -1 & 5 & -1 \cr 0 & -1 & 0 \end{pmatrix}$ (`groups=3`), puis ramené dans $[0, 1]$ ; il rend la forme de `x` ;
 - les trois gardent la taille de l'image en la complétant par **réplication** des bords (`F.pad(x, (1, 1, 1, 1), mode="replicate")`), pas par des zéros, et ne modifient pas `x`.
 
 La vérification contrôle les formes, une image uniforme (inchangée par le flou et la netteté, nulle pour Sobel), un bord vertical, et compare le flou à la moyenne des fenêtres et le Sobel à deux étapes (luminance, puis Sobel) ; puis elle affiche les trois résultats.
@@ -2369,9 +2369,9 @@ Dans tes notes : le script Keras d'origine (`mnist_cnn.py`) utilisait Adadelta a
        todo=TODO_22, check=CHECK_22, solution=SOLUTION_22 + "\n\n\n" + CHECK_22, record=RECORD_22,
        note="Le `lr` d'Adadelta multiplie un pas déjà adapté à l'échelle des gradients, si bien que 1,0 y est la valeur "
             "par défaut ; avec Adam, `lr` **est** la taille du pas, et 1,0 ferait exploser l'entraînement (le défaut "
-            "est $10^{-3}$). 98 % des paramètres sont dans la première couche dense ($9\\,216 \\times 128$) ; un "
+            "est $10^{-3}$). 98 % des paramètres sont dans la première couche dense ($9\\ 216 \\times 128$) ; un "
             "pooling moyen global ramènerait les 64 cartes à 64 nombres, et cette couche à $64 \\times 128 + 128 = "
-            "8\\,320$ paramètres, au prix d'une partie de l'information de position."),
+            "8\\ 320$ paramètres, au prix d'une partie de l'information de position."),
 
     EX_23,
 
@@ -2386,7 +2386,7 @@ Dans tes notes : pour chaque bug, quel message d'erreur de PyTorch le révèle, 
        given=GIVEN_24, todo=TODO_24, check=CHECK_24, solution=SOLUTION_24 + "\n\n\n" + CHECK_24,
        note="Les quatre bugs : les images Keras sont en `(N, H, W, C)` alors qu'une `Conv2d` attend `(N, C, H, W)` "
             "(`permute(0, 3, 1, 2)`) ; `conv2` doit lire les 32 canaux que produit `conv1` ; après deux convolutions "
-            "sans padding (28 → 26 → 24) et le pooling, une image donne $64 \\times 12 \\times 12 = 9\\,216$ valeurs, "
+            "sans padding (28 → 26 → 24) et le pooling, une image donne $64 \\times 12 \\times 12 = 9\\ 216$ valeurs, "
             "pas $64 \\times 13 \\times 13$ ; `torch.flatten(x)` aplatit tout le mini-batch en un seul vecteur, "
             "`torch.flatten(x, 1)` (ou `nn.Flatten()`) garde l'axe des exemples. Ce dernier bug ne lève aucune erreur "
             "avec une seule image : la sortie a seulement la forme `(10,)` au lieu de `(1, 10)`."),
@@ -2490,7 +2490,7 @@ Dans tes notes : les motifs des filtres ressemblent-ils à des vêtements ? Et l
        body=r"""L'attaque FGSM de la fiche contre ton convnet entraîné `model_22` (21.22) : un pas de taille $\varepsilon$ dans le sens du **signe** du gradient de la loss par rapport aux **pixels**.
 
 **Contrat**
-- `fgsm_29(model, x, y, eps)` rend $\mathrm{clamp}\big(\mathbf{x} + \varepsilon\,\mathrm{sign}(\nabla_{\mathbf{x}} L), 0, 1\big)$ pour des images `x` `(N, 1, 28, 28)` dans $[0, 1]$, leurs labels `y` et la cross-entropy $L$ moyenne du mini-batch ; le modèle est en mode évaluation ; `x`, les poids du modèle et **leurs gradients** restent ce qu'ils étaient ; le résultat est détaché, de la forme de `x` ;
+- `fgsm_29(model, x, y, eps)` rend $\mathrm{clamp}\big(\mathbf{x} + \varepsilon\ \mathrm{sign}(\nabla_{\mathbf{x}} L), 0, 1\big)$ pour des images `x` `(N, 1, 28, 28)` dans $[0, 1]$, leurs labels `y` et la cross-entropy $L$ moyenne du mini-batch ; le modèle est en mode évaluation ; `x`, les poids du modèle et **leurs gradients** restent ce qu'ils étaient ; le résultat est détaché, de la forme de `x` ;
 - `attack_curve_29(model, X, y, eps_list, batch_size=500)` rend la liste des accuracies du modèle sur les images attaquées, une par valeur de `eps_list` (des `float` Python).
 
 La vérification compare ta fonction à la formule sur 200 images de validation, contrôle `x`, les gradients des poids et le cas $\varepsilon = 0$, puis trace l'accuracy sur 1 000 images en fonction de $\varepsilon$ (de 0 à 0,2), à côté d'un bruit de même taille aux signes tirés au hasard ; elle montre six images avant et après l'attaque.
@@ -2581,11 +2581,11 @@ def objectives_cell() -> list:
                "transposée et la rétropropagation, et les comparer à `torch.nn.functional`.\n"
                "- Entraîner des CNN PyTorch, regarder leurs filtres et les tromper par une attaque adversariale.\n\n"
                "**Rappel express.** Une couche de convolution calcule une corrélation croisée : "
-               "$y_{n,o,i,j} = b_o + \\sum_{c,u,v} W_{o,c,u,v}\\,x_{n,c,\\,s i + u,\\,s j + v}$, poids de forme "
+               "$y_{n,o,i,j} = b_o + \\sum_{c,u,v} W_{o,c,u,v} \\cdot x_{n,c,\\thinspace s i + u,\\thinspace s j + v}$, poids de forme "
                "$(C_{out}, C_{in}, k_h, k_w)$, $C_{out}(C_{in}k_hk_w + 1)$ paramètres. Taille de sortie : "
                "$\\lfloor (H + 2p - d(k-1) - 1)/s \\rfloor + 1$ ; convolution transposée : $(H - 1)s - 2p + k$. "
                "Champ récepteur : $r_\\ell = r_{\\ell-1} + (k_\\ell - 1)\\prod_{i<\\ell} s_i$. FGSM : "
-               "$\\mathbf{x} + \\varepsilon\\,\\mathrm{sign}(\\nabla_{\\mathbf{x}}L)$.")]
+               "$\\mathbf{x} + \\varepsilon\\ \\mathrm{sign}(\\nabla_{\\mathbf{x}}L)$.")]
 
 
 # ---------------------------------------------------------------------------
@@ -2948,8 +2948,8 @@ def filter_cells() -> list:
                "`nn.Conv2d`, les bords recopiés) à une photo en gris et à une image de formes. Le titre donne la "
                "**somme des poids** et ce qu'elle veut dire pour une zone uniforme. Sans curseurs, trois noyaux fixes : "
                "l'identité, un bord horizontal, un flou.\n\n"
-               "*Essaie : un $+1$ à gauche et un $-1$ à droite sur la rangée du milieu, puis mets les mêmes valeurs sur "
-               "les trois rangées. Puis neuf $+1$ : pourquoi la photo floue reste-t-elle lisible malgré la somme 9 ?*"),
+               "*Essaie : un* $+1$ *à gauche et un* $-1$ *à droite sur la rangée du milieu, puis mets les mêmes valeurs sur "
+               "les trois rangées. Puis neuf* $+1$ *: pourquoi la photo floue reste-t-elle lisible malgré la somme 9 ?*"),
             code(v6_cell("filter"))]
 
 

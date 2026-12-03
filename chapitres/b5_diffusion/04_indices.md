@@ -22,7 +22,7 @@ Pour chaque modèle, demande-toi : combien de passes du réseau pour une image, 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **A** : le décodeur d'un VAE transforme en une passe un code tiré de la loi a priori. Pour b), relis « Détruire est facile » : qu'est-ce qui est appris ? Pour c), lequel a un adversaire ? Pour d), quelle taille ont $\mathbf{x}_1, \dots, \mathbf{x}_T$ ? Pour e), multiplie le coût d'une passe par le nombre de passes.
+a) **A** : le décodeur d'un VAE transforme en une passe un code tiré de la loi a priori. Pour b), relis « Détruire est facile » : qu'est-ce qui est appris ? Pour c), lequel a un adversaire ? Pour d), quelle taille ont $\mathbf x_1, \dots, \mathbf x_T$ ? Pour e), multiplie le coût d'une passe par le nombre de passes.
 
 </details>
 
@@ -53,7 +53,7 @@ Relis « La forme fermée » et « Le rapport signal sur bruit » (§205.2).
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}$ : les coefficients sont des **racines**, et ce sont leurs carrés qui font 1. Le SNR est un rapport de variances, $\bar\alpha_t / (1 - \bar\alpha_t)$.
+$\mathbf x_t = \sqrt{\bar\alpha_t} \cdot \mathbf x_0 + \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol{\varepsilon}$ : les coefficients sont des **racines**, et ce sont leurs carrés qui font 1. Le SNR est un rapport de variances, $\bar\alpha_t / (1 - \bar\alpha_t)$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -71,12 +71,12 @@ Relis « Prédire le bruit » (§205.3), l'encadré 🕰️ sur les paramétrisa
 </details>
 <details><summary>Indice 2</summary>
 
-La forme fermée lie $\mathbf{x}_t$, $\mathbf{x}_0$ et $\boldsymbol{\varepsilon}$ : connaissant deux d'entre eux et $t$, on calcule le troisième. Ho et coll. ont comparé trois cibles ; la fiche donne une raison intuitive à leur choix. La « vitesse » du flow matching et la $\mathbf{v}$ de Salimans et Ho portent le même nom.
+La forme fermée lie $\mathbf x_t$, $\mathbf x_0$ et $\boldsymbol{\varepsilon}$ : connaissant deux d'entre eux et $t$, on calcule le troisième. Ho et coll. ont comparé trois cibles ; la fiche donne une raison intuitive à leur choix. La « vitesse » du flow matching et la $\mathbf{v}$ de Salimans et Ho portent le même nom.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **A** : $\mathbf{x}_0 = (\mathbf{x}_t - \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}) / \sqrt{\bar\alpha_t}$, sans approximation. Pour b), calcule $(0{,}5 - \sqrt{0{,}36} \times 0{,}2) / \sqrt{0{,}64}$. Pour c), relis le paragraphe qui suit la moyenne $\boldsymbol{\mu}_\theta$. Pour d), quelle propriété du bruit ne change pas d'un pas à l'autre ? Pour e), écris les deux combinaisons de $\boldsymbol{\varepsilon}$ et de $\mathbf{x}_0$ et compare-les.
+a) **A** : $\mathbf x_0 = (\mathbf x_t - \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol{\varepsilon}) / \sqrt{\bar\alpha_t}$, sans approximation. Pour b), calcule $(0{,}5 - \sqrt{0{,}36} \times 0{,}2) / \sqrt{0{,}64}$. Pour c), relis le paragraphe qui suit la moyenne $\boldsymbol\mu_\theta$. Pour d), quelle propriété du bruit ne change pas d'un pas à l'autre ? Pour e), écris les deux combinaisons de $\boldsymbol{\varepsilon}$ et de $\mathbf x_0$ et compare-les.
 
 </details>
 
@@ -130,7 +130,7 @@ Chaque pas de l'algorithme 2 prend la sortie du pas précédent et tire un $\mat
 </details>
 <details><summary>Indice 3</summary>
 
-a) $1\,000 \times 0{,}05 =$ **50** s. Pour b), que tire-t-on à chaque pas ? Pour c), relis la phrase qui suit l'algorithme 2. Pour d), de quoi la passe du pas $t$ a-t-elle besoin ? Pour e), écris le pas sous la forme « moyenne + $\sigma_t\,\mathbf{z}$ » et cherche où entre $\sigma_t^2$.
+a) $1\ 000 \times 0{,}05 =$ **50** s. Pour b), que tire-t-on à chaque pas ? Pour c), relis la phrase qui suit l'algorithme 2. Pour d), de quoi la passe du pas $t$ a-t-elle besoin ? Pour e), écris le pas sous la forme « moyenne + $\sigma_t \cdot \mathbf{z}$ » et cherche où entre $\sigma_t^2$.
 
 </details>
 
@@ -143,7 +143,7 @@ Relis toute la section 205.6, surtout « L'idée de DDIM », « Le paramètre η
 </details>
 <details><summary>Indice 2</summary>
 
-DDIM ne touche pas à l'entraînement : il n'utilise que la forme fermée. Son pas estime $\hat{\mathbf{x}}_0$ puis le rebruite au niveau d'un indice antérieur quelconque ; $\eta$ règle le hasard. Les trajectoires se suivent mieux avec assez de pas.
+DDIM ne touche pas à l'entraînement : il n'utilise que la forme fermée. Son pas estime $\hat{\mathbf{x}}_ 0$ puis le rebruite au niveau d'un indice antérieur quelconque ; $\eta$ règle le hasard. Les trajectoires se suivent mieux avec assez de pas.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -161,7 +161,7 @@ Relis « La guidance sans classifieur », le paragraphe qui suit la figure, et l
 </details>
 <details><summary>Indice 2</summary>
 
-$\tilde\varepsilon = (1 + w)\,\varepsilon_\theta(\mathbf{x}_t, c) - w\,\varepsilon_\theta(\mathbf{x}_t, \varnothing)$, et diffusers écrit `guidance_scale` $= 1 + w$. Pendant l'entraînement, la condition vide remplace le label pour une part $p_{\text{uncond}}$ des exemples.
+$\tilde\varepsilon = (1 + w) \cdot \varepsilon_\theta(\mathbf x_t, c) - w \cdot \varepsilon_\theta(\mathbf x_t, \varnothing)$, et diffusers écrit `guidance_scale` $= 1 + w$. Pendant l'entraînement, la condition vide remplace le label pour une part $p_{\text{uncond}}$ des exemples.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -197,12 +197,12 @@ Relis toute la section 205.9 et l'encadré 🧮 sur la méthode d'Euler.
 </details>
 <details><summary>Indice 2</summary>
 
-Un facteur $f$ divise la largeur **et** la hauteur ; le latent a son propre nombre de canaux. Un DiT découpe le latent comme un ViT découpe une image. La vitesse du flow matching est la dérivée de $\mathbf{x}_s$ par rapport à $s$.
+Un facteur $f$ divise la largeur **et** la hauteur ; le latent a son propre nombre de canaux. Un DiT découpe le latent comme un ViT découpe une image. La vitesse du flow matching est la dérivée de $\mathbf x_s$ par rapport à $s$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $(256/4) \times (256/4) \times 3 =$ **12 288**. Pour b), relis la phrase sur les patchs de Peebles et Xie. Pour c), dérive $(1 - s)\,\mathbf{x}_0 + s\,\boldsymbol{\varepsilon}$ par rapport à $s$. Pour d), d'où vient l'erreur d'Euler, d'après l'encadré ? Pour e), relis ce que la fiche dit de l'architecture et de l'espace de travail de SD3 et de FLUX.
+a) $(256/4) \times (256/4) \times 3 =$ **12 288**. Pour b), relis la phrase sur les patchs de Peebles et Xie. Pour c), dérive $(1 - s) \cdot \mathbf x_0 + s \cdot \boldsymbol{\varepsilon}$ par rapport à $s$. Pour d), d'où vient l'erreur d'Euler, d'après l'encadré ? Pour e), relis ce que la fiche dit de l'architecture et de l'espace de travail de SD3 et de FLUX.
 
 </details>
 
@@ -219,12 +219,12 @@ Relis l'encodage sinusoïdal en B3 et « Dire au réseau quel est le pas » (§2
 </details>
 <details><summary>Indice 2</summary>
 
-Les colonnes paires sont des sinus, les impaires des cosinus. La paire $i$ a la fréquence $1/10\,000^{2i/d}$ : une période de $2\pi \cdot 10\,000^{2i/d}$ positions. Les petits $i$ tournent vite, les grands lentement.
+Les colonnes paires sont des sinus, les impaires des cosinus. La paire $i$ a la fréquence $1/10\ 000^{2i/d}$ : une période de $2\pi \cdot 10\ 000^{2i/d}$ positions. Les petits $i$ tournent vite, les grands lentement.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\operatorname{PE}[0, 1] = \cos(0) =$ **1**. Pour b), la colonne 0 vaut $\sin(p)$ : quelle est sa période ? Pour c), quelles colonnes changent le plus entre deux positions voisines ? Pour d), calcule $2\pi \cdot 10\,000^{126/128}$ et compare à 1 000. Pour e), relis la formule de l'énoncé.
+a) $\operatorname{PE}[0, 1] = \cos(0) =$ **1**. Pour b), la colonne 0 vaut $\sin(p)$ : quelle est sa période ? Pour c), quelles colonnes changent le plus entre deux positions voisines ? Pour d), calcule $2\pi \cdot 10\ 000^{126/128}$ et compare à 1 000. Pour e), relis la formule de l'énoncé.
 
 </details>
 
@@ -255,7 +255,7 @@ Relis §25.8 « Débruiter » au ch. 25, l'encadré 🔗 « Lien avec les ch. 25
 </details>
 <details><summary>Indice 2</summary>
 
-a) Le bruit s'ajoute : $x = x_0 + \sigma\,\varepsilon$. b) Divise les deux termes par $\sqrt{\bar\alpha_t}$ : le coefficient du bruit devient $\sqrt{(1 - \bar\alpha_t)/\bar\alpha_t}$. c) Que reçoit le réseau de diffusion en plus de l'image ? e) Dans ta librairie, qu'est-ce qui est écrêté : $\mathbf{x}_t$ ou $\hat{\mathbf{x}}_0$ ?
+a) Le bruit s'ajoute : $x = x_0 + \sigma \cdot \varepsilon$. b) Divise les deux termes par $\sqrt{\bar\alpha_t}$ : le coefficient du bruit devient $\sqrt{(1 - \bar\alpha_t)/\bar\alpha_t}$. c) Que reçoit le réseau de diffusion en plus de l'image ? e) Dans ta librairie, qu'est-ce qui est écrêté : $\mathbf x_t$ ou $\hat{\mathbf{x}}_ 0$ ?
 
 </details>
 <details><summary>Indice 3</summary>
@@ -277,12 +277,12 @@ Relis « La guidance sans classifieur », l'exemple chiffré qui la suit et le p
 </details>
 <details><summary>Indice 2</summary>
 
-Applique la formule composante par composante : $\tilde\varepsilon = (1 + w)\,\varepsilon_c - w\,\varepsilon_\varnothing = \varepsilon_c + w\,(\varepsilon_c - \varepsilon_\varnothing)$. La seconde écriture montre que $\tilde{\boldsymbol{\varepsilon}} - \boldsymbol{\varepsilon}_c$ est $w$ fois l'écart des deux prédictions. Chaque pas guidé demande les deux prédictions.
+Applique la formule composante par composante : $\tilde\varepsilon = (1 + w) \cdot \varepsilon_c - w \cdot \varepsilon_\varnothing = \varepsilon_c + w \cdot (\varepsilon_c - \varepsilon_\varnothing)$. La seconde écriture montre que $\tilde{\boldsymbol{\varepsilon}} - \boldsymbol\varepsilon_c$ est $w$ fois l'écart des deux prédictions. Chaque pas guidé demande les deux prédictions.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Avec $w = 0$, $\tilde{\boldsymbol{\varepsilon}} = \boldsymbol{\varepsilon}_c =$ **[0.8, -0.5]**. Pour b) et c), calcule $\boldsymbol{\varepsilon}_c + w\,(0{,}3 ;\ -0{,}6)$. Pour d), résous `guidance_scale` $= 1 + w$. Pour e), multiplie la norme $\sqrt{0{,}3^2 + 0{,}6^2}$ par $w$. Pour f), remplace $w$ par $-1$. Pour g), compare chaque composante de c) à celles de $\boldsymbol{\varepsilon}_\varnothing$ et $\boldsymbol{\varepsilon}_c$. Pour h), multiplie le nombre de pas par le nombre de prédictions par pas.
+a) Avec $w = 0$, $\tilde{\boldsymbol{\varepsilon}} = \boldsymbol\varepsilon_c =$ **[0.8, -0.5]**. Pour b) et c), calcule $\boldsymbol\varepsilon_c + w \cdot (0{,}3 ;\ -0{,}6)$. Pour d), résous `guidance_scale` $= 1 + w$. Pour e), multiplie la norme $\sqrt{0{,}3^2 + 0{,}6^2}$ par $w$. Pour f), remplace $w$ par $-1$. Pour g), compare chaque composante de c) à celles de $\boldsymbol\varepsilon_\varnothing$ et $\boldsymbol\varepsilon_c$. Pour h), multiplie le nombre de pas par le nombre de prédictions par pas.
 
 </details>
 
@@ -300,7 +300,7 @@ Quatre valeurs régulièrement espacées de 0,05 à 0,35 font trois intervalles 
 </details>
 <details><summary>Indice 3</summary>
 
-a) L'écart entre deux $\beta$ vaut $0{,}30 / 3 = 0{,}10$, donc $\beta_2 =$ **0,15**. Pour b) et c), multiplie $0{,}95 \times 0{,}85 \times \dots$ jusqu'au bon pas. Pour d), prends la racine de c). Pour e), calcule $e^{-(0{,}05 + 0{,}15 + 0{,}25 + 0{,}35)}$. Pour f), calcule l'écart relatif entre e) et c). Pour g), $1\,000 \times (10^{-4} + 0{,}02)/2$. Pour h), $e^{-g)} \times 10^5$. Pour i), $100 \times \sqrt{h) \times 10^{-5}}$. Pour j) et k), la même somme avec 400 termes, et les bonnes bornes. Pour l), compare g) et k).
+a) L'écart entre deux $\beta$ vaut $0{,}30 / 3 = 0{,}10$, donc $\beta_2 =$ **0,15**. Pour b) et c), multiplie $0{,}95 \times 0{,}85 \times \dots$ jusqu'au bon pas. Pour d), prends la racine de c). Pour e), calcule $e^{-(0{,}05 + 0{,}15 + 0{,}25 + 0{,}35)}$. Pour f), calcule l'écart relatif entre e) et c). Pour g), $1\ 000 \times (10^{-4} + 0{,}02)/2$. Pour h), $e^{-g)} \times 10^5$. Pour i), $100 \times \sqrt{h) \times 10^{-5}}$. Pour j) et k), la même somme avec 400 termes, et les bonnes bornes. Pour l), compare g) et k).
 
 </details>
 
@@ -313,7 +313,7 @@ Relis « Le planning cosinus de Nichol et Dhariwal » et « Le rapport signal su
 </details>
 <details><summary>Indice 2</summary>
 
-Traduis d'abord chaque seuil de SNR en seuil de $\bar\alpha$ : $\operatorname{SNR} = r$ donne $\bar\alpha = r / (1 + r)$. Linéaire : $e^{-S(t)} = \bar\alpha$ s'écrit $S(t) = -\ln \bar\alpha$, une équation du second degré en $t$. Cosinus : $\cos^2\theta = \bar\alpha\,f(0)$ avec $\theta = \frac{u + s}{1 + s}\cdot\frac{\pi}{2}$ ; résous en $\theta$, puis en $u$.
+Traduis d'abord chaque seuil de SNR en seuil de $\bar\alpha$ : $\operatorname{SNR} = r$ donne $\bar\alpha = r / (1 + r)$. Linéaire : $e^{-S(t)} = \bar\alpha$ s'écrit $S(t) = -\ln \bar\alpha$, une équation du second degré en $t$. Cosinus : $\cos^2\theta = \bar\alpha \cdot f(0)$ avec $\theta = \frac{u + s}{1 + s}\cdot\frac{\pi}{2}$ ; résous en $\theta$, puis en $u$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -331,12 +331,12 @@ Relis « Un pas à la main » (§205.5) et le posterior (§205.3). Prends les co
 </details>
 <details><summary>Indice 2</summary>
 
-$\mu_\theta = \frac{1}{\sqrt{\alpha_3}}\big(x_3 - \frac{\beta_3}{\sqrt{1 - \bar\alpha_3}}\,\varepsilon_\theta\big)$ ; $\tilde\beta_3 = \frac{1 - \bar\alpha_2}{1 - \bar\alpha_3}\,\beta_3$ ; $x_2 = \mu + \sigma z$, où $\sigma$ est la **racine** de la variance choisie. Avec écrêtage : $\hat{x}_0 = (x_3 - \sqrt{1 - \bar\alpha_3}\,\varepsilon_\theta)/\sqrt{\bar\alpha_3}$, ramené dans $[-1, 1]$, puis la moyenne du posterior avec ses deux coefficients. Au pas 1, $\bar\alpha_0 = 1$.
+$\mu_\theta = \frac{1}{\sqrt{\alpha_3}}\big(x_3 - \frac{\beta_3}{\sqrt{1 - \bar\alpha_3}} \cdot \varepsilon_\theta\big)$ ; $\tilde\beta_3 = \frac{1 - \bar\alpha_2}{1 - \bar\alpha_3} \cdot \beta_3$ ; $x_2 = \mu + \sigma z$, où $\sigma$ est la **racine** de la variance choisie. Avec écrêtage : $\hat x_0 = (x_3 - \sqrt{1 - \bar\alpha_3} \cdot \varepsilon_\theta)/\sqrt{\bar\alpha_3}$, ramené dans $[-1, 1]$, puis la moyenne du posterior avec ses deux coefficients. Au pas 1, $\bar\alpha_0 = 1$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $0{,}25 / \sqrt{1 - 0{,}605625} = 0{,}25 / 0{,}62799 =$ **0,3981**. Pour b), calcule $(0{,}8 - a) \times 0{,}5) / \sqrt{0{,}75}$. Pour c), calcule $\frac{1 - 0{,}8075}{1 - 0{,}605625} \times 0{,}25$. Pour d) et e), ajoute $\sigma \times (-1)$ à b), avec $\sigma = \sqrt{c)}$, puis $\sigma = \sqrt{\beta_3}$. Pour f), calcule $\hat{x}_0$, écrête-le, puis $\frac{\sqrt{\bar\alpha_2}\,\beta_3}{1 - \bar\alpha_3}\,\hat{x}_0 + \frac{\sqrt{\alpha_3}(1 - \bar\alpha_2)}{1 - \bar\alpha_3}\,x_3$, avec des coefficients gardés à cinq décimales. Pour g), la formule de b) avec les constantes de l'indice 0, sans $z$. Pour h), relis la docstring de `ddpm_step`. Pour i), où la variance entre-t-elle dans tes calculs ?
+a) $0{,}25 / \sqrt{1 - 0{,}605625} = 0{,}25 / 0{,}62799 =$ **0,3981**. Pour b), calcule $(0{,}8 - a) \times 0{,}5) / \sqrt{0{,}75}$. Pour c), calcule $\frac{1 - 0{,}8075}{1 - 0{,}605625} \times 0{,}25$. Pour d) et e), ajoute $\sigma \times (-1)$ à b), avec $\sigma = \sqrt{c)}$, puis $\sigma = \sqrt{\beta_3}$. Pour f), calcule $\hat x_0$, écrête-le, puis $\frac{\sqrt{\bar\alpha_2} \cdot \beta_3}{1 - \bar\alpha_3} \cdot \hat x_0 + \frac{\sqrt{\alpha_3}(1 - \bar\alpha_2)}{1 - \bar\alpha_3} \cdot x_3$, avec des coefficients gardés à cinq décimales. Pour g), la formule de b) avec les constantes de l'indice 0, sans $z$. Pour h), relis la docstring de `ddpm_step`. Pour i), où la variance entre-t-elle dans tes calculs ?
 
 </details>
 
@@ -349,12 +349,12 @@ Relis « L'idée de DDIM » et « Le paramètre η » (§205.6), et la docstring
 </details>
 <details><summary>Indice 2</summary>
 
-$\hat{x}_0 = (x_4 - \sqrt{1 - \bar\alpha_4}\,\varepsilon_\theta)/\sqrt{\bar\alpha_4}$, puis $x_{t'} = \sqrt{\bar\alpha_{t'}}\,\hat{x}_0 + \sqrt{1 - \bar\alpha_{t'} - \sigma^2}\,\varepsilon_\theta + \sigma z$, avec $\sigma = \eta\sqrt{\frac{1 - \bar\alpha_{t'}}{1 - \bar\alpha_t}}\sqrt{1 - \frac{\bar\alpha_t}{\bar\alpha_{t'}}}$. Le pas $t$ de l'article est l'indice $t - 1$ ; l'indice $-1$ est l'image propre.
+$\hat x_0 = (x_4 - \sqrt{1 - \bar\alpha_4} \cdot \varepsilon_\theta)/\sqrt{\bar\alpha_4}$, puis $x_{t'} = \sqrt{\bar\alpha_{t'}} \cdot \hat x_0 + \sqrt{1 - \bar\alpha_{t'} - \sigma^2} \cdot \varepsilon_\theta + \sigma z$, avec $\sigma = \eta\sqrt{\frac{1 - \bar\alpha_{t'}}{1 - \bar\alpha_t}}\sqrt{1 - \frac{\bar\alpha_t}{\bar\alpha_{t'}}}$. Le pas $t$ de l'article est l'indice $t - 1$ ; l'indice $-1$ est l'image propre.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $(-0{,}5 - 0{,}77868 \times (-1{,}2)) / 0{,}62742 =$ **0,6924**. Pour b), calcule $\sqrt{\bar\alpha_1}\,\hat{x}_0 + \sqrt{1 - \bar\alpha_1}\,\varepsilon_\theta$. Pour c), traduis « pas 4 » et « pas 1 » en indices. Pour d), la même formule avec $\bar\alpha_2$. Pour e), recalcule $\hat{x}_0$ à partir de d) et du même $\varepsilon_\theta$, puis fais le pas. Pour f) et g), applique la formule de $\sigma$ avec $\eta = 1$, $t = 4$ et $t' = 3$, puis $t' = 1$. Pour h), calcule $\sqrt{1 - 0{,}95 - \sigma^2}$ avec le $\sigma^2$ de g) gardé à six décimales : les deux termes sont proches, et la soustraction efface des chiffres. Pour i), compare g) et h).
+a) $(-0{,}5 - 0{,}77868 \times (-1{,}2)) / 0{,}62742 =$ **0,6924**. Pour b), calcule $\sqrt{\bar\alpha_1} \cdot \hat x_0 + \sqrt{1 - \bar\alpha_1} \cdot \varepsilon_\theta$. Pour c), traduis « pas 4 » et « pas 1 » en indices. Pour d), la même formule avec $\bar\alpha_2$. Pour e), recalcule $\hat x_0$ à partir de d) et du même $\varepsilon_\theta$, puis fais le pas. Pour f) et g), applique la formule de $\sigma$ avec $\eta = 1$, $t = 4$ et $t' = 3$, puis $t' = 1$. Pour h), calcule $\sqrt{1 - 0{,}95 - \sigma^2}$ avec le $\sigma^2$ de g) gardé à six décimales : les deux termes sont proches, et la soustraction efface des chiffres. Pour i), compare g) et h).
 
 </details>
 
@@ -367,12 +367,12 @@ Relis « Un pas de bruit », l'encadré 🧮 sur la somme de deux gaussiennes in
 </details>
 <details><summary>Indice 2</summary>
 
-Deux règles suffisent : $aX \sim \mathcal{N}(0, a^2)$ si $X \sim \mathcal{N}(0, 1)$, et deux gaussiennes **indépendantes** s'additionnent en additionnant leurs variances. Pour l'indépendance de la question 3, sers-toi du fait admis dans l'énoncé : de quels bruits $\bar\varepsilon_{t-1}$ est-il fait ? Pour l'hérédité, remplace $x_{t-1}$ par l'hypothèse dans $x_t = \sqrt{\alpha_t}\,x_{t-1} + \sqrt{1 - \alpha_t}\,\varepsilon_t$, puis regroupe le terme en $x_0$ et les deux bruits. L'identité clé : $\alpha_t(1 - \bar\alpha_{t-1}) + 1 - \alpha_t = 1 - \bar\alpha_t$.
+Deux règles suffisent : $aX \sim \mathcal{N}(0, a^2)$ si $X \sim \mathcal{N}(0, 1)$, et deux gaussiennes **indépendantes** s'additionnent en additionnant leurs variances. Pour l'indépendance de la question 3, sers-toi du fait admis dans l'énoncé : de quels bruits $\bar\varepsilon_{t-1}$ est-il fait ? Pour l'hérédité, remplace $x_{t-1}$ par l'hypothèse dans $x_t = \sqrt{\alpha_t} \cdot x_{t-1} + \sqrt{1 - \alpha_t} \cdot \varepsilon_t$, puis regroupe le terme en $x_0$ et les deux bruits. L'identité clé : $\alpha_t(1 - \bar\alpha_{t-1}) + 1 - \alpha_t = 1 - \bar\alpha_t$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $x_1 = \sqrt{\alpha_1}\,x_0 + \sqrt{1 - \alpha_1}\,\varepsilon_1 \sim \mathcal{N}(\sqrt{\alpha_1}\,x_0,\ 1 - \alpha_1)$, et $\bar\alpha_1 = \alpha_1$ : c'est la forme fermée pour $t = 1$. Pour 2, $x_2 = \sqrt{\alpha_2\alpha_1}\,x_0 + \sqrt{\alpha_2(1 - \alpha_1)}\,\varepsilon_1 + \sqrt{1 - \alpha_2}\,\varepsilon_2$ : additionne les variances des deux derniers termes. Pour 3, $\bar\varepsilon_{t-1}$ est une combinaison de quels bruits ? Pour 4, calcule $0{,}85 \times 0{,}05 + 0{,}15$ et $1 - 0{,}8075$. Pour 5, calcule $\bar\alpha_t \operatorname{Var}(x_0) + 1 - \bar\alpha_t$. Pour 6, additionne les variances $\beta_t$. Pour 7, refais la question 3 en partant de $x_s$, puis cherche $1 - \bar\alpha_t/\bar\alpha_{t'}$ dans la formule de $\sigma$ de DDIM.
+1. $x_1 = \sqrt{\alpha_1} \cdot x_0 + \sqrt{1 - \alpha_1} \cdot \varepsilon_1 \sim \mathcal{N}(\sqrt{\alpha_1} \cdot x_0,\ 1 - \alpha_1)$, et $\bar\alpha_1 = \alpha_1$ : c'est la forme fermée pour $t = 1$. Pour 2, $x_2 = \sqrt{\alpha_2\alpha_1} \cdot x_0 + \sqrt{\alpha_2(1 - \alpha_1)} \cdot \varepsilon_1 + \sqrt{1 - \alpha_2} \cdot \varepsilon_2$ : additionne les variances des deux derniers termes. Pour 3, $\bar\varepsilon_{t-1}$ est une combinaison de quels bruits ? Pour 4, calcule $0{,}85 \times 0{,}05 + 0{,}15$ et $1 - 0{,}8075$. Pour 5, calcule $\bar\alpha_t \operatorname{Var}(x_0) + 1 - \bar\alpha_t$. Pour 6, additionne les variances $\beta_t$. Pour 7, refais la question 3 en partant de $x_s$, puis cherche $1 - \bar\alpha_t/\bar\alpha_{t'}$ dans la formule de $\sigma$ de DDIM.
 
 </details>
 
@@ -385,12 +385,12 @@ Relis la règle de Bayes (ch. 4), « Le posterior » et l'encadré 🧮 sur le p
 </details>
 <details><summary>Indice 2</summary>
 
-Pour la question 1, la propriété de Markov admise dans l'énoncé suffit : écris $x_t$ en fonction de $y$ et de $\varepsilon_t$. Les deux facteurs, vus comme des fonctions de $y$, sont des gaussiennes : $\mathcal{N}(y;\ x_t/\sqrt{\alpha_t},\ \beta_t/\alpha_t)$ et $\mathcal{N}(y;\ \sqrt{\bar\alpha_{t-1}}\,x_0,\ 1 - \bar\alpha_{t-1})$. Les précisions s'additionnent, la moyenne est la moyenne des moyennes pondérée par les précisions. L'identité $\alpha_t(1 - \bar\alpha_{t-1}) + \beta_t = 1 - \bar\alpha_t$ simplifie tout.
+Pour la question 1, la propriété de Markov admise dans l'énoncé suffit : écris $x_t$ en fonction de $y$ et de $\varepsilon_t$. Les deux facteurs, vus comme des fonctions de $y$, sont des gaussiennes : $\mathcal{N}(y;\ x_t/\sqrt{\alpha_t},\ \beta_t/\alpha_t)$ et $\mathcal{N}(y;\ \sqrt{\bar\alpha_{t-1}} \cdot x_0,\ 1 - \bar\alpha_{t-1})$. Les précisions s'additionnent, la moyenne est la moyenne des moyennes pondérée par les précisions. L'identité $\alpha_t(1 - \bar\alpha_{t-1}) + \beta_t = 1 - \bar\alpha_t$ simplifie tout.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. Le pas $t$ ajoute un bruit $\varepsilon_t$ indépendant de tout le passé : sachant $y = x_{t-1}$, $x_0$ n'apporte rien sur $x_t$, d'où $q(x_t \mid y, x_0) = q(x_t \mid y)$ ; le second facteur est la forme fermée $\mathcal{N}(y;\ \sqrt{\bar\alpha_{t-1}}\,x_0,\ 1 - \bar\alpha_{t-1})$. Pour 2, le carré de $-\sqrt{\alpha_t}(\dots)$ fait sortir un facteur $\alpha_t$ que tu passes au dénominateur. Pour 3, écris $\frac{1}{\tilde\beta_t} = \frac{\alpha_t}{\beta_t} + \frac{1}{1 - \bar\alpha_{t-1}}$ au même dénominateur. Pour 4, écris $\tilde\mu_t = \tilde\beta_t\big(\frac{\alpha_t}{\beta_t}\cdot\frac{x_t}{\sqrt{\alpha_t}} + \frac{\sqrt{\bar\alpha_{t-1}}\,x_0}{1 - \bar\alpha_{t-1}}\big)$ et remplace $\tilde\beta_t$. Pour 5, mets $\bar\alpha_0 = 1$, compare $1 - \bar\alpha_{t-1}$ à $1 - \bar\alpha_t$, puis utilise l'identité de l'indice 2. Pour 6, prends $\bar\alpha_1 = 0{,}95$, $\bar\alpha_2 = 0{,}8075$, $\beta_2 = 0{,}15$. Pour 7, regroupe les termes en $x_t$ et en $\varepsilon$ séparément.
+1. Le pas $t$ ajoute un bruit $\varepsilon_t$ indépendant de tout le passé : sachant $y = x_{t-1}$, $x_0$ n'apporte rien sur $x_t$, d'où $q(x_t \mid y, x_0) = q(x_t \mid y)$ ; le second facteur est la forme fermée $\mathcal{N}(y;\ \sqrt{\bar\alpha_{t-1}} \cdot x_0,\ 1 - \bar\alpha_{t-1})$. Pour 2, le carré de $-\sqrt{\alpha_t}(\dots)$ fait sortir un facteur $\alpha_t$ que tu passes au dénominateur. Pour 3, écris $\frac{1}{\tilde\beta_t} = \frac{\alpha_t}{\beta_t} + \frac{1}{1 - \bar\alpha_{t-1}}$ au même dénominateur. Pour 4, écris $\tilde\mu_t = \tilde\beta_t\big(\frac{\alpha_t}{\beta_t}\cdot\frac{x_t}{\sqrt{\alpha_t}} + \frac{\sqrt{\bar\alpha_{t-1}} \cdot x_0}{1 - \bar\alpha_{t-1}}\big)$ et remplace $\tilde\beta_t$. Pour 5, mets $\bar\alpha_0 = 1$, compare $1 - \bar\alpha_{t-1}$ à $1 - \bar\alpha_t$, puis utilise l'identité de l'indice 2. Pour 6, prends $\bar\alpha_1 = 0{,}95$, $\bar\alpha_2 = 0{,}8075$, $\beta_2 = 0{,}15$. Pour 7, regroupe les termes en $x_t$ et en $\varepsilon$ séparément.
 
 </details>
 
@@ -408,7 +408,7 @@ Un coût d'échantillonnage = nombre de passes du réseau × coût d'une passe ;
 </details>
 <details><summary>Indice 3</summary>
 
-1. $10\,000 / 64 \approx 157$ batches ; en DDPM, $157 \times 1\,000 \times 0{,}13 \approx 20\,000$ s, soit environ 5,7 h. Pour le reste de 1, remplace 1 000 pas par 50, puis double. Pour 2, divise $64 \times 2 \times 10^8$ FLOP par 0,13 s. Pour 3, $1\,024^2 \times 3$ valeurs ; le latent fait $(1\,024/8)^2 \times 16$ ; les tokens, $(128/2)^2$. Pour 4, $2 \times 8 \times 10^9 \times$ tokens, puis $\times 28 \times 2$, divisé par chaque débit. Pour 5, refais 4 avec 2 000 passes, puis avec 4. Pour 6, $(1\,024/8)^2$ tokens, à comparer à 3 ; élève le rapport au carré pour l'attention. Pour 7, pense à ce que tu as négligé dans les hypothèses, et au reste du service.
+1. $10\ 000 / 64 \approx 157$ batches ; en DDPM, $157 \times 1\ 000 \times 0{,}13 \approx 20\ 000$ s, soit environ 5,7 h. Pour le reste de 1, remplace 1 000 pas par 50, puis double. Pour 2, divise $64 \times 2 \times 10^8$ FLOP par 0,13 s. Pour 3, $1\ 024^2 \times 3$ valeurs ; le latent fait $(1\ 024/8)^2 \times 16$ ; les tokens, $(128/2)^2$. Pour 4, $2 \times 8 \times 10^9 \times$ tokens, puis $\times 28 \times 2$, divisé par chaque débit. Pour 5, refais 4 avec 2 000 passes, puis avec 4. Pour 6, $(1\ 024/8)^2$ tokens, à comparer à 3 ; élève le rapport au carré pour l'attention. Pour 7, pense à ce que tu as négligé dans les hypothèses, et au reste du service.
 
 </details>
 
@@ -461,12 +461,12 @@ Ouvre la version 2 de l'article sur arXiv ; lis le résumé, la figure 2, les se
 </details>
 <details><summary>Indice 2</summary>
 
-Repère dans l'article chaque formule de la fiche : (4) forme fermée, (6)-(7) posterior, (11) moyenne paramétrée par $\boldsymbol{\varepsilon}$, (12) le poids de chaque pas, (14) $L_{\text{simple}}$, (15) $\hat{\mathbf{x}}_0$. Pour les chiffres, le tableau 1 (FID, IS, NLL), le tableau 2 (ablation), l'annexe B (réglages et temps).
+Repère dans l'article chaque formule de la fiche : (4) forme fermée, (6)-(7) posterior, (11) moyenne paramétrée par $\boldsymbol{\varepsilon}$, (12) le poids de chaque pas, (14) $L_{\text{simple}}$, (15) $\hat{\mathbf{x}}_ 0$. Pour les chiffres, le tableau 1 (FID, IS, NLL), le tableau 2 (ablation), l'annexe B (réglages et temps).
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. FID de 3,17 et Inception Score de 9,46 sans condition, mieux que la plupart des modèles publiés, y compris conditionnels ; mais une log-vraisemblance (≤ 3,75 bits par dimension) moins bonne que celle d'autres modèles à vraisemblance. Pour 4, le poids au pas 1 se calcule avec $\beta_1 = 10^{-4}$, $\alpha_1 = 1 - 10^{-4}$ et $1 - \bar\alpha_1 = 10^{-4}$ ; au pas 1 000, $1 - \bar\alpha_T \approx 1$. Pour 7, divise $800\,000 \times 128$ par 50 000, puis 800 000 pas par 21 pas par seconde, puis 17 s par 1 000 passes. Pour 8, cherche « nearest neighbor » dans le texte et les figures de l'annexe D. Pour les autres questions, une ligne de l'article suffit à chaque fois.
+1. FID de 3,17 et Inception Score de 9,46 sans condition, mieux que la plupart des modèles publiés, y compris conditionnels ; mais une log-vraisemblance (≤ 3,75 bits par dimension) moins bonne que celle d'autres modèles à vraisemblance. Pour 4, le poids au pas 1 se calcule avec $\beta_1 = 10^{-4}$, $\alpha_1 = 1 - 10^{-4}$ et $1 - \bar\alpha_1 = 10^{-4}$ ; au pas 1 000, $1 - \bar\alpha_T \approx 1$. Pour 7, divise $800\ 000 \times 128$ par 50 000, puis 800 000 pas par 21 pas par seconde, puis 17 s par 1 000 passes. Pour 8, cherche « nearest neighbor » dans le texte et les figures de l'annexe D. Pour les autres questions, une ligne de l'article suffit à chaque fois.
 
 </details>
 
@@ -501,7 +501,7 @@ Relis « Prédire le bruit », « Le lien avec l'ELBO » et l'encadré 🕰️ s
 </details>
 <details><summary>Indice 2</summary>
 
-Trois arguments : l'équivalence (connaissant $\mathbf{x}_t$ et $t$, prédire $\boldsymbol{\varepsilon}$, $\mathbf{x}_0$ ou $\mathbf{v}$ revient au même) ; l'apprentissage (une cible de même échelle à tous les pas) ; l'expérience (Ho et coll. trouvent de meilleurs échantillons). Puis les limites : la division par $\sqrt{\bar\alpha_t}$ aux grands $t$, d'où la $\mathbf{v}$-prédiction.
+Trois arguments : l'équivalence (connaissant $\mathbf x_t$ et $t$, prédire $\boldsymbol{\varepsilon}$, $\mathbf x_0$ ou $\mathbf{v}$ revient au même) ; l'apprentissage (une cible de même échelle à tous les pas) ; l'expérience (Ho et coll. trouvent de meilleurs échantillons). Puis les limites : la division par $\sqrt{\bar\alpha_t}$ aux grands $t$, d'où la $\mathbf{v}$-prédiction.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -663,7 +663,7 @@ L'axe horizontal est la fraction de la chaîne, pas l'indice : c'est ce qui perm
 </details>
 <details><summary>Indice 3</summary>
 
-a) **S** : sa courbe (en pointillés fins) reste collée à L de bout en bout, alors que D s'en écarte dès le premier tiers ; c'est ✏️ B5.2 : avec les bornes multipliées par $1\,000/T$, la somme des $\beta$ jusqu'à une même fraction de la chaîne est la même, donc $\bar\alpha \approx e^{-\sum\beta}$ aussi. Pour b), compare les quatre valeurs de $\ln \operatorname{SNR}$ au bord droit, la plus haute garde le plus d'image. Pour c), situe le croisement de C et L sur l'axe horizontal et compare cette fraction à 0,5, 0,9 et 0,95.
+a) **S** : sa courbe (en pointillés fins) reste collée à L de bout en bout, alors que D s'en écarte dès le premier tiers ; c'est ✏️ B5.2 : avec les bornes multipliées par $1\ 000/T$, la somme des $\beta$ jusqu'à une même fraction de la chaîne est la même, donc $\bar\alpha \approx e^{-\sum\beta}$ aussi. Pour b), compare les quatre valeurs de $\ln \operatorname{SNR}$ au bord droit, la plus haute garde le plus d'image. Pour c), situe le croisement de C et L sur l'axe horizontal et compare cette fraction à 0,5, 0,9 et 0,95.
 
 </details>
 
@@ -671,7 +671,7 @@ a) **S** : sa courbe (en pointillés fins) reste collée à L de bout en bout, a
 
 <details><summary>Indice 1</summary>
 
-Relis « Le posterior : un pas en arrière quand on connaît $\mathbf{x}_0$ » (§205.3) et ta dérivation ∂ B5.7 : `noise_schedule` a déjà calculé les deux coefficients de la moyenne et la variance ; il reste à les lire à l'indice de chaque exemple, comme dans `q_sample`. `predict_x0_from_eps` inverse la forme fermée.
+Relis « Le posterior : un pas en arrière quand on connaît $\mathbf x_0$ » (§205.3) et ta dérivation ∂ B5.7 : `noise_schedule` a déjà calculé les deux coefficients de la moyenne et la variance ; il reste à les lire à l'indice de chaque exemple, comme dans `q_sample`. `predict_x0_from_eps` inverse la forme fermée.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -703,8 +703,8 @@ Relis « L'algorithme » et « Un pas à la main » (§205.5) pour DDPM, « L'id
 </details>
 <details><summary>Indice 2</summary>
 
-- `ddpm_step` : valide `t` (un entier de $[0, T)$) et `variance` **au début**, avant tout calcul. Sans écrêtage, la moyenne de l'algorithme 2 ; avec `clip_x0`, $\hat{\mathbf{x}}_0$ (ta `predict_x0_from_eps`, ou la même formule), `np.clip(x0_hat, -clip_x0, clip_x0)`, puis la moyenne du posterior avec les coefficients de `schedule` à l'indice `t`. Si `t > 0` : `rng = np.random.default_rng() if rng is None else rng`, `z = rng.standard_normal(x_t.shape)`, et ajoute `np.sqrt(var) * z`.
-- `ddim_step` : valide, puis `ab = alpha_bars[t]` et `ab_prev = 1.0 if t_prev == -1 else alpha_bars[t_prev]` ; $\hat{\mathbf{x}}_0$, puis $\sigma$, puis la formule de la docstring. Ne tire $\mathbf{z}$ que si `eta > 0` (et alors `t_prev = -1` donne $\sigma = 0$ : rien à ajouter). Pour refuser `eta = nan`, la condition qui doit être vraie : `0 <= eta <= 1`.
+- `ddpm_step` : valide `t` (un entier de $[0, T)$) et `variance` **au début**, avant tout calcul. Sans écrêtage, la moyenne de l'algorithme 2 ; avec `clip_x0`, $\hat{\mathbf{x}}_ 0$ (ta `predict_x0_from_eps`, ou la même formule), `np.clip(x0_hat, -clip_x0, clip_x0)`, puis la moyenne du posterior avec les coefficients de `schedule` à l'indice `t`. Si `t > 0` : `rng = np.random.default_rng() if rng is None else rng`, `z = rng.standard_normal(x_t.shape)`, et ajoute `np.sqrt(var) * z`.
+- `ddim_step` : valide, puis `ab = alpha_bars[t]` et `ab_prev = 1.0 if t_prev == -1 else alpha_bars[t_prev]` ; $\hat{\mathbf{x}}_ 0$, puis $\sigma$, puis la formule de la docstring. Ne tire $\mathbf{z}$ que si `eta > 0` (et alors `t_prev = -1` donne $\sigma = 0$ : rien à ajouter). Pour refuser `eta = nan`, la condition qui doit être vraie : `0 <= eta <= 1`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -726,7 +726,7 @@ def ddim_step(x_t, t, t_prev, eps_pred, alpha_bars, eta=0.0, rng=None):
 
 <details><summary>Indice 1</summary>
 
-« Le vrai bruit » d'un point $\mathbf{x}_t$ est celui qui, avec $\mathbf{x}_0$, redonne $\mathbf{x}_t$ par la forme fermée : on l'obtient en l'inversant. Les deux chaînes sont des boucles qui appellent tes pas de B5.17 ; tout le reste est une question de « quel bruit donner à chaque pas ».
+« Le vrai bruit » d'un point $\mathbf x_t$ est celui qui, avec $\mathbf x_0$, redonne $\mathbf x_t$ par la forme fermée : on l'obtient en l'inversant. Les deux chaînes sont des boucles qui appellent tes pas de B5.17 ; tout le reste est une question de « quel bruit donner à chaque pas ».
 
 </details>
 <details><summary>Indice 2</summary>
@@ -757,7 +757,7 @@ a) se lit sur la première ligne du tableau : un écart de plusieurs centaines, 
 
 <details><summary>Indice 1</summary>
 
-Relis « Dire au réseau quel est le pas » (§205.4) et « La loss simplifiée » (§205.3) : le réseau reçoit $\mathbf{x}_t$ et l'encodage de $t$, et la loss compare sa sortie au bruit qui a servi à fabriquer $\mathbf{x}_t$. L'échantillonnage est l'algorithme 2 : ta `ddpm_step` fait tout, il suffit de lui donner la prédiction du réseau à chaque pas.
+Relis « Dire au réseau quel est le pas » (§205.4) et « La loss simplifiée » (§205.3) : le réseau reçoit $\mathbf x_t$ et l'encodage de $t$, et la loss compare sa sortie au bruit qui a servi à fabriquer $\mathbf x_t$. L'échantillonnage est l'algorithme 2 : ta `ddpm_step` fait tout, il suffit de lui donner la prédiction du réseau à chaque pas.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -788,7 +788,7 @@ def train_19(model, data, alpha_bars, n_iters, batch_size, lr, generator):
 
 <details><summary>Indice 1</summary>
 
-Relis « Flow matching et rectified flow » (§205.9) et l'encadré 🧮 « la méthode d'Euler » : l'entraînement ne change que par l'entrée ($\mathbf{x}_s$ sur la ligne droite) et la cible (la vitesse) ; la génération suit la vitesse prédite à petits pas, de $s = 1$ à $s = 0$, donc **en reculant** : chaque pas retire `v / n_steps`.
+Relis « Flow matching et rectified flow » (§205.9) et l'encadré 🧮 « la méthode d'Euler » : l'entraînement ne change que par l'entrée ($\mathbf x_s$ sur la ligne droite) et la cible (la vitesse) ; la génération suit la vitesse prédite à petits pas, de $s = 1$ à $s = 0$, donc **en reculant** : chaque pas retire `v / n_steps`.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -906,7 +906,7 @@ def train_23(model, ema, images, settings, generator, alpha_bars):
             ...                                           # t, eps (in this order), x_t, the loss, one step, the EMA
     ...                                                   # eval mode for both, then the history
 ```
-Avec $N = 1\,252$ pas en mode rapide, $0{,}01^{1/1252} \approx 0{,}9963$ : un $\rho$ juste en dessous respecte la première condition ; vérifie la seconde.
+Avec $N = 1\ 252$ pas en mode rapide, $0{,}01^{1/1252} \approx 0{,}9963$ : un $\rho$ juste en dessous respecte la première condition ; vérifie la seconde.
 
 </details>
 
@@ -914,14 +914,14 @@ Avec $N = 1\,252$ pas en mode rapide, $0{,}01^{1/1252} \approx 0{,}9963$ : un $\
 
 <details><summary>Indice 1</summary>
 
-Tes deux pas existent déjà (🔨 B5.17) : il reste à les enchaîner avec la prédiction du réseau. DDPM parcourt tous les indices de $T - 1$ à 0 ; DDIM parcourt la sous-séquence, puis va vers −1. L'écrêtage de $\hat{\mathbf{x}}_0$ (fiche §205.5) évite les valeurs qui divergent quand le réseau se trompe aux grands indices.
+Tes deux pas existent déjà (🔨 B5.17) : il reste à les enchaîner avec la prédiction du réseau. DDPM parcourt tous les indices de $T - 1$ à 0 ; DDIM parcourt la sous-séquence, puis va vers −1. L'écrêtage de $\hat{\mathbf{x}}_ 0$ (fiche §205.5) évite les valeurs qui divergent quand le réseau se trompe aux grands indices.
 
 </details>
 <details><summary>Indice 2</summary>
 
 - Une fonction d'aide qui rend la prédiction du réseau en float64 : `model(torch.as_tensor(x, dtype=torch.float32), torch.full((len(x),), t))` sous `torch.no_grad()`, puis `.double().numpy()`.
 - DDPM : `x = mylearn.diffusion.ddpm_step(x, t, eps, schedule, rng=rng, clip_x0=clip_x0)` pour `t` de $T - 1$ à 0.
-- DDIM : `steps = list(wbd.ddim_timesteps(T, n_steps)) + [-1]`, puis les couples `zip(steps[:-1], steps[1:])` ; $\hat{\mathbf{x}}_0$ par `predict_x0_from_eps(x, np.full(len(x), t), eps, alpha_bars)`.
+- DDIM : `steps = list(wbd.ddim_timesteps(T, n_steps)) + [-1]`, puis les couples `zip(steps[:-1], steps[1:])` ; $\hat{\mathbf{x}}_ 0$ par `predict_x0_from_eps(x, np.full(len(x), t), eps, alpha_bars)`.
 - Le tenseur rendu : `torch.as_tensor(x, dtype=torch.float32)`.
 
 </details>

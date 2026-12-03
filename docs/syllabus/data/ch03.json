@@ -125,15 +125,15 @@
  "formulas": [
   "$P(A) = \\frac{\\text{aire}(A)}{\\text{aire}(\\text{mur})}$",
   "$P(A \\mid B) = \\frac{P(A, B)}{P(B)}$",
-  "$P(A, B) = P(A \\mid B)\\,P(B) = P(B \\mid A)\\,P(A)$",
+  "$P(A, B) = P(A \\mid B) \\cdot P(B) = P(B \\mid A) \\cdot P(A)$",
   "$P(A) = \\sum_{b} P(A, B = b)$ (marginale : somme d'une ligne de la table)",
   "$\\text{accuracy} = \\frac{TP + TN}{TP + TN + FP + FN}$",
   "$\\text{precision} = \\frac{TP}{TP + FP}$, $\\text{recall} = \\frac{TP}{TP + FN}$",
   "$\\text{spécificité} = \\frac{TN}{TN + FP}$, $\\text{NPV} = \\frac{TN}{TN + FN}$, $\\text{FPR} = 1 - \\text{spécificité}$",
-  "$F_1 = \\frac{2PR}{P + R} = \\frac{2\\,TP}{2\\,TP + FP + FN}$, $F_\\beta = \\frac{(1 + \\beta^2)\\,P R}{\\beta^2 P + R}$",
+  "$F_1 = \\frac{2PR}{P + R} = \\frac{2 \\cdot TP}{2 \\cdot TP + FP + FN}$, $F_\\beta = \\frac{(1 + \\beta^2) \\cdot P R}{\\beta^2 P + R}$",
   "$\\text{MCC} = \\frac{TP \\cdot TN - FP \\cdot FN}{\\sqrt{(TP + FP)(TP + FN)(TN + FP)(TN + FN)}}$",
   "ROC : $(\\text{FPR}(t), \\text{TPR}(t))$ pour tous les seuils $t$ ; $\\text{AUC} = P(s^+ > s^-)$",
-  "$\\text{AP} = \\sum_n (R_n - R_{n-1})\\,P_n$",
+  "$\\text{AP} = \\sum_n (R_n - R_{n-1}) \\cdot P_n$",
   "$\\text{Brier} = \\frac{1}{n}\\sum_i (p_i - y_i)^2$"
  ],
  "examples": [

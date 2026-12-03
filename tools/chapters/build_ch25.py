@@ -1363,8 +1363,8 @@ SLERP_MD = ("#### 🎛️ Manipulation : la ligne droite ou le grand cercle (rie
             "Deux codes tirés de $\\mathcal{N}(\\mathbf{0}, \\mathbf{I})$ dans l'espace à 20 latents d'un **VAE** "
             "(entraîné à l'avance ; tu écriras le tien en partie C ; sur 64 tirages, la paire qui fait le plus grand "
             "angle), et les deux chemins de ta fonction "
-            "`interpolate_latents`. *Fais glisser $t$ et regarde la courbe du bas : sur la ligne droite, la norme du "
-            "code passe sous $\\sqrt{20}$ au milieu, là où presque aucun code du prior ne tombe, et l'image décodée "
+            "`interpolate_latents`. *Fais glisser* $t$ *et regarde la courbe du bas : sur la ligne droite, la norme du "
+            "code passe sous* $\\sqrt{20}$ *au milieu, là où presque aucun code du prior ne tombe, et l'image décodée "
             "pâlit ; sur le grand cercle, elle reste à la hauteur des deux extrémités.*")
 
 SLERP_CELL = r'''# 🎛️ Provided manipulation: the linear path and slerp between two codes of a VAE (20 latents, precomputed)
@@ -1401,7 +1401,7 @@ BETA_MD = ("#### 🎛️ Manipulation : régler β et regarder les latents s'ét
            "Six VAE à 20 latents entraînés à l'avance sur MNIST (5 epochs chacun), qui ne diffèrent que par leur "
            "$\\beta$ : 0,1 ; 0,5 ; 1 ; 4 ; 10 ; 20. En haut, huit chiffres de test reconstruits (décodés depuis "
            "$\\boldsymbol{\\mu}$) ; au milieu, huit codes tirés de $\\mathcal{N}(\\mathbf{0}, \\mathbf{I})$, les mêmes "
-           "pour les six modèles ; en bas, la KL moyenne de chaque latent. *Fais monter $\\beta$ et regarde les barres "
+           "pour les six modèles ; en bas, la KL moyenne de chaque latent. *Fais monter* $\\beta$ *et regarde les barres "
            "du bas : un latent dont la KL tombe sous 0,05 nat ne porte plus rien de l'entrée ; quand il n'en reste "
            "aucun, toutes les images se ressemblent, quelle que soit l'entrée : c'est l'effondrement du posterior.*")
 
@@ -1494,9 +1494,9 @@ a) l'image **noire**, donnée à l'autoencodeur qui a appris la botte, ressort-e
 b) le **T-shirt**, donné au même autoencodeur, ressort-il plus proche de la botte que de lui-même (MSE avec la botte plus petite qu'avec le T-shirt) ?
 c) **sans aucun biais**, l'autoencodeur reconstruit-il encore la botte (MSE < 0,001) ?
 
-**Pour raisonner au lieu de parier**, complète au brouillon le schéma du réseau qui a appris la botte (couche 1 : $\mathbf{h} = \mathrm{ReLU}(W_1\mathbf{x} + \mathbf{b}_1)$ ; couche 2 : $\hat{\mathbf{x}} = \sigma(W_2\mathbf{h} + \mathbf{b}_2)$) :
-- pour $\mathbf{x} = \mathbf{0}$ (l'image noire) : $\mathbf{h} = \mathrm{ReLU}(\;\cdots\;)$, puis $\hat{\mathbf{x}} = \sigma(W_2 \cdots + \cdots)$ : que reste-t-il de l'entrée ?
-- sans aucun biais, pour $\mathbf{x}$ = la botte : $\hat{\mathbf{x}} = \sigma(W_2\,\mathrm{ReLU}(W_1\mathbf{x}))$ : quels nombres du réseau peuvent encore porter l'image de la botte ?
+**Pour raisonner au lieu de parier**, complète au brouillon le schéma du réseau qui a appris la botte (couche 1 : $\mathbf{h} = \mathrm{ReLU}(W_1\mathbf{x} + \mathbf b_1)$ ; couche 2 : $\hat{\mathbf{x}} = \sigma(W_2\mathbf{h} + \mathbf b_2)$) :
+- pour $\mathbf{x} = \mathbf{0}$ (l'image noire) : $\mathbf{h} = \mathrm{ReLU}(\ \cdots\ )$, puis $\hat{\mathbf{x}} = \sigma(W_2 \cdots + \cdots)$ : que reste-t-il de l'entrée ?
+- sans aucun biais, pour $\mathbf{x}$ = la botte : $\hat{\mathbf{x}} = \sigma(W_2\ \mathrm{ReLU}(W_1\mathbf{x}))$ : quels nombres du réseau peuvent encore porter l'image de la botte ?
 
 La cellule d'expérience n'entraîne rien tant que tes trois prédictions ne sont pas écrites (deux secondes ensuite). Elle affiche aussi ce que rend le décodeur seul pour un code nul : la part de l'image que portent ses biais.""",
        given=GIVEN_14, todo=TODO_14, solution=SOLUTION_14, hypothesis=True, record=RECORD_14,
@@ -1603,7 +1603,7 @@ Dans tes notes : à partir de quel bruit les chiffres deviennent-ils illisibles 
 Écris `interpolate_latents(z0, z1, n_steps, method="linear")` dans `vae.py`. **Contrat** propre à cette fonction :
 - `z0` et `z1` sont deux vecteurs 1-D de même forme, sinon `ValueError` ; `n_steps` est un entier ≥ 2 (un `bool` ou un flottant sont refusés), `method` vaut `"linear"` ou `"slerp"`, sinon `ValueError` ;
 - les valeurs de $t$ sont `np.linspace(0, 1, n_steps)`, et la fonction rend un tableau `(n_steps, d)` dont la première ligne est **exactement** `z0` et la dernière **exactement** `z1` ;
-- `"linear"` : $(1 - t)\,\mathbf{z}_0 + t\,\mathbf{z}_1$ ; `"slerp"` : la formule de la fiche, avec $\Omega$ l'angle entre les deux vecteurs, qui s'applique à des vecteurs de **normes quelconques** ; elle revient à la ligne droite quand une norme est nulle ou quand $\sin\Omega$ est de l'ordre des erreurs d'arrondi (vecteurs parallèles ou opposés), sans émettre de `RuntimeWarning` : teste ces cas **avant** de diviser.
+- `"linear"` : $(1 - t) \cdot \mathbf z_0 + t \cdot \mathbf z_1$ ; `"slerp"` : la formule de la fiche, avec $\Omega$ l'angle entre les deux vecteurs, qui s'applique à des vecteurs de **normes quelconques** ; elle revient à la ligne droite quand une norme est nulle ou quand $\sin\Omega$ est de l'ordre des erreurs d'arrondi (vecteurs parallèles ou opposés), sans émettre de `RuntimeWarning` : teste ces cas **avant** de diviser.
 
 La cellule ci-dessous prend les codes d'un 1 et d'un 0 dans l'espace latent de `AE_DEEP`. La première cellule de vérification essaie ta fonction sur une ligne droite et un quart de cercle, puis décode les deux chemins du 1 au 0 et affiche la norme des codes en route. La seconde lance les tests (`-k "test_interpolate_latents_"`).
 
@@ -1618,7 +1618,7 @@ Dans tes notes : la norme des codes reste-t-elle constante le long du slerp, et 
        body=r"""Le ✏️ 25.2 opposait le mélange de contenu (les pixels) au mélange paramétrique. Un autoencodeur donne des « paramètres » appris : ses codes. Tu compares trois façons de passer d'un chiffre à un autre, en sept étapes : le fondu des pixels, la ligne droite entre les codes, le slerp entre les codes.
 
 **Contrat**
-- `blend_pixels_21(x0, x1, n_steps)` rend les images $(1 - t)\,\mathbf{x}_0 + t\,\mathbf{x}_1$ pour $t$ = `np.linspace(0, 1, n_steps)`, un tableau `(n_steps, 784)` ;
+- `blend_pixels_21(x0, x1, n_steps)` rend les images $(1 - t) \cdot \mathbf x_0 + t \cdot \mathbf x_1$ pour $t$ = `np.linspace(0, 1, n_steps)`, un tableau `(n_steps, 784)` ;
 - `blend_codes_21(model, x0, x1, n_steps, method="linear")` encode `x0` et `x1`, interpole leurs codes avec **ta** `mylearn.vae.interpolate_latents(..., n_steps, method=method)` et décode : un tableau `(n_steps, 784)` ;
 - `off_manifold_21(model, images)` rend, pour chaque image, la MSE entre elle et sa reconstruction par `model` : une mesure de « ce que l'autoencodeur ne sait pas redessiner ».
 
@@ -3374,7 +3374,7 @@ c) **plus de la moitié** des images de `VAE_C` sont-elles reconnues avec confia
 
 **Contrat**
 - `repeat_32(vae, x, k, seed=0)` passe $k$ fois **une** image `x` (784 pixels) dans le VAE : `mu, log_var = vae.encode(x)` (une ligne), puis, après `torch.manual_seed(seed)`, `z = mu + exp(0.5 log_var) * torch.randn(k, n_latent)`, décodé (la sigmoïde des logits), en mode évaluation et sans graphe : un tableau NumPy `(k, 784)` ;
-- `relative_noise_32(model, mu, frac, seed=0)` rend les codes `mu` `(N, d)` bruités de `frac` de leur propre valeur : $\mu \,(1 + \text{frac} \cdot u)$, avec $u$ uniforme dans $[-1, 1]$ tiré par `np.random.default_rng(seed).uniform(-1, 1, size=mu.shape)` ; un nouveau tableau `float32` (l'argument `model` ne sert qu'à garder la même signature pour les deux modèles).
+- `relative_noise_32(model, mu, frac, seed=0)` rend les codes `mu` `(N, d)` bruités de `frac` de leur propre valeur : $\mu \cdot (1 + \text{frac} \cdot u)$, avec $u$ uniforme dans $[-1, 1]$ tiré par `np.random.default_rng(seed).uniform(-1, 1, size=mu.shape)` ; un nouveau tableau `float32` (l'argument `model` ne sert qu'à garder la même signature pour les deux modèles).
 
 La vérification compare tes fonctions à des calculs faits avec les mêmes graines. La cellule suivante montre huit passages d'un 2, compare `VAE_C` et `AE_DEEP` face à des bruits de 10 %, 30 % et 100 %, et interpole d'un 4 à un 9 avec ta `interpolate_latents`.
 

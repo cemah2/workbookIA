@@ -117,9 +117,9 @@ Le mélange paramétrique ne marche que si les paramètres ont une structure qui
 
 ## 25.3 · Le plus simple des autoencodeurs ⏩
 
-Pour comprimer, il suffit de forcer les données à passer par un endroit du réseau qui a moins de nombres que l'entrée. Prends des photos de $100 \times 100$ pixels en niveaux de gris, soit $10\,000$ valeurs, et deux couches denses : la première, de 20 neurones, est l'**encodeur** ; la seconde, de $10\,000$ neurones (un par pixel), est le **décodeur**. Le passage étroit s'appelle le **goulot** (*bottleneck*), et ses 20 valeurs le **code**, ou les **variables latentes** (du latin *lateo*, « être caché »). Chaque image est à la fois l'entrée et la cible : on parle d'apprentissage **auto-supervisé** (*self-supervised*), puisque la cible est fabriquée à partir de l'entrée.
+Pour comprimer, il suffit de forcer les données à passer par un endroit du réseau qui a moins de nombres que l'entrée. Prends des photos de $100 \times 100$ pixels en niveaux de gris, soit $10\ 000$ valeurs, et deux couches denses : la première, de 20 neurones, est l'**encodeur** ; la seconde, de $10\ 000$ neurones (un par pixel), est le **décodeur**. Le passage étroit s'appelle le **goulot** (*bottleneck*), et ses 20 valeurs le **code**, ou les **variables latentes** (du latin *lateo*, « être caché »). Chaque image est à la fois l'entrée et la cible : on parle d'apprentissage **auto-supervisé** (*self-supervised*), puisque la cible est fabriquée à partir de l'entrée.
 
-$$\mathbf{z} = f_\theta(\mathbf{x}), \qquad \hat{\mathbf{x}} = g_\phi(\mathbf{z}), \qquad L_{\text{rec}} = \frac{1}{n}\sum_{i=1}^{n} \lVert \mathbf{x}_i - \hat{\mathbf{x}}_i \rVert^2$$
+$$\mathbf{z} = f_\theta(\mathbf{x}), \qquad \hat{\mathbf{x}} = g_\phi(\mathbf{z}), \qquad L_{\text{rec}} = \frac{1}{n}\sum_{i=1}^{n} \lVert \mathbf x_i - \hat{\mathbf{x}}_ i \rVert^2$$
 
 L'erreur quadratique (la MSE, ch. 9) est le choix le plus simple. Pour des pixels dans $[0, 1]$, on emploie souvent la **cross-entropy binaire** pixel par pixel (ch. 18), qui traite chaque pixel comme une probabilité d'être allumé.
 
@@ -134,11 +134,11 @@ L'erreur quadratique (la MSE, ch. 9) est le choix le plus simple. Pour des pixel
 
 La cross-entropy binaire d'une image s'écrit :
 
-$$L_{\text{BCE}} = -\sum_{j=1}^{p} \left[x_j \ln \hat{x}_j + (1 - x_j) \ln (1 - \hat{x}_j)\right]$$
+$$L_{\text{BCE}} = -\sum_{j=1}^{p} \left[x_j \ln \hat x_j + (1 - x_j) \ln (1 - \hat x_j)\right]$$
 
 > 🕰️ **Mise à jour (2026) — l'apprentissage auto-supervisé** — **En 2018 :** l'autoencodeur passait pour un cas un peu à part, qualifié de « semi-supervisé » (un terme qui désigne en fait un mélange de données étiquetées et non étiquetées). · **Aujourd'hui :** l'auto-supervision est la façon normale de pré-entraîner les grands modèles : prédire le mot suivant pour un LLM, reconstruire les morceaux masqués d'une image pour un *masked autoencoder*. · **Faut-il quand même l'apprendre ?** Oui : l'autoencodeur en est l'ancêtre le plus simple. · *Sources :* [LeCun et Misra, Meta AI, 2021](https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/) ; [He et coll., CVPR 2022](https://arxiv.org/abs/2111.06377).
 
-**L'autoencodeur qui ne savait redessiner qu'une image.** Entraîné longtemps sur une seule photo (un tigre), le réseau la reconstruit presque parfaitement, moustaches comprises : 20 nombres suffiraient-ils pour $10\,000$ pixels ? Non : il l'a **mémorisée**. On l'explique d'ordinaire par les **biais** des $10\,000$ neurones de sortie, qui suffisent à ranger toute l'image, et l'on montre qu'une image entièrement noire, où seuls les biais agissent, redonne encore un tigre reconnaissable. Où un réseau range-t-il vraiment une image ? Le 🔮 25.14 te le fera chercher. Quoi qu'il en soit, un réseau de plusieurs centaines de milliers de paramètres pour ranger $10\,000$ nombres n'a rien comprimé du tout.
+**L'autoencodeur qui ne savait redessiner qu'une image.** Entraîné longtemps sur une seule photo (un tigre), le réseau la reconstruit presque parfaitement, moustaches comprises : 20 nombres suffiraient-ils pour $10\ 000$ pixels ? Non : il l'a **mémorisée**. On l'explique d'ordinaire par les **biais** des $10\ 000$ neurones de sortie, qui suffisent à ranger toute l'image, et l'on montre qu'une image entièrement noire, où seuls les biais agissent, redonne encore un tigre reconnaissable. Où un réseau range-t-il vraiment une image ? Le 🔮 25.14 te le fera chercher. Quoi qu'il en soit, un réseau de plusieurs centaines de milliers de paramètres pour ranger $10\ 000$ nombres n'a rien comprimé du tout.
 
 Le vrai test est d'entraîner le réseau sur **beaucoup** d'images : avec une centaine de photos, il ne peut plus tricher, et sa reconstruction du tigre devient une tache floue sans rapport. Augmenter le goulot aiderait, mais irait contre le but : on veut le plus petit code possible.
 
@@ -146,7 +146,7 @@ Le vrai test est d'entraîner le réseau sur **beaucoup** d'images : avec une ce
 
 ## 25.4 · Un meilleur autoencodeur ⏩
 
-Sur MNIST ($28 \times 28 = 784$ pixels, $60\,000$ images d'entraînement), le même autoencodeur à deux couches denses, avec un goulot de 20, rend des chiffres flous mais reconnaissables. Avec 10 latents, les chiffres se déforment (un 4 tourne au 9) ; avec 3, ce sont des taches qui rappellent vaguement des chiffres. Un autoencodeur a besoin de deux choses : **assez de latents** pour porter l'information, et **assez de capacité** (de poids, de couches) pour calculer un bon code et le décoder.
+Sur MNIST ($28 \times 28 = 784$ pixels, $60\ 000$ images d'entraînement), le même autoencodeur à deux couches denses, avec un goulot de 20, rend des chiffres flous mais reconnaissables. Avec 10 latents, les chiffres se déforment (un 4 tourne au 9) ; avec 3, ce sont des taches qui rappellent vaguement des chiffres. Un autoencodeur a besoin de deux choses : **assez de latents** pour porter l'information, et **assez de capacité** (de poids, de couches) pour calculer un bon code et le décoder.
 
 D'où l'**autoencodeur profond** : plusieurs couches denses de plus en plus étroites jusqu'au goulot, puis de plus en plus larges jusqu'à la sortie, souvent en divisant la largeur par deux d'une couche à l'autre (une habitude, pas une règle). Toujours avec 20 latents, les reconstructions deviennent bien plus nettes.
 
@@ -194,15 +194,15 @@ La conclusion compte pour la suite : dans un autoencodeur classique, **rien n'in
 
 ### 25.5.2 · L'espace des paramètres
 
-Pour voir l'espace latent, on réduit le goulot à **2** latents, au prix de reconstructions très floues, et l'on place en points colorés les codes de $10\,000$ images (la moitié haute de la figure du §25.9.1). La carte est structurée : les 0, les 1 et les 3 ont leurs régions, les 4, 7 et 9 se chevauchent, et un coin rassemble plusieurs classes en vrac ; à l'intérieur d'une région, des styles proches (des 1 droits, puis des 1 penchés) ont des codes proches. Décoder une grille de points de la carte montre des chiffres qui se transforment d'une région à l'autre. Mais la carte a aussi de grands **espaces vides**, et ses classes s'étalent en longues traînées.
+Pour voir l'espace latent, on réduit le goulot à **2** latents, au prix de reconstructions très floues, et l'on place en points colorés les codes de $10\ 000$ images (la moitié haute de la figure du §25.9.1). La carte est structurée : les 0, les 1 et les 3 ont leurs régions, les 4, 7 et 9 se chevauchent, et un coin rassemble plusieurs classes en vrac ; à l'intérieur d'une région, des styles proches (des 1 droits, puis des 1 penchés) ont des codes proches. Décoder une grille de points de la carte montre des chiffres qui se transforment d'une région à l'autre. Mais la carte a aussi de grands **espaces vides**, et ses classes s'étalent en longues traînées.
 
 ### 25.5.3 · Mélanger des variables latentes ⏩
 
 Revenu à 20 latents, on fait un **mélange paramétrique** où les paramètres sont les latents : la moyenne des codes de deux chiffres, latent par latent, décodée. Le résultat n'est pas une superposition des deux images : le réseau cherche une forme qui a quelque chose des deux, parfois un troisième chiffre (un mélange de 2 et de 4 qui ressemble à un 8). Avec six étapes entre deux codes, les formes intermédiaires deviennent vite étranges, même entre deux 5 : la ligne droite traverse des régions vides de l'espace latent.
 
-L'interpolation **linéaire** entre deux codes $\mathbf{z}_0$ et $\mathbf{z}_1$ s'écrit $\mathbf{z}(t) = (1 - t)\,\mathbf{z}_0 + t\,\mathbf{z}_1$, pour $t$ de 0 à 1. Pour les espaces latents gaussiens du VAE, on lui préfère souvent l'interpolation **sphérique**.
+L'interpolation **linéaire** entre deux codes $\mathbf z_0$ et $\mathbf z_1$ s'écrit $\mathbf{z}(t) = (1 - t) \cdot \mathbf z_0 + t \cdot \mathbf z_1$, pour $t$ de 0 à 1. Pour les espaces latents gaussiens du VAE, on lui préfère souvent l'interpolation **sphérique**.
 
-> ✋ **Arrête-toi — la norme d'un tirage en dimension 400** — Pour $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{400})$, quelle norme $\lVert\mathbf{z}\rVert$ attends-tu, à peu près ? Et pour le milieu de deux tirages indépendants ?
+> ✋ **Arrête-toi — la norme d'un tirage en dimension 400** — Pour $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf I_{400})$, quelle norme $\lVert\mathbf{z}\rVert$ attends-tu, à peu près ? Et pour le milieu de deux tirages indépendants ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -211,15 +211,15 @@ L'interpolation **linéaire** entre deux codes $\mathbf{z}_0$ et $\mathbf{z}_1$ 
 >
 > </details>
 
-> 🧮 **Rappel maths — la norme d'un tirage gaussien en grande dimension** — Si $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_d)$, ses $d$ coordonnées sont des gaussiennes indépendantes de moyenne 0 et de variance 1, donc $\mathbb{E}\lVert \mathbf{z} \rVert^2 = \sum_{j} \mathbb{E}[z_j^2] = d$. Quand $d$ grandit, $\lVert\mathbf{z}\rVert$ se concentre autour de $\sqrt{d}$ : presque aucun tirage ne tombe près du centre, alors que la densité y est la plus forte (il y a très peu de place près du centre en grande dimension). En deux dimensions, $P(\lVert\mathbf{z}\rVert \le r) = 1 - e^{-r^2/2}$. Le milieu de deux tirages indépendants a une norme typique plus petite : la ligne droite entre deux codes typiques passe par une zone où presque aucun code n'existe.
+> 🧮 **Rappel maths — la norme d'un tirage gaussien en grande dimension** — Si $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf I_d)$, ses $d$ coordonnées sont des gaussiennes indépendantes de moyenne 0 et de variance 1, donc $\mathbb{E}\lVert \mathbf{z} \rVert^2 = \sum_{j} \mathbb{E}[z_j^2] = d$. Quand $d$ grandit, $\lVert\mathbf{z}\rVert$ se concentre autour de $\sqrt{d}$ : presque aucun tirage ne tombe près du centre, alors que la densité y est la plus forte (il y a très peu de place près du centre en grande dimension). En deux dimensions, $P(\lVert\mathbf{z}\rVert \le r) = 1 - e^{-r^2/2}$. Le milieu de deux tirages indépendants a une norme typique plus petite : la ligne droite entre deux codes typiques passe par une zone où presque aucun code n'existe.
 
 ![Les normes de 40 000 tirages de N(0, I_d) pour trois dimensions d : elles se rassemblent autour de √d](figures/normes_gaussiennes.png)
 
-*À regarder : plus $d$ est grand, plus le pic est étroit et loin de 0 ; aucun tirage de grande dimension n'est « près du centre ».*
+*À regarder : plus* $d$ *est grand, plus le pic est étroit et loin de 0 ; aucun tirage de grande dimension n'est « près du centre ».*
 
-> 🧮 **Rappel maths — l'interpolation sphérique (slerp)** — Soit $\Omega$ l'angle entre $\mathbf{z}_0$ et $\mathbf{z}_1$, avec $\cos\Omega = \frac{\mathbf{z}_0 \cdot \mathbf{z}_1}{\lVert\mathbf{z}_0\rVert\,\lVert\mathbf{z}_1\rVert}$. L'interpolation sphérique est
-> $$\text{slerp}(\mathbf{z}_0, \mathbf{z}_1; t) = \frac{\sin((1 - t)\,\Omega)}{\sin\Omega}\,\mathbf{z}_0 + \frac{\sin(t\,\Omega)}{\sin\Omega}\,\mathbf{z}_1, \qquad 0 \le t \le 1.$$
-> Pour $t = 0$ elle vaut $\mathbf{z}_0$, pour $t = 1$ elle vaut $\mathbf{z}_1$. Entre deux vecteurs de même norme, elle reste sur la sphère de cette norme et avance d'un angle constant : elle suit l'arc de grand cercle au lieu de couper par l'intérieur. Quand $\sin\Omega$ est presque nul (vecteurs parallèles ou opposés), on revient à la ligne droite. Ken Shoemake l'a introduite en 1985 pour animer des rotations ; T. White l'a proposée pour les espaces latents gaussiens en 2016.
+> 🧮 **Rappel maths — l'interpolation sphérique (slerp)** — Soit $\Omega$ l'angle entre $\mathbf z_0$ et $\mathbf z_1$, avec $\cos\Omega = \frac{\mathbf z_0 \cdot \mathbf z_1}{\lVert\mathbf z_0\rVert\thinspace\lVert\mathbf z_1\rVert}$. L'interpolation sphérique est
+> $$\text{slerp}(\mathbf z_0, \mathbf z_1; t) = \frac{\sin((1 - t) \cdot \Omega)}{\sin\Omega} \cdot \mathbf z_0 + \frac{\sin(t \cdot \Omega)}{\sin\Omega} \cdot \mathbf z_1, \qquad 0 \le t \le 1.$$
+> Pour $t = 0$ elle vaut $\mathbf z_0$, pour $t = 1$ elle vaut $\mathbf z_1$. Entre deux vecteurs de même norme, elle reste sur la sphère de cette norme et avance d'un angle constant : elle suit l'arc de grand cercle au lieu de couper par l'intérieur. Quand $\sin\Omega$ est presque nul (vecteurs parallèles ou opposés), on revient à la ligne droite. Ken Shoemake l'a introduite en 1985 pour animer des rotations ; T. White l'a proposée pour les espaces latents gaussiens en 2016.
 
 ![Sept points entre deux codes de même norme : la ligne droite coupe à l'intérieur du cercle, slerp suit l'arc](figures/slerp.png)
 
@@ -242,11 +242,11 @@ L'ACP (ch. 12) garde les directions où les données varient le plus. Un autoenc
 >
 > </details>
 
-> 🧮 **Rappel maths — projection orthogonale et ACP** — Pour un vecteur unitaire $\mathbf{w}$, la projection orthogonale de $\mathbf{x}$ sur la droite engendrée par $\mathbf{w}$ est $(\mathbf{w}^\top\mathbf{x})\,\mathbf{w}$ : le nombre $\mathbf{w}^\top\mathbf{x}$ est sa coordonnée sur la droite. Pour des données centrées de matrice de covariance $\mathbf{C}$, la variance des coordonnées vaut $\mathbf{w}^\top\mathbf{C}\,\mathbf{w}$, et, par Pythagore, l'erreur moyenne de projection vaut la variance totale moins cette quantité. Minimiser l'erreur de projection, c'est donc maximiser la variance projetée : la meilleure droite est celle du premier vecteur propre de $\mathbf{C}$ (ch. 12). Avec $d$ directions, $\mathbf{X}\mathbf{W}\mathbf{W}^\top$ projette sur le sous-espace des colonnes orthonormées de $\mathbf{W}$, et
+> 🧮 **Rappel maths — projection orthogonale et ACP** — Pour un vecteur unitaire $\mathbf{w}$, la projection orthogonale de $\mathbf{x}$ sur la droite engendrée par $\mathbf{w}$ est $(\mathbf{w}^\top\mathbf{x})\mathbf{w}$ : le nombre $\mathbf{w}^\top\mathbf{x}$ est sa coordonnée sur la droite. Pour des données centrées de matrice de covariance $\mathbf{C}$, la variance des coordonnées vaut $\mathbf{w}^\top\mathbf{C}\mathbf{w}$, et, par Pythagore, l'erreur moyenne de projection vaut la variance totale moins cette quantité. Minimiser l'erreur de projection, c'est donc maximiser la variance projetée : la meilleure droite est celle du premier vecteur propre de $\mathbf{C}$ (ch. 12). Avec $d$ directions, $\mathbf{X}\mathbf{W}\mathbf{W}^\top$ projette sur le sous-espace des colonnes orthonormées de $\mathbf{W}$, et
 > $$\min_{\mathbf{W}} \lVert \mathbf{X} - \mathbf{X}\mathbf{W}\mathbf{W}^\top \rVert_F^2$$
 > est atteint quand ces colonnes engendrent le sous-espace des $d$ premières composantes principales.
 
-Un **autoencodeur linéaire** (des couches sans activation, sans biais, sur des données centrées), entraîné à l'erreur quadratique avec un code de $d$ valeurs, calcule une reconstruction de ce type : son code est $\mathbf{z} = \mathbf{W}_e^\top\mathbf{x}$, sa sortie $\hat{\mathbf{x}} = \mathbf{W}_d\,\mathbf{z}$. À l'optimum, sa sortie est la projection sur le sous-espace des $d$ premières composantes principales. Il en retrouve le **sous-espace**, pas les axes eux-mêmes : une rotation du code, compensée par le décodeur, donne la même reconstruction, et rien ne force ses latents à être orthogonaux ni rangés par variance. La démonstration ∂ 25.8 le fait dans le plan, l'expérience 🔬 25.23 le vérifie sur MNIST.
+Un **autoencodeur linéaire** (des couches sans activation, sans biais, sur des données centrées), entraîné à l'erreur quadratique avec un code de $d$ valeurs, calcule une reconstruction de ce type : son code est $\mathbf{z} = \mathbf W_e^\top\mathbf{x}$, sa sortie $\hat{\mathbf{x}} = \mathbf W_d\mathbf{z}$. À l'optimum, sa sortie est la projection sur le sous-espace des $d$ premières composantes principales. Il en retrouve le **sous-espace**, pas les axes eux-mêmes : une rotation du code, compensée par le décodeur, donne la même reconstruction, et rien ne force ses latents à être orthogonaux ni rangés par variance. La démonstration ∂ 25.8 le fait dans le plan, l'expérience 🔬 25.23 le vérifie sur MNIST.
 
 ![Un nuage centré, la droite apprise par un autoencodeur linéaire à un latent, et les reconstructions (projections)](figures/ae_lineaire_acp.png)
 
@@ -272,7 +272,7 @@ Pour des images, les convolutions s'imposent (ch. 21). L'autoencodeur convolutif
 Entraîné, cet autoencodeur rend des chiffres presque identiques aux entrées, bien meilleurs que ceux des autoencodeurs denses, avec un code pourtant plus grand qu'eux. Les expériences de bruit donnent la même histoire qu'au §25.5.1 : un bruit léger passe, un bruit fort détruit les chiffres, un code aléatoire se décode en taches.
 
 > 🧮 **Rappel maths — la taille de sortie d'une convolution transposée** — Au ch. 21, la convolution transposée sert à agrandir une image en apprenant comment. Pour une entrée de hauteur $H_{in}$, un noyau $k$, un stride $s$, un padding $p$ et un `output_padding` $p_{out}$ :
-> $$H_{out} = (H_{in} - 1)\,s - 2p + k + p_{out}.$$
+> $$H_{out} = (H_{in} - 1) \cdot s - 2p + k + p_{out}.$$
 > Plusieurs tailles d'entrée d'une convolution de stride 2 donnent la même taille de sortie (on arrondit vers le bas) ; `output_padding` (strictement plus petit que le stride) choisit laquelle retrouver au retour. Les poids de `nn.ConvTranspose2d(C_in, C_out, k)` ont la forme `(C_in, C_out, k, k)`, l'inverse de ceux de `nn.Conv2d`.
 
 ### 25.7.1 · Mélanger les variables latentes ⏩
@@ -323,7 +323,7 @@ Autre différence : un autoencodeur entraîné est **déterministe** (la même e
 
 ![En haut, la carte à 2 latents d'un autoencodeur : des traînées colorées par chiffre autour d'un coin où tout se mêle, des axes de −8 à 14, et douze croix rouges, des tirages de N(0, I), toutes dans ce coin ; en bas, celle d'un VAE : un disque dense de −3 à 3 où les douze mêmes croix se répartissent ; à droite de chaque carte, sa grille décodée ; sous chaque carte, les douze tirages décodés](figures/carte_latente_ae_vae.png)
 
-*À regarder : les croix rouges. Chez l'autoencodeur, les douze tirages de $\mathcal{N}(\mathbf{0}, \mathbf{I})$ tombent tous dans le coin mêlé (son échelle est arbitraire : rien ne dit où tirer) et se décodent surtout en 9 ; chez le VAE, ils couvrent tout le disque et donnent des chiffres variés.*
+*À regarder : les croix rouges. Chez l'autoencodeur, les douze tirages de* $\mathcal{N}(\mathbf{0}, \mathbf{I})$ *tombent tous dans le coin mêlé (son échelle est arbitraire : rien ne dit où tirer) et se décodent surtout en 9 ; chez le VAE, ils couvrent tout le disque et donnent des chiffres variés.*
 
 La carte de l'autoencodeur classique a deux défauts pour générer : des **zones vides**, où un code tiré au hasard ne correspond à rien, et des **zones mêlées**, où plusieurs chiffres se partagent les mêmes codes. Un espace latent dont on puisse tirer des codes doit remplir trois exigences :
 1. tous les codes sont **rassemblés dans une région connue**, pour savoir où tirer ;
@@ -333,8 +333,8 @@ La carte de l'autoencodeur classique a deux défauts pour générer : des **zone
 Pour la première, le VAE impose que les codes suivent, latent par latent, une **gaussienne centrée réduite** : moyenne 0, écart-type 1, soit environ 68 % des valeurs entre −1 et 1 (ch. 2). C'est le **prior** $p(\mathbf{z}) = \mathcal{N}(\mathbf{0}, \mathbf{I})$ : en dimension $d$, $d$ gaussiennes indépendantes, une bosse dense au centre. Une fois l'entraînement fini, on tire des codes de cette loi pour générer. L'idéal n'est jamais atteint : il y a un compromis entre la ressemblance des codes à cette gaussienne et la précision des reconstructions, que l'entraînement règle de lui-même.
 
 > 🧮 **Rappel maths — densité et espérance d'une gaussienne** — Une variable continue $z$ a une **densité** $q(z)$ : la probabilité qu'elle tombe dans un petit intervalle autour de $z$ vaut à peu près $q(z)$ fois la largeur de l'intervalle (ch. 2). Pour la loi $\mathcal{N}(\mu, \sigma^2)$,
-> $$q(z) = \frac{1}{\sqrt{2\pi\sigma^2}}\,\exp\!\left(-\frac{(z - \mu)^2}{2\sigma^2}\right), \qquad \ln q(z) = -\tfrac{1}{2}\ln(2\pi\sigma^2) - \frac{(z - \mu)^2}{2\sigma^2}.$$
-> L'**espérance** d'une fonction $h(z)$ est la moyenne de $h$ pondérée par la densité, $\mathbb{E}[h(z)] = \int h(z)\,q(z)\,dz$ : la valeur moyenne de $h(z)$ sur un très grand nombre de tirages. Deux espérances servent tout le chapitre : $\mathbb{E}[(z - \mu)^2] = \sigma^2$ (la définition de la variance) et $\mathbb{E}[z^2] = \mu^2 + \sigma^2$. En dimension $d$, une loi $\mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2))$ a des coordonnées indépendantes, et sa densité est le produit des $d$ densités.
+> $$q(z) = \frac{1}{\sqrt{2\pi\sigma^2}} \cdot \exp\left(-\frac{(z - \mu)^2}{2\sigma^2}\right), \qquad \ln q(z) = -\tfrac{1}{2}\ln(2\pi\sigma^2) - \frac{(z - \mu)^2}{2\sigma^2}.$$
+> L'**espérance** d'une fonction $h(z)$ est la moyenne de $h$ pondérée par la densité, $\mathbb{E}[h(z)] = \int h(z) \cdot q(z)\thinspace dz$ : la valeur moyenne de $h(z)$ sur un très grand nombre de tirages. Deux espérances servent tout le chapitre : $\mathbb{E}[(z - \mu)^2] = \sigma^2$ (la définition de la variance) et $\mathbb{E}[z^2] = \mu^2 + \sigma^2$. En dimension $d$, une loi $\mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2))$ a des coordonnées indépendantes, et sa densité est le produit des $d$ densités.
 
 Pour les deux autres exigences, on raisonne à l'envers : supposons que des entrées semblables aient déjà des codes proches ; alors on peut ajouter un peu de hasard au code d'une entrée avant de le décoder, et l'image produite ressemblera encore à l'entrée. Si l'on **impose** ce hasard pendant l'entraînement, en punissant les sorties qui s'éloignent de l'entrée, le réseau n'a pas d'autre choix que de ranger les codes de cette façon : les voisins d'un code doivent se décoder en images semblables, ce qui remplit les trous et sépare les classes.
 
@@ -360,7 +360,7 @@ Le code a la même loi qu'avant, mais il est maintenant une fonction dérivable 
 
 **Une loss en deux termes.** La loss du VAE ajoute à l'erreur de reconstruction une **divergence KL** entre le posterior approché et le prior :
 
-$$L_{\text{VAE}} = \underbrace{\mathbb{E}_{q(\mathbf{z} \mid \mathbf{x})}\left[-\ln p(\mathbf{x} \mid \mathbf{z})\right]}_{\text{reconstruction}} + \beta\;\underbrace{\mathrm{KL}\left(q(\mathbf{z} \mid \mathbf{x}) \,\|\, \mathcal{N}(\mathbf{0}, \mathbf{I})\right)}_{\text{régularisation}}, \qquad \beta = 1.$$
+$$L_{\text{VAE}} = \underbrace{\mathbb E_{q(\mathbf{z} \mid \mathbf{x})}\left[-\ln p(\mathbf{x} \mid \mathbf{z})\right]}_ {\text{reconstruction}} + \beta\ \underbrace{\mathrm{KL}\left(q(\mathbf{z} \mid \mathbf{x}) \parallel \mathcal{N}(\mathbf{0}, \mathbf{I})\right)}_ {\text{régularisation}}, \qquad \beta = 1.$$
 
 Le premier terme est l'erreur de reconstruction calculée sur le code tiré : une cross-entropy binaire sommée sur les pixels si l'on modélise chaque pixel comme une probabilité, une erreur quadratique si l'on suppose un bruit gaussien. On l'estime avec **un seul** tirage de $\boldsymbol{\varepsilon}$ par exemple et par pas. Le second terme pousse chaque $q(\mathbf{z} \mid \mathbf{x})$ vers le prior : des moyennes près de 0 et des variances près de 1. Les deux termes tirent en sens contraire, et c'est leur équilibre qui range l'espace latent. Le coefficient $\beta$ vaut 1 dans le VAE standard ; le §25.11 montre ce qui change quand on le règle.
 
@@ -375,16 +375,16 @@ Le premier terme est l'erreur de reconstruction calculée sur le code tiré : un
 
 Avec un prior gaussien et un posterior gaussien de covariance diagonale, la KL a une forme fermée, latent par latent :
 
-$$\mathrm{KL}\left(\mathcal{N}(\mu, \sigma^2)\,\|\,\mathcal{N}(0, 1)\right) = \tfrac{1}{2}\left(\mu^2 + \sigma^2 - 1 - \ln \sigma^2\right),$$
+$$\mathrm{KL}\left(\mathcal{N}(\mu, \sigma^2) \parallel \mathcal{N}(0, 1)\right) = \tfrac{1}{2}\left(\mu^2 + \sigma^2 - 1 - \ln \sigma^2\right),$$
 
-et l'on somme sur les $d$ latents (les dimensions sont indépendantes, ch. 6). Attention aux lettres : ici, $q$ est la loi que l'encodeur apprend et le prior est fixé ; c'est la loi apprise qui est en premier, à l'inverse de la règle du ch. 6 pour un modèle qu'on ajuste aux données, $\mathrm{KL}(\text{données} \,\|\, \text{modèle})$, et comme dans la pénalité du RLHF (ch. 6). Cette KL est toujours positive ou nulle, et nulle exactement pour $\mu = 0$ et $\sigma = 1$. La dérivation ∂ 25.7 part des deux espérances du rappel ci-dessus ; en NumPy, ta fonction `gaussian_kl` la calcule pour chaque exemple.
+et l'on somme sur les $d$ latents (les dimensions sont indépendantes, ch. 6). Attention aux lettres : ici, $q$ est la loi que l'encodeur apprend et le prior est fixé ; c'est la loi apprise qui est en premier, à l'inverse de la règle du ch. 6 pour un modèle qu'on ajuste aux données, $\mathrm{KL}(\text{données} \parallel \text{modèle})$, et comme dans la pénalité du RLHF (ch. 6). Cette KL est toujours positive ou nulle, et nulle exactement pour $\mu = 0$ et $\sigma = 1$. La dérivation ∂ 25.7 part des deux espérances du rappel ci-dessus ; en NumPy, ta fonction `gaussian_kl` la calcule pour chaque exemple.
 
 > ⚠️ **Piège classique — ce que mesure le terme KL** — On lit parfois que la KL du VAE mesure l'écart entre l'encodeur et le décodeur, et que la réduire les rend « miroirs » l'un de l'autre. C'est faux : la KL compare la loi des codes d'une entrée, $q(\mathbf{z} \mid \mathbf{x})$, au prior $\mathcal{N}(\mathbf{0}, \mathbf{I})$ ; le décodeur n'y apparaît pas. C'est l'erreur de reconstruction qui oblige le décodeur à défaire ce que fait l'encodeur.
 
 <details>
 <summary>📚 Pour aller plus loin — l'ELBO, d'où vient cette loss (≈ 1 min)</summary>
 
-Le VAE veut maximiser la probabilité $p(\mathbf{x})$ que son décodeur donne aux images du dataset, une intégrale sur tous les codes possibles qu'on ne sait pas calculer. On montre que $\ln p(\mathbf{x})$ est toujours au moins égal à $\mathbb{E}_{q}[\ln p(\mathbf{x} \mid \mathbf{z})] - \mathrm{KL}(q(\mathbf{z} \mid \mathbf{x}) \,\|\, p(\mathbf{z}))$, une **borne inférieure** appelée **ELBO** (*evidence lower bound*). La loss du VAE est l'opposé de l'ELBO : la minimiser, c'est pousser la borne vers le haut. L'article de Kingma et Welling (📄 25.13) en donne la démonstration ; leur introduction de 2019 ([arXiv:1906.02691](https://arxiv.org/abs/1906.02691)) enseigne le VAE avec ses maths, comme cette fiche.
+Le VAE veut maximiser la probabilité $p(\mathbf{x})$ que son décodeur donne aux images du dataset, une intégrale sur tous les codes possibles qu'on ne sait pas calculer. On montre que $\ln p(\mathbf{x})$ est toujours au moins égal à $\mathbb E_{q}[\ln p(\mathbf{x} \mid \mathbf{z})] - \mathrm{KL}(q(\mathbf{z} \mid \mathbf{x}) \parallel p(\mathbf{z}))$, une **borne inférieure** appelée **ELBO** (*evidence lower bound*). La loss du VAE est l'opposé de l'ELBO : la minimiser, c'est pousser la borne vers le haut. L'article de Kingma et Welling (📄 25.13) en donne la démonstration ; leur introduction de 2019 ([arXiv:1906.02691](https://arxiv.org/abs/1906.02691)) enseigne le VAE avec ses maths, comme cette fiche.
 
 </details>
 
@@ -416,7 +416,7 @@ Avec 2 latents seulement, le nuage des codes remplit à peu près le disque où 
 
 ## 25.11 · Le compromis β, les anomalies, et les autoencodeurs aujourd'hui ⏩
 
-> ✋ **Arrête-toi — les deux bouts du réglage** — Dans $L = \text{reconstruction} + \beta\,\mathrm{KL}$, que devient le VAE avec $\beta = 0$ ? Et avec un $\beta$ immense ?
+> ✋ **Arrête-toi — les deux bouts du réglage** — Dans $L = \text{reconstruction} + \beta\ \mathrm{KL}$, que devient le VAE avec $\beta = 0$ ? Et avec un $\beta$ immense ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>

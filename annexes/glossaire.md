@@ -36,7 +36,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | accuracy | exactitude, taux de bonnes réponses | proportion de prédictions correctes | 1 |
 | precision | précision (ambigu), valeur prédictive positive (VPP) | parmi les exemples prédits positifs, proportion vraiment positive : $\frac{TP}{TP + FP}$ | 3 |
 | recall | rappel, sensibilité, taux de vrais positifs (TPR) | parmi les exemples vraiment positifs, proportion retrouvée : $\frac{TP}{TP + FN}$ | 3 |
-| F1-score | score F1 | moyenne harmonique de la precision et du recall : $\frac{2\,TP}{2\,TP + FP + FN}$ | 3 |
+| F1-score | score F1 | moyenne harmonique de la precision et du recall : $\frac{2 \cdot TP}{2 \cdot TP + FP + FN}$ | 3 |
 | underflow | sous-dépassement, dépassement par le bas | nombre trop petit pour un `float`, arrondi à 0 sans erreur ni avertissement ; on l'évite en additionnant des logarithmes | 0B |
 | prior | a priori, loi a priori | ce qu'on croit des hypothèses **avant** les nouvelles données : la distribution $P(H)$ | 4 |
 | posterior | a posteriori, loi a posteriori | ce qu'on croit **après** l'observation : $P(H \mid O)$ ; il sert de prior à l'observation suivante | 4 |
@@ -117,7 +117,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | partie entière (plancher / plafond) | floor / ceiling | plus grand entier $\le x$ / plus petit entier $\ge x$ : $\lfloor 2{,}7 \rfloor = 2$, $\lceil 2{,}1 \rceil = 3$, $\lceil 4 \rceil = 4$ | 0B |
 | moyenne pondérée | weighted average | moyenne où chaque valeur compte selon son poids : $\frac{\sum_i w_i x_i}{\sum_i w_i}$ | 0B |
 | moyenne mobile | moving average | moyenne des $k$ dernières valeurs d'une série, recalculée à chaque pas | 0B |
-| suite géométrique, raison | geometric sequence, ratio | suite où l'on multiplie toujours par le même nombre $q$ : $u_n = u_0\,q^n$ | 0B |
+| suite géométrique, raison | geometric sequence, ratio | suite où l'on multiplie toujours par le même nombre $q$ : $u_n = u_0 \cdot q^n$ | 0B |
 | factorielle | factorial | $n! = n \times (n - 1) \times \dots \times 1$ : les façons de ranger $n$ objets | 0B |
 | coefficient binomial | binomial coefficient, « n choose k » | $\binom{n}{k}$ : les façons de choisir $k$ objets parmi $n$, sans ordre | 0B |
 | cardinal | cardinality | nombre d'éléments d'un ensemble fini : $\lvert A \rvert$ | 0B |
@@ -133,7 +133,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | orthogonaux | orthogonal | de produit scalaire nul (perpendiculaires) | 0B |
 | produit de Hadamard | element-wise product, Hadamard product | $\mathbf{a} \odot \mathbf{b}$ : produit composante par composante (`a * b`) | 0B |
 | transposée | transpose | matrice dont les lignes sont les colonnes de la matrice de départ ($\mathbf{A}^\top$, `A.T`) | 0B |
-| produit matriciel | matrix multiplication (matmul) | $(\mathbf{A}\mathbf{B})_{ij}$ = ligne $i$ de $\mathbf{A}$ · colonne $j$ de $\mathbf{B}$ (`A @ B`) | 0B |
+| produit matriciel | matrix multiplication (matmul) | $(\mathbf{A}\mathbf{B})_ {ij}$ = ligne $i$ de $\mathbf{A}$ · colonne $j$ de $\mathbf{B}$ (`A @ B`) | 0B |
 | matrice identité | identity matrix | $\mathbf{I}$ : des 1 sur la diagonale, 0 ailleurs ; $\mathbf{A}\mathbf{I} = \mathbf{A}$ | 0B |
 | inverse, déterminant | inverse, determinant | $\mathbf{M}^{-1}\mathbf{M} = \mathbf{I}$ ; existe si et seulement si $\det \mathbf{M} \neq 0$ | 0B |
 | taux d'accroissement | difference quotient | $\frac{f(a + h) - f(a)}{h}$ : pente de la sécante | 0B |
@@ -144,7 +144,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | ligne de niveau | level curve, contour line | points où une fonction de deux variables garde la même valeur | 0B |
 | graphe de calcul | computational graph | schéma des étapes d'un calcul ; la dérivée est la somme sur les chemins | 0B |
 | événement, issue | event, outcome | une issue est un résultat possible ; un événement, un ensemble d'issues | 0B |
-| indépendance | independence | $P(A \cap B) = P(A)\,P(B)$ : savoir que l'un est arrivé ne change rien à l'autre | 0B |
+| indépendance | independence | $P(A \cap B) = P(A) \cdot P(B)$ : savoir que l'un est arrivé ne change rien à l'autre | 0B |
 | variable aléatoire | random variable | nombre qui dépend du résultat d'une expérience aléatoire | 0B |
 | espérance | expected value, expectation | moyenne des valeurs pondérée par leurs probabilités : $\mathbb{E}[X]$ | 0B |
 | variance, écart-type | variance, standard deviation | dispersion autour de l'espérance ; l'écart-type est sa racine | 0B |
@@ -241,8 +241,8 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | probabilité conditionnelle | conditional probability | $P(A \mid B) = \frac{P(A, B)}{P(B)}$ : probabilité de A quand on sait déjà que B s'est produit | 3 |
 | probabilité jointe | joint probability | $P(A, B)$ : probabilité que A et B se produisent tous les deux | 3 |
 | probabilité simple, marginale | simple probability, marginal probability | probabilité d'un seul événement ; « marginale » parce qu'elle se lit dans les marges (totaux) d'une table de contingence | 3 |
-| règle du produit | product rule | $P(A, B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)$ | 3 |
-| formule des probabilités totales | law of total probability | $P(A) = \sum_b P(A \mid B = b)\,P(B = b)$ | 3 |
+| règle du produit | product rule | $P(A, B) = P(A \mid B) \cdot P(B) = P(B \mid A) \cdot P(A)$ | 3 |
+| formule des probabilités totales | law of total probability | $P(A) = \sum_b P(A \mid B = b) \cdot P(B = b)$ | 3 |
 | table de contingence | contingency table, cross-tabulation | comptages croisés de deux variables catégorielles (`pd.crosstab`) | 3 |
 | vérité terrain | ground truth | le label qu'on tient pour correct (il peut contenir des erreurs), auquel on compare les prédictions | 3 |
 | classe positive, négative | positive class, negative class | la classe qu'on cherche à détecter (spam, maladie), et l'autre ; pas un jugement de valeur | 3 |
@@ -266,7 +266,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | courbe ROC | ROC curve (receiver operating characteristic) | taux de vrais positifs en fonction du taux de faux positifs, pour tous les seuils | 3 |
 | AUC | area under the (ROC) curve | aire sous la courbe ROC : probabilité qu'un positif tiré au hasard ait un score plus élevé qu'un négatif | 3 |
 | courbe precision-recall | precision-recall curve | precision en fonction du recall, pour tous les seuils ; à montrer à côté de la ROC quand les positifs sont rares | 3 |
-| average precision (AP) | précision moyenne | aire en escalier sous la courbe precision-recall : $\sum_j (R_j - R_{j-1})\,P_j$ | 3 |
+| average precision (AP) | précision moyenne | aire en escalier sous la courbe precision-recall : $\sum_j (R_j - R_{j-1}) \cdot P_j$ | 3 |
 | méthode des trapèzes | trapezoidal rule | aire sous une courbe approchée par des trapèzes entre points consécutifs | 3 |
 | calibration, calibré | calibration, calibrated | un modèle est calibré si, parmi les cas annoncés à $p$, une proportion $p$ est positive | 3 |
 | diagramme de fiabilité | reliability diagram | fréquence observée des positifs en fonction de la probabilité annoncée, par intervalles | 3 |
@@ -277,12 +277,12 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | score de Brier | Brier score | $\frac{1}{n}\sum_i (p_i - y_i)^2$ : écart quadratique moyen entre probabilité annoncée et résultat 0/1 | 3 |
 | fréquentiste, bayésien | frequentist, Bayesian | deux lectures de la probabilité : une fréquence limite sur des expériences répétées, ou un degré de certitude, qui peut porter sur un paramètre inconnu | 4 |
 | hypothèse, observation | hypothesis, observation | ce dont on cherche la probabilité (« la pièce est truquée ») et ce qu'on a vu (« face ») ; notées $H$ et $O$ dans la fiche du ch. 4 | 4 |
-| règle de Bayes, théorème de Bayes | Bayes' rule, Bayes' theorem | $P(H \mid O) = \frac{P(O \mid H)\,P(H)}{P(O)}$ : passer de la vraisemblance au posterior grâce au prior | 4 |
+| règle de Bayes, théorème de Bayes | Bayes' rule, Bayes' theorem | $P(H \mid O) = \frac{P(O \mid H) \cdot P(H)}{P(O)}$ : passer de la vraisemblance au posterior grâce au prior | 4 |
 | vraisemblance (d'une hypothèse) | likelihood | $P(O \mid H)$ : probabilité de l'observation si l'hypothèse est vraie ; les vraisemblances de plusieurs hypothèses n'ont pas à sommer à 1 | 4 |
-| évidence | evidence, marginal likelihood | $P(O) = \sum_j P(O \mid H_j)\,P(H_j)$ : probabilité de l'observation, toutes hypothèses confondues ; faux ami, ni une preuve ni une chose évidente | 4 |
+| évidence | evidence, marginal likelihood | $P(O) = \sum_j P(O \mid H_j) \cdot P(H_j)$ : probabilité de l'observation, toutes hypothèses confondues ; faux ami, ni une preuve ni une chose évidente | 4 |
 | biais (d'une pièce) | bias (of a coin) | probabilité qu'une pièce tombe sur face, notée $\theta$ ; rien à voir avec le biais d'un neurone, ni avec un biais d'échantillonnage, ni avec le biais statistique d'un estimateur (ch. 9) | 4 |
 | mise à jour bayésienne, séquentielle | Bayesian updating, sequential updating | appliquer la règle de Bayes observation après observation : le posterior de l'une devient le prior de la suivante | 4 |
-| indépendance conditionnelle | conditional independence | indépendance **sachant** une autre variable : $P(o_1, o_2 \mid H) = P(o_1 \mid H)\,P(o_2 \mid H)$ ; elle n'entraîne pas l'indépendance tout court | 4, 13 |
+| indépendance conditionnelle | conditional independence | indépendance **sachant** une autre variable : $P(o_1, o_2 \mid H) = P(o_1 \mid H) \cdot P(o_2 \mid H)$ ; elle n'entraîne pas l'indépendance tout court | 4, 13 |
 | cote | odds | $\frac{P(H)}{P(\text{non } H)}$ : une probabilité de 0,8 donne une cote de 4 (« 4 contre 1 ») ; $P = \frac{\text{cote}}{1 + \text{cote}}$ | 4 |
 | rapport de vraisemblance | likelihood ratio | $\frac{P(O \mid H_1)}{P(O \mid H_2)}$ : le facteur par lequel l'observation multiplie la cote de $H_1$ contre $H_2$ | 4 |
 | erreur du procureur | prosecutor's fallacy | confondre $P(O \mid H)$ et $P(H \mid O)$ : « un innocent a une chance sur un million de correspondre » ne veut pas dire « l'accusé a une chance sur un million d'être innocent » | 4 |
@@ -299,7 +299,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | MCMC | Markov chain Monte Carlo (méthodes de Monte-Carlo par chaînes de Markov) | algorithmes qui tirent des échantillons du posterior quand une grille est impossible (trop de paramètres) | 4 |
 | refactoriser | refactor | réécrire du code sans changer ce qu'il fait, pour le rendre plus simple et plus sûr (une fonction testée plutôt que trois copies) | 4 |
 | courbe continue, lisse, univoque | continuous, smooth, single-valued curve | les trois règles du livre (ch. 5) : sans saut, sans point anguleux, une seule valeur par abscisse ; ajoutons « jamais verticale » ; alors chaque point a une seule dérivée, finie | 5 |
-| point anguleux | corner, kink (*cusp* dans le livre) | point où la pente à gauche et la pente à droite diffèrent, comme $|x|$ ou ReLU en 0 ; le point de rebroussement (*cusp* au sens strict) est un cas plus pointu | 5 |
+| point anguleux | corner, kink (*cusp* dans le livre) | point où la pente à gauche et la pente à droite diffèrent, comme $\vert x\vert$ ou ReLU en 0 ; le point de rebroussement (*cusp* au sens strict) est un cas plus pointu | 5 |
 | extremum local, extremum global | local extremum, global extremum | la plus grande (ou plus petite) valeur dans un voisinage, ou sur tout le domaine ; la valeur d'un extremum global est unique, mais elle peut être atteinte en plusieurs points | 5 |
 | sécante | secant | droite qui passe par deux points d'une courbe ; quand les deux points se rapprochent, elle tend vers la tangente | 5 |
 | différence finie (avant, arrière, centrée) | finite difference (forward, backward, central) | pente approchée avec un pas $h$ : $\frac{f(x + h) - f(x)}{h}$, $\frac{f(x) - f(x - h)}{h}$, $\frac{f(x + h) - f(x - h)}{2h}$ ; la centrée a une erreur en $h^2$, les deux autres en $h$ | 5 |
@@ -313,10 +313,10 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | point selle, col | saddle point | point critique où la surface monte dans certaines directions et descend dans d'autres, comme $x^2 - y^2$ en $(0, 0)$ | 5 |
 | plateau | plateau | zone où la surface est presque plate : la descente y avance à tout petits pas, et la loss semble avoir convergé | 5 |
 | pente dans une direction, dérivée directionnelle | directional derivative | $\nabla f(\mathbf{x}) \cdot \mathbf{u}$ pour un vecteur unitaire $\mathbf{u}$ : maximale dans le sens du gradient, nulle le long d'une ligne de niveau | 5 |
-| montée de gradient | gradient ascent | $\mathbf{x} \leftarrow \mathbf{x} + \eta\,\nabla f(\mathbf{x})$ : la descente de gradient pour chercher un maximum (`maximize=True` dans `torch.optim.SGD`) | 5 |
+| montée de gradient | gradient ascent | $\mathbf{x} \leftarrow \mathbf{x} + \eta \cdot \nabla f(\mathbf{x})$ : la descente de gradient pour chercher un maximum (`maximize=True` dans `torch.optim.SGD`) | 5 |
 | matrice hessienne | Hessian matrix | matrice des dérivées secondes d'une fonction de plusieurs variables ; les signes de ses valeurs propres classent un point critique (ch. 19) | 5 |
 | conditionnement | conditioning | rapport entre la plus forte et la plus faible courbure : une surface mal conditionnée (une vallée étroite comme Rosenbrock) force un petit learning rate et ralentit la descente | 5 |
-| fonction de Rosenbrock | Rosenbrock function | $(a - x)^2 + b\,(y - x^2)^2$, de minimum $(a, a^2)$ au fond d'une vallée étroite et courbe : le banc d'essai classique des optimiseurs | 5 |
+| fonction de Rosenbrock | Rosenbrock function | $(a - x)^2 + b \cdot (y - x^2)^2$, de minimum $(a, a^2)$ au fond d'une vallée étroite et courbe : le banc d'essai classique des optimiseurs | 5 |
 | différentiation automatique | automatic differentiation, autodiff | calcul exact (aux arrondis près) d'une dérivée en enregistrant les opérations élémentaires et en appliquant la règle de la chaîne ; en mode inverse, pour quelques évaluations, quel que soit le nombre de paramètres | 5 |
 | tenseur | tensor | le tableau de PyTorch, l'équivalent d'un tableau NumPy ; avec `requires_grad=True`, PyTorch enregistre les opérations faites avec lui | 5 |
 | sous-gradient | subgradient | en un point anguleux d'une fonction convexe, toute pente comprise entre la pente de gauche et celle de droite ; selon la documentation de PyTorch, celle de plus petite norme (0 pour `torch.relu` en 0), mais chaque opération a sa convention (`torch.clamp` : 1, `torch.maximum` : 0,5 ; 5.21) | 5 |
@@ -332,7 +332,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | code de Huffman | Huffman code | le meilleur code préfixe symbole par symbole : on fusionne les deux groupes les moins probables jusqu'à n'en avoir qu'un ; $H \le \bar{L} < H + 1$ | 6 |
 | entropie (de Shannon) | (Shannon) entropy | surprise moyenne d'une distribution, $-\sum_i p_i \log_2 p_i$ : 0 pour une issue certaine, au plus $\log_2 n$ (loi uniforme) ; la borne inférieure du nombre moyen de bits par symbole de tout code, qu'on approche en codant de longs blocs | 6 |
 | cross-entropy | entropie croisée | $-\sum_i p_i \log_2 q_i$ : coût moyen de données tirées de $p$ envoyées avec un code fait pour $q$ ; la loss de la classification | 6 |
-| divergence KL, divergence de Kullback-Leibler | KL divergence, relative entropy | $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$ : le surcoût du mauvais code ; positive, nulle seulement si $q = p$, pas symétrique ; on écrit $\mathrm{KL}(\text{données} \,\|\, \text{modèle})$ | 6 |
+| divergence KL, divergence de Kullback-Leibler | KL divergence, relative entropy | $\mathrm{KL}(p \parallel q) = H(p, q) - H(p)$ : le surcoût du mauvais code ; positive, nulle seulement si $q = p$, pas symétrique ; on écrit $\mathrm{KL}(\text{données} \parallel \text{modèle})$ | 6 |
 | divergence de Jensen-Shannon | Jensen-Shannon divergence | moyenne des KL de $p$ et de $q$ vers leur mélange $\frac{p + q}{2}$ : symétrique, toujours finie, au plus 1 bit ; sa racine est une distance | 6 |
 | taux de compression | compression ratio | taille comprimée divisée par la taille d'origine (dans le livre : bits du code adaptatif sur bits du code fixe) ; certains auteurs prennent l'inverse | 6 |
 | compression sans perte | lossless compression | on retrouve exactement les données d'origine (zlib, ZIP, PNG, FLAC) | 6 |
@@ -355,11 +355,11 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | région de décision | decision region | partie de l'espace des features où le classifieur prédit une même classe ; une classe peut en occuper plusieurs | 7 |
 | méthode à frontière | boundary method | classifieur qui découpe l'espace des features par des lignes ou des surfaces ; en dimension $d$, une frontière est de dimension $d - 1$ | 7 |
 | hyperplan | hyperplane | en dimension $d$, l'ensemble des $\mathbf{x}$ tels que $\mathbf{w} \cdot \mathbf{x} = c$ : une droite dans le plan, un plan dans l'espace | 7 |
-| politique de seuil | threshold policy | choix du seuil de décision selon le coût des erreurs ; pour des probabilités calibrées, le coût moyen est minimal à $t^* = \frac{C_{FP}}{C_{FP} + C_{FN}}$ | 7 |
+| politique de seuil | threshold policy | choix du seuil de décision selon le coût des erreurs ; pour des probabilités calibrées, le coût moyen est minimal à $t^\ast = \frac{C_{FP}}{C_{FP} + C_{FN}}$ | 7 |
 | un-contre-un (OvO) | one-versus-one | un classifieur binaire par paire de classes, entraîné sur ces deux classes seulement : $\frac{K(K-1)}{2}$ duels, qui votent ; une règle tranche les égalités ; c'est la stratégie de `SVC` (ch. 13) | 7 |
 | binary relevance | pertinence binaire | méthode multi-étiquette de base : un classifieur binaire par label, et l'on garde tous les labels dont le classifieur dit « oui » | 7 |
 | méta-estimateur | meta-estimator | estimateur qui en enveloppe un autre (`OneVsRestClassifier`, `OneVsOneClassifier`, plus tard `Pipeline`) et le copie ou le combine | 7 |
-| centroïde | centroid | moyenne des échantillons d'un groupe (son centre de gravité), $\boldsymbol{\mu}_k = \frac{1}{|C_k|} \sum_{i \in C_k} \mathbf{x}_i$ | 7 |
+| centroïde | centroid | moyenne des échantillons d'un groupe (son centre de gravité), $\boldsymbol\mu_k = \frac{1}{\vert C_k\vert} \sum_{i \in C_k} \mathbf x_i$ | 7 |
 | classifieur du centroïde le plus proche | nearest centroid classifier | prédit la classe dont le centroïde est le plus proche ; ses frontières sont des morceaux de médiatrices (`sklearn.neighbors.NearestCentroid`) | 7 |
 | cellules de Voronoï | Voronoi cells | découpage du plan qui donne à chaque centre la région des points dont il est le plus proche | 7, 13 |
 | médiatrice | perpendicular bisector | ensemble des points à égale distance de deux points : la droite perpendiculaire au segment qui les joint, passant par son milieu | 7 |
@@ -426,11 +426,11 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | descente de coordonnées | coordinate descent | optimiser un paramètre à la fois, les autres fixés, par passes successives : l'algorithme du Lasso de scikit-learn | 9 |
 | chemin de régularisation | regularization path | les poids appris en fonction de $\lambda$ ; avec le Lasso, ils s'annulent en général un à un quand $\lambda$ grandit (`lasso_path`) | 9 |
 | moindres carrés | least squares, ordinary least squares (OLS) | choisir les paramètres qui minimisent la somme des carrés des résidus | 9 |
-| résidu | residual | l'écart $y_i - \hat{y}_i$ entre la cible et la prédiction | 9 |
-| équations normales | normal equations | $\mathbf{X}^\top \mathbf{X}\,\mathbf{w} = \mathbf{X}^\top \mathbf{y}$ : la condition « gradient nul » des moindres carrés | 9 |
+| résidu | residual | l'écart $y_i - \hat y_i$ entre la cible et la prédiction | 9 |
+| équations normales | normal equations | $\mathbf{X}^\top \mathbf{X}\mathbf{w} = \mathbf{X}^\top \mathbf{y}$ : la condition « gradient nul » des moindres carrés | 9 |
 | ordonnée à l'origine | intercept | le terme constant $b$ d'un modèle linéaire (`intercept_` dans scikit-learn) ; à ne pas confondre avec le biais statistique | 9 |
 | loss de Huber | Huber loss | quadratique pour les petits résidus, linéaire au-delà d'un seuil $\delta$ : un compromis robuste entre MSE et MAE (`HuberRegressor`, `torch.nn.HuberLoss`) ; en RL (B8), elle borne le gradient des cibles amorcées, et `F.smooth_l1_loss(beta)` vaut cette loss divisée par $\beta$ | 9, B8 |
-| MAPE | erreur absolue moyenne en pourcentage (*mean absolute percentage error*) | moyenne des $\lvert y_i - \hat{y}_i \rvert / \lvert y_i \rvert$ : une erreur relative, qui compare des cibles d'ordres de grandeur différents ; inutilisable quand une cible vaut 0 | 9 |
+| MAPE | erreur absolue moyenne en pourcentage (*mean absolute percentage error*) | moyenne des $\lvert y_i - \hat y_i \rvert / \lvert y_i \rvert$ : une erreur relative, qui compare des cibles d'ordres de grandeur différents ; inutilisable quand une cible vaut 0 | 9 |
 | loss quantile | pinball loss, quantile loss | loss asymétrique : une erreur par défaut coûte plus (ou moins) qu'une erreur par excès, et le modèle vise un quantile plutôt que la moyenne (`mean_pinball_loss`) | 9 |
 | prior de Laplace | Laplace prior | loi pointue en 0, de densité proportionnelle à $e^{-\lvert w \rvert / s}$ ; le MAP avec ce prior est un Lasso, comme le MAP avec un prior gaussien est une Ridge | 9 |
 | MSE, RMSE, MAE | erreur quadratique moyenne, sa racine, erreur absolue moyenne | moyenne des carrés des résidus ; sa racine, dans l'unité de la cible ; moyenne des valeurs absolues des résidus, moins sensible aux points aberrants | 9 |
@@ -461,11 +461,11 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | unité | unit | autre nom du neurone artificiel, plus neutre : il rappelle que ce n'est qu'une abstraction très simplifiée | 10 |
 | neurone formel | McCulloch-Pitts neuron, threshold logic unit | le neurone de 1943 : entrées binaires, somme, seuil, sortie binaire ; poids et seuil fixés à la main | 10 |
 | perceptron | perceptron | le neurone de Rosenblatt (1957) : $+1$ si $\mathbf{w}\cdot\mathbf{x} > 0$, $-1$ sinon, avec des poids appris par corrections | 10 |
-| règle d'apprentissage du perceptron | perceptron learning rule | sur un exemple mal classé, $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$ : $\mathbf{w} \leftarrow \mathbf{w} + \eta\,y\,\mathbf{x}$ et $b \leftarrow b + \eta\,y$ | 10 |
+| règle d'apprentissage du perceptron | perceptron learning rule | sur un exemple mal classé, $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$ : $\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y \cdot \mathbf{x}$ et $b \leftarrow b + \eta \cdot y$ | 10 |
 | séparabilité linéaire | linear separability | deux classes sont linéairement séparables si un hyperplan laisse chacune d'un côté ; c'est la condition de convergence du perceptron | 10 |
 | hyperplan | hyperplane | l'ensemble des points tels que $\mathbf{w}\cdot\mathbf{x} + b = 0$ : une droite dans le plan, un plan dans l'espace | 10 |
 | XOR (ou exclusif) | exclusive or | 1 si exactement une des deux entrées vaut 1 ; l'exemple type de données qu'aucune droite ne sépare | 10 |
-| marge | margin | distance minimale des exemples à une frontière, du bon côté : $\gamma = \min_i y_i\,\mathbf{u}\cdot\mathbf{x}_i$ avec $\lVert \mathbf{u} \rVert = 1$ | 10 |
+| marge | margin | distance minimale des exemples à une frontière, du bon côté : $\gamma = \min_i y_i \cdot \mathbf{u}\cdot\mathbf x_i$ avec $\lVert \mathbf{u} \rVert = 1$ | 10 |
 | théorème de convergence du perceptron | perceptron convergence theorem | sur des données séparables avec une marge $\gamma$, toutes de norme au plus $R$, le perceptron fait au plus $(R/\gamma)^2$ corrections (A. Novikoff, 1962) | 10 |
 | théorème du cycle du perceptron | perceptron cycling theorem | sur des données non séparables, les poids du perceptron restent bornés (Block et Levin, 1970) ; avec des entrées entières, ils finissent par repasser périodiquement par les mêmes valeurs (XOR, 10.13) | 10 |
 | perceptron moyenné | averaged perceptron | renvoie la moyenne des poids après chaque exemple, plus stable que les derniers poids (Y. Freund et R. Schapire, 1999) | 10 |
@@ -519,7 +519,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | initialisation optimiste | optimistic initial values | des estimations de départ trop hautes, qui poussent même un agent glouton à essayer chaque bras | 11 |
 | UCB | upper confidence bound | jouer le bras dont la borne $Q + c\sqrt{\ln t / N}$ est la plus haute (UCB1 : $c = \sqrt{2}$) | 11 |
 | échantillonnage de Thompson | Thompson sampling | tirer une valeur dans le posterior de chaque bras et jouer le plus grand tirage (Thompson, 1933) | 11 |
-| regret | regret | ce que coûtent les décisions par rapport au meilleur bras ; le pseudo-regret $\sum_t (q_* - q_*(A_t))$ | 11 |
+| regret | regret | ce que coûtent les décisions par rapport au meilleur bras ; le pseudo-regret $\sum_t (q_\ast - q_\ast(A_t))$ | 11 |
 | bandit contextuel | contextual bandit | bandit où l'on observe un contexte (le profil d'un visiteur) avant de choisir le bras | 11 |
 | préparation des données | data preparation, data cleaning | tout ce qu'on fait entre les données brutes et l'entraînement : vérifier, corriger, encoder, mettre à l'échelle, réduire | 12 |
 | règle d'or (de la préparation) | — | une transformation apprend ses paramètres sur l'entraînement seul (`fit`), puis s'applique telle quelle à la validation, au test et à la production (`transform`) | 12 |
@@ -534,7 +534,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | colonne indicatrice (de valeur manquante) | missing indicator | une colonne 0/1 qui garde la trace des valeurs imputées (`add_indicator=True`) | 12 |
 | MCAR, MAR, MNAR | missing completely at random, missing at random, missing not at random | les trois façons de manquer : complètement au hasard ; au hasard une fois connues d'autres variables ; en fonction de la valeur elle-même (aucune imputation ne corrige alors le biais) | 12 |
 | écart interquartile | interquartile range (IQR) | $Q_3 - Q_1$ : l'étendue de la moitié centrale des données, peu sensible aux points aberrants | 12 |
-| règle de Tukey | Tukey's fences | signaler les valeurs hors de $[Q_1 - 1{,}5\,\mathrm{IQR} ;\ Q_3 + 1{,}5\,\mathrm{IQR}]$ | 12 |
+| règle de Tukey | Tukey's fences | signaler les valeurs hors de $[Q_1 - 1{,}5\ \mathrm{IQR} ;\ Q_3 + 1{,}5\ \mathrm{IQR}]$ | 12 |
 | normalisation min-max | min-max scaling | ramener chaque feature dans $[0, 1]$ (ou $[a, b]$) avec son minimum et son maximum d'entraînement | 12 |
 | standardisation (centrage, réduction) | standardization (centering, scaling) | remplacer chaque valeur par son z-score : retirer la moyenne (centrer), diviser par l'écart-type (réduire), tous deux appris sur l'entraînement | 12 |
 | mise à l'échelle robuste | robust scaling | retirer la médiane et diviser par l'écart interquartile (`RobustScaler`) | 12 |
@@ -547,8 +547,8 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | RFE | recursive feature elimination | retirer une à une les features les moins utiles en réentraînant le modèle | 12 |
 | PCA | analyse en composantes principales (ACP), principal component analysis | projeter les données centrées sur les directions orthogonales de plus grande variance, et n'en garder que $k$ | 12 |
 | composante principale | principal component | une direction unitaire de la PCA : un vecteur propre de la matrice de covariance | 12 |
-| vecteur propre, valeur propre | eigenvector, eigenvalue | $\boldsymbol{\Sigma}\,\mathbf{u} = \lambda\,\mathbf{u}$ : une direction que la matrice ne fait pas tourner, et son facteur ; pour une covariance, $\lambda$ est la variance le long de $\mathbf{u}$ | 12 |
-| SVD | décomposition en valeurs singulières, singular value decomposition | $\mathbf{X}_c = \mathbf{U}\,\mathbf{S}\,\mathbf{V}^\top$ ; les lignes de $\mathbf{V}^\top$ sont les composantes, et $\lambda_j = s_j^2/(n - 1)$ | 12 |
+| vecteur propre, valeur propre | eigenvector, eigenvalue | $\boldsymbol{\Sigma}\mathbf{u} = \lambda \cdot \mathbf{u}$ : une direction que la matrice ne fait pas tourner, et son facteur ; pour une covariance, $\lambda$ est la variance le long de $\mathbf{u}$ | 12 |
+| SVD | décomposition en valeurs singulières, singular value decomposition | $\mathbf X_c = \mathbf{U}\mathbf{S}\mathbf{V}^\top$ ; les lignes de $\mathbf{V}^\top$ sont les composantes, et $\lambda_j = s_j^2/(n - 1)$ | 12 |
 | part de variance expliquée | explained variance ratio | $\lambda_j / \sum_l \lambda_l$ : la part de la variance totale que garde la composante $j$ | 12 |
 | erreur de reconstruction | reconstruction error | la moyenne des distances au carré entre un exemple et sa reconstruction à partir de $k$ composantes | 12 |
 | whitening | blanchiment | diviser les coordonnées d'une PCA par la racine de leur variance : features non corrélées et de variance 1 | 12 |
@@ -568,7 +568,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | SVM, machine à vecteurs de support | support vector machine | classifieur qui cherche l'hyperplan de marge maximale entre deux classes ; avec un noyau, des frontières courbes | 13 |
 | marge (d'un SVM) | margin | distance de la frontière aux bords de la bande vide qui l'entoure (les hyperplans $\mathbf{w}\cdot\mathbf{x} + b = \pm 1$) : $1/\lVert\mathbf{w}\rVert$, la bande ayant une largeur $2/\lVert\mathbf{w}\rVert$ ; la même notion que la marge du perceptron (ch. 10), certains ouvrages appellent marge la largeur entière | 13 |
 | vecteur de support | support vector | un exemple sur le bord de la bande, dedans ou du mauvais côté ; seuls ces exemples fixent la solution d'un SVM | 13 |
-| marge souple, paramètre C | soft margin, C | SVM qui tolère des violations, chacune payée $C\,\xi_i$ : grand C, bande étroite et peu de violations ; petit C, régularisation forte | 13 |
+| marge souple, paramètre C | soft margin, C | SVM qui tolère des violations, chacune payée $C \cdot \xi_i$ : grand C, bande étroite et peu de violations ; petit C, régularisation forte | 13 |
 | hinge loss | perte charnière | $\max(0, 1 - y f(\mathbf{x}))$ avec $y = \pm 1$ : nulle pour un exemple bien classé hors de la bande | 13 |
 | astuce du noyau | kernel trick | remplacer les produits scalaires $\varphi(\mathbf{x})\cdot\varphi(\mathbf{z})$ d'un espace relevé par une fonction $K(\mathbf{x}, \mathbf{z})$, sans calculer $\varphi$ | 13 |
 | noyau (d'un SVM) | kernel | fonction $K(\mathbf{x}, \mathbf{z})$ égale à un produit scalaire après une transformation : linéaire, polynomial $(\mathbf{x}\cdot\mathbf{z})^d$, RBF (à ne pas confondre avec le noyau d'une convolution ni avec celui d'un notebook) | 13 |
@@ -604,7 +604,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | apprenant faible, apprenant fort | weak learner, strong learner | un classifieur à peine meilleur que le hasard (une souche) ; un classifieur juste la plupart du temps | 14 |
 | boosting | boosting | entraîner des membres l'un après l'autre, chacun concentré sur les erreurs des précédents, puis les combiner par une somme pondérée ; réduit le biais | 14 |
 | AdaBoost | adaptive boosting | boosting qui repondère les exemples (les mal classés pèsent plus) et donne à chaque membre un poids $\alpha_m$ selon son erreur pondérée | 14 |
-| SAMME | stagewise additive modeling using a multi-class exponential loss | la version multi-classe d'AdaBoost (Zhu et coll., 2009) : $\alpha_m = \eta\,(\ln\frac{1 - \varepsilon_m}{\varepsilon_m} + \ln(K - 1))$ ; celle d'`AdaBoostClassifier` | 14 |
+| SAMME | stagewise additive modeling using a multi-class exponential loss | la version multi-classe d'AdaBoost (Zhu et coll., 2009) : $\alpha_m = \eta \cdot (\ln\frac{1 - \varepsilon_m}{\varepsilon_m} + \ln(K - 1))$ ; celle d'`AdaBoostClassifier` | 14 |
 | gradient boosting | gradient boosting | boosting qui ajuste chaque nouvel arbre aux pseudo-résidus (le gradient de la loss changé de signe) et ajoute sa prédiction multipliée par le learning rate | 14 |
 | pseudo-résidus | pseudo-residuals | $-\partial \ell / \partial F$, la cible de chaque arbre d'un gradient boosting ; les résidus $y - F$ pour la loss quadratique | 14 |
 | shrinkage | rétrécissement | multiplier la contribution de chaque arbre d'un boosting par un learning rate $\eta < 1$ : plus d'arbres, meilleure généralisation | 14 |
@@ -633,7 +633,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | adaptateur | adapter, wrapper | classe qui enveloppe un objet pour lui donner l'interface qu'attend un autre outil (un estimateur de `mylearn` pour `cross_val_score`) | 15 |
 | ColumnTransformer | column transformer | applique à chaque groupe de colonnes sa propre préparation (imputer et standardiser les nombres, encoder les catégories) et met les résultats côte à côte | 15 |
 | calibration de Platt, régression isotone | Platt scaling, isotonic regression | recalibrer les scores d'un classifieur par une sigmoïde apprise sur eux, ou par une fonction croissante par morceaux (`CalibratedClassifierCV`) | 15 |
-| pondération des classes | class weighting | donner plus de poids aux erreurs sur une classe rare ; `class_weight="balanced"` donne à la classe $c$ le poids $n/(K\,n_c)$ | 15 |
+| pondération des classes | class weighting | donner plus de poids aux erreurs sur une classe rare ; `class_weight="balanced"` donne à la classe $c$ le poids $n/(K \cdot n_c)$ | 15 |
 | persistance (d'un modèle) | model persistence | sauvegarder un modèle entraîné pour le recharger plus tard (`joblib`, `pickle`, `skops`, ONNX), avec les mêmes versions des bibliothèques | 15 |
 | ONNX | Open Neural Network Exchange | format ouvert qui décrit un modèle pour le servir sans Python ; il ne sert qu'à prédire | 15 |
 | réseau feed-forward, MLP | feed-forward network, multilayer perceptron | réseau dont les données vont des entrées vers les sorties sans jamais revenir en arrière ; un MLP « 784-128-10 » a une couche cachée de 128 neurones et 10 neurones de sortie | 16 |
@@ -652,7 +652,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | LSUV | layer-sequential unit-variance | initialisation réglée sur un batch de données : chaque couche, l'une après l'autre, est divisée par l'écart-type de ses sorties | 16 |
 | bloc feed-forward (FFN) | position-wise feed-forward network | MLP à deux couches appliqué à chaque position dans chaque couche d'un Transformer | 16 |
 | fonction de transfert | transfer function | autre nom de la fonction d'activation, employé par le livre | 17 |
-| effondrement (d'un réseau linéaire) | collapse of a linear network | sans activation, une pile de couches denses est une seule application affine : $\mathbf{W} = \mathbf{W}_1 \cdots \mathbf{W}_L$, et la profondeur n'ajoute rien | 17 |
+| effondrement (d'un réseau linéaire) | collapse of a linear network | sans activation, une pile de couches denses est une seule application affine : $\mathbf{W} = \mathbf W_1 \cdots \mathbf W_L$, et la profondeur n'ajoute rien | 17 |
 | affine par morceaux | piecewise linear | fonction faite de morceaux de droite, continue quand ils se raccordent en des coudes (ReLU ; l'escalier ne l'est pas) ; ce que calcule un réseau ReLU d'une entrée | 17 |
 | marche unité, marche de Heaviside, fonction signe | unit step, Heaviside step, sign function | fonctions en escalier : 0 puis 1 au-delà d'un seuil (au seuil : la valeur de droite, convention du livre et de mylearn), ou $-1$ puis 1 ; dérivée nulle partout où elle existe | 17 |
 | ReLU, leaky ReLU, PReLU, ReLU décalée | ReLU, leaky ReLU, parametric ReLU, shifted ReLU | $\max(0, z)$ ; une petite pente $\alpha$ pour $z < 0$ (0,01 par défaut dans PyTorch) ; la même pente, apprise ; $\max(z, -c)$ avec $c > 0$ | 17 |
@@ -660,9 +660,9 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | ReLU bruitée | noisy ReLU | ReLU appliquée à $z$ plus un bruit gaussien tiré à chaque passe : deux passes du même exemple diffèrent | 17 |
 | softplus | softplus | $\frac{1}{\beta}\ln(1 + e^{\beta z})$, une ReLU lissée de dérivée $\sigma(\beta z)$ ; linéaire au-delà d'un seuil, pour ne pas déborder | 17 |
 | ELU | exponential linear unit | $z$ pour $z > 0$, $\alpha(e^{z} - 1)$ sinon : lisse, et descend jusqu'à $-\alpha$ | 17 |
-| SiLU, swish | sigmoid linear unit, swish | $z\,\sigma(\beta z)$ ; SiLU pour $\beta = 1$ ; non monotone, de minimum $\approx -0{,}278$ (pour $\beta = 1$) ; tend vers ReLU quand $\beta \to \infty$ | 17 |
-| SwiGLU | unité linéaire à porte (*gated linear unit*, GLU) avec SiLU | bloc feed-forward « à porte » des Transformers récents : $(\mathrm{SiLU}(\mathbf{x}\mathbf{W}) \odot \mathbf{x}\mathbf{V})\,\mathbf{W}_2$, la largeur cachée réduite aux 2/3 de $4d$ pour garder le même nombre de paramètres (LLaMA) | 16, 17 |
-| GELU | Gaussian error linear unit | $z\,\Phi(z)$, avec $\Phi$ la fonction de répartition de $\mathcal{N}(0, 1)$ ; l'activation des Transformers ; approximation par tanh | 17 |
+| SiLU, swish | sigmoid linear unit, swish | $z \cdot \sigma(\beta z)$ ; SiLU pour $\beta = 1$ ; non monotone, de minimum $\approx -0{,}278$ (pour $\beta = 1$) ; tend vers ReLU quand $\beta \to \infty$ | 17 |
+| SwiGLU | unité linéaire à porte (*gated linear unit*, GLU) avec SiLU | bloc feed-forward « à porte » des Transformers récents : $(\mathrm{SiLU}(\mathbf{x}\mathbf{W}) \odot \mathbf{x}\mathbf{V})\mathbf W_2$, la largeur cachée réduite aux 2/3 de $4d$ pour garder le même nombre de paramètres (LLaMA) | 16, 17 |
+| GELU | Gaussian error linear unit | $z \cdot \Phi(z)$, avec $\Phi$ la fonction de répartition de $\mathcal{N}(0, 1)$ ; l'activation des Transformers ; approximation par tanh | 17 |
 | saturation | saturation | zone où la dérivée d'une activation est presque nulle (les plateaux d'une sigmoïde ou de tanh) : le gradient qui la traverse s'éteint | 17 |
 | température (d'une softmax) | temperature | $\mathrm{softmax}(\mathbf{z}/T)$ : $T < 1$ concentre les probabilités sur le plus grand score, $T > 1$ les rapproche de l'uniforme | 17 |
 | log-softmax | log-softmax | $z_k - \log\sum_j e^{z_j}$, calculé par log-sum-exp : jamais $\log 0$, même quand une probabilité s'arrondit à 0 | 17 |
@@ -670,10 +670,10 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | Jacobienne de la softmax | softmax Jacobian | $\mathbf{J} = \mathrm{diag}(\mathbf{p}) - \mathbf{p}^\top\mathbf{p}$ : symétrique, lignes de somme nulle, non inversible ; $\mathbf{g}\mathbf{J} = \mathbf{p} \odot (\mathbf{g} - \mathbf{g}\cdot\mathbf{p})$ sans la former | 17 |
 | test paramétré | parametrized test | un test pytest exécuté une fois par cas d'une liste (`@pytest.mark.parametrize`), chaque cas avec son id | 17 |
 | test de propriété | property-based test | test qui vérifie une propriété générale (croissance, symétrie, somme à 1) sur de nombreuses entrées, plutôt qu'une valeur précise | 17 |
-| delta (d'un neurone) | delta, error term | $\delta_j = \partial L / \partial z_j$, la dérivée de la loss par rapport à la pré-activation du neurone : $\Delta L \approx \delta_j\,\Delta z_j$ ; le livre l'appelle ainsi pour la dérivée par rapport à la sortie | 18 |
-| passe avant, passe arrière | forward pass, backward pass | l'aller calcule les sorties couche par couche et garde le cache $(\mathbf{a}_{\text{prev}}, \mathbf{z})$ ; le retour calcule les deltas et les gradients de la sortie vers l'entrée | 16 |
-| étape de mise à jour | update step | $w \leftarrow w - \eta\,\partial L / \partial w$ après la rétropropagation ; au sens strict, elle n'en fait pas partie (c'est le rôle des optimiseurs) | 18 |
-| règle de la chaîne à plusieurs chemins | multivariable chain rule | la dérivée par rapport à une quantité qui agit par plusieurs chemins est la somme des dérivées le long de chaque chemin : d'où la somme $\sum_k w_{jk}\,\delta_k$ | 18 |
+| delta (d'un neurone) | delta, error term | $\delta_j = \partial L / \partial z_j$, la dérivée de la loss par rapport à la pré-activation du neurone : $\Delta L \approx \delta_j \cdot \Delta z_j$ ; le livre l'appelle ainsi pour la dérivée par rapport à la sortie | 18 |
+| passe avant, passe arrière | forward pass, backward pass | l'aller calcule les sorties couche par couche et garde le cache $(\mathbf a_{\text{prev}}, \mathbf{z})$ ; le retour calcule les deltas et les gradients de la sortie vers l'entrée | 16 |
+| étape de mise à jour | update step | $w \leftarrow w - \eta \cdot \partial L / \partial w$ après la rétropropagation ; au sens strict, elle n'en fait pas partie (c'est le rôle des optimiseurs) | 18 |
+| règle de la chaîne à plusieurs chemins | multivariable chain rule | la dérivée par rapport à une quantité qui agit par plusieurs chemins est la somme des dérivées le long de chaque chemin : d'où la somme $\sum_k w_{jk} \cdot \delta_k$ | 18 |
 | différentiation automatique en mode inverse | reverse-mode automatic differentiation | parcourir le graphe de calcul de la sortie vers les entrées pour obtenir le gradient d'un résultat par rapport à toutes ses entrées, pour un petit multiple du coût du calcul ; la rétropropagation en est un cas | 18 |
 | gradient évanescent, explosif | vanishing, exploding gradient | gradient qui diminue de façon géométrique en remontant les couches (ou les pas de temps d'un RNN), parce qu'il est un produit de facteurs presque toujours plus petits que 1 ; des facteurs plus grands que 1 le font exploser (*exploding gradient*) ; dans un RNN, le gradient qui remonte $k$ pas est un produit de $k$ jacobiennes, qui tend sûrement vers 0 si la norme spectrale de $W_{hh}$ est inférieure à 1 | 0B, 22 |
 | loss calculée sur les logits | loss on logits | cross-entropy calculée directement à partir des scores bruts (`log_softmax`, forme stable de la BCE) : jamais de $\log 0$, et un gradient $\mathbf{p} - \mathbf{y}$ | 18 |
@@ -685,19 +685,19 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | descente par mini-batches | mini-batch gradient descent | une mise à jour par groupe de quelques dizaines d'exemples : le compromis utilisé presque partout | 19 |
 | algorithme en ligne, hors ligne | online, offline algorithm | en ligne : traite chaque exemple dès qu'il arrive, sans le garder ; hors ligne : a besoin de tous les exemples à chaque passage | 19 |
 | planning (de learning rate) | learning-rate schedule | règle qui fait varier le learning rate au fil des epochs ou des pas : exponentiel, par paliers, sur l'erreur, bold driver, warmup et cosinus | 19 |
-| paramètre de décroissance | decay parameter | le facteur $\gamma$, proche de 1, par lequel on multiplie le learning rate : $\eta_k = \eta_0\,\gamma^k$ | 19 |
-| planning par paliers | step decay, interval decay | learning rate multiplié par $\gamma$ toutes les $s$ epochs : $\eta_0\,\gamma^{\lfloor k/s \rfloor}$ (`StepLR`) | 19 |
+| paramètre de décroissance | decay parameter | le facteur $\gamma$, proche de 1, par lequel on multiplie le learning rate : $\eta_k = \eta_0 \cdot \gamma^k$ | 19 |
+| planning par paliers | step decay, interval decay | learning rate multiplié par $\gamma$ toutes les $s$ epochs : $\eta_0 \cdot \gamma^{\lfloor k/s \rfloor}$ (`StepLR`) | 19 |
 | bold driver | bold driver | planning qui augmente un peu le learning rate quand la loss d'une epoch baisse et le divise par 2 quand elle monte | 19 |
 | warmup | échauffement | montée linéaire du learning rate de 0 à sa valeur maximale pendant les premiers pas, avant sa décroissance | 19 |
 | momentum | momentum, élan | vitesse gardée d'un pas à l'autre : $b = \mu b + g$, $w \leftarrow w - \eta b$ (convention de PyTorch) ; amortit les zigzags et aide à traverser les plateaux | 19 |
-| momentum de Nesterov | Nesterov momentum, Nesterov accelerated gradient | momentum dont le gradient est pris au point où la vitesse va mener ; PyTorch l'écrit au point courant, $w \leftarrow w - \eta\,(g + \mu b)$ | 19 |
+| momentum de Nesterov | Nesterov momentum, Nesterov accelerated gradient | momentum dont le gradient est pris au point où la vitesse va mener ; PyTorch l'écrit au point courant, $w \leftarrow w - \eta \cdot (g + \mu b)$ | 19 |
 | tampon (d'un optimiseur) | buffer, optimizer state | ce qu'un optimiseur garde d'un pas à l'autre pour chaque paramètre (vitesse, moyennes mobiles) ; il coûte de la mémoire (deux nombres par paramètre pour Adam) | 19 |
 | Adagrad | Adagrad, adaptive gradient | divise le gradient de chaque poids par la racine de la somme de ses carrés : un pas par poids, qui ne fait que rétrécir | 19 |
 | RMSprop | RMSprop | divise le gradient de chaque poids par la racine d'une moyenne mobile exponentielle de ses carrés (`alpha=0.99` dans PyTorch) | 19 |
 | Adadelta | Adadelta | RMSprop dont le learning rate est remplacé par la racine d'une seconde moyenne mobile, celle des carrés des pas ; $\epsilon$ sous les racines | 19 |
-| Adam | Adam, adaptive moment estimation | moyennes mobiles du gradient (un momentum) et de son carré (une échelle), corrigées de leur biais : $w \leftarrow w - \eta\,\hat m / (\sqrt{\hat v} + \epsilon)$ | 19 |
+| Adam | Adam, adaptive moment estimation | moyennes mobiles du gradient (un momentum) et de son carré (une échelle), corrigées de leur biais : $w \leftarrow w - \eta \cdot \hat m / (\sqrt{\hat v} + \epsilon)$ | 19 |
 | AdamW | AdamW | Adam à weight decay découplé : $w \leftarrow w(1 - \eta\lambda)$, puis le pas d'Adam sur le gradient brut (Loshchilov et Hutter, 2019) | 19 |
-| moyenne mobile exponentielle | exponential moving average, EMA | $m_t = \beta m_{t-1} + (1 - \beta)\,x_t$ : toutes les valeurs passées comptent, avec des poids $(1 - \beta)\beta^k$ ; mémoire d'environ $1/(1 - \beta)$ valeurs ; appliquée aux poids d'un réseau après chaque pas d'optimisation, c'est l'**EMA des poids**, la copie qui sert à générer (B5) | 19 |
+| moyenne mobile exponentielle | exponential moving average, EMA | $m_t = \beta m_{t-1} + (1 - \beta) \cdot x_t$ : toutes les valeurs passées comptent, avec des poids $(1 - \beta)\beta^k$ ; mémoire d'environ $1/(1 - \beta)$ valeurs ; appliquée aux poids d'un réseau après chaque pas d'optimisation, c'est l'**EMA des poids**, la copie qui sert à générer (B5) | 19 |
 | correction de biais | bias correction | division d'une moyenne mobile partie de 0 par $1 - \beta^t$, la somme de ses poids, pour la remettre au bon niveau dès le premier pas (Adam) | 19 |
 | gradient clipping | écrêtage du gradient | si la norme globale de tous les gradients dépasse un seuil $c$, les multiplier tous par $c / \lVert g \rVert$ : même direction, longueur bornée (`clip_grad_norm_`) | 19 |
 | apprentissage hiérarchique | hierarchical learning | chaque couche d'un réseau profond travaille sur les sorties de la précédente, donc sur des motifs de plus en plus grands et abstraits | 20 |
@@ -751,7 +751,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | exemple adversarial | adversarial example | entrée modifiée de façon presque invisible, calculée pour tromper le modèle ; la différence est la perturbation adversariale | 21 |
 | attaque ciblée, non ciblée | targeted, untargeted attack | chercher une classe choisie, ou n'importe quelle erreur | 21 |
 | perturbation universelle | universal adversarial perturbation | une même perturbation qui trompe un classifieur sur la plupart des images (S.-M. Moosavi-Dezfooli et coll., 2017) | 21 |
-| FGSM, PGD | fast gradient sign method, projected gradient descent | $\mathbf{x} + \varepsilon\,\operatorname{sign}(\nabla_{\mathbf{x}} L)$ en un pas ; PGD le répète à petits pas, ramené dans la boule de rayon $\varepsilon$ | 21 |
+| FGSM, PGD | fast gradient sign method, projected gradient descent | $\mathbf{x} + \varepsilon\ \operatorname{sign}(\nabla_{\mathbf{x}} L)$ en un pas ; PGD le répète à petits pas, ramené dans la boule de rayon $\varepsilon$ | 21 |
 | entraînement adversarial | adversarial training | entraîner sur des exemples attaqués : la défense la plus solide, coûteuse | 21 |
 | transférabilité | transferability | une perturbation calculée pour un modèle en trompe souvent d'autres | 21 |
 | Vision Transformer (ViT) | vision transformer | Transformer qui découpe l'image en patchs (16 × 16 pixels) traités comme des tokens | 21 |
@@ -819,7 +819,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | espace latent | latent space | l'espace des codes, une dimension par variable latente ($d$ dimensions) | 25 |
 | compression avec ou sans perte | lossy, lossless compression | sans perte : on retrouve exactement l'original (transformation inversible) ; avec perte : une partie de l'information disparaît | 25 |
 | mélange paramétrique | parametric blending | mélanger les nombres qui décrivent deux objets (et non leurs données brutes, le mélange de contenu) | 25 |
-| interpolation sphérique (slerp) | spherical linear interpolation | interpolation qui suit l'arc de grand cercle entre deux vecteurs : $\frac{\sin((1-t)\Omega)}{\sin\Omega}\mathbf{z}_0 + \frac{\sin(t\Omega)}{\sin\Omega}\mathbf{z}_1$ | 25 |
+| interpolation sphérique (slerp) | spherical linear interpolation | interpolation qui suit l'arc de grand cercle entre deux vecteurs : $\frac{\sin((1-t)\Omega)}{\sin\Omega}\mathbf z_0 + \frac{\sin(t\Omega)}{\sin\Omega}\mathbf z_1$ | 25 |
 | autoencodeur débruiteur | denoising autoencoder | autoencodeur qui reçoit une entrée bruitée et doit rendre l'entrée propre | 25 |
 | PSNR | peak signal-to-noise ratio | mesure de fidélité d'une image en décibels : $10\log_{10}(1/\text{MSE})$ pour des pixels dans $[0, 1]$ | 25 |
 | VAE (autoencodeur variationnel) | variational autoencoder | autoencodeur dont l'encodeur donne une loi (moyenne et variance par latent), avec un terme KL vers le prior $\mathcal{N}(\mathbf{0}, \mathbf{I})$ ; son décodeur seul est un générateur | 25 |
@@ -843,15 +843,15 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | état terminal, épisode tronqué | terminal state, truncation | terminal : l'épisode est vraiment fini, la cible vaut $r$ ; tronqué : coupé par une limite, on amorce encore sur l'état suivant (`terminated`, `truncated` de Gymnasium) | 26 |
 | L-learning | L-learning | algorithme naïf du livre : le retour total d'un coup remplace la valeur de sa case à la fin de chaque partie | 26 |
 | table Q, valeur Q | Q-table, Q-value | une ligne par état, une colonne par action ; $Q(s, a)$ estime le retour obtenu en jouant $a$ dans $s$, puis en jouant bien | 26 |
-| Q-learning | Q-learning | $Q(s, a) \leftarrow Q(s, a) + \alpha\,[r + \gamma \max_{a'} Q(s', a') - Q(s, a)]$, après chaque pas | 26 |
+| Q-learning | Q-learning | $Q(s, a) \leftarrow Q(s, a) + \alpha \cdot [r + \gamma \max_{a'} Q(s', a') - Q(s, a)]$, après chaque pas | 26 |
 | erreur TD | temporal-difference error | $\delta = r + \gamma \max_{a'} Q(s', a') - Q(s, a)$ (ou avec $Q(s', a')$ pour SARSA) : l'écart entre la cible et la valeur actuelle | 26 |
 | amorçage | bootstrapping (RL) | estimer une valeur à partir d'une autre estimation (la cible utilise la table) ; à ne pas confondre avec le bootstrap statistique du ch. 2 | 26 |
 | politique gloutonne | greedy policy | jouer toujours l'action de plus grande valeur ($\arg\max_a Q(s, a)$) | 26 |
 | politique softmax, de Boltzmann | softmax (Boltzmann) policy | tirer l'action $a$ avec la probabilité $e^{Q(s, a)/\tau} / \sum_b e^{Q(s, b)/\tau}$ | 26 |
-| SARSA | SARSA | mise à jour sur $r + \gamma\,Q(s', a')$, où $a'$ est l'action choisie et jouée ensuite ; nom tiré de $s, a, r, s', a'$ | 26 |
+| SARSA | SARSA | mise à jour sur $r + \gamma \cdot Q(s', a')$, où $a'$ est l'action choisie et jouée ensuite ; nom tiré de $s, a, r, s', a'$ | 26 |
 | on-policy, off-policy | sur politique, hors politique | on-policy : apprend la valeur de la politique suivie, exploration comprise (SARSA) ; off-policy : la valeur d'une autre politique que celle qui produit les données (Q-learning, qui apprend la politique gloutonne) | 26 |
-| équation de Bellman | Bellman equation | $Q^*(s, a) = \mathbb{E}[r + \gamma \max_{a'} Q^*(s', a')]$ : la valeur optimale comme point fixe | 26 |
-| itération sur les valeurs | value iteration | appliquer la mise à jour de Bellman à toute la table quand le modèle est connu ; converge vers $Q^*$ | 26 |
+| équation de Bellman | Bellman equation | $Q^\ast(s, a) = \mathbb{E}[r + \gamma \max_{a'} Q^\ast(s', a')]$ : la valeur optimale comme point fixe | 26 |
+| itération sur les valeurs | value iteration | appliquer la mise à jour de Bellman à toute la table quand le modèle est connu ; converge vers $Q^\ast$ | 26 |
 | deep RL, DQN | deep reinforcement learning, deep Q-network | RL où un réseau remplace la table ; DQN reçoit l'état et rend une valeur Q par action | 26 |
 | mémoire de rejeu | replay buffer, experience replay | mémoire des dernières transitions, dans laquelle on tire des mini-batches au hasard | 26 |
 | réseau cible | target network | copie figée du réseau, recopiée de temps en temps, qui calcule les cibles de DQN | 26 |
@@ -867,7 +867,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | réseau antagoniste génératif (GAN) | generative adversarial network | un générateur et un discriminateur entraînés l'un contre l'autre ; le livre écrit à tort *antagonistic* | 27 |
 | discriminateur | discriminator | classifieur binaire qui rend la probabilité qu'un échantillon soit vrai ; appelé critique (*critic*) dans un WGAN | 27 |
 | loss non saturante | non-saturating loss | le générateur minimise $-\ln D(G(\mathbf{z}))$ au lieu de $\ln(1 - D(G(\mathbf{z})))$ : même but, gradient fort quand $D$ repère les faux | 27 |
-| discriminateur optimal | optimal discriminator | $D^* = p_{\text{data}} / (p_{\text{data}} + p_g)$, le meilleur discriminateur pour un générateur fixé | 27 |
+| discriminateur optimal | optimal discriminator | $D^\ast = p_{\text{data}} / (p_{\text{data}} + p_g)$, le meilleur discriminateur pour un générateur fixé | 27 |
 | jeu à somme nulle | zero-sum game | jeu où les gains des joueurs s'additionnent à zéro, quelle que soit l'issue | 27 |
 | minimax, maximin | minimax, maximin | choisir le coup dont le pire résultat est le meilleur ; $\min_j \max_i$ et $\max_i \min_j$ d'une matrice de gains | 27 |
 | équilibre de Nash | Nash equilibrium | couple de stratégies où aucun joueur ne gagne à changer seul la sienne ; pour un GAN, $p_g = p_{\text{data}}$ et $D = \frac{1}{2}$ | 27 |
@@ -878,7 +878,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | croissance progressive | progressive growing | entraîner un GAN de 4 × 4 jusqu'à la pleine résolution, en ajoutant des couches en fondu | 27 |
 | GAN conditionnel | conditional GAN | GAN dont les deux réseaux reçoivent une information $y$ (un label, un texte) ; le générateur produit ce qu'on lui demande | 27 |
 | distance de Wasserstein (1D) | Wasserstein distance, earth mover's distance | travail minimal pour transporter une distribution sur l'autre ; en 1D, l'aire entre les fonctions de répartition, la moyenne des écarts des échantillons triés à tailles égales | 27 |
-| distance de Fréchet | Fréchet distance | entre deux gaussiennes : $\lVert \boldsymbol{\mu}_1 - \boldsymbol{\mu}_2 \rVert^2 + \operatorname{Tr}(\boldsymbol{\Sigma}_1 + \boldsymbol{\Sigma}_2 - 2(\boldsymbol{\Sigma}_1\boldsymbol{\Sigma}_2)^{1/2})$ | 27 |
+| distance de Fréchet | Fréchet distance | entre deux gaussiennes : $\lVert \boldsymbol\mu_1 - \boldsymbol\mu_2 \rVert^2 + \operatorname{Tr}(\boldsymbol\Sigma_1 + \boldsymbol\Sigma_2 - 2(\boldsymbol\Sigma_1\boldsymbol\Sigma_2)^{1/2})$ | 27 |
 | pénalité de gradient (WGAN-GP) | gradient penalty | terme qui pousse vers 1 la norme du gradient du critique, sur des points entre vraies et fausses données, à la place de l'écrêtage des poids du WGAN (Gulrajani et coll., 2017) | 27 |
 | FID | Fréchet Inception distance | distance de Fréchet entre les features d'Inception v3 de vraies images et d'images générées ; plus petite, meilleure | 27 |
 | precision et recall génératifs | precision and recall for generative models | fidélité (part des échantillons proches de vraies données) et diversité (part des vraies données approchées par un échantillon) | 27 |
@@ -913,7 +913,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | embedding figé | frozen embedding | embedding d'un backbone qui ne change plus pendant l'entraînement : on le calcule une seule fois et on le sauvegarde (`.npz`) | B1 |
 | linear probe | sonde linéaire | régression logistique entraînée sur des embeddings figés, $\operatorname{softmax}(\mathbf{W}\phi(\mathbf{x}) + \mathbf{b})$ ; sert de baseline et à sonder ce que contient une couche (G. Alain et Y. Bengio, 2016) | B1 |
 | fine-tuning partiel, complet | partial, full fine-tuning | continuer d'entraîner seulement les derniers blocs et la tête, ou tout le réseau, en partant des poids pré-entraînés | B1 |
-| learning rates discriminatifs | discriminative learning rates, discriminative fine-tuning | un learning rate par groupe de paramètres, qui décroît de la tête vers l'entrée : $\eta_\ell = \eta_{\text{tête}}\,\gamma^{L-\ell}$ (ULMFiT, J. Howard et S. Ruder, 2018) | B1 |
+| learning rates discriminatifs | discriminative learning rates, discriminative fine-tuning | un learning rate par groupe de paramètres, qui décroît de la tête vers l'entrée : $\eta_\ell = \eta_{\text{tête}} \cdot \gamma^{L-\ell}$ (ULMFiT, J. Howard et S. Ruder, 2018) | B1 |
 | groupe de paramètres | parameter group, param group | ensemble de paramètres qu'un optimiseur PyTorch traite avec ses propres réglages (learning rate, weight decay) : `AdamW([{"params": ..., "lr": ...}, ...])` | B1 |
 | dégel progressif | gradual unfreezing | fine-tuning qui dégèle un groupe de plus à chaque epoch, de la tête vers l'entrée (ULMFiT) | B1 |
 | LP-FT | linear probing then fine-tuning | entraîner d'abord un linear probe, puis fine-tuner tout le réseau : la tête est raisonnable avant que le backbone bouge (A. Kumar et coll., 2022) | B1 |
@@ -923,13 +923,13 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | transfert négatif | negative transfer | partir d'un modèle pré-entraîné donne un résultat pire que partir de zéro, à budget égal ; se voit contre des baselines | B1 |
 | oubli catastrophique | catastrophic forgetting | après un fine-tuning, le modèle ne sait plus faire son ancienne tâche (M. McCloskey et N. Cohen, 1989) ; se mesure par l'accord des prédictions avec l'ancienne tête | B1 |
 | few-shot | à quelques exemples | classer avec quelques exemples étiquetés par classe (1, 5, 16), par exemple par prototypes de classe ; pour un LLM, quelques exemples placés dans le prompt (B4) | B1 |
-| prototype de classe | class prototype | moyenne des embeddings des exemples d'une classe, $\mathbf{m}_c = \frac{1}{|S_c|}\sum_{\mathbf{x} \in S_c} \phi(\mathbf{x})$ ; une image va au prototype le plus proche au sens du cosinus (J. Snell et coll., 2017) | B1 |
+| prototype de classe | class prototype | moyenne des embeddings des exemples d'une classe, $\mathbf m_c = \frac{1}{\vert S_c\vert}\sum_{\mathbf{x} \in S_c} \phi(\mathbf{x})$ ; une image va au prototype le plus proche au sens du cosinus (J. Snell et coll., 2017) | B1 |
 | support (few-shot) | support set | l'ensemble $S_c$ des exemples étiquetés d'une classe dans un problème few-shot (à ne pas confondre avec le support d'une classe du ch. 3) | B1 |
 | zéro-shot | zero-shot | classer sans aucun exemple de la tâche cible : CLIP compare l'image à une phrase par classe ; pour un LLM, la tâche donnée dans le prompt, sans exemple (B4) | B1 |
 | gabarit (de prompt) | prompt template | phrase à trou qui fabrique une phrase par classe pour le zéro-shot : « a photo of a {classe} » | B1 |
 | ensemble de prompts | prompt ensembling | moyenne, pour chaque classe, des embeddings normalisés de plusieurs gabarits, puis renormalisation | B1 |
 | apprentissage contrastif | contrastive learning | apprendre des embeddings en rapprochant les paires qui vont ensemble (une image et sa légende) et en éloignant les autres paires du mini-batch (CLIP) | B1 |
-| échelle des logits (CLIP) | logit scale | $s = $ `model.logit_scale.exp()`, apprise, qui multiplie les cosinus avant la softmax ; `logit_scale_init_value` de `config.json` n'est que sa valeur de départ | B1 |
+| échelle des logits (CLIP) | logit scale | $s =$ `model.logit_scale.exp()`, apprise, qui multiplie les cosinus avant la softmax ; `logit_scale_init_value` de `config.json` n'est que sa valeur de départ | B1 |
 | latence | latency | temps de réponse d'un modèle à une seule requête (batch de 1), mesuré sur la machine cible | B1 |
 | débit | throughput | nombre d'images traitées par seconde en regroupant les requêtes en batches | B1 |
 | modèle dérivé | derived model | modèle obtenu par fine-tuning d'un modèle de base : il hérite de ses poids, de sa licence et de ses biais, et sa fiche modèle le cite | B1 |
@@ -955,21 +955,21 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | compression (d'un tokenizer) | bytes per token | nombre d'octets UTF-8 par token : plus elle est grande, plus le texte est court ; à ne pas confondre avec le taux de compression du ch. 6 | B2 |
 | surcoût de tokenisation | tokenization premium | rapport du nombre de tokens d'un texte à celui de sa traduction anglaise, avec le même tokenizer (A. Petrov et coll., 2023) | B2 |
 | masque d'attention | attention mask | tenseur de 1 (vrais tokens) et de 0 (padding) que rend le tokenizer avec `padding=True` ; sert au mean pooling et à l'attention | B2 |
-| poids liés | weight tying | la couche de sortie d'un modèle de langue réutilise la table d'embedding, $\mathbf{W}_{\text{out}} = \mathbf{E}$ : $V \times d$ paramètres de moins (O. Press et L. Wolf, 2017) | B2 |
+| poids liés | weight tying | la couche de sortie d'un modèle de langue réutilise la table d'embedding, $\mathbf W_{\text{out}} = \mathbf{E}$ : $V \times d$ paramètres de moins (O. Press et L. Wolf, 2017) | B2 |
 | accès contrôlé (dépôt) | gated, gated repository | dépôt du Hugging Face Hub dont les fichiers ne se téléchargent qu'après avoir accepté une licence (Llama, Gemma) | B2 |
 | hypothèse distributionnelle | distributional hypothesis | des mots aux contextes semblables ont des sens semblables (Z. Harris, 1954 ; J. R. Firth, 1957) | B2 |
 | matrice de co-occurrences | co-occurrence matrix | $\mathbf{C}[w, c]$, le nombre de fois où le contexte $c$ apparaît dans la fenêtre du mot $w$ ; une ligne par mot, une colonne par contexte | B2 |
-| PMI, PPMI | pointwise mutual information, positive PMI | information mutuelle ponctuelle, $\log \frac{p(w, c)}{p(w)\,p(c)}$, et sa partie positive $\max(0, \operatorname{PMI})$, nulle quand le compte est nul | B2 |
-| lissage des contextes | context distribution smoothing | remplacer $p(c)$ par $\#(c)^{\alpha} / \sum_{c'} \#(c')^{\alpha}$, $\alpha = 0{,}75$, ce qui baisse la PMI des contextes rares (O. Levy, Y. Goldberg et I. Dagan, 2015) | B2 |
+| PMI, PPMI | pointwise mutual information, positive PMI | information mutuelle ponctuelle, $\log \frac{p(w, c)}{p(w) \cdot p(c)}$, et sa partie positive $\max(0, \operatorname{PMI})$, nulle quand le compte est nul | B2 |
+| lissage des contextes | context distribution smoothing | remplacer $p(c)$ par $\sharp(c)^{\alpha} / \sum_{c'} \sharp(c')^{\alpha}$, $\alpha = 0{,}75$, ce qui baisse la PMI des contextes rares (O. Levy, Y. Goldberg et I. Dagan, 2015) | B2 |
 | SVD tronquée | truncated SVD | garder les $d$ plus grandes valeurs singulières, sans centrer : la meilleure approximation de rang $d$, qui accepte une matrice creuse (`TruncatedSVD`) | B2 |
 | word2vec | word2vec | modèles qui apprennent des vecteurs de mots par une tâche de prédiction : skip-gram et CBOW (T. Mikolov et coll., 2013) | B2 |
 | skip-gram, CBOW | skip-gram, continuous bag of words | chaque mot prédit les mots de sa fenêtre ; ou la moyenne des contextes prédit le mot central | B2 |
 | échantillonnage négatif | negative sampling | remplacer la softmax sur les $V$ mots par une régression logistique : le vrai contexte contre $K$ mots tirés au hasard, selon la fréquence à la puissance 3/4 | B2 |
 | sous-échantillonnage des mots fréquents | subsampling of frequent words | jeter chaque occurrence d'un mot de fréquence $f$ avec la probabilité $1 - \sqrt{t/f}$, $t \approx 10^{-5}$ | B2 |
 | GloVe | global vectors | vecteurs de mots ajustés, par moindres carrés pondérés, au logarithme des comptes de co-occurrences (J. Pennington, R. Socher et C. Manning, 2014) | B2 |
-| 3CosAdd | 3CosAdd | résoudre « $a$ est à $b$ ce que $c$ est à ? » par $\arg\max_{x \notin \{a, b, c\}} \cos(\mathbf{x}, \mathbf{b} - \mathbf{a} + \mathbf{c})$ | B2 |
+| 3CosAdd | 3CosAdd | résoudre « $a$ est à $b$ ce que $c$ est à ? » par $\arg\max_{x \notin \lbrace a, b, c\rbrace} \cos(\mathbf{x}, \mathbf{b} - \mathbf{a} + \mathbf{c})$ | B2 |
 | embedding statique, contextuel | static, contextual embedding | un vecteur par mot, quel que soit le contexte (word2vec) ; ou un vecteur par occurrence, qui dépend de toute la phrase (sortie d'un Transformer) | B2 |
-| mean pooling | moyenne des tokens | embedding d'un texte : la moyenne des vecteurs de ses vrais tokens, $\mathbf{s} = \sum_t m_t \mathbf{h}_t / \sum_t m_t$, avec le masque d'attention | B2 |
+| mean pooling | moyenne des tokens | embedding d'un texte : la moyenne des vecteurs de ses vrais tokens, $\mathbf{s} = \sum_t m_t \mathbf h_t / \sum_t m_t$, avec le masque d'attention | B2 |
 | embedding de phrase | sentence embedding | un vecteur par phrase ou passage, comparé par le cosinus (all-MiniLM-L6-v2, multilingual-e5) | B2 |
 | siamois (réseau) | siamese network | le même réseau encode deux entrées, et la loss rapproche celles de même sens (Sentence-BERT, N. Reimers et I. Gurevych, 2019) | B2 |
 | recherche sémantique | semantic search | retrouver des documents par le sens : indexer leurs embeddings normalisés, puis les classer par cosinus avec celui de la requête | B2 |
@@ -982,20 +982,20 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | encodeur-décodeur | encoder-decoder, seq2seq | deux réseaux : l'encodeur lit la séquence source, le décodeur génère une autre séquence ; d'abord deux RNN (2014), puis un Transformer (2017) | B3 |
 | vecteur de contexte | context vector | le dernier état de l'encodeur d'un encodeur-décodeur récurrent, qui doit résumer toute la phrase source : le goulot que l'attention supprime | B3 |
 | alignement (traduction) | alignment | quel mot source correspond à quel mot cible ; l'attention de Bahdanau l'apprend comme une distribution de poids (alignement souple), sans annotation. À ne pas confondre avec l'alignement d'un LLM sur des préférences humaines (ch. 1) | B3 |
-| attention additive | additive attention | attention de Bahdanau, dont le score est un petit MLP : $e_{ij} = \mathbf{w}^\top \tanh(\mathbf{W}\mathbf{s}_{i-1} + \mathbf{U}\mathbf{h}_j)$ | B3 |
-| requête, clé, valeur | query, key, value | les trois projections apprises d'un token : ce qu'il cherche ($\mathbf{q} = \mathbf{x}\mathbf{W}_Q$), ce qu'il montre ($\mathbf{k}$), ce qu'il transmet ($\mathbf{v}$) | B3 |
-| attention par produit scalaire mis à l'échelle | scaled dot-product attention | $\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top / \sqrt{d_k} + \mathbf{M})\,\mathbf{V}$, la softmax sur les clés ; `F.scaled_dot_product_attention` | B3 |
+| attention additive | additive attention | attention de Bahdanau, dont le score est un petit MLP : $e_{ij} = \mathbf{w}^\top \tanh(\mathbf{W}\mathbf s_{i-1} + \mathbf{U}\mathbf h_j)$ | B3 |
+| requête, clé, valeur | query, key, value | les trois projections apprises d'un token : ce qu'il cherche ($\mathbf{q} = \mathbf{x}\mathbf W_Q$), ce qu'il montre ($\mathbf{k}$), ce qu'il transmet ($\mathbf{v}$) | B3 |
+| attention par produit scalaire mis à l'échelle | scaled dot-product attention | $\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top / \sqrt{d_k} + \mathbf{M})\mathbf{V}$, la softmax sur les clés ; `F.scaled_dot_product_attention` | B3 |
 | carte d'attention | attention map | la matrice des poids d'attention, une ligne par requête (de somme 1), une colonne par clé | B3 |
 | auto-attention | self-attention | attention dont les requêtes, les clés et les valeurs viennent de la même séquence ($L = S$) | B3 |
 | attention croisée | cross-attention | attention dont les requêtes viennent d'une séquence (la traduction) et les clés et les valeurs d'une autre (la sortie de l'encodeur) | B3 |
 | masque causal | causal mask | interdit à chaque requête les clés qui la suivent ; aligné en bas à droite quand $L < S$ (KV cache) : la requête $i$ voit les clés $j \le i + S - L$ | B3 |
 | masque de padding | padding mask | vrai sur les vrais tokens, faux sur le padding, de forme $(N, S)$, remis en $(N, 1, 1, S)$ pour les scores ; `True` = autorisé pour SDPA, masqué pour `nn.MultiheadAttention` | B3 |
 | tête d'attention | attention head | une des $H$ attentions parallèles d'une attention multi-têtes, de taille $d_h = d/H$, avec sa carte d'attention ; à ne pas confondre avec la tête d'un modèle (ch. 23) | B3 |
-| attention multi-têtes (MHA) | multi-head attention | $H$ attentions en parallèle sur des sous-espaces de taille $d/H$, concaténées puis mélangées par $\mathbf{W}_O$ : $4d^2 + 4d$ paramètres, quel que soit $H$ | B3 |
-| projection de sortie | output projection | la matrice $\mathbf{W}_O$, de forme $(d, d)$, qui mélange les sorties concaténées des têtes | B3 |
+| attention multi-têtes (MHA) | multi-head attention | $H$ attentions en parallèle sur des sous-espaces de taille $d/H$, concaténées puis mélangées par $\mathbf W_O$ : $4d^2 + 4d$ paramètres, quel que soit $H$ | B3 |
+| projection de sortie | output projection | la matrice $\mathbf W_O$, de forme $(d, d)$, qui mélange les sorties concaténées des têtes | B3 |
 | MQA, GQA | multi-query attention, grouped-query attention | une seule tête de clés et de valeurs pour toutes les têtes de requêtes (MQA), ou une par groupe (GQA) : un KV cache plus petit d'autant | B3 |
 | équivariance par permutation | permutation equivariance | permuter les entrées permute les sorties de la même façon ; l'auto-attention sans position ni masque l'est : elle ne voit pas l'ordre | B3 |
-| encodage de position | positional encoding | vecteur qui dépend de la position, ajouté à l'embedding d'un token ; l'encodage sinusoïdal de 2017 : $PE_{p, 2i} = \sin(p\,\omega_i)$, $PE_{p, 2i+1} = \cos(p\,\omega_i)$ | B3 |
+| encodage de position | positional encoding | vecteur qui dépend de la position, ajouté à l'embedding d'un token ; l'encodage sinusoïdal de 2017 : $PE_{p, 2i} = \sin(p \cdot \omega_i)$, $PE_{p, 2i+1} = \cos(p \cdot \omega_i)$ | B3 |
 | positions apprises | learned positional embeddings | une table `nn.Embedding(T_max, d)` de vecteurs de position, apprise avec le modèle (GPT-2, BERT, ViT) ; rien au-delà de $T_{\max}$ | B3 |
 | encodage de position rotatif (RoPE) | rotary position embedding | tourner requêtes et clés, paire par paire, d'un angle proportionnel à la position : $\langle R_{m\theta} \mathbf{q}, R_{n\theta} \mathbf{k}\rangle = \langle \mathbf{q}, R_{(n-m)\theta}\mathbf{k}\rangle$ (J. Su et coll., 2021) | B3 |
 | pré-LN, post-LN | pre-LN, post-LN | la layer norm à l'entrée de chaque sous-couche, $\mathbf{x} + F(\operatorname{LN}(\mathbf{x}))$ (GPT-2), ou après l'addition résiduelle, $\operatorname{LN}(\mathbf{x} + F(\mathbf{x}))$ (2017) | B3 |
@@ -1049,7 +1049,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | recherche dense | dense retrieval | recherche par cosinus entre les embeddings de la requête et des documents | B4 |
 | bi-encodeur | bi-encoder | modèle qui encode séparément requête et documents : l'index se calcule d'avance (au contraire du cross-encoder) | B4 |
 | recherche hybride | hybrid search | combiner une recherche lexicale (BM25) et une recherche dense, souvent par fusion des classements | B4 |
-| reciprocal rank fusion (RRF) | fusion par rangs réciproques | fusionner des classements par $\sum_r 1/(k + \operatorname{rang}_r(d))$, $k = 60$, rangs à partir de 1 | B4 |
+| reciprocal rank fusion (RRF) | fusion par rangs réciproques | fusionner des classements par $\sum_r 1/(k + \operatorname{rang}_ r(d))$, $k = 60$, rangs à partir de 1 | B4 |
 | HNSW | hierarchical navigable small world | index de recherche approchée des plus proches voisins par un graphe à plusieurs étages (Malkov et Yashunin) | B4 |
 | base de données vectorielle | vector database | logiciel qui range des embeddings dans un index (souvent approché), les met à jour et filtre par métadonnées (FAISS, pgvector, Qdrant) | B4 |
 | recall@k | rappel aux k premiers | part des documents pertinents trouvés dans les $k$ premiers résultats, en moyenne sur les questions | B4 |
@@ -1071,21 +1071,21 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | écriture atomique | atomic write | écrire dans un fichier temporaire du même dossier, puis le renommer d'un coup (`os.replace`) : un lecteur voit l'ancien fichier ou le nouveau, jamais un fichier à moitié écrit (🛠️ B4.29) | B4 |
 | délimiteurs (d'un prompt) | delimiters | balises qui encadrent les données dans un prompt (`<passage>…</passage>`), avec une consigne de ne jamais suivre ce qu'elles contiennent ; une parade à l'injection, qui ne suffit pas seule (🔬 B4.24) | B4 |
 | abstention | abstention | réponse « je ne sais pas » d'un système qui n'a pas l'information : juste sur une question sans réponse dans les documents, un échec (moins grave qu'une invention) sinon (📈 B4.23) | B4 |
-| processus direct | forward process | la chaîne fixée qui ajoute un peu de bruit gaussien à chaque pas, $\mathbf{x}_t = \sqrt{1 - \beta_t}\,\mathbf{x}_{t-1} + \sqrt{\beta_t}\,\boldsymbol{\varepsilon}_t$, jusqu'à un bruit presque pur ; rien n'y est appris | B5 |
+| processus direct | forward process | la chaîne fixée qui ajoute un peu de bruit gaussien à chaque pas, $\mathbf x_t = \sqrt{1 - \beta_t} \cdot \mathbf x_{t-1} + \sqrt{\beta_t} \cdot \boldsymbol\varepsilon_t$, jusqu'à un bruit presque pur ; rien n'y est appris | B5 |
 | processus inverse | reverse process | la chaîne apprise qui remonte du bruit pur vers une donnée, un pas de débruitage à la fois | B5 |
 | planning de bruit | noise schedule | la suite $\beta_1, \dots, \beta_T$ des variances de bruit ajoutées à chaque pas ; $\alpha_t = 1 - \beta_t$, $\bar\alpha_t = \prod_{s \le t}\alpha_s$ | B5 |
 | planning linéaire, planning cosinus (de bruit) | linear, cosine noise schedule | $\beta_t$ linéaire de $10^{-4}$ à $0{,}02$ (Ho et coll.) ; $\bar\alpha$ en $\cos^2$ (Nichol et Dhariwal), qui détruit l'image plus régulièrement ; à ne pas confondre avec le planning en cosinus du learning rate (0B) | B5 |
-| forme fermée (du processus direct) | closed form | $\mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\,\boldsymbol{\varepsilon}$ : bruiter une donnée à n'importe quel pas en un seul calcul (`q_sample`) | B5 |
+| forme fermée (du processus direct) | closed form | $\mathbf x_t = \sqrt{\bar\alpha_t} \cdot \mathbf x_0 + \sqrt{1 - \bar\alpha_t} \cdot \boldsymbol{\varepsilon}$ : bruiter une donnée à n'importe quel pas en un seul calcul (`q_sample`) | B5 |
 | diffusion à variance préservée | variance preserving diffusion | le facteur $\sqrt{1 - \beta_t}$ garde la variance de chaque valeur à 1 d'un pas à l'autre | B5 |
 | rapport signal sur bruit (SNR) | signal-to-noise ratio | $\bar\alpha_t / (1 - \bar\alpha_t)$ : variance venue de l'image sur variance venue du bruit ; on compare les plannings sur $\ln \operatorname{SNR}$ | B5 |
 | SNR final nul | zero terminal SNR | planning dont $\bar\alpha_T = 0$ exactement : le dernier pas est un bruit pur, comme le départ de l'échantillonnage (Lin et coll., 2024) | B5 |
-| posterior (d'un pas) | forward process posterior | $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0) = \mathcal{N}(\tilde{\boldsymbol{\mu}}_t, \tilde\beta_t\mathbf{I})$ : la loi exacte du pas en arrière quand on connaît l'image propre (`q_posterior_mean_variance`) | B5 |
-| prédiction du bruit | ε-prediction, noise prediction | le réseau $\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t)$ prédit le bruit contenu dans $\mathbf{x}_t$ ; on en déduit $\hat{\mathbf{x}}_0$ (`predict_x0_from_eps`) | B5 |
-| loss simplifiée | simplified objective, $L_\text{simple}$ | $\mathbb{E}\lVert \boldsymbol{\varepsilon} - \boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, t) \rVert^2$, $t$ tiré au hasard : l'ELBO dont on a retiré les poids de chaque pas | B5 |
-| échantillonnage ancestral | ancestral sampling | tirer chaque état à partir du précédent, de $\mathbf{x}_T$ à $\mathbf{x}_0$, un bruit neuf à chaque pas sauf au dernier (l'algorithme 2 de DDPM) | B5 |
+| posterior (d'un pas) | forward process posterior | $q(\mathbf x_{t-1} \mid \mathbf x_t, \mathbf x_0) = \mathcal{N}(\tilde{\boldsymbol{\mu}}_ t, \tilde\beta_t\mathbf{I})$ : la loi exacte du pas en arrière quand on connaît l'image propre (`q_posterior_mean_variance`) | B5 |
+| prédiction du bruit | ε-prediction, noise prediction | le réseau $\boldsymbol\varepsilon_\theta(\mathbf x_t, t)$ prédit le bruit contenu dans $\mathbf x_t$ ; on en déduit $\hat{\mathbf{x}}_ 0$ (`predict_x0_from_eps`) | B5 |
+| loss simplifiée | simplified objective, $L_\text{simple}$ | $\mathbb{E}\lVert \boldsymbol{\varepsilon} - \boldsymbol\varepsilon_\theta(\mathbf x_t, t) \rVert^2$, $t$ tiré au hasard : l'ELBO dont on a retiré les poids de chaque pas | B5 |
+| échantillonnage ancestral | ancestral sampling | tirer chaque état à partir du précédent, de $\mathbf x_T$ à $\mathbf x_0$, un bruit neuf à chaque pas sauf au dernier (l'algorithme 2 de DDPM) | B5 |
 | échantillonneur | sampler | l'algorithme qui transforme un bruit en donnée avec un réseau entraîné (DDPM, DDIM, Euler…) ; un `scheduler` dans diffusers | B5 |
 | DDPM | denoising diffusion probabilistic model | modèle de diffusion de Ho, Jain et Abbeel (2020) : prédiction du bruit, loss simplifiée, échantillonnage ancestral en $T$ pas (`ddpm_step`) | B5 |
-| DDIM | denoising diffusion implicit model | échantillonneur de Song, Meng et Ermon (2020) : estimer $\hat{\mathbf{x}}_0$, puis le rebruiter à un pas antérieur quelconque ; déterministe avec $\eta = 0$, DDPM avec $\eta = 1$ pas à pas (`ddim_step`) | B5 |
+| DDIM | denoising diffusion implicit model | échantillonneur de Song, Meng et Ermon (2020) : estimer $\hat{\mathbf{x}}_ 0$, puis le rebruiter à un pas antérieur quelconque ; déterministe avec $\eta = 0$, DDPM avec $\eta = 1$ pas à pas (`ddim_step`) | B5 |
 | sous-séquence de pas | timestep spacing | les indices qu'un échantillonneur parcourt (50 parmi 1 000) ; espacements « leading », « trailing », « linspace » de diffusers | B5 |
 | inversion DDIM | DDIM inversion | parcourir la trajectoire déterministe de DDIM de l'image vers le bruit, pour retrouver le « bruit » qui donne une image réelle | B5 |
 | U-Net | U-Net | réseau en U (Ronneberger et coll., 2015) : un encodeur qui réduit, un décodeur qui remonte, et des connexions de saut entre les deux à chaque résolution | B5 |
@@ -1097,37 +1097,37 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | modèle de cohérence | consistency model | réseau qui envoie n'importe quel point d'une trajectoire directement à son arrivée : génération en un pas (Song et coll., 2023) | B5 |
 | distillation adversariale | adversarial diffusion distillation | distillation avec un discriminateur, pour garder des images nettes en 1 à 4 pas (SDXL Turbo) | B5 |
 | guidance par classifieur | classifier guidance | pousser chaque pas dans la direction qui rend la classe plus probable, d'après un classifieur entraîné sur des images bruitées (Dhariwal et Nichol, 2021) | B5 |
-| guidance sans classifieur (CFG) | classifier-free guidance | $\tilde{\boldsymbol{\varepsilon}} = (1 + w)\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, c) - w\,\boldsymbol{\varepsilon}_\theta(\mathbf{x}_t, \varnothing)$, un seul réseau entraîné avec et sans la condition (Ho et Salimans, 2022) | B5 |
+| guidance sans classifieur (CFG) | classifier-free guidance | $\tilde{\boldsymbol{\varepsilon}} = (1 + w) \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, c) - w \cdot \boldsymbol\varepsilon_\theta(\mathbf x_t, \varnothing)$, un seul réseau entraîné avec et sans la condition (Ho et Salimans, 2022) | B5 |
 | échelle de guidance | guidance scale | $w$ : 0 = le modèle conditionné seul, plus grand = plus fidèle à la condition et moins varié ; diffusers écrit `guidance_scale` $= 1 + w$ | B5 |
 | condition vide | null condition | le label ou le prompt « vide » $\varnothing$, qui remplace la condition pour une part $p_{\text{uncond}}$ des exemples d'entraînement | B5 |
 | abandon du label (guidance sans classifieur) | label dropout, condition dropout | pendant l'entraînement, remplacer le label par la condition vide $\varnothing$ avec une probabilité $p_{\text{uncond}}$ (0,1 en général) : un seul réseau apprend les deux prédictions que combine la guidance | B5 |
 | score (d'une densité) | score | $\nabla_{\mathbf{x}} \ln p(\mathbf{x})$, la direction où la densité croît le plus vite ; le bruit prédit en est l'opposé à un facteur près ; autre sens que le score d'un classifieur (ch. 3) | B5 |
-| v-prédiction | v-prediction | faire prédire $\mathbf{v} = \sqrt{\bar\alpha_t}\,\boldsymbol{\varepsilon} - \sqrt{1 - \bar\alpha_t}\,\mathbf{x}_0$ (Salimans et Ho, 2022), plus stable en peu de pas ; autre chose que la vitesse du flow matching | B5 |
+| v-prédiction | v-prediction | faire prédire $\mathbf{v} = \sqrt{\bar\alpha_t} \cdot \boldsymbol{\varepsilon} - \sqrt{1 - \bar\alpha_t} \cdot \mathbf x_0$ (Salimans et Ho, 2022), plus stable en peu de pas ; autre chose que la vitesse du flow matching | B5 |
 | min-SNR | min-SNR weighting | plafonner à $\gamma$ (souvent 5) le poids $\operatorname{SNR}(t)$ de chaque pas ; pour la prédiction du bruit, la loss du pas est multipliée par $\min(\operatorname{SNR}, \gamma)/\operatorname{SNR}$ : les pas peu bruités pèsent moins (Hang et coll., 2023) | B5 |
 | mémorisation (générateur d'images) | memorization | le générateur rend, à quelques pixels près, une image de son dataset d'entraînement ; on la cherche par les plus proches voisins, avec un seuil relatif (Carlini et coll., 2023) | B5 |
-| débruiteur parfait (d'un dataset fini) | optimal denoiser, ideal denoiser | le bruit que prédirait un réseau entraîné sans fin sur un dataset fini : $\mathbf{x}_0$ estimé par la moyenne des images d'entraînement pondérée par leur vraisemblance sous $\mathbf{x}_t$ ; échantillonné, il ne rend que des images du dataset | B5 |
+| débruiteur parfait (d'un dataset fini) | optimal denoiser, ideal denoiser | le bruit que prédirait un réseau entraîné sans fin sur un dataset fini : $\mathbf x_0$ estimé par la moyenne des images d'entraînement pondérée par leur vraisemblance sous $\mathbf x_t$ ; échantillonné, il ne rend que des images du dataset | B5 |
 | diffusion latente | latent diffusion | diffuser dans l'espace latent d'un autoencodeur entraîné à part (réduit d'un facteur $f$ par côté), puis décoder une fois (Rombach et coll., 2022 ; Stable Diffusion) | B5 |
 | transformer de diffusion (DiT) | diffusion transformer | transformer qui remplace le U-Net : le latent est découpé en patchs, comme dans un ViT (Peebles et Xie, 2023) | B5 |
 | MM-DiT | multimodal diffusion transformer | transformer de diffusion où les tokens d'image et de texte ont leurs propres poids et échangent par une attention commune (Stable Diffusion 3) | B5 |
 | adaLN-Zero | adaptive layer norm, zero-initialized | le pas et la condition modulent les layer norms de chaque bloc, dont la branche part de zéro (DiT) | B5 |
-| flow matching | flow matching | apprendre la vitesse d'un chemin entre bruit et donnée, par une MSE ; avec une ligne droite, $\mathbf{x}_s = (1 - s)\,\mathbf{x}_0 + s\,\boldsymbol{\varepsilon}$ et $\mathbf{v} = \boldsymbol{\varepsilon} - \mathbf{x}_0$ (Lipman et coll., 2022) | B5 |
+| flow matching | flow matching | apprendre la vitesse d'un chemin entre bruit et donnée, par une MSE ; avec une ligne droite, $\mathbf x_s = (1 - s) \cdot \mathbf x_0 + s \cdot \boldsymbol{\varepsilon}$ et $\mathbf{v} = \boldsymbol{\varepsilon} - \mathbf x_0$ (Lipman et coll., 2022) | B5 |
 | rectified flow | rectified flow | flow matching en ligne droite (Liu et coll., 2022), que l'on peut « redresser » en réentraînant sur les couples (bruit, image) du modèle ; Stable Diffusion 3, FLUX | B5 |
-| champ de vitesses | velocity field | la vitesse $\mathbf{v}_\theta(\mathbf{x}, s)$ qu'un réseau prédit en chaque point et à chaque temps ; on génère en la suivant | B5 |
-| méthode d'Euler | Euler method | suivre $\frac{dx}{ds} = v(x, s)$ par petits pas, $x \leftarrow x + h\,v$ : remplacer la courbe par sa tangente ; exacte en un pas sur une ligne droite parcourue à vitesse constante | B5 |
+| champ de vitesses | velocity field | la vitesse $\mathbf v_\theta(\mathbf{x}, s)$ qu'un réseau prédit en chaque point et à chaque temps ; on génère en la suivant | B5 |
+| méthode d'Euler | Euler method | suivre $\frac{dx}{ds} = v(x, s)$ par petits pas, $x \leftarrow x + h \cdot v$ : remplacer la courbe par sa tangente ; exacte en un pas sur une ligne droite parcourue à vitesse constante | B5 |
 | CLIP score | CLIP score | similarité, dans l'espace de CLIP, entre une image générée et son prompt : mesure la fidélité au texte | B5 |
 | filigrane | watermark | marque invisible inscrite dans les pixels d'une image générée, lisible par un détecteur ; résiste mieux aux copies que les métadonnées | B5 |
 | métadonnées de provenance, C2PA | content credentials, C2PA | manifeste signé, joint au fichier, qui dit quel outil a produit ou modifié le contenu (standard C2PA) ; perdu à la capture d'écran | B5 |
 | interprétable par construction | interpretable by design | modèle dont la structure est l'explication (régression à peu de features, arbre peu profond, modèle additif) : on le lit lui-même | B6 |
 | explication globale, explication locale | global, local explanation | description du modèle entier (quelles features, comment) / d'une seule prédiction (pourquoi ce score) ; l'une ne se déduit pas de l'autre | B6 |
 | méthode agnostique, méthode spécifique | model-agnostic, model-specific method | explication qui n'interroge le modèle que par ses prédictions (permutation, KernelSHAP) / qui lit l'intérieur d'une famille (TreeSHAP, Grad-CAM) | B6 |
-| dépendance partielle (PDP) | partial dependence | $\operatorname{PD}_j(v) = \frac{1}{n}\sum_i f(v, \mathbf{x}_{i,\bar j})$ : la prédiction moyenne quand on impose $v$ à la feature $j$ (Friedman, 2001) | B6 |
-| courbe ICE | individual conditional expectation | la courbe $v \mapsto f(v, \mathbf{x}_{i,\bar j})$ d'un seul exemple ; la dépendance partielle en est la moyenne (Goldstein et coll., 2015) | B6 |
+| dépendance partielle (PDP) | partial dependence | $\operatorname{PD}_ j(v) = \frac{1}{n}\sum_i f(v, \mathbf x_{i,\bar j})$ : la prédiction moyenne quand on impose $v$ à la feature $j$ (Friedman, 2001) | B6 |
+| courbe ICE | individual conditional expectation | la courbe $v \mapsto f(v, \mathbf x_{i,\bar j})$ d'un seul exemple ; la dépendance partielle en est la moyenne (Goldstein et coll., 2015) | B6 |
 | courbe ALE | accumulated local effects | effet d'une feature calculé en ne comparant que des exemples voisins, plus sûr que la PDP quand les features sont corrélées (Apley et Zhu) | B6 |
-| valeur de Shapley | Shapley value | part d'un joueur dans un jeu coopératif : son apport moyen sur tous les ordres d'arrivée ; pour une feature, $\phi_i = \sum_{S \not\ni i} \frac{\lvert S\rvert!(M - \lvert S\rvert - 1)!}{M!}[v(S \cup \{i\}) - v(S)]$ | B6 |
+| valeur de Shapley | Shapley value | part d'un joueur dans un jeu coopératif : son apport moyen sur tous les ordres d'arrivée ; pour une feature, $\phi_i = \sum_{S \not\ni i} \frac{\lvert S\rvert!(M - \lvert S\rvert - 1)!}{M!}[v(S \cup \lbrace i\rbrace) - v(S)]$ | B6 |
 | jeu coopératif | cooperative game | des joueurs et une fonction de valeur qui dit ce que gagne chaque coalition | B6 |
 | fonction de valeur | value function | $v(S)$, le gain d'une coalition ; pour une explication, la prédiction moyenne quand seules les features de $S$ viennent de l'exemple ; autre sens que la fonction de valeur de l'apprentissage par renforcement (ch. 26) | B6 |
 | coalition | coalition | sous-ensemble de joueurs (de features) ; $M$ features ont $2^M$ coalitions | B6 |
-| contribution marginale | marginal contribution | $v(S \cup \{i\}) - v(S)$ : ce qu'apporte le joueur $i$ en rejoignant la coalition $S$ | B6 |
+| contribution marginale | marginal contribution | $v(S \cup \lbrace i\rbrace) - v(S)$ : ce qu'apporte le joueur $i$ en rejoignant la coalition $S$ | B6 |
 | efficacité, symétrie, joueur nul, additivité | efficiency, symmetry, null player, additivity | les quatre propriétés qui caractérisent les valeurs de Shapley : tout le gain est réparti ; même apport, même part ; aucun apport, part nulle ; les parts d'une somme de jeux s'ajoutent | B6 |
 | fond | background | lignes de référence (souvent un échantillon de l'entraînement) qui remplacent les features absentes d'une coalition ; changer de fond change les valeurs SHAP | B6 |
 | valeur de base | base value | $v(\varnothing)$, la prédiction moyenne sur le fond ; $\sum_i \phi_i = f(\mathbf{x}) - v(\varnothing)$ | B6 |
@@ -1143,10 +1143,10 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | graphique de dépendance (SHAP) | dependence plot | valeur SHAP d'une feature contre sa valeur, colorée par la feature qui interagit le plus (`shap.plots.scatter`) | B6 |
 | substitut local, LIME | local surrogate, local interpretable model-agnostic explanations | expliquer une prédiction par un modèle simple ajusté sur des points tirés autour de l'exemple (Ribeiro et coll., 2016) | B6 |
 | carte de saillance | saliency map | $\lvert \partial f / \partial x_i \rvert$ pixel par pixel : où une petite retouche changerait le plus le score (Simonyan et coll., 2014) | B6 |
-| gradient × entrée | gradient × input | $x_i\,\partial f / \partial x_i$ ; exact pour un modèle linéaire, trompeur quand le modèle sature | B6 |
-| gradients intégrés | integrated gradients | $\operatorname{IG}_i = (x_i - x'_i)\int_0^1 \partial_i f(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}'))\,d\alpha$, le gradient accumulé le long d'un chemin depuis une ligne de référence (Sundararajan et coll., 2017) | B6 |
+| gradient × entrée | gradient × input | $x_i \cdot \partial f / \partial x_i$ ; exact pour un modèle linéaire, trompeur quand le modèle sature | B6 |
+| gradients intégrés | integrated gradients | $\operatorname{IG}_ i = (x_i - x'_ i)\int_0^1 \partial_i f(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}'))\thinspace d\alpha$, le gradient accumulé le long d'un chemin depuis une ligne de référence (Sundararajan et coll., 2017) | B6 |
 | ligne de référence (d'une attribution) | baseline | l'entrée « neutre » $\mathbf{x}'$ dont partent les gradients intégrés (image noire, floutée…) ; à ne pas confondre avec la baseline, le modèle de référence (0A, ch. 13) | B6 |
-| complétude | completeness | $\sum_i \operatorname{IG}_i = f(\mathbf{x}) - f(\mathbf{x}')$ : les attributions expliquent tout l'écart à la référence | B6 |
+| complétude | completeness | $\sum_i \operatorname{IG}_ i = f(\mathbf{x}) - f(\mathbf{x}')$ : les attributions expliquent tout l'écart à la référence | B6 |
 | sensibilité, invariance à l'implémentation | sensitivity, implementation invariance | les deux axiomes des gradients intégrés : une feature qui seule change la prédiction reçoit une attribution non nulle ; deux réseaux qui calculent la même fonction reçoivent les mêmes attributions | B6 |
 | SmoothGrad | SmoothGrad | moyenne des gradients de copies légèrement bruitées d'une image, pour des cartes moins bruitées (Smilkov et coll., 2017) | B6 |
 | Guided Grad-CAM | Guided Grad-CAM | carte Grad-CAM agrandie multipliée par une carte de guided backpropagation, plus fine ; échoue au test de randomisation (Adebayo et coll.) | B6 |
@@ -1191,7 +1191,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | uv, pip-tools, ruff, pre-commit | uv, pip-tools, ruff, pre-commit | outils du projet Python : environnement, installation et verrou (uv) ; `requirements.txt` épinglé (`pip-compile`) ; style et formatage (ruff) ; vérifications avant chaque commit (pre-commit) | B7 |
 | empreinte (des données) | data fingerprint | la somme de contrôle SHA-256 du type, de la forme et des octets des données d'un run (et de leurs labels) : un pixel changé la change toute | B7 |
 | algorithmes déterministes | deterministic algorithms | `torch.use_deterministic_algorithms(True)` : PyTorch prend une implémentation déterministe là où elle existe, et lève une erreur sinon (`warn_only=True` : un avertissement) | B7 |
-| loi de Student | Student's t distribution | la loi qui remplace la loi normale pour l'intervalle d'une moyenne quand l'écart-type est estimé sur $n$ valeurs : quantile $t_{0{,}975;\,n-1}$ (2,776 pour $n = 5$), plus grand que 1,96 | B7 |
+| loi de Student | Student's t distribution | la loi qui remplace la loi normale pour l'intervalle d'une moyenne quand l'écart-type est estimé sur $n$ valeurs : quantile $t_{0{,}975;\thinspace n-1}$ (2,776 pour $n = 5$), plus grand que 1,96 | B7 |
 | identifiant de run | run ID | nom unique d'un run (date, heure et quelques caractères aléatoires : `20261104-161731-e06339`), qui relie ses métriques et ses artefacts | B7 |
 | artefact | artifact | un fichier qu'écrit un run (checkpoint, modèle livré, figure), noté avec son chemin et son empreinte | B7 |
 | JSONL | JSON Lines | un objet JSON par ligne, ajouté à la fin du fichier ; un champ nouveau ne gêne pas les anciennes lignes | B7 |
@@ -1243,21 +1243,21 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | surestimation | overestimation bias | le max d'estimations bruitées est biaisé vers le haut, même quand chacune est juste en moyenne ; l'amorçage le propage | B8 |
 | double estimateur, Double DQN | double estimator, Double DQN | choisir l'action avec un jeu d'estimations et lire sa valeur dans un autre ; dans Double DQN, le réseau en ligne choisit, le réseau cible note | B8 |
 | politique paramétrée | parameterized policy | un réseau qui reçoit l'état et rend une loi de probabilité sur les actions, $\pi_\theta(a \mid s)$ (une softmax pour des actions discrètes) | B8 |
-| astuce de la log-dérivée | log-derivative trick | $\nabla_\theta \mathbb{E}_{p_\theta}[f] = \mathbb{E}_{p_\theta}[f\,\nabla_\theta \log p_\theta]$ : un gradient d'espérance devient une espérance, estimée par tirage | B8 |
+| astuce de la log-dérivée | log-derivative trick | $\nabla_\theta \mathbb E_{p_\theta}[f] = \mathbb E_{p_\theta}[f \cdot \nabla_\theta \log p_\theta]$ : un gradient d'espérance devient une espérance, estimée par tirage | B8 |
 | fonction score | score function | $\nabla_\theta \log p_\theta(x)$ ; son espérance est nulle, d'où l'absence de biais d'une baseline | B8 |
 | théorème du gradient de politique | policy gradient theorem | $\nabla J = \mathbb{E}[\sum_t \nabla \log \pi_\theta(a_t \mid s_t)(G_t - b(s_t))]$ : seul $\log \pi_\theta$ se dérive, pas l'environnement | B8 |
 | REINFORCE | REINFORCE | le gradient de politique de Monte-Carlo de Williams (1992) : un épisode, ses retours, un pas de gradient ; sans biais, on-policy, de forte variance | B8 |
 | baseline (d'un gradient de politique) | baseline | valeur $b(s)$ soustraite au retour : ne change pas l'espérance du gradient, en réduit la variance si elle est proche des retours (autre sens que la baseline à battre, ch. 13) | B8 |
-| bonus d'entropie | entropy bonus | $-c\,H(\pi_\theta)$ ajouté à la loss (avec $c \approx 0{,}01$) pour que la politique ne devienne pas déterministe trop tôt | B8 |
+| bonus d'entropie | entropy bonus | $-c \cdot H(\pi_\theta)$ ajouté à la loss (avec $c \approx 0{,}01$) pour que la politique ne devienne pas déterministe trop tôt | B8 |
 | acteur-critique, acteur, critique | actor-critic, actor, critic | l'acteur est la politique, le critique une fonction de valeur $V_w(s)$ apprise en même temps, qui sert de baseline et estime l'avantage | B8 |
 | fonction de valeur (RL) | value function | $V(s)$, le retour espéré depuis $s$ en suivant la politique ; à ne pas confondre avec la fonction de valeur d'une coalition (B6) | B8 |
 | avantage | advantage | $A(s, a) = Q(s, a) - V(s)$ : de combien une action fait mieux que la moyenne de la politique dans cet état | B8 |
 | GAE | generalized advantage estimation | $\hat A_t = \sum_l (\gamma\lambda)^l \delta_{t+l}$, calculé à rebours ; $\lambda$ règle le compromis biais-variance | B8 |
 | rollout | rollout | les $T$ pas que la politique joue dans chacun des $N$ environnements, sans mise à jour entre-temps, avant une itération d'apprentissage | B8 |
 | ratio de probabilités | probability ratio | $\rho_t = \pi_\theta(a_t \mid s_t) / \pi_{\text{old}}(a_t \mid s_t)$, calculé comme `exp(logp - logp_old)` | B8 |
-| objectif de substitution | surrogate objective | $\mathbb{E}_t[\rho_t \hat A_t]$ : même gradient que le gradient de politique en $\rho = 1$, mais dangereux à maximiser loin de 1 | B8 |
+| objectif de substitution | surrogate objective | $\mathbb E_t[\rho_t \hat A_t]$ : même gradient que le gradient de politique en $\rho = 1$, mais dangereux à maximiser loin de 1 | B8 |
 | région de confiance, TRPO | trust region | maximiser l'objectif de substitution sous une contrainte de KL entre ancienne et nouvelle politique (TRPO, résolu au second ordre) | B8 |
-| objectif clippé, PPO | clipped objective, proximal policy optimization | $\mathbb{E}_t[\min(\rho_t \hat A_t, \operatorname{clip}(\rho_t, 1 \pm \varepsilon)\hat A_t)]$ : le gradient s'annule quand le ratio a assez bougé dans la direction qui améliore l'objectif | B8 |
+| objectif clippé, PPO | clipped objective, proximal policy optimization | $\mathbb E_t[\min(\rho_t \hat A_t, \operatorname{clip}(\rho_t, 1 \pm \varepsilon)\hat A_t)]$ : le gradient s'annule quand le ratio a assez bougé dans la direction qui améliore l'objectif | B8 |
 | KL approchée | approximate KL | estimation de la KL entre $\pi_{\text{old}}$ et $\pi_\theta$ sur le rollout, souvent par la moyenne de $(\rho - 1) - \ln\rho$ | B8 |
 | fraction clippée | clip fraction | la part des transitions où $\lvert \rho - 1 \rvert > \varepsilon$ ; ce n'est pas la part des gradients nuls | B8 |
 | environnements vectorisés | vectorized environments | $N$ copies d'un environnement pilotées par batch (`gym.make_vec`) ; chaque copie repart seule quand son épisode finit | B8 |
@@ -1268,7 +1268,7 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | bootstrap stratifié (de runs) | stratified bootstrap | en RL, rééchantillonner les runs à l'intérieur de chaque tâche pour un intervalle de confiance sur un score agrégé (rliable) | B8 |
 | modèle de récompense | reward model | un réseau $r_\phi$ qui note une réponse, appris sur des préférences ; souvent le modèle SFT avec une sortie scalaire | B8 |
 | modèle de Bradley-Terry | Bradley-Terry model | $P(y_w \succ y_l) = \sigma(r(y_w) - r(y_l))$ ; sa loss, $-\log\sigma(r_w - r_l)$, est une régression logistique sur la différence des scores | B8 |
-| pénalité KL | KL penalty | $-\beta\,\mathrm{KL}(\pi \,\|\, \pi_{\text{ref}})$ dans l'objectif du RLHF : la laisse qui garde la politique près de la référence | B8 |
+| pénalité KL | KL penalty | $-\beta\ \mathrm{KL}(\pi \parallel \pi_{\text{ref}})$ dans l'objectif du RLHF : la laisse qui garde la politique près de la référence | B8 |
 | DPO | direct preference optimization | loss supervisée sur des paires de préférences, Bradley-Terry appliqué aux récompenses implicites $\beta\log(\pi_\theta/\pi_{\text{ref}})$ : ni modèle de récompense, ni critique, ni échantillonnage | B8 |
 | GRPO | group relative policy optimization | PPO sans critique : l'avantage d'une réponse est sa récompense normalisée dans un groupe de réponses à la même question | B8 |
 | RL à récompenses vérifiables (RLVR) | RL with verifiable rewards | RL dont la récompense se calcule par une règle (réponse juste, tests passés), pour les modèles qui raisonnent | B8 |

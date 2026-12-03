@@ -24,14 +24,14 @@
 
 ### 0B.Q3 — Lire une formule avec Σ, Π et une moyenne pondérée
 1. **5 termes** : $x_3, x_4, x_5, x_6, x_7$ ($7 - 3 + 1$).
-2. $1 \times 2 \times 3 = $ **6**.
+2. $1 \times 2 \times 3 =$ **6**.
 3. **Vrai** : un facteur commun sort de la somme.
 4. La **moyenne ordinaire** : $\frac{\sum_i x_i}{n}$, puisque la somme des poids vaut alors $n$.
 5. Les $w_i$ sont les **poids** (l'importance de chaque entrée, appris pendant l'entraînement) ; $b$ est le **biais** (un décalage qui déplace le seuil d'activation, appris lui aussi).
 
 ### 0B.Q4 — Suite géométrique : elle fond ou elle explose ?
 1. $q = 0{,}99$ : **fond** vers 0, lentement ($0{,}99^{100} \approx 0{,}37$ ; 0B.34).
-2. $q = 1{,}01$ : **explose**, lentement ($1{,}01^{1000} \approx 21\,000$).
+2. $q = 1{,}01$ : **explose**, lentement ($1{,}01^{1000} \approx 21\ 000$).
 3. $q = -0{,}5$ : **fond** vers 0 en alternant les signes ($1, -0{,}5, 0{,}25, -0{,}125, \dots$).
 4. $q = -1$ : **oscille** entre 1 et −1 ($1, -1, 1, -1, \dots$), sans fondre ni exploser.
 5. $q = 1$ : **constant**.
@@ -41,9 +41,9 @@
 ### 0B.Q5 — Ensembles et dénombrement : le bon réflexe
 1. L'**intersection** $A \cap B$.
 2. Quand $A$ et $B$ sont **disjoints** ($A \cap B = \emptyset$) ; sinon on compte deux fois les éléments communs.
-3. $4! = $ **24** (4 choix pour la première place, 3 pour la deuxième…).
-4. $\binom{5}{2} = $ **10**.
-5. **Non** : $\binom{n}{k}$ compte des sous-ensembles ; $\{a, b\}$ et $\{b, a\}$ sont le même choix.
+3. $4! =$ **24** (4 choix pour la première place, 3 pour la deuxième…).
+4. $\binom{5}{2} =$ **10**.
+5. **Non** : $\binom{n}{k}$ compte des sous-ensembles ; $\lbrace a, b\rbrace$ et $\lbrace b, a\rbrace$ sont le même choix.
 
 ### 0B.Q6 — Reconnaître l'allure d'une courbe
 1. $\sigma(x)$ · 2. $\cos x$ · 3. $\ln x$ · 4. $x^2 - 4$ · 5. $\tanh(x)$. ($2x - 1$ et $e^x$ ne servent pas.)
@@ -57,7 +57,7 @@
 
 ### 0B.Q8 — Vecteurs : norme, produit scalaire, cosinus, Hadamard
 1. Le produit scalaire est un **nombre** ; le produit de Hadamard est un **vecteur** de même dimension.
-2. $\sqrt{36 + 64} = $ **10**.
+2. $\sqrt{36 + 64} =$ **10**.
 3. **Orthogonaux** (perpendiculaires).
 4. **Il ne change pas** : le produit scalaire et la norme de $\mathbf{a}$ sont tous les deux multipliés par 10, qui se simplifie (pour un facteur négatif, le cosinus changerait de signe).
 5. **1** (l'angle est nul).
@@ -79,15 +79,15 @@
 ### 0B.Q11 — Gradient et lignes de niveau : vrai ou faux
 1. **Faux** : c'est un **vecteur**, celui des dérivées partielles.
 2. **Vrai.**
-3. **Faux** : dans le sens **opposé** au gradient (descente de gradient : $\mathbf{x} - \eta\,\nabla f$).
+3. **Faux** : dans le sens **opposé** au gradient (descente de gradient : $\mathbf{x} - \eta \cdot \nabla f$).
 4. **Vrai** : c'est la définition d'une ligne de niveau.
 5. **Vrai.**
 
 ### 0B.Q12 — Probabilités : indépendance, espérance, variance
-1. $P(A)\,P(B)$.
-2. **Non** : $P(A \cap B) = 0$ alors que $P(A)\,P(B) > 0$. Ils sont même très dépendants : si l'un arrive, l'autre ne peut plus arriver.
+1. $P(A) \cdot P(B)$.
+2. **Non** : $P(A \cap B) = 0$ alors que $P(A) \cdot P(B) > 0$. Ils sont même très dépendants : si l'un arrive, l'autre ne peut plus arriver.
 3. **3,5**.
-4. $3^2 \times 4 = $ **36** (le $+1$ ne change pas la dispersion).
+4. $3^2 \times 4 =$ **36** (le $+1$ ne change pas la dispersion).
 5. Quand on répète une expérience un grand nombre de fois, la fréquence d'un événement se rapproche de sa probabilité (et la moyenne des résultats se rapproche de l'espérance).
 
 <a id="rappels"></a>
@@ -130,7 +130,7 @@ g = lambda u: u + 3
 print(compose(g, f)(5), compose(f, g)(5))   # 13 16
 ```
 
-2. `compose(g, f)(5)` $= g(f(5)) = g(10) = $ **13** ; `compose(f, g)(5)` $= f(g(5)) = f(8) = $ **16** : l'ordre compte, $g \circ f \neq f \circ g$.
+2. `compose(g, f)(5)` $= g(f(5)) = g(10) =$ **13** ; `compose(f, g)(5)` $= f(g(5)) = f(8) =$ **16** : l'ordre compte, $g \circ f \neq f \circ g$.
 3. `Callable[[float], float]` : une fonction qui prend un `float` et renvoie un `float`.
 
 <a id="papier"></a>
@@ -147,8 +147,8 @@ print(compose(g, f)(5), compose(f, g)(5))   # 13 16
 | d | $\sqrt{49 \times 16}$ | **28** | $\sqrt{49} \times \sqrt{16} = 7 \times 4$ |
 | e | $8^{2/3}$ | **4** | $(2^3)^{2/3} = 2^{3 \times 2/3} = 2^2$ |
 | f | $(3{,}2 \times 10^5) \times (2 \times 10^{-3})$ | **640** | $6{,}4 \times 10^{5 - 3} = 6{,}4 \times 10^2$ |
-| g | $0{,}00056 = 5{,}6 \times 10^k$ | $k = $ **−4** | la virgule recule de 4 rangs |
-| h | $2^{30} \approx 10^k$ | $k = $ **9** | $2^{30} = (2^{10})^3 \approx (10^3)^3$ ; exactement 1 073 741 824 |
+| g | $0{,}00056 = 5{,}6 \times 10^k$ | $k =$ **−4** | la virgule recule de 4 rangs |
+| h | $2^{30} \approx 10^k$ | $k =$ **9** | $2^{30} = (2^{10})^3 \approx (10^3)^3$ ; exactement 1 073 741 824 |
 
 **Erreurs fréquentes** : $2^{15}$ en a (multiplier les exposants) ; −25 en c (un exposant négatif donne un **inverse**, pas un nombre négatif) ; 4 en g (oublier que l'exposant est négatif pour un nombre plus petit que 1).
 **Variante** : combien d'octets dans un gigaoctet « informatique » de $2^{30}$ octets, en ordre de grandeur ? ($10^9$ : c'est pour cela qu'on confond Go et Gio.)
@@ -180,7 +180,7 @@ print(compose(g, f)(5), compose(f, g)(5))   # 13 16
 | e | $\sum x_i^2$ | **30** | $4 + 1 + 16 + 9$ |
 | f | $\sum (3x_i + 1)$ | **28** | $3 \sum_i x_i + 4 = 3 \times 8 + 4$ |
 | g | $\sum_{i=1}^{100} 5$ | **500** | 100 termes égaux à 5 |
-| h | $\sum_{i=2}^{4} i\,x_i$ | **22** | $2 \times (-1) + 3 \times 4 + 4 \times 3$ |
+| h | $\sum_{i=2}^{4} i \cdot x_i$ | **22** | $2 \times (-1) + 3 \times 4 + 4 \times 3$ |
 
 **Erreurs fréquentes** : 39 en c (oublier le terme $k = 0$) ; 25 en f (ajouter le 1 une seule fois au lieu de 4) ; 28 en e (écrire $(-1)^2 = -1$) ; 24 en h (commencer à $i = 1$).
 **Variante** : vérifie b, e et h en Python avec `sum(...)` et une expression génératrice (0B.R1).
@@ -201,14 +201,14 @@ print(compose(g, f)(5), compose(f, g)(5))   # 13 16
 
 ### Ex 0B.5 — Ensembles : union, intersection, complémentaire et cardinal ✏️
 
-$A = \{2, 4, 6, 8, 10, 12\}$, $B = \{3, 6, 9, 12\}$, $C = \{1, 2, 3\}$.
+$A = \lbrace 2, 4, 6, 8, 10, 12\rbrace$, $B = \lbrace 3, 6, 9, 12\rbrace$, $C = \lbrace 1, 2, 3\rbrace$.
 
 | | Question | Réponse | Pourquoi |
 |---|---|---|---|
-| a | $\lvert A \cap B \rvert$ | **2** | $\{6, 12\}$ (les multiples de 6) |
-| b | $\lvert A \cup B \rvert$ | **8** | $6 + 4 - 2$ ; en listant : $\{2, 3, 4, 6, 8, 9, 10, 12\}$ |
+| a | $\lvert A \cap B \rvert$ | **2** | $\lbrace 6, 12\rbrace$ (les multiples de 6) |
+| b | $\lvert A \cup B \rvert$ | **8** | $6 + 4 - 2$ ; en listant : $\lbrace 2, 3, 4, 6, 8, 9, 10, 12\rbrace$ |
 | c | $\lvert \bar{A} \rvert$ | **6** | les impairs |
-| d | $\lvert \bar{A} \cap \bar{B} \rvert$ | **4** | $\{1, 5, 7, 11\}$ : c'est $\overline{A \cup B}$, de cardinal $12 - 8$ |
+| d | $\lvert \bar{A} \cap \bar{B} \rvert$ | **4** | $\lbrace 1, 5, 7, 11\rbrace$ : c'est $\overline{A \cup B}$, de cardinal $12 - 8$ |
 | e | $A \cap C$ | **{2}** | le seul élément pair de $C$ |
 | f | $\lvert A \cup B \cup C \rvert$ | **9** | $A \cup B$ plus l'élément 1 (2 et 3 y sont déjà) |
 
@@ -252,33 +252,33 @@ $A = \{2, 4, 6, 8, 10, 12\}$, $B = \{3, 6, 9, 12\}$, $C = \{1, 2, 3\}$.
 
 | | Question | Réponse | Pourquoi |
 |---|---|---|---|
-| a | $\mathbf{p}_1 + \mathbf{p}_2$ | **(88 ; 386)** | composante par composante |
+| a | $\mathbf p_1 + \mathbf p_2$ | **(88 ; 386)** | composante par composante |
 | b | manchot moyen | **(44 ; 193)** | la moitié de a |
 | c | $\lVert \mathbf{u} \rVert_2$ | **5** | $\sqrt{9 + 16}$ |
 | d | $\lVert \mathbf{u} \rVert_1$ | **7** | $3 + 4$ |
 | e | $\lVert \mathbf{u} \rVert_\infty$ | **4** | $\max(3, 4)$ |
-| f | distance | **10** | $\mathbf{p}_1 - \mathbf{p}_2 = (-8 ; -6)$ ; $\sqrt{64 + 36}$ |
+| f | distance | **10** | $\mathbf p_1 - \mathbf p_2 = (-8 ; -6)$ ; $\sqrt{64 + 36}$ |
 | g | distance, nageoire en cm | **8,02** | $\sqrt{64 + 0{,}36}$ |
 | h | vecteur unitaire | **(0,6 ; −0,8)** | $\frac{\mathbf{u}}{5}$ |
 
 **Qu'est-ce qui a changé en g ?** Le même écart de nageoire (6 mm = 0,6 cm) pèse 100 fois moins dans la somme des carrés : la distance ne « voit » presque plus que le bec. Changer d'unité change donc les plus proches voisins d'un manchot : c'est pourquoi on **standardise** les features (0A.52, ch. 12) avant un k plus proches voisins (ch. 13) ou une descente de gradient.
 **Erreurs fréquentes** : 7 en c (calculer la norme L1, la somme des valeurs absolues, au lieu de la norme L2) ; −1 en d (oublier les valeurs absolues) ; 3 en e (prendre le maximum sans valeur absolue).
-**Variante** : quelle est la distance L1 entre $\mathbf{p}_1$ et $\mathbf{p}_2$, c'est-à-dire la norme L1 de leur différence ? (14 : $\lvert -8 \rvert + \lvert -6 \rvert$. On l'appelle aussi distance de Manhattan : le trajet d'un taxi qui ne peut suivre que des rues parallèles aux axes.)
+**Variante** : quelle est la distance L1 entre $\mathbf p_1$ et $\mathbf p_2$, c'est-à-dire la norme L1 de leur différence ? (14 : $\lvert -8 \rvert + \lvert -6 \rvert$. On l'appelle aussi distance de Manhattan : le trajet d'un taxi qui ne peut suivre que des rues parallèles aux axes.)
 
 ### Ex 0B.9 — Transposée et produit matrice-vecteur : deux lectures ✏️
 
 | | Question | Réponse | Pourquoi |
 |---|---|---|---|
 | a | forme de $\mathbf{A}^\top$ | **(3, 2)** | $\mathbf{A}$ est $(2, 3)$ |
-| b | $(\mathbf{A}^\top)_{31}$ | **1** | $= \mathbf{A}_{13}$ (ligne 1, colonne 3 de $\mathbf{A}$) |
-| c | $\mathbf{A}\mathbf{v}$ | **(1 ; 3)** | lignes : $(2 + 0 - 1,\; -1 + 6 - 2)$ |
-| d | $\mathbf{A}^\top\mathbf{t}$ | **(3 ; −3 ; −1)** | $(2 + 1,\; 0 - 3,\; 1 - 2)$ |
+| b | $(\mathbf{A}^\top)_ {31}$ | **1** | $= \mathbf A_{13}$ (ligne 1, colonne 3 de $\mathbf{A}$) |
+| c | $\mathbf{A}\mathbf{v}$ | **(1 ; 3)** | lignes : $(2 + 0 - 1,\  -1 + 6 - 2)$ |
+| d | $\mathbf{A}^\top\mathbf{t}$ | **(3 ; −3 ; −1)** | $(2 + 1,\  0 - 3,\  1 - 2)$ |
 | e | $\mathbf{A}\mathbf{s}$ défini ? | **False** | $\mathbf{A}$ a 3 colonnes, $\mathbf{s}$ a 2 composantes |
-| f | $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$ | **(5,5 ; 2,5 ; −1)** | $\mathbf{X}\mathbf{w} = (0{,}5 + 4 ;\; 1{,}5 + 0 ;\; 0 - 2)$, plus 1 |
+| f | $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$ | **(5,5 ; 2,5 ; −1)** | $\mathbf{X}\mathbf{w} = (0{,}5 + 4 ;\  1{,}5 + 0 ;\  0 - 2)$, plus 1 |
 
-**Lecture par colonnes de c** : $1 \times \begin{pmatrix} 2 \\ -1 \end{pmatrix} + 2 \times \begin{pmatrix} 0 \\ 3 \end{pmatrix} + (-1) \times \begin{pmatrix} 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 2 + 0 - 1 \\ -1 + 6 - 2 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \end{pmatrix}$ : même résultat. La lecture par lignes dit « chaque sortie est un produit scalaire » ; la lecture par colonnes dit « le résultat est un mélange des colonnes, dosé par $\mathbf{v}$ ».
+**Lecture par colonnes de c** : $1 \times \begin{pmatrix} 2 \cr -1 \end{pmatrix} + 2 \times \begin{pmatrix} 0 \cr 3 \end{pmatrix} + (-1) \times \begin{pmatrix} 1 \cr 2 \end{pmatrix} = \begin{pmatrix} 2 + 0 - 1 \cr -1 + 6 - 2 \end{pmatrix} = \begin{pmatrix} 1 \cr 3 \end{pmatrix}$ : même résultat. La lecture par lignes dit « chaque sortie est un produit scalaire » ; la lecture par colonnes dit « le résultat est un mélange des colonnes, dosé par $\mathbf{v}$ ».
 **En ML** : f est exactement la prédiction d'une régression linéaire sur un batch de 3 exemples, en **une** opération (ch. 9).
-**Erreurs fréquentes** : (2, 3) en a ; en b, chercher $\mathbf{A}_{31}$, qui n'existe pas ($\mathbf{A}$ n'a que 2 lignes) : $(\mathbf{A}^\top)_{31} = \mathbf{A}_{13}$.
+**Erreurs fréquentes** : (2, 3) en a ; en b, chercher $\mathbf A_{31}$, qui n'existe pas ($\mathbf{A}$ n'a que 2 lignes) : $(\mathbf{A}^\top)_ {31} = \mathbf A_{13}$.
 **Variante** : sans poser de produit scalaire, que vaut $\mathbf{A}\mathbf{v}$ pour $\mathbf{v} = (0, 1, 0)$, puis pour $\mathbf{v} = (1, 1, 1)$ ? (La lecture par colonnes répond tout de suite : la colonne 2, $(0 ; 3)$, puis la somme des trois colonnes, $(3 ; 4)$.)
 
 ### Ex 0B.10 — Taux d'accroissement : de la sécante à la tangente ✏️
@@ -328,7 +328,7 @@ $A = \{2, 4, 6, 8, 10, 12\}$, $B = \{3, 6, 9, 12\}$, $C = \{1, 2, 3\}$.
 **Erreurs fréquentes** : 720 en b (s'arrêter à trois facteurs) ; 30 en d (compter les paires ordonnées) ; 30 en g (oublier l'ensemble vide et l'ensemble complet) ; 120 en h (oublier le rôle de président).
 **Autre méthode pour h** : $\binom{10}{3} = 120$ comités, puis 3 choix de président dans chacun : $120 \times 3 = 360$. Deux raisonnements, un seul résultat : c'est la meilleure vérification.
 **En ML** : g explique pourquoi on ne teste pas tous les sous-ensembles de features : avec 30 features, $2^{30} \approx 10^9$ modèles.
-**Variante** : combien de codes à 4 chiffres contiennent au moins un chiffre répété ? (4 960 : passe par le complémentaire, comme en 0B.11 c, $10\,000 - 5\,040$.)
+**Variante** : combien de codes à 4 chiffres contiennent au moins un chiffre répété ? (4 960 : passe par le complémentaire, comme en 0B.11 c, $10\ 000 - 5\ 040$.)
 
 ### Ex 0B.13 — Suites géométriques : ce qui fond, ce qui explose ✏️
 
@@ -348,21 +348,21 @@ $A = \{2, 4, 6, 8, 10, 12\}$, $B = \{3, 6, 9, 12\}$, $C = \{1, 2, 3\}$.
 
 ### Ex 0B.14 — La somme géométrique démontrée pas à pas ∂
 
-1. $q\,S_n = q + q^2 + q^3 + \dots + q^{n}$ (chaque terme de $S_n$ multiplié par $q$ : les exposants avancent d'un cran).
+1. $q \cdot S_n = q + q^2 + q^3 + \dots + q^{n}$ (chaque terme de $S_n$ multiplié par $q$ : les exposants avancent d'un cran).
 2. On soustrait, en alignant les termes identiques :
 
-$$S_n - q\,S_n = (1 + q + \dots + q^{n-1}) - (q + q^2 + \dots + q^{n}) = 1 - q^{n}$$
+$$S_n - q \cdot S_n = (1 + q + \dots + q^{n-1}) - (q + q^2 + \dots + q^{n}) = 1 - q^{n}$$
 
-Tous les termes de $q$ à $q^{n-1}$ apparaissent une fois avec $+$ et une fois avec $-$ : il ne reste que le premier terme de $S_n$ et le dernier de $q\,S_n$. En factorisant, $S_n(1 - q) = 1 - q^n$, et comme $q \neq 1$ on peut diviser par $1 - q$ :
+Tous les termes de $q$ à $q^{n-1}$ apparaissent une fois avec $+$ et une fois avec $-$ : il ne reste que le premier terme de $S_n$ et le dernier de $q \cdot S_n$. En factorisant, $S_n(1 - q) = 1 - q^n$, et comme $q \neq 1$ on peut diviser par $1 - q$ :
 
 $$S_n = \frac{1 - q^n}{1 - q}$$
 
 3. $q = 2$, $n = 4$ : directement, $1 + 2 + 4 + 8 = 15$ ; avec la formule, $\frac{1 - 16}{1 - 2} = \frac{-15}{-1} = 15$. ✔️
 4. Si $|q| < 1$, $q^n \to 0$ quand $n \to \infty$ (101.1.5), donc $S_n \to \frac{1 - 0}{1 - q} = \frac{1}{1 - q}$.
-5. $0{,}999\ldots = 0{,}9 \sum_{k=0}^{\infty} 0{,}1^k = 0{,}9 \times \frac{1}{1 - 0{,}1} = \frac{0{,}9}{0{,}9} = $ **1**. Ce n'est pas « presque 1 » : c'est exactement 1, écrit autrement.
+5. $0{,}999\ldots = 0{,}9 \sum_{k=0}^{\infty} 0{,}1^k = 0{,}9 \times \frac{1}{1 - 0{,}1} = \frac{0{,}9}{0{,}9} =$ **1**. Ce n'est pas « presque 1 » : c'est exactement 1, écrit autrement.
 
 **Critères** : le décalage des termes est explicite (1) ; la simplification est justifiée (2) ; la division par $1 - q$ est justifiée par $q \neq 1$ ; le passage à la limite utilise $|q| < 1$.
-**Erreurs fréquentes** : arrêter $q\,S_n$ à $q^{n-1}$ (multiplier par $q$ **décale** chaque terme d'un cran : le dernier devient $q^n$) ; appliquer la formule $\frac{1}{1 - q}$ alors que $|q| \geq 1$ (pour $q = 2$, elle donnerait $-1$ pour une somme qui explose) ; oublier le facteur 0,9 en 5 et trouver $\frac{1}{1 - 0{,}1} = \frac{10}{9}$.
+**Erreurs fréquentes** : arrêter $q \cdot S_n$ à $q^{n-1}$ (multiplier par $q$ **décale** chaque terme d'un cran : le dernier devient $q^n$) ; appliquer la formule $\frac{1}{1 - q}$ alors que $|q| \geq 1$ (pour $q = 2$, elle donnerait $-1$ pour une somme qui explose) ; oublier le facteur 0,9 en 5 et trouver $\frac{1}{1 - 0{,}1} = \frac{10}{9}$.
 **Variante** : que vaut $S_n$ quand $q = 1$ ? ($n$ : tous les termes valent 1, et la formule, qui divise par 0, ne s'applique pas.)
 
 ### Ex 0B.15 — Exponentielles et logarithmes : règles de calcul en bases 2, e et 10 ✏️
@@ -393,7 +393,7 @@ $$\log_2 x = y = \frac{\ln x}{\ln 2}$$
 2. Même calcul avec $b$ : $b^y = x \Rightarrow y \ln b = \ln x \Rightarrow \log_b x = \frac{\ln x}{\ln b}$. On divise par $\ln b$, non nul **parce que** $b \neq 1$ (et $b > 0$ pour que $b^y$ ait un sens pour tout $y$).
 3. $\log_2 10 \times \log_{10} x = \frac{\ln 10}{\ln 2} \times \frac{\ln x}{\ln 10} = \frac{\ln x}{\ln 2} = \log_2 x$. ✔️ Changer de base, c'est multiplier par une constante.
 4. En bits : $\log_2\frac{1}{p} = \frac{\ln(1/p)}{\ln 2} = \frac{I}{\ln 2}$, et $\frac{1}{\ln 2} \approx \frac{1}{0{,}6931} \approx 1{,}443$.
-5. $p = \frac{1}{8}$ : $\log_2 8 = $ **3 bits** (trois questions oui/non suffisent pour trouver une issue parmi 8) ; en nats, $\ln 8 = 3 \ln 2 \approx $ **2,08 nats** (et $2{,}08 \times 1{,}443 \approx 3$ ✔️).
+5. $p = \frac{1}{8}$ : $\log_2 8 =$ **3 bits** (trois questions oui/non suffisent pour trouver une issue parmi 8) ; en nats, $\ln 8 = 3 \ln 2 \approx$ **2,08 nats** (et $2{,}08 \times 1{,}443 \approx 3$ ✔️).
 
 **Critères** : l'étape « on prend le $\ln$ des deux membres » est écrite ; la condition $b \neq 1$ est justifiée.
 **À retenir** : bits et nats, c'est la même information dans deux unités, comme des centimètres et des pouces. PyTorch calcule la cross-entropy en nats (avec $\ln$) ; la théorie de l'information parle souvent en bits (ch. 6).
@@ -442,7 +442,7 @@ $$\log_2 x = y = \frac{\ln x}{\ln 2}$$
 
 1. Le produit scalaire se développe comme un produit ordinaire et il est symétrique ($\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$) :
 
-$$\lVert \mathbf{a} - \mathbf{b} \rVert^2 = (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = \mathbf{a} \cdot \mathbf{a} - \mathbf{a} \cdot \mathbf{b} - \mathbf{b} \cdot \mathbf{a} + \mathbf{b} \cdot \mathbf{b} = \lVert \mathbf{a} \rVert^2 + \lVert \mathbf{b} \rVert^2 - 2\,\mathbf{a} \cdot \mathbf{b}$$
+$$\lVert \mathbf{a} - \mathbf{b} \rVert^2 = (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = \mathbf{a} \cdot \mathbf{a} - \mathbf{a} \cdot \mathbf{b} - \mathbf{b} \cdot \mathbf{a} + \mathbf{b} \cdot \mathbf{b} = \lVert \mathbf{a} \rVert^2 + \lVert \mathbf{b} \rVert^2 - 2 \cdot \mathbf{a} \cdot \mathbf{b}$$
 
 C'est l'identité remarquable $(a - b)^2 = a^2 + b^2 - 2ab$, version vecteurs.
 2. $\mathbf{a} - \mathbf{b} = (-1, 2, 3)$, donc $\lVert \mathbf{a} - \mathbf{b} \rVert^2 = 1 + 4 + 9 = 14$. À droite : $\lVert \mathbf{a} \rVert^2 = 9$, $\lVert \mathbf{b} \rVert^2 = 4 + 0 + 1 = 5$ et $\mathbf{a} \cdot \mathbf{b} = 0$ : $9 + 5 - 0 = 14$. ✔️
@@ -450,8 +450,8 @@ C'est l'identité remarquable $(a - b)^2 = a^2 + b^2 - 2ab$, version vecteurs.
 4. **Pythagore** : si $\mathbf{a} \cdot \mathbf{b} = 0$, $\lVert \mathbf{a} - \mathbf{b} \rVert^2 = \lVert \mathbf{a} \rVert^2 + \lVert \mathbf{b} \rVert^2$ (le triangle formé par $\mathbf{a}$, $\mathbf{b}$ et $\mathbf{a} - \mathbf{b}$ est rectangle). Ici $14 = 9 + 5$.
 
 **Critères** : les quatre termes du développement sont écrits ; la symétrie est invoquée pour regrouper $-\mathbf{a} \cdot \mathbf{b} - \mathbf{b} \cdot \mathbf{a}$.
-**Erreurs fréquentes** : $+2\,\mathbf{a} \cdot \mathbf{b}$ au lieu de $-2\,\mathbf{a} \cdot \mathbf{b}$ (le signe vient de $-\mathbf{a} \cdot \mathbf{b} - \mathbf{b} \cdot \mathbf{a}$) ; confondre $\lVert \mathbf{a} - \mathbf{b} \rVert$ et $\lVert \mathbf{a} \rVert - \lVert \mathbf{b} \rVert$ (ici $\sqrt{14} \approx 3{,}74$ contre $3 - \sqrt{5} \approx 0{,}76$) ; appliquer $2 - 2\cos$ à des vecteurs qui ne sont pas unitaires.
-**Variante** : refais la vérification de 2 avec $\mathbf{a} = (1, 2, 2)$ et $\mathbf{e} = (1, 1, 0)$, qui ne sont pas orthogonaux. ($\mathbf{a} - \mathbf{e} = (0, 1, 2)$, donc $\lVert \mathbf{a} - \mathbf{e} \rVert^2 = 5$, et $9 + 2 - 2 \times 3 = 5$ ✔️. Comme $\mathbf{a} \cdot \mathbf{b} = 0$, la question 2 ne pouvait pas repérer une erreur de signe sur le double produit ; ici, $+2\,\mathbf{a} \cdot \mathbf{e}$ donnerait 17.)
+**Erreurs fréquentes** : $+2 \cdot \mathbf{a} \cdot \mathbf{b}$ au lieu de $-2 \cdot \mathbf{a} \cdot \mathbf{b}$ (le signe vient de $-\mathbf{a} \cdot \mathbf{b} - \mathbf{b} \cdot \mathbf{a}$) ; confondre $\lVert \mathbf{a} - \mathbf{b} \rVert$ et $\lVert \mathbf{a} \rVert - \lVert \mathbf{b} \rVert$ (ici $\sqrt{14} \approx 3{,}74$ contre $3 - \sqrt{5} \approx 0{,}76$) ; appliquer $2 - 2\cos$ à des vecteurs qui ne sont pas unitaires.
+**Variante** : refais la vérification de 2 avec $\mathbf{a} = (1, 2, 2)$ et $\mathbf{e} = (1, 1, 0)$, qui ne sont pas orthogonaux. ($\mathbf{a} - \mathbf{e} = (0, 1, 2)$, donc $\lVert \mathbf{a} - \mathbf{e} \rVert^2 = 5$, et $9 + 2 - 2 \times 3 = 5$ ✔️. Comme $\mathbf{a} \cdot \mathbf{b} = 0$, la question 2 ne pouvait pas repérer une erreur de signe sur le double produit ; ici, $+2 \cdot \mathbf{a} \cdot \mathbf{e}$ donnerait 17.)
 
 ### Ex 0B.20 — Produit matriciel : calculer et vérifier les formes ✏️
 
@@ -459,31 +459,31 @@ C'est l'identité remarquable $(a - b)^2 = a^2 + b^2 - 2ab$, version vecteurs.
 |---|---|---|---|
 | a | forme de $\mathbf{A}\mathbf{B}$ | **(3, 3)** | $(3, 2) \times (2, 3)$ |
 | b | forme de $\mathbf{B}\mathbf{A}$ | **(2, 2)** | $(2, 3) \times (3, 2)$ |
-| c | $\mathbf{B}\mathbf{A}$ | $\begin{pmatrix} 2 & 3 \\ 13 & 7 \end{pmatrix}$ | voir le détail ci-dessous |
-| d | $(\mathbf{A}\mathbf{B})_{11}$ | **4** | $(1, 2) \cdot (2, 1)$ |
-| e | $(\mathbf{A}\mathbf{B})_{32}$ | **2** | ligne 3 de $\mathbf{A}$, colonne 2 de $\mathbf{B}$ : $(3, 1) \cdot (1, -1)$ |
+| c | $\mathbf{B}\mathbf{A}$ | $\begin{pmatrix} 2 & 3 \cr 13 & 7 \end{pmatrix}$ | voir le détail ci-dessous |
+| d | $(\mathbf{A}\mathbf{B})_ {11}$ | **4** | $(1, 2) \cdot (2, 1)$ |
+| e | $(\mathbf{A}\mathbf{B})_ {32}$ | **2** | ligne 3 de $\mathbf{A}$, colonne 2 de $\mathbf{B}$ : $(3, 1) \cdot (1, -1)$ |
 | f | $\mathbf{C}\mathbf{A}$ défini ? | **False** | $(2, 2) \times (3, 2)$ : $2 \neq 3$ |
-| g | $\mathbf{A}\mathbf{C}$ | $\begin{pmatrix} 5 & 1 \\ -2 & 0 \\ 5 & 3 \end{pmatrix}$ | $(1, 2) \cdot (1, 2) = 5$, $(1, 2) \cdot (1, 0) = 1$, etc. |
-| h | multiplications pour $\mathbf{A}\mathbf{B}$ | **18** | 9 éléments × 2 multiplications ($m\,n\,p = 3 \times 2 \times 3$) |
+| g | $\mathbf{A}\mathbf{C}$ | $\begin{pmatrix} 5 & 1 \cr -2 & 0 \cr 5 & 3 \end{pmatrix}$ | $(1, 2) \cdot (1, 2) = 5$, $(1, 2) \cdot (1, 0) = 1$, etc. |
+| h | multiplications pour $\mathbf{A}\mathbf{B}$ | **18** | 9 éléments × 2 multiplications ($m \cdot n \cdot p = 3 \times 2 \times 3$) |
 
 **Détail de c** : $(2, 1, 0) \cdot (1, 0, 3) = 2$ ; $(2, 1, 0) \cdot (2, -1, 1) = 3$ ; $(1, -1, 4) \cdot (1, 0, 3) = 13$ ; $(1, -1, 4) \cdot (2, -1, 1) = 7$.
 **À retenir** : $\mathbf{A}\mathbf{B}$ est $3 \times 3$ et $\mathbf{B}\mathbf{A}$ est $2 \times 2$ : même quand les deux produits existent, ils n'ont pas la même forme. Le produit matriciel n'est **pas commutatif** (0B.44).
 **Erreurs fréquentes** : (3, 3) en b (garder les dimensions intérieures) ; −4 en e (lire la ligne 2 et la colonne 3 au lieu de la ligne 3 et la colonne 2) ; 9 en h (compter les éléments au lieu des multiplications).
-**Variante** : calcule $\mathbf{C}^2 = \mathbf{C}\mathbf{C}$. Existe-t-il $\mathbf{A}^2$ ? ($\mathbf{C}^2 = \begin{pmatrix} 3 & 1 \\ 2 & 2 \end{pmatrix}$ ; $\mathbf{A}^2$ n'existe pas, car $(3, 2) \times (3, 2)$ ne s'emboîte pas : seule une matrice carrée a un carré.)
+**Variante** : calcule $\mathbf{C}^2 = \mathbf{C}\mathbf{C}$. Existe-t-il $\mathbf{A}^2$ ? ($\mathbf{C}^2 = \begin{pmatrix} 3 & 1 \cr 2 & 2 \end{pmatrix}$ ; $\mathbf{A}^2$ n'existe pas, car $(3, 2) \times (3, 2)$ ne s'emboîte pas : seule une matrice carrée a un carré.)
 
 ### Ex 0B.21 — Identité, inverse 2 × 2 et système de deux équations ✏️
 
 | | Question | Réponse | Pourquoi |
 |---|---|---|---|
 | a | $\det \mathbf{M}$ | **2** | $3 \times 2 - 1 \times 4$ |
-| b | $\mathbf{M}^{-1}$ | $\begin{pmatrix} 1 & -0{,}5 \\ -2 & 1{,}5 \end{pmatrix}$ | $\frac{1}{2}\begin{pmatrix} 2 & -1 \\ -4 & 3 \end{pmatrix}$ |
-| c | solution | **(2 ; −1)** | $\mathbf{M}^{-1}\begin{pmatrix} 5 \\ 6 \end{pmatrix} = (5 - 3 ;\; -10 + 9)$ |
+| b | $\mathbf{M}^{-1}$ | $\begin{pmatrix} 1 & -0{,}5 \cr -2 & 1{,}5 \end{pmatrix}$ | $\frac{1}{2}\begin{pmatrix} 2 & -1 \cr -4 & 3 \end{pmatrix}$ |
+| c | solution | **(2 ; −1)** | $\mathbf{M}^{-1}\begin{pmatrix} 5 \cr 6 \end{pmatrix} = (5 - 3 ;\  -10 + 9)$ |
 | d | inversible ? | **False** | $\det = 4 - 4 = 0$ (la ligne 1 est le double de la ligne 2) |
 | e | $k$ | **3** | $\det = 6 - 2k = 0$ |
-| f | inverse de la diagonale | $\begin{pmatrix} 0{,}5 & 0 \\ 0 & 0{,}2 \end{pmatrix}$ | on inverse chaque élément diagonal |
+| f | inverse de la diagonale | $\begin{pmatrix} 0{,}5 & 0 \cr 0 & 0{,}2 \end{pmatrix}$ | on inverse chaque élément diagonal |
 
-**Vérification de b** : $\mathbf{M}\mathbf{M}^{-1} = \begin{pmatrix} 3 - 2 & -1{,}5 + 1{,}5 \\ 4 - 4 & -2 + 3 \end{pmatrix} = \mathbf{I}$. **Vérification de c** : $3 \times 2 - 1 = 5$ et $4 \times 2 - 2 = 6$. ✔️
-**Erreurs fréquentes** : $\begin{pmatrix} 2 & -1 \\ -4 & 3 \end{pmatrix}$ en b (oublier de diviser par le déterminant) ; échanger les signes au lieu des éléments diagonaux.
+**Vérification de b** : $\mathbf{M}\mathbf{M}^{-1} = \begin{pmatrix} 3 - 2 & -1{,}5 + 1{,}5 \cr 4 - 4 & -2 + 3 \end{pmatrix} = \mathbf{I}$. **Vérification de c** : $3 \times 2 - 1 = 5$ et $4 \times 2 - 2 = 6$. ✔️
+**Erreurs fréquentes** : $\begin{pmatrix} 2 & -1 \cr -4 & 3 \end{pmatrix}$ en b (oublier de diviser par le déterminant) ; échanger les signes au lieu des éléments diagonaux.
 **En pratique** : en code, on ne calcule presque jamais l'inverse ; pour résoudre $\mathbf{M}\mathbf{x} = \mathbf{y}$, on appelle `np.linalg.solve(M, y)`, plus rapide et plus précis (0B.46).
 **Variante** : résous $3x + y = 1$, $4x + 2y = 0$ avec le même $\mathbf{M}^{-1}$. ($(1 ; -2)$, la première colonne de $\mathbf{M}^{-1}$ ; vérification : $3 - 2 = 1$ et $4 - 4 = 0$. Une fois $\mathbf{M}^{-1}$ calculée, chaque nouveau second membre ne coûte qu'un produit matrice-vecteur.)
 
@@ -492,29 +492,29 @@ C'est l'identité remarquable $(a - b)^2 = a^2 + b^2 - 2ab$, version vecteurs.
 | | Fonction | Dérivée | Valeur |
 |---|---|---|---|
 | a | $4x^3 - 2x + 7$ | $12x^2 - 2$ | **10** |
-| b | $\sqrt{x} + \frac{1}{x}$ | $\frac{1}{2\sqrt{x}} - \frac{1}{x^2}$ | $\frac{1}{4} - \frac{1}{16} = $ **0,1875** |
-| c | $x^2 e^x$ | $2x\,e^x + x^2 e^x = (x^2 + 2x)\,e^x$ | $3e \approx $ **8,155** |
+| b | $\sqrt{x} + \frac{1}{x}$ | $\frac{1}{2\sqrt{x}} - \frac{1}{x^2}$ | $\frac{1}{4} - \frac{1}{16} =$ **0,1875** |
+| c | $x^2 e^x$ | $2x \cdot e^x + x^2 e^x = (x^2 + 2x) \cdot e^x$ | $3e \approx$ **8,155** |
 | d | $x \ln x$ | $1 \times \ln x + x \times \frac{1}{x} = \ln x + 1$ | **2** |
 | e | $\frac{x + 1}{x - 1}$ | $\frac{1 \times (x - 1) - (x + 1) \times 1}{(x - 1)^2} = \frac{-2}{(x - 1)^2}$ | **−0,5** |
 | f | $\frac{e^x}{x}$ | $\frac{e^x \times x - e^x \times 1}{x^2} = \frac{e^x (x - 1)}{x^2}$ | **0** |
 | g | $5x^4 - 3$ | $20x^3$ | **160** |
 
-**Erreurs fréquentes** : $+\frac{1}{x^2}$ en b ; $2x\,e^x$ seul en c (la dérivée d'un produit n'est **pas** le produit des dérivées) ; $+0{,}5$ en e (inverser l'ordre des termes du numérateur) ; oublier que la constante disparaît (a, g).
+**Erreurs fréquentes** : $+\frac{1}{x^2}$ en b ; $2x \cdot e^x$ seul en c (la dérivée d'un produit n'est **pas** le produit des dérivées) ; $+0{,}5$ en e (inverser l'ordre des termes du numérateur) ; oublier que la constante disparaît (a, g).
 **Remarque (f)** : $r'(1) = 0$ et $r'$ change de signe en 1 (négative avant, positive après) : $\frac{e^x}{x}$ a un minimum en $x = 1$ sur $]0, +\infty[$ (101.5.4).
-**Variante** : où la dérivée de $h(x) = x^2 e^x$ (c) s'annule-t-elle, et que fait $h$ en ces points ? (En $x = -2$ et en $x = 0$ : $(x^2 + 2x)\,e^x = x(x + 2)\,e^x$, et $e^x$ ne s'annule jamais. $h'$ est positive avant −2, négative entre −2 et 0, positive après : un maximum local en −2, un minimum en 0, où $h(0) = 0$.)
+**Variante** : où la dérivée de $h(x) = x^2 e^x$ (c) s'annule-t-elle, et que fait $h$ en ces points ? (En $x = -2$ et en $x = 0$ : $(x^2 + 2x) \cdot e^x = x(x + 2) \cdot e^x$, et $e^x$ ne s'annule jamais. $h'$ est positive avant −2, négative entre −2 et 0, positive après : un maximum local en −2, un minimum en 0, où $h(0) = 0$.)
 
 ### Ex 0B.23 — Règle de la chaîne : décomposer, puis dériver ✏️
 
 | | Fonction | Décomposition | Dérivée | Valeur |
 |---|---|---|---|---|
 | a | $(3x - 1)^4$ | $u = 3x - 1$, $u^4$ | $4u^3 \times 3 = 12(3x - 1)^3$ | **96** |
-| b | $e^{2x + 1}$ | $u = 2x + 1$, $e^u$ | $2e^{2x + 1}$ | $2e \approx $ **5,437** |
-| c | $\ln(x^2 + 1)$ | $u = x^2 + 1$, $\ln u$ | $\frac{2x}{x^2 + 1}$ | $\frac{4}{5} = $ **0,8** |
-| d | $\sqrt{1 + 4x}$ | $u = 1 + 4x$, $\sqrt{u}$ | $\frac{4}{2\sqrt{1 + 4x}} = \frac{2}{\sqrt{1 + 4x}}$ | $\frac{2}{3} \approx $ **0,667** |
-| e | $e^{-x^2/2}$ | $u = -\frac{x^2}{2}$, $e^u$ | $-x\,e^{-x^2/2}$ | $-e^{-0{,}5} \approx $ **−0,607** |
+| b | $e^{2x + 1}$ | $u = 2x + 1$, $e^u$ | $2e^{2x + 1}$ | $2e \approx$ **5,437** |
+| c | $\ln(x^2 + 1)$ | $u = x^2 + 1$, $\ln u$ | $\frac{2x}{x^2 + 1}$ | $\frac{4}{5} =$ **0,8** |
+| d | $\sqrt{1 + 4x}$ | $u = 1 + 4x$, $\sqrt{u}$ | $\frac{4}{2\sqrt{1 + 4x}} = \frac{2}{\sqrt{1 + 4x}}$ | $\frac{2}{3} \approx$ **0,667** |
+| e | $e^{-x^2/2}$ | $u = -\frac{x^2}{2}$, $e^u$ | $-x \cdot e^{-x^2/2}$ | $-e^{-0{,}5} \approx$ **−0,607** |
 | f | $\frac{1}{x^2 + 1}$ | $u = x^2 + 1$, $\frac{1}{u}$ | $-\frac{2x}{(x^2 + 1)^2}$ | **−0,5** |
 | g | $(3w + 1 - 4)^2$ | $u = 3w - 3$, $u^2$ | $2(3w - 3) \times 3$ | **18** |
-| h | $(\ln x)^2$ | $u = \ln x$, $u^2$ | $\frac{2 \ln x}{x}$ | $\frac{2}{e} \approx $ **0,736** |
+| h | $(\ln x)^2$ | $u = \ln x$, $u^2$ | $\frac{2 \ln x}{x}$ | $\frac{2}{e} \approx$ **0,736** |
 
 **Erreurs fréquentes** : oublier la dérivée **intérieure** (le « × 3 » de a, le « × 2 » de b, le « × 4 » de d) : 32 en a, 2,718 en b, 0,167 en d, 6 en g.
 **En ML** : g est la dérivée d'une erreur quadratique pour un seul exemple ($x = 3$, $y = 4$, $\hat{y} = 3w + 1$) : $\frac{dL}{dw} = 2(\hat{y} - y) \times x$. En $w = 2$, la prédiction (7) est trop grande, la dérivée est positive, et la descente de gradient fera baisser $w$. C'est la formule de 0B.29 B pour un seul exemple.
@@ -526,13 +526,13 @@ C'est l'identité remarquable $(a - b)^2 = a^2 + b^2 - 2ab$, version vecteurs.
 
 $$S'(a) = -2\sum_{i=1}^{n} (y_i - a)$$
 
-2. $S'(a) = 0 \iff \sum_i (y_i - a) = 0 \iff \sum_i y_i - n\,a = 0 \iff a = \frac{1}{n}\sum_i y_i = \bar{y}$ (la somme de $n$ termes égaux à $a$ vaut $n\,a$).
-3. $S'(a) = -2\left(\sum_i y_i - n\,a\right) = 2n(a - \bar{y})$ : négative pour $a < \bar{y}$ ($S$ décroît), positive pour $a > \bar{y}$ ($S$ croît). $S$ atteint donc son **minimum** en $\bar{y}$. Autre argument : en développant, $S(a) = n\,a^2 - 2a\sum_i y_i + \sum_i y_i^2$ est une parabole en $a$, tournée vers le haut car $n > 0$ ; son sommet est en $\frac{2\sum_i y_i}{2n} = \bar{y}$.
-4. $\bar{y} = \frac{2 + 3 + 7}{3} = 4$. $S(4) = 4 + 1 + 9 = $ **14** ; $S(3) = 1 + 0 + 16 = $ **17** ; $S(5) = 9 + 4 + 4 = $ **17**. Le minimum est bien en 4, et $S$ est symétrique autour de 4 (une parabole).
+2. $S'(a) = 0 \iff \sum_i (y_i - a) = 0 \iff \sum_i y_i - n \cdot a = 0 \iff a = \frac{1}{n}\sum_i y_i = \bar{y}$ (la somme de $n$ termes égaux à $a$ vaut $n \cdot a$).
+3. $S'(a) = -2\left(\sum_i y_i - n \cdot a\right) = 2n(a - \bar{y})$ : négative pour $a < \bar{y}$ ($S$ décroît), positive pour $a > \bar{y}$ ($S$ croît). $S$ atteint donc son **minimum** en $\bar{y}$. Autre argument : en développant, $S(a) = n \cdot a^2 - 2a\sum_i y_i + \sum_i y_i^2$ est une parabole en $a$, tournée vers le haut car $n > 0$ ; son sommet est en $\frac{2\sum_i y_i}{2n} = \bar{y}$.
+4. $\bar{y} = \frac{2 + 3 + 7}{3} = 4$. $S(4) = 4 + 1 + 9 =$ **14** ; $S(3) = 1 + 0 + 16 =$ **17** ; $S(5) = 9 + 4 + 4 =$ **17**. Le minimum est bien en 4, et $S$ est symétrique autour de 4 (une parabole).
 5. L'erreur quadratique moyenne de la baseline vaut $\frac{S(\bar{y})}{n} = \frac{1}{n}\sum_i (y_i - \bar{y})^2$ : c'est exactement la **variance** des $y_i$ (ici $\frac{14}{3} \approx 4{,}67$). Un modèle de régression n'est utile que s'il fait mieux ; le score $R^2 = 1 - \frac{\text{MSE du modèle}}{\text{variance}}$ mesure justement de combien (ch. 9).
 
-**Critères** : dérivée intérieure −1 présente ; la résolution utilise $\sum_i a = n\,a$ ; le minimum est justifié (signe ou parabole), pas seulement la dérivée nulle.
-**Erreurs fréquentes** : oublier la dérivée intérieure −1 (on trouve $S'(a) = 2\sum_i (y_i - a)$ : la même racine, mais un signe inversé, et l'étude de 3 conclut à un maximum) ; écrire $\sum_i a = a$ au lieu de $n\,a$ ; s'arrêter à $S'(a) = 0$ sans justifier que c'est un minimum.
+**Critères** : dérivée intérieure −1 présente ; la résolution utilise $\sum_i a = n \cdot a$ ; le minimum est justifié (signe ou parabole), pas seulement la dérivée nulle.
+**Erreurs fréquentes** : oublier la dérivée intérieure −1 (on trouve $S'(a) = 2\sum_i (y_i - a)$ : la même racine, mais un signe inversé, et l'étude de 3 conclut à un maximum) ; écrire $\sum_i a = a$ au lieu de $n \cdot a$ ; s'arrêter à $S'(a) = 0$ sans justifier que c'est un minimum.
 **Variante** : quel nombre minimise $\sum_i |y_i - a|$ ? (la **médiane** : ici 3 ; c'est la baseline de l'erreur absolue moyenne, MAE.)
 
 ### Ex 0B.25 — Lignes de niveau, dérivées partielles, gradient et un pas de descente ✏️
@@ -592,49 +592,49 @@ $$S'(a) = -2\sum_{i=1}^{n} (y_i - a)$$
 
 1. On coupe la somme en deux et on sort les constantes :
 
-$$\mathbb{E}[aX + b] = \sum_k (a x_k + b)\,p_k = a \sum_k x_k p_k + b \sum_k p_k = a\,\mu + b \times 1$$
+$$\mathbb{E}[aX + b] = \sum_k (a x_k + b) \cdot p_k = a \sum_k x_k p_k + b \sum_k p_k = a \cdot \mu + b \times 1$$
 
-2. On développe $(x_k - \mu)^2 = x_k^2 - 2\mu\,x_k + \mu^2$, puis on coupe en trois sommes :
+2. On développe $(x_k - \mu)^2 = x_k^2 - 2\mu \cdot x_k + \mu^2$, puis on coupe en trois sommes :
 
 $$\mathrm{Var}(X) = \sum_k x_k^2 p_k - 2\mu \sum_k x_k p_k + \mu^2 \sum_k p_k = \mathbb{E}[X^2] - 2\mu \times \mu + \mu^2 \times 1 = \mathbb{E}[X^2] - \mu^2$$
 
 3. Par la question 1, $(aX + b) - \mathbb{E}[aX + b] = aX + b - a\mu - b = a(X - \mu)$. Donc
 
-$$\mathrm{Var}(aX + b) = \sum_k a^2 (x_k - \mu)^2\,p_k = a^2 \sum_k (x_k - \mu)^2\,p_k = a^2\,\mathrm{Var}(X)$$
+$$\mathrm{Var}(aX + b) = \sum_k a^2 (x_k - \mu)^2 \cdot p_k = a^2 \sum_k (x_k - \mu)^2 \cdot p_k = a^2\ \mathrm{Var}(X)$$
 
 4. Sur la loi de 0B.27 ($\mu = 1{,}2$) :
    - $3X + 2$ prend les valeurs $2, 5, 8, 17$, d'où $\mathbb{E}[3X + 2] = 0{,}8 + 1{,}5 + 1{,}6 + 1{,}7 = 5{,}6 = 3 \times 1{,}2 + 2$ ✔️ ;
    - $\sum_k (x_k - 1{,}2)^2 p_k = 1{,}44 \times 0{,}4 + 0{,}04 \times 0{,}3 + 0{,}64 \times 0{,}2 + 14{,}44 \times 0{,}1 = 0{,}576 + 0{,}012 + 0{,}128 + 1{,}444 = 2{,}16 = 3{,}6 - 1{,}44$ ✔️ ;
    - $\mathrm{Var}(3X + 2) = 3{,}6^2 \times 0{,}4 + 0{,}6^2 \times 0{,}3 + 2{,}4^2 \times 0{,}2 + 11{,}4^2 \times 0{,}1 = 5{,}184 + 0{,}108 + 1{,}152 + 12{,}996 = 19{,}44 = 9 \times 2{,}16$ ✔️.
-5. $\mathrm{Var}(X) = \sum_k (x_k - \mu)^2\,p_k$ est une somme de termes positifs ou nuls (un carré fois une probabilité), donc $\mathrm{Var}(X) \geq 0$, et par la question 2, $\mathbb{E}[X^2] - \mathbb{E}[X]^2 \geq 0$. Elle est nulle seulement si $X$ est constante.
+5. $\mathrm{Var}(X) = \sum_k (x_k - \mu)^2 \cdot p_k$ est une somme de termes positifs ou nuls (un carré fois une probabilité), donc $\mathrm{Var}(X) \geq 0$, et par la question 2, $\mathbb{E}[X^2] - \mathbb{E}[X]^2 \geq 0$. Elle est nulle seulement si $X$ est constante.
 
 **Critères** : $\sum_k p_k = 1$ est utilisé explicitement (1 et 2) ; le développement de 2 a ses trois termes ; en 3, le $b$ disparaît **avant** de mettre au carré.
-**Erreurs fréquentes** : faire disparaître $b$ en 1 (le terme $b \sum_k p_k$ vaut $b$, puisque $\sum_k p_k = 1$) ; oublier en 2 le facteur 2 du double produit, ou le terme $\mu^2 \sum_k p_k$ ; écrire en 3 $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X) + b$ (ajouter une constante ne disperse rien).
-**Variante** : retrouve la question 3 par un autre chemin : développe $(a x_k + b)^2$ pour calculer $\mathbb{E}[(aX + b)^2]$, coupe la somme comme en 2, puis applique la formule de la question 2 à $Y = aX + b$. Vérifie sur $3X + 2$. ($\mathbb{E}[Y^2] = a^2\,\mathbb{E}[X^2] + 2ab\,\mu + b^2$ et $\mathbb{E}[Y]^2 = (a\mu + b)^2 = a^2\mu^2 + 2ab\,\mu + b^2$ : les termes en $b$ s'annulent dans la différence, qui vaut $a^2(\mathbb{E}[X^2] - \mu^2) = a^2\,\mathrm{Var}(X)$. Sur $3X + 2$ : $\mathbb{E}[Y^2] = 9 \times 3{,}6 + 12 \times 1{,}2 + 4 = 50{,}8$, et $50{,}8 - 5{,}6^2 = 19{,}44$ ✔️.)
+**Erreurs fréquentes** : faire disparaître $b$ en 1 (le terme $b \sum_k p_k$ vaut $b$, puisque $\sum_k p_k = 1$) ; oublier en 2 le facteur 2 du double produit, ou le terme $\mu^2 \sum_k p_k$ ; écrire en 3 $\mathrm{Var}(aX + b) = a^2\ \mathrm{Var}(X) + b$ (ajouter une constante ne disperse rien).
+**Variante** : retrouve la question 3 par un autre chemin : développe $(a x_k + b)^2$ pour calculer $\mathbb{E}[(aX + b)^2]$, coupe la somme comme en 2, puis applique la formule de la question 2 à $Y = aX + b$. Vérifie sur $3X + 2$. ($\mathbb{E}[Y^2] = a^2 \cdot \mathbb{E}[X^2] + 2ab \cdot \mu + b^2$ et $\mathbb{E}[Y]^2 = (a\mu + b)^2 = a^2\mu^2 + 2ab \cdot \mu + b^2$ : les termes en $b$ s'annulent dans la différence, qui vaut $a^2(\mathbb{E}[X^2] - \mu^2) = a^2\ \mathrm{Var}(X)$. Sur $3X + 2$ : $\mathbb{E}[Y^2] = 9 \times 3{,}6 + 12 \times 1{,}2 + 4 = 50{,}8$, et $50{,}8 - 5{,}6^2 = 19{,}44$ ✔️.)
 
 ### Pour finir
 
 ### Ex 0B.29 — Règle de la chaîne à deux variables : la somme sur les chemins ∂
 
 **Partie A.**
-1. Le graphe a quatre arêtes : $x \xrightarrow{\;2\;} u$, $x \xrightarrow{\;2x\;} v$, $u \xrightarrow{\;2u + v\;} z$, $v \xrightarrow{\;u\;} z$ (sur chaque arête, la dérivée locale : $\frac{du}{dx} = 2$, $\frac{dv}{dx} = 2x$, $\frac{\partial z}{\partial u} = 2u + v$, $\frac{\partial z}{\partial v} = u$).
+1. Le graphe a quatre arêtes : $x \xrightarrow{\ 2\ } u$, $x \xrightarrow{\ 2x\ } v$, $u \xrightarrow{\ 2u + v\ } z$, $v \xrightarrow{\ u\ } z$ (sur chaque arête, la dérivée locale : $\frac{du}{dx} = 2$, $\frac{dv}{dx} = 2x$, $\frac{\partial z}{\partial u} = 2u + v$, $\frac{\partial z}{\partial v} = u$).
 2. Deux chemins de $x$ à $z$ :
 
-$$\frac{dz}{dx} = \underbrace{(2u + v) \times 2}_{\text{par } u} + \underbrace{u \times 2x}_{\text{par } v}$$
+$$\frac{dz}{dx} = \underbrace{(2u + v) \times 2}_ {\text{par } u} + \underbrace{u \times 2x}_ {\text{par } v}$$
 
-En $x = 1$ : $u = 2$ et $v = 1$, donc $\frac{dz}{dx} = 5 \times 2 + 2 \times 2 = $ **14**.
+En $x = 1$ : $u = 2$ et $v = 1$, donc $\frac{dz}{dx} = 5 \times 2 + 2 \times 2 =$ **14**.
 3. Directement : $z = (2x)^2 + 2x \times x^2 = 4x^2 + 2x^3$, donc $\frac{dz}{dx} = 8x + 6x^2$, qui vaut $8 + 6 = 14$ en $x = 1$. ✔️
 
 **Partie B.**
-1. $w$ et $b$ sont reliés à $\hat{y}_1$ et à $\hat{y}_2$ ; $\hat{y}_1$ et $\hat{y}_2$ sont reliés à $L$. Dérivées locales : $\frac{\partial \hat{y}_i}{\partial w} = x_i$, $\frac{\partial \hat{y}_i}{\partial b} = 1$, $\frac{\partial L}{\partial \hat{y}_i} = 2(\hat{y}_i - y_i)$.
+1. $w$ et $b$ sont reliés à $\hat y_1$ et à $\hat y_2$ ; $\hat y_1$ et $\hat y_2$ sont reliés à $L$. Dérivées locales : $\frac{\partial \hat y_i}{\partial w} = x_i$, $\frac{\partial \hat y_i}{\partial b} = 1$, $\frac{\partial L}{\partial \hat y_i} = 2(\hat y_i - y_i)$.
 2. Un terme par chemin :
 
-$$\frac{\partial L}{\partial w} = 2(\hat{y}_1 - y_1)\,x_1 + 2(\hat{y}_2 - y_2)\,x_2 \qquad \frac{\partial L}{\partial b} = 2(\hat{y}_1 - y_1) + 2(\hat{y}_2 - y_2)$$
+$$\frac{\partial L}{\partial w} = 2(\hat y_1 - y_1) \cdot x_1 + 2(\hat y_2 - y_2) \cdot x_2 \qquad \frac{\partial L}{\partial b} = 2(\hat y_1 - y_1) + 2(\hat y_2 - y_2)$$
 
-3. En $w = 1$, $b = 0$ : $\hat{y}_1 = 1$, $\hat{y}_2 = 2$, les écarts valent $1 - 3 = -2$ et $2 - 4 = -2$, et $L = 4 + 4 = 8$.
-$\frac{\partial L}{\partial w} = 2(-2)(1) + 2(-2)(2) = $ **−12** et $\frac{\partial L}{\partial b} = 2(-2) + 2(-2) = $ **−8**.
-4. $w \leftarrow 1 - 0{,}1 \times (-12) = $ **2,2** et $b \leftarrow 0 - 0{,}1 \times (-8) = $ **0,8**. Nouvelles prédictions : $\hat{y}_1 = 3{,}0$ et $\hat{y}_2 = 5{,}2$ ; $L = 0^2 + 1{,}2^2 = $ **1,44** : la loss a bien baissé (de 8 à 1,44). Les deux dérivées étaient négatives (le modèle prédisait trop bas), donc le pas a **augmenté** $w$ et $b$.
-5. Parce qu'on parcourt le graphe **à l'envers**, de la loss vers les poids : on calcule d'abord $\frac{\partial L}{\partial \hat{y}_i}$ à la sortie, puis on remonte arête par arête en multipliant par les dérivées locales ; chaque résultat intermédiaire sert à tous les chemins qui passent par ce nœud, au lieu d'être recalculé pour chaque poids (ch. 18).
+3. En $w = 1$, $b = 0$ : $\hat y_1 = 1$, $\hat y_2 = 2$, les écarts valent $1 - 3 = -2$ et $2 - 4 = -2$, et $L = 4 + 4 = 8$.
+$\frac{\partial L}{\partial w} = 2(-2)(1) + 2(-2)(2) =$ **−12** et $\frac{\partial L}{\partial b} = 2(-2) + 2(-2) =$ **−8**.
+4. $w \leftarrow 1 - 0{,}1 \times (-12) =$ **2,2** et $b \leftarrow 0 - 0{,}1 \times (-8) =$ **0,8**. Nouvelles prédictions : $\hat y_1 = 3{,}0$ et $\hat y_2 = 5{,}2$ ; $L = 0^2 + 1{,}2^2 =$ **1,44** : la loss a bien baissé (de 8 à 1,44). Les deux dérivées étaient négatives (le modèle prédisait trop bas), donc le pas a **augmenté** $w$ et $b$.
+5. Parce qu'on parcourt le graphe **à l'envers**, de la loss vers les poids : on calcule d'abord $\frac{\partial L}{\partial \hat y_i}$ à la sortie, puis on remonte arête par arête en multipliant par les dérivées locales ; chaque résultat intermédiaire sert à tous les chemins qui passent par ce nœud, au lieu d'être recalculé pour chaque poids (ch. 18).
 
 **Critères** : un terme par chemin, un produit le long de chaque chemin ; les valeurs numériques vérifiées par un calcul direct (A3) ou par la baisse de la loss (B4).
 **Erreurs fréquentes** : un seul chemin en A (10 au lieu de 14 : le chemin par $v$ est oublié) ; oublier le facteur $x_i$ sur les chemins vers $w$ en B (on trouve −8, la même valeur que $\frac{\partial L}{\partial b}$) ; ajouter le gradient au lieu de le soustraire en B4 (la loss monte au lieu de baisser).
@@ -646,7 +646,7 @@ $\frac{\partial L}{\partial w} = 2(-2)(1) + 2(-2)(2) = $ **−12** et $\frac{\pa
 
 ### Ex 0B.30 — Fermi : combien de multiplications dans un produit matriciel ? 🧮
 
-1. $60\,000 \times 784 \times 128 \approx 6 \times 10^4 \times 8 \times 10^2 \times 1{,}3 \times 10^2 \approx 6 \times 10^9$ multiplications (exactement 6 021 120 000) : de l'ordre de $10^{10}$.
+1. $60\ 000 \times 784 \times 128 \approx 6 \times 10^4 \times 8 \times 10^2 \times 1{,}3 \times 10^2 \approx 6 \times 10^9$ multiplications (exactement 6 021 120 000) : de l'ordre de $10^{10}$.
 2. Temps = multiplications / vitesse :
    - boucle Python ($10^7$ par seconde) : $6 \times 10^2$ s, soit **une dizaine de minutes** ;
    - bibliothèque optimisée ($10^{10}$ à $10^{11}$ par seconde) : **0,06 à 0,6 s** ;
@@ -658,7 +658,7 @@ $\frac{\partial L}{\partial w} = 2(-2)(1) + 2(-2)(2) = $ **−12** et $\frac{\pa
 5. La loss est un **nombre** ; la rétropropagation part d'elle et multiplie, étape par étape, un **vecteur** de dérivées par les dérivées locales de chaque couche (des matrices) : comme $\mathbf{A}(\mathbf{B}(\mathbf{C}\mathbf{v}))$, on enchaîne des produits matrice-vecteur, sans jamais former le produit des matrices entre elles. C'est ce qui rend le calcul du gradient du même ordre de coût qu'une passe avant, environ deux à trois fois plus, quel que soit le nombre de poids (ch. 18). Tu le mesureras en 0B.54.
 
 **Critères** : les ordres de grandeur sont justes à un facteur 10 près ; l'associativité est citée en 4 ; en 5, l'idée « partir d'un scalaire, faire des produits matrice-vecteur » est présente.
-**Erreurs fréquentes** : compter les éléments du résultat, $60\,000 \times 128$, au lieu des multiplications (784 fois trop peu : chaque élément en coûte 784) ; diviser la vitesse par le nombre de multiplications au lieu de l'inverse ; croire en 3 que les deux ordres coûtent pareil, puisque le résultat est le même.
+**Erreurs fréquentes** : compter les éléments du résultat, $60\ 000 \times 128$, au lieu des multiplications (784 fois trop peu : chaque élément en coûte 784) ; diviser la vitesse par le nombre de multiplications au lieu de l'inverse ; croire en 3 que les deux ordres coûtent pareil, puisque le résultat est le même.
 **Variante** : une couche dense de 4096 entrées et 4096 sorties traite une séquence de 1000 tokens, soit un produit $(1000, 4096) \times (4096, 4096)$. Combien de multiplications, et combien de temps sur un GPU à $10^{13}$ multiplications par seconde ? (Environ $1{,}7 \times 10^{10}$, car $4096^2 \approx 1{,}7 \times 10^7$ ; soit environ 2 ms.)
 
 ### Ex 0B.31 — Le gradient expliqué à un randonneur dans le brouillard 🗣️
@@ -686,8 +686,8 @@ Ce qui s'affiche :
 1. La moyenne : $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$
 2. Un neurone : $z = \mathbf{w} \cdot \mathbf{x} + b$
 3. La sigmoïde : $\sigma(x) = \frac{1}{1 + e^{-x}}$
-4. Un pas de descente de gradient : $\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$
-5. La matrice de 0B.21 : $\mathbf{M} = \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix}$
+4. Un pas de descente de gradient : $\mathbf{x} \leftarrow \mathbf{x} - \eta \cdot \nabla f(\mathbf{x})$
+5. La matrice de 0B.21 : $\mathbf{M} = \begin{pmatrix} 3 & 1 \cr 4 & 2 \end{pmatrix}$
 
 **Erreurs fréquentes** : `e^-x` (seul le `-` passe en exposant : écris `e^{-x}`) ; `\frac 1 1+e^{-x}` (sans accolades, seul le premier caractère est pris) ; une matrice sans `\\` entre les lignes ; un `$$` non refermé, qui transforme tout le reste du fichier en formule.
 **Astuce** : sur GitHub, une formule entre `$` qui commence ou finit par une espace (`$ x $`) ne s'affiche pas toujours ; colle les `$` à la formule.
@@ -790,7 +790,7 @@ a) **−7** · b) **[4,61 ; 7,5 ; 4]** · c) **−0,277** · d) **True** (écart
 
 ### Ex 0B.41 — Distance ou similarité cosinus : l'effet de la longueur 🔬
 a) **"mixed"** · b) **"penguins_long"** · c) **"penguins_long"** · d) **True** · e) **16,79**.
-**Analyse (modèle)** : « La distance dépend de la longueur du texte : répéter la requête $k$ fois l'éloigne ou la rapproche du texte long, alors que le sujet ne change pas. La similarité cosinus ne regarde que les proportions des mots (la direction du vecteur) : elle reste 0,985 pour tout $k$. Pour comparer des textes de longueurs différentes, on prend donc la similarité cosinus, ou la distance entre vecteurs normalisés, qui donne le même classement ($\|\mathbf{a} - \mathbf{b}\|^2 = 2 - 2\cos$, 0B.19). »
+**Analyse (modèle)** : « La distance dépend de la longueur du texte : répéter la requête $k$ fois l'éloigne ou la rapproche du texte long, alors que le sujet ne change pas. La similarité cosinus ne regarde que les proportions des mots (la direction du vecteur) : elle reste 0,985 pour tout $k$. Pour comparer des textes de longueurs différentes, on prend donc la similarité cosinus, ou la distance entre vecteurs normalisés, qui donne le même classement ($\Vert\mathbf{a} - \mathbf{b}\Vert^2 = 2 - 2\cos$, 0B.19). »
 **Remarque** : la distance à `penguins_long` diminue d'abord ($k = 1$ à 3), puis augmente : `3 * query` $= (6, 3, 3, 0, 0, 0)$ est le plus proche de $(6, 4, 3, 0, 1, 0)$.
 **Erreurs fréquentes** : « penguins_long » en a (`max` au lieu de `min` : le plus proche est à la plus **petite** distance) ; « matrices_short » en b (`min` au lieu de `max`) ; en c, ne normaliser que la requête, ce qui désigne « matrices_short » : il faut diviser **chaque** vecteur par sa norme.
 **Variante** : divise plutôt chaque vecteur par la **somme** de ses composantes, puis cherche le document le plus proche en distance. (« penguins_long », à 0,113, contre 0,596 pour « mixed » et 0,842 pour « matrices_short » : on passe des nombres d'occurrences aux fréquences des mots, et cette normalisation enlève, elle aussi, l'effet de la longueur.)
@@ -813,12 +813,12 @@ def matmul(A, B):
     return [[dot(row, column) for column in columns] for row in A]
 ```
 **Erreurs fréquentes** : vérifier les formes **après** le calcul (un `IndexError` ou un résultat faux avant l'erreur attendue) ; échanger les rôles des lignes et des colonnes (on obtient $\mathbf{B}^\top\mathbf{A}^\top$ ou une erreur) ; une triple boucle correcte mais qui oublie de convertir en `float`.
-**Variante** : écris `matmul` avec trois boucles imbriquées sur `i`, `j` et `k`, d'après $(\mathbf{A}\mathbf{B})_{ij} = \sum_k A_{ik} B_{kj}$, sans `transpose` ni `dot`, et compte les multiplications de `matmul(B20, A20)`. (12, soit $m\,n\,p = 2 \times 3 \times 2$, pour le même résultat, `[[2.0, 3.0], [13.0, 7.0]]`.)
+**Variante** : écris `matmul` avec trois boucles imbriquées sur `i`, `j` et `k`, d'après $(\mathbf{A}\mathbf{B})_ {ij} = \sum_k A_{ik} B_{kj}$, sans `transpose` ni `dot`, et compte les multiplications de `matmul(B20, A20)`. (12, soit $m \cdot n \cdot p = 2 \times 3 \times 2$, pour le même résultat, `[[2.0, 3.0], [13.0, 7.0]]`.)
 
 ### Ex 0B.44 — AB = BA ? (AB)ᵀ = BᵀAᵀ ? Prédire, puis tester 🔮
 a) **False** · b) **False** · c) **True** · d) **True** · e) **True** · f) **True**.
 **Pourquoi** : le produit matriciel n'est pas commutatif (a), mais il est associatif (d) et distributif (e). La transposée d'un produit inverse l'ordre (c) : avec des formes $(m, n)$ et $(n, p)$, $\mathbf{A}^\top\mathbf{B}^\top$ n'existe même pas en général (b). Deux matrices diagonales commutent (f) : le produit multiplie simplement les éléments diagonaux deux à deux.
-**À retenir** : un seul contre-exemple réfute une règle ; des milliers d'exemples ne la démontrent pas, mais la démonstration de c se fait en une ligne avec la formule $(\mathbf{A}\mathbf{B})_{ij} = \sum_k A_{ik} B_{kj}$.
+**À retenir** : un seul contre-exemple réfute une règle ; des milliers d'exemples ne la démontrent pas, mais la démonstration de c se fait en une ligne avec la formule $(\mathbf{A}\mathbf{B})_ {ij} = \sum_k A_{ik} B_{kj}$.
 **Erreurs fréquentes** : True en a (les nombres commutent, les matrices en général non) ; True en b (la transposée d'un produit **inverse** l'ordre) ; False en d ou en f (l'associativité ne change que le coût du calcul, 0B.30 ; deux matrices diagonales commutent, car leur produit multiplie les éléments diagonaux deux à deux).
 **Variante** : que vaut $(\mathbf{A}\mathbf{B}\mathbf{C})^\top$ ? ($\mathbf{C}^\top\mathbf{B}^\top\mathbf{A}^\top$ : lis $\mathbf{A}\mathbf{B}\mathbf{C}$ comme $(\mathbf{A}\mathbf{B})\mathbf{C}$, ce que permet d, et applique c deux fois : $\mathbf{C}^\top(\mathbf{A}\mathbf{B})^\top = \mathbf{C}^\top\mathbf{B}^\top\mathbf{A}^\top$. L'ordre de tous les facteurs s'inverse ; 1 000 essais aléatoires, comme dans l'expérience, ne trouvent aucun contre-exemple.)
 
@@ -838,7 +838,7 @@ a) **2,0** · b) **[[1, −0,5], [−2, 1,5]]** · c) **[2 ; −1]** · d) **`Li
 
 ### Ex 0B.47 — Pentes numériques : vérifier tes dérivées à la main 🔨
 a) **12,0000** · b) les sept dérivées coïncident avec la pente (écarts inférieurs à $10^{-8}$) · c) **8,155**.
-**Les dérivées attendues** : $(x^2 + 2x)e^x$ ; $\ln x + 1$ ; $\frac{-2}{(x - 1)^2}$ ; $2e^{2x + 1}$ ; $\frac{2x}{x^2 + 1}$ ; $-x\,e^{-x^2/2}$ ; $\frac{2 \ln x}{x}$. Toute forme équivalente passe (par exemple $2x e^x + x^2 e^x$).
+**Les dérivées attendues** : $(x^2 + 2x)e^x$ ; $\ln x + 1$ ; $\frac{-2}{(x - 1)^2}$ ; $2e^{2x + 1}$ ; $\frac{2x}{x^2 + 1}$ ; $-x \cdot e^{-x^2/2}$ ; $\frac{2 \ln x}{x}$. Toute forme équivalente passe (par exemple $2x e^x + x^2 e^x$).
 **Pourquoi la pente centrée** : elle est plus précise que le taux d'accroissement simple (fiche §101.5.1) ; le ch. 5 explique pourquoi, et comment choisir $h$.
 **Erreurs fréquentes** : donner la **valeur** trouvée en 0B.22 au lieu de la **formule** (`lambda x: 8.155`) : la vérification la compare en neuf points et la refuse.
 **Variante** : mets volontairement une dérivée fausse dans `derivatives`, `lambda x: 2 * np.exp(2 * x)` pour 0B.23 b (le $+1$ de l'exposant est oublié), et lis le message de la vérification. (Elle la refuse dès le premier point, $x = -1$ : ta formule y vaut 0,27067, la pente 0,73576, un facteur $e$ d'écart. Essayer une vérification sur une erreur connue, c'est s'assurer qu'elle sait dire non.)
@@ -878,15 +878,15 @@ a) **0,168** · b) **[0,001 ; 0,013]** · c) **[0,190 ; 0,179 ; 0,168]** · d) *
 
 ### Ex 0B.53 — Espérance et variance : le calcul exact contre la simulation 🔨
 a) **1,2** · b) **2,16** · c) **19,44** · d) **[1,20 ; 2,14]** · e) **4,27** · f) **8,58**.
-**Pourquoi** : la simulation retrouve l'espérance et la variance à peu près, et l'écart diminue comme $\frac{1}{\sqrt{n}}$ quand le nombre de tirages grandit. Pour deux variables **indépendantes**, les variances s'additionnent : $2{,}16 + 2{,}16 = 4{,}32$, et la simulation donne 4,27 (démonstration au ch. 16). Pour $X + X = 2X$, $\mathrm{Var}(2X) = 4\,\mathrm{Var}(X) = 8{,}64$ : les deux termes varient ensemble, les variances ne s'additionnent plus. L'espérance, elle, s'additionne toujours.
+**Pourquoi** : la simulation retrouve l'espérance et la variance à peu près, et l'écart diminue comme $\frac{1}{\sqrt{n}}$ quand le nombre de tirages grandit. Pour deux variables **indépendantes**, les variances s'additionnent : $2{,}16 + 2{,}16 = 4{,}32$, et la simulation donne 4,27 (démonstration au ch. 16). Pour $X + X = 2X$, $\mathrm{Var}(2X) = 4\ \mathrm{Var}(X) = 8{,}64$ : les deux termes varient ensemble, les variances ne s'additionnent plus. L'espérance, elle, s'additionne toujours.
 **Erreurs fréquentes** : oublier le carré de $\mathbb{E}[X]$ (2,4 en b) ; donner les valeurs théoriques à la place des valeurs simulées en d à f ; tirer `x` et `y` dans un autre ordre que celui de l'énoncé.
-**Variante** : que vaut la variance de `x - y` ? (Environ 4,30 ici, proche de $2{,}16 + 2{,}16 = 4{,}32$ : pour des variables indépendantes, les variances s'additionnent aussi pour une **différence**, car $\mathrm{Var}(-Y) = (-1)^2\,\mathrm{Var}(Y)$. La différence de deux mesures indépendantes est plus dispersée que chacune d'elles.)
+**Variante** : que vaut la variance de `x - y` ? (Environ 4,30 ici, proche de $2{,}16 + 2{,}16 = 4{,}32$ : pour des variables indépendantes, les variances s'additionnent aussi pour une **différence**, car $\mathrm{Var}(-Y) = (-1)^2\ \mathrm{Var}(Y)$. La différence de deux mesures indépendantes est plus dispersée que chacune d'elles.)
 
 ### Ex 0B.54 — L'ordre des produits : calculer A·B·C·v des dizaines de fois plus vite 🏆
 a) **True** · b) **[2 001 000 000 ; 3 000 000]** · c) un gain de l'ordre de 50 sur la machine de test (30 à 100 selon les machines) : objectif atteint · e) **[42 795 008 ; 7 137 280]**.
 **Démarche** : de droite à gauche, $\mathbf{C}\mathbf{v}$ est un vecteur, donc chacun des trois produits est un produit matrice-vecteur ($n^2$ multiplications) ; de gauche à droite, on forme deux produits de matrices ($n^3$ chacun).
 **d) Pourquoi le gain en temps (≈ 50) est plus petit que le gain en multiplications (≈ 670)** : un produit matrice-vecteur lit toute la matrice (8 Mo pour $1000 \times 1000$) pour ne faire qu'une multiplication par nombre lu : il est limité par la vitesse de la mémoire. Un produit matriciel réutilise chaque nombre lu des centaines de fois et fait tourner le processeur à plein régime.
-**e)** Regrouper les poids divise le coût par 6 : un réseau **linéaire** de trois couches équivaut à une seule matrice $\mathbf{W}_1\mathbf{W}_2\mathbf{W}_3$ de forme $(784, 10)$ ; empiler des couches linéaires n'apporte donc rien. Avec une activation $f$ entre les couches, $f(\mathbf{X}\mathbf{W}_1)\mathbf{W}_2 \neq \mathbf{X}(\mathbf{W}_1\mathbf{W}_2)$ : on ne peut plus regrouper, et c'est la non-linéarité qui donne sa puissance au réseau (ch. 16 et 17).
+**e)** Regrouper les poids divise le coût par 6 : un réseau **linéaire** de trois couches équivaut à une seule matrice $\mathbf W_1\mathbf W_2\mathbf W_3$ de forme $(784, 10)$ ; empiler des couches linéaires n'apporte donc rien. Avec une activation $f$ entre les couches, $f(\mathbf{X}\mathbf W_1)\mathbf W_2 \neq \mathbf{X}(\mathbf W_1\mathbf W_2)$ : on ne peut plus regrouper, et c'est la non-linéarité qui donne sa puissance au réseau (ch. 16 et 17).
 **En ML** : la rétropropagation part d'un nombre, la loss, et n'enchaîne que des produits vecteur-matrice, comme $\mathbf{A}(\mathbf{B}(\mathbf{C}\mathbf{v}))$ : c'est ce qui rend le calcul du gradient du même ordre de coût qu'une passe avant (ch. 18, et 0B.30).
-**Erreurs fréquentes** : `A @ B @ C @ v` sans parenthèses pour `right_to_left` (`@` se calcule de gauche à droite : c'est encore $((\mathbf{A}\mathbf{B})\mathbf{C})\mathbf{v}$, et le gain est nul) ; compter un produit matrice-vecteur comme $n^3$ dans `chain_costs` (on trouve [2 001 000 000 ; 3 000 000 000]) : un vecteur `(n,)` compte comme $(n, 1)$ ; en e, enchaîner les formes de départ au lieu des formes intermédiaires (après $\mathbf{X}\mathbf{W}_1$, le résultat a la forme $(64, 512)$).
-**Variante** : calcule le coût des cinq façons de placer les parenthèses dans $\mathbf{X}\mathbf{W}_1\mathbf{W}_2\mathbf{W}_3$ (e). Laquelle est la meilleure, laquelle la pire ? (La meilleure est celle de e, $\mathbf{X}(\mathbf{W}_1(\mathbf{W}_2\mathbf{W}_3))$, avec 7 137 280 multiplications ; la pire, $(\mathbf{X}(\mathbf{W}_1\mathbf{W}_2))\mathbf{W}_3$, en demande 231 538 688, 32 fois plus. `np.linalg.multi_dot([X, W1, W2, W3])` fait ce calcul et choisit l'ordre tout seul ; sur $\mathbf{A}\mathbf{B}\mathbf{C}\mathbf{v}$, il choisit les trois produits matrice-vecteur de ton `right_to_left`, et sur la machine du corrigé il va à peu près aussi vite.)
+**Erreurs fréquentes** : `A @ B @ C @ v` sans parenthèses pour `right_to_left` (`@` se calcule de gauche à droite : c'est encore $((\mathbf{A}\mathbf{B})\mathbf{C})\mathbf{v}$, et le gain est nul) ; compter un produit matrice-vecteur comme $n^3$ dans `chain_costs` (on trouve [2 001 000 000 ; 3 000 000 000]) : un vecteur `(n,)` compte comme $(n, 1)$ ; en e, enchaîner les formes de départ au lieu des formes intermédiaires (après $\mathbf{X}\mathbf W_1$, le résultat a la forme $(64, 512)$).
+**Variante** : calcule le coût des cinq façons de placer les parenthèses dans $\mathbf{X}\mathbf W_1\mathbf W_2\mathbf W_3$ (e). Laquelle est la meilleure, laquelle la pire ? (La meilleure est celle de e, $\mathbf{X}(\mathbf W_1(\mathbf W_2\mathbf W_3))$, avec 7 137 280 multiplications ; la pire, $(\mathbf{X}(\mathbf W_1\mathbf W_2))\mathbf W_3$, en demande 231 538 688, 32 fois plus. `np.linalg.multi_dot([X, W1, W2, W3])` fait ce calcul et choisit l'ordre tout seul ; sur $\mathbf{A}\mathbf{B}\mathbf{C}\mathbf{v}$, il choisit les trois produits matrice-vecteur de ton `right_to_left`, et sur la machine du corrigé il va à peu près aussi vite.)

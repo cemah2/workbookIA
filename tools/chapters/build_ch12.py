@@ -839,7 +839,7 @@ wb.record("12.13c", "D", mistakes={"le maximum d'AveOccup vient d'un point aberr
             "ne sort que si elle dépasse le minimum ou le maximum de 16 500 districts, ce qui n'arrive qu'aux "
             "extrêmes des features à longue traîne (`AveRooms`, `AveBedrms`, `Population`, `AveOccup`) ou aux bords "
             "de la carte. `MedInc` et `HouseAge` ne sortent jamais : leurs valeurs sont **plafonnées** (un revenu de "
-            "15, soit 150 000 $, et 52 ans, data card), avec 49 districts au plafond de `MedInc` et 1 273 à celui de "
+            "15, soit 150 000 dollars, et 52 ans, data card), avec 49 districts au plafond de `MedInc` et 1 273 à celui de "
             "`HouseAge`, si bien que l'entraînement en contient toujours. Côté minimum, `MedInc` a aussi un plancher (0,4999, 12 districts) ; "
             "`HouseAge` = 1 ne concerne que 4 districts, tous dans le test une fois sur 600 environ : ici, jamais "
             "sur ces 200 découpages. Enfin, le maximum d'`AveOccup` (1 243 personnes par ménage, une résidence collective) écrase "
@@ -1697,7 +1697,7 @@ with wb.attempt("12.28"):
 
 WIDGET_ANGLE_MD = ("**Manipulation (fournie, rien à rendre) : la droite qui tourne, sur `CLOUD_22`.** Fais tourner la "
                    "droite et regarde $\\mathbf{u}$, la variance des projections $\\mathbf{u}^\\top\\boldsymbol{\\Sigma}"
-                   "\\,\\mathbf{u}$ et la part de la variance totale qu'elle garde ; puis décoche « standardized » : "
+                   "\\mathbf{u}$ et la part de la variance totale qu'elle garde ; puis décoche « standardized » : "
                    "l'angle du maximum change, et la part gardée aussi. Sans curseurs (GitHub, notebook de solutions), "
                    "la grille montre quatre angles sur le nuage standardisé.")
 
@@ -1763,7 +1763,7 @@ wb.record("12.22c", angle_22, decimals=2,
                     "c'est l'angle de la direction de plus petite variance : np.linalg.eigh range les valeurs propres par ordre croissant": 135.0})''',
        note="Après une standardisation, les deux features ont la même variance : l'axe horizontal garde exactement "
             "la moitié de la variance totale (a : 0,5). La matrice de covariance s'écrit alors "
-            "$\\begin{pmatrix} 1 & r \\\\ r & 1 \\end{pmatrix}$ ($r$ la corrélation), dont les vecteurs propres sont "
+            "$\\begin{pmatrix} 1 & r \\cr r & 1 \\end{pmatrix}$ ($r$ la corrélation), dont les vecteurs propres sont "
             "toujours $(1, 1)/\\sqrt{2}$ et $(1, -1)/\\sqrt{2}$, de valeurs propres $1 + r$ et $1 - r$ : l'axe "
             "principal est à 45° pour toute corrélation positive (c), à 135° pour une corrélation négative, et il "
             "garde la part $(1 + r)/2$ (b : environ 0,90, avec $r \\approx 0{,}80$). En dimension 2, une PCA de "
@@ -1921,7 +1921,7 @@ Dans tes notes : pourquoi `drop="first"` est-il utile à une régression linéai
 - `fit` apprend `mean_`, `components_` (une direction unitaire par ligne, rangées par variance décroissante), `explained_variance_` (ddof = 1), `explained_variance_ratio_` (la variance de chaque composante gardée divisée par la variance **totale**, celle de toutes les composantes), `singular_values_`, `n_components_` et `n_features_in_` ;
 - le **signe** de chaque composante est fixé : sa coordonnée de plus grande valeur absolue est positive (les tests l'éprouvent sur des composantes dont la somme des coordonnées est négative) ;
 - `n_components` : `None` garde $\min(n, p)$ composantes ; un entier $k$ entre 1 et $\min(n, p)$ en garde $k$ ; un réel strictement entre 0 et 1 garde le plus petit $k$ dont la part cumulée est **strictement** supérieure à ce réel ; toute autre valeur lève une `ValueError` (refuser un booléen n'est pas exigé) ; les tests utilisent toujours au moins 2 exemples ;
-- `transform(X)` rend $(X - \mu)\,W_k^\top$, divisé colonne par colonne par $\sqrt{\lambda_j}$ si `whiten=True` ; `inverse_transform(Z)` défait le whitening puis rend $Z\,W_k + \mu$ ; `ValueError` si `X` n'a pas `n_features_in_` colonnes ou si `Z` n'a pas `n_components_` colonnes ; `RuntimeError` avant `fit`. Le whitening d'une composante de variance nulle n'est pas testé.
+- `transform(X)` rend $(X - \mu) \cdot W_k^\top$, divisé colonne par colonne par $\sqrt{\lambda_j}$ si `whiten=True` ; `inverse_transform(Z)` défait le whitening puis rend $Z \cdot W_k + \mu$ ; `ValueError` si `X` n'a pas `n_features_in_` colonnes ou si `Z` n'a pas `n_components_` colonnes ; `RuntimeError` avant `fit`. Le whitening d'une composante de variance nulle n'est pas testé.
 
 La vérification essaie l'exemple de la docstring, compare ta PCA à celle de scikit-learn sur un nuage de 200 points en 5 dimensions, essaie `n_components=0.9`, puis lance les tests.
 
@@ -2586,7 +2586,7 @@ wb.record("12.29c", steps_29, mistakes={"les deux nombres sont dans l'ordre [fea
 wb.record("12.29d", same_optimum_29, mistakes={"une standardisation est une transformation affine de chaque feature : un modèle linéaire peut-il la compenser ?": False})''',
        note="Sur les features brutes, la surface de la MSE est une vallée très allongée : sa courbure est environ "
             "1 960 dans la direction de `HouseAge` (des nombres autour de 29, au carré) et 0,18 dans la plus plate, un "
-            "rapport de 10 000. Le learning rate doit rester sous $2/1\\,960 \\approx 0{,}00102$ pour ne pas diverger dans la "
+            "rapport de 10 000. Le learning rate doit rester sous $2/1\\ 960 \\approx 0{,}00102$ pour ne pas diverger dans la "
             "direction raide ; avec lui, la direction plate avance d'un pas minuscule, et il faut environ 2 300 pas "
             "pour approcher la plus petite MSE à 0,1 % près. Standardisées, les features donnent une cuvette presque "
             "ronde (courbures 1,8 à 2,2) : un learning rate de 0,3 convient, et 6 pas suffisent. La plus petite MSE "
@@ -2888,12 +2888,12 @@ def objectives_cell() -> list:
                "l'entraînement, `transform` partout.\n"
                "- Réduire et visualiser des données en grande dimension (PCA, t-SNE, UMAP), et mesurer les fuites "
                "dues au prétraitement.\n\n"
-               "**Rappel express.** Min-max : $x' = a + (b - a)\\,\\frac{x - \\min}{\\max - \\min}$ ; "
-               "standardisation : $z = \\frac{x - \\mu}{\\sigma}$ (ddof = 0), inverse $x = z\\,\\sigma + \\mu$ ; "
-               "covariance : $\\boldsymbol{\\Sigma} = \\frac{1}{n - 1}\\mathbf{X}_c^\\top\\mathbf{X}_c$ ; variance des "
-               "projections sur $\\mathbf{u}$ unitaire : $\\mathbf{u}^\\top\\boldsymbol{\\Sigma}\\,\\mathbf{u}$ ; PCA : "
-               "$\\mathbf{Z} = (\\mathbf{X} - \\boldsymbol{\\mu})\\,\\mathbf{W}_k^\\top$, "
-               "$\\hat{\\mathbf{X}} = \\mathbf{Z}\\,\\mathbf{W}_k + \\boldsymbol{\\mu}$, part de variance expliquée "
+               "**Rappel express.** Min-max : $x' = a + (b - a) \\cdot \\frac{x - \\min}{\\max - \\min}$ ; "
+               "standardisation : $z = \\frac{x - \\mu}{\\sigma}$ (ddof = 0), inverse $x = z \\cdot \\sigma + \\mu$ ; "
+               "covariance : $\\boldsymbol{\\Sigma} = \\frac{1}{n - 1}\\mathbf X_c^\\top\\mathbf X_c$ ; variance des "
+               "projections sur $\\mathbf{u}$ unitaire : $\\mathbf{u}^\\top\\boldsymbol{\\Sigma}\\mathbf{u}$ ; PCA : "
+               "$\\mathbf{Z} = (\\mathbf{X} - \\boldsymbol{\\mu})\\mathbf W_k^\\top$, "
+               "$\\hat{\\mathbf{X}} = \\mathbf{Z}\\mathbf W_k + \\boldsymbol{\\mu}$, part de variance expliquée "
                "$\\lambda_j / \\sum_l \\lambda_l$. En Python : `sklearn.preprocessing` (`StandardScaler`, "
                "`MinMaxScaler`, `RobustScaler`, `OrdinalEncoder`, `OneHotEncoder`), `sklearn.impute.SimpleImputer`, "
                "`sklearn.decomposition.PCA`, `sklearn.pipeline.make_pipeline`, `np.linalg.svd`.")]

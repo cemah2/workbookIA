@@ -169,12 +169,12 @@ Relis « L'accord avec des humains : le kappa » (§211.2).
 </details>
 <details><summary>Indice 2</summary>
 
-$p_o$ : la part des colonnes égales. $p_e = \sum_k p_h(k)\,p_j(k)$ avec les parts de 0, 1 et 2 chez chacun. Kappa quadratique : $1 - \sum w_{ij} O_{ij} / \sum w_{ij} E_{ij}$, $w_{ij} = (i - j)^2$, $E_{ij} = p_h(i)\,p_j(j)$.
+$p_o$ : la part des colonnes égales. $p_e = \sum_k p_h(k) \cdot p_j(k)$ avec les parts de 0, 1 et 2 chez chacun. Kappa quadratique : $1 - \sum w_{ij} O_{ij} / \sum w_{ij} E_{ij}$, $w_{ij} = (i - j)^2$, $E_{ij} = p_h(i) \cdot p_j(j)$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Compte les colonnes où les deux notes coïncident : la colonne 1 (2 et 2) en est une, la 3 (1 et 2) non ; continue, puis divise par 10. Pour b), les parts de l'humain sont 0,3 / 0,2 / 0,5 ; calcule celles du juge, puis la somme des produits. Pour c), applique la formule. Pour d), le numérateur est la moyenne des $(h - j)^2$ sur les dix colonnes ; le dénominateur, la somme des $p_h(i)\,p_j(j)\,(i - j)^2$ sur les neuf cases. Pour e), quelle colonne a le plus grand $(h - j)^2$ ? Pour f), compte les 2 de chacun.
+a) Compte les colonnes où les deux notes coïncident : la colonne 1 (2 et 2) en est une, la 3 (1 et 2) non ; continue, puis divise par 10. Pour b), les parts de l'humain sont 0,3 / 0,2 / 0,5 ; calcule celles du juge, puis la somme des produits. Pour c), applique la formule. Pour d), le numérateur est la moyenne des $(h - j)^2$ sur les dix colonnes ; le dénominateur, la somme des $p_h(i) \cdot p_j(j) \cdot (i - j)^2$ sur les neuf cases. Pour e), quelle colonne a le plus grand $(h - j)^2$ ? Pour f), compte les 2 de chacun.
 
 </details>
 
@@ -210,7 +210,7 @@ Percentile linéaire : position $q \times (n - 1)$ dans la liste triée (indices
 </details>
 <details><summary>Indice 3</summary>
 
-a) Médiane de dix valeurs triées : la moyenne des valeurs d'indices 4 et 5 (1,0 et 1,1), soit 1,05. Pour b), position 0,95 × 9 = 8,55 : entre les valeurs d'indices 8 et 9. Pour c), 10 divisé par la somme des dix durées. Pour d), pose 10 000 × (900 × 0,15 + 60 × 0,60) / 10⁶. Pour e), pose $2 \times 16 \times 8 \times 64 \times 4\,096 \times 2$ octets, puis divise par $2^{20}$. Pour f), multiplie par 8 et divise par 1 024. Pour g), compare 8 / 2,4 à 1 / 1,0.
+a) Médiane de dix valeurs triées : la moyenne des valeurs d'indices 4 et 5 (1,0 et 1,1), soit 1,05. Pour b), position 0,95 × 9 = 8,55 : entre les valeurs d'indices 8 et 9. Pour c), 10 divisé par la somme des dix durées. Pour d), pose 10 000 × (900 × 0,15 + 60 × 0,60) / 10⁶. Pour e), pose $2 \times 16 \times 8 \times 64 \times 4\ 096 \times 2$ octets, puis divise par $2^{20}$. Pour f), multiplie par 8 et divise par 1 024. Pour g), compare 8 / 2,4 à 1 / 1,0.
 
 </details>
 

@@ -399,7 +399,7 @@ Pour cinq images aléatoires et leurs labels, changer un bit d'un pixel change t
 
 Un seul run ne dit pas si un écart de 0,5 point est réel ou dû à la graine. On répète le run avec $n$ graines, et l'on rapporte la moyenne $\bar a$ avec un **intervalle de confiance** :
 
-$$\bar a \pm t_{0{,}975;\,n-1}\,\frac{s}{\sqrt{n}}.$$
+$$\bar a \pm t_{0{,}975;\thinspace n-1} \cdot \frac{s}{\sqrt{n}}.$$
 
 > 🧮 **Rappel maths — l'intervalle de Student sur quelques graines** — La moyenne de $n$ runs a une **erreur type** $s/\sqrt{n}$ (ch. 2). Avec le vrai écart-type, on prendrait $\bar a \pm 1{,}96 \times$ l'erreur type (la loi normale) ; comme on l'estime sur $n$ valeurs, on remplace 1,96 par le quantile 97,5 % de la **loi de Student** à $n - 1$ degrés de liberté, plus grand quand $n$ est petit : 12,706 pour $n = 2$, 4,303 pour 3, 3,182 pour 4, 2,776 pour 5, 2,571 pour 6, 2,262 pour 10, puis il tend vers 1,96 (`scipy.stats.t.ppf(0.975, n - 1)`). La formule suppose des scores à peu près gaussiens ; le bootstrap du ch. 2 s'en passe, mais sur cinq ou six valeurs il est trop grossier.
 
@@ -792,7 +792,7 @@ Le message : « `torch.jit.script` is deprecated. Please switch to `torch.compil
 <details>
 <summary>La mémoire au chargement : deux copies des poids, et comment l'éviter</summary>
 
-ResNet-50 ($N = 25\,557\,032$) pèse 97,5 Mio en float32 (avec $1 \text{ Mio} = 2^{20}$ octets), plus les échelles de l'int8 et les 53 173 valeurs des buffers de ses batchnorms. `build_model()` alloue des poids aléatoires, puis `torch.load` en lit une seconde copie. Mesuré sur une couche de 25 millions de poids (95 Mio) : le pic monte de 193 Mio ; avec le modèle construit sur le device `meta` (des tenseurs sans mémoire), `torch.load(..., mmap=True)` et `load_state_dict(..., assign=True)`, d'environ 100 Mio.
+ResNet-50 ($N = 25\ 557\ 032$) pèse 97,5 Mio en float32 (avec $1 \text{ Mio} = 2^{20}$ octets), plus les échelles de l'int8 et les 53 173 valeurs des buffers de ses batchnorms. `build_model()` alloue des poids aléatoires, puis `torch.load` en lit une seconde copie. Mesuré sur une couche de 25 millions de poids (95 Mio) : le pic monte de 193 Mio ; avec le modèle construit sur le device `meta` (des tenseurs sans mémoire), `torch.load(..., mmap=True)` et `load_state_dict(..., assign=True)`, d'environ 100 Mio.
 
 </details>
 
@@ -805,7 +805,7 @@ ResNet-50 ($N = 25\,557\,032$) pèse 97,5 Mio en float32 (avec $1 \text{ Mio} = 
 >
 > <details><summary>Réponse</summary>
 >
-> **Non, environ 2,5 fois moins** : $15\,370 \times 1 + 2\,952 \times 4 \approx 27$ ko contre $18\,322 \times 4 \approx 73$ ko. Mesuré : le `state_dict` passe de 76 117 à 30 733 octets (avec les échelles et les en-têtes).
+> **Non, environ 2,5 fois moins** : $15\ 370 \times 1 + 2\ 952 \times 4 \approx 27$ ko contre $18\ 322 \times 4 \approx 73$ ko. Mesuré : le `state_dict` passe de 76 117 à 30 733 octets (avec les échelles et les en-têtes).
 >
 > </details>
  La quantification **statique** calibre aussi les activations, et peut quantifier les convolutions.
@@ -893,9 +893,9 @@ Chaque terme est positif ou nul (les deux facteurs ont le même signe).
 > **≈ 0,041** : $(-0{,}1)(-0{,}223) + (0{,}1)(0{,}182) = 0{,}022 + 0{,}018$. Les deux termes sont positifs : un écart dans un sens ne compense pas l'autre.
 >
 > </details>
- Le PSI est la **divergence KL symétrisée** du ch. 6 : en développant, $\operatorname{PSI} = D_{\text{KL}}(p \,\|\, q) + D_{\text{KL}}(q \,\|\, p)$.
+ Le PSI est la **divergence KL symétrisée** du ch. 6 : en développant, $\operatorname{PSI} = D_{\text{KL}}(p \parallel q) + D_{\text{KL}}(q \parallel p)$.
 
-**Exemple.** On découpe la luminosité moyenne des images en $K = 5$ intervalles par les quintiles de la référence : $q_k = 0{,}2$ partout. Cette semaine, la production remplit les intervalles avec les parts 0,10 ; 0,15 ; 0,20 ; 0,25 et 0,30 : les images sont plus claires. Les contributions valent $(0{,}10 - 0{,}2)\ln\frac{0{,}10}{0{,}2} = 0{,}0693$, puis 0,0144 ; 0 ; 0,0112 et 0,0405 : le PSI vaut **0,135** ($D_{\text{KL}}(p\,\|\,q) = 0{,}0650$ plus $D_{\text{KL}}(q\,\|\,p) = 0{,}0704$). Les intervalles où la part a le plus changé en proportion pèsent le plus.
+**Exemple.** On découpe la luminosité moyenne des images en $K = 5$ intervalles par les quintiles de la référence : $q_k = 0{,}2$ partout. Cette semaine, la production remplit les intervalles avec les parts 0,10 ; 0,15 ; 0,20 ; 0,25 et 0,30 : les images sont plus claires. Les contributions valent $(0{,}10 - 0{,}2)\ln\frac{0{,}10}{0{,}2} = 0{,}0693$, puis 0,0144 ; 0 ; 0,0112 et 0,0405 : le PSI vaut **0,135** ($D_{\text{KL}}(p \parallel q) = 0{,}0650$ plus $D_{\text{KL}}(q \parallel p) = 0{,}0704$). Les intervalles où la part a le plus changé en proportion pèsent le plus.
 
 ![À gauche, les parts de la référence (0,20 partout) et de la production (0,10 à 0,30) ; à droite, la contribution de chaque intervalle au PSI, de somme 0,135](figures/psi.png)
 

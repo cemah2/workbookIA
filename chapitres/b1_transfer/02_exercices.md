@@ -181,22 +181,22 @@ Six images de référence ont pour embeddings (en dimension 3, pour le calcul à
 
 | Vecteur | Embedding | Classe |
 |---|---|---|
-| $\mathbf{e}_0$ | $(3, 0, 4)$ | oiseau |
-| $\mathbf{e}_1$ | $(0, 3, 4)$ | avion |
-| $\mathbf{e}_2$ | $(16, 2, 8)$ | avion |
-| $\mathbf{e}_3$ | $(2, 1, 2)$ | oiseau |
-| $\mathbf{e}_4$ | $(1, 0, 0)$ | avion |
-| $\mathbf{e}_5$ | $(0, 1, 1)$ | oiseau |
+| $\mathbf e_0$ | $(3, 0, 4)$ | oiseau |
+| $\mathbf e_1$ | $(0, 3, 4)$ | avion |
+| $\mathbf e_2$ | $(16, 2, 8)$ | avion |
+| $\mathbf e_3$ | $(2, 1, 2)$ | oiseau |
+| $\mathbf e_4$ | $(1, 0, 0)$ | avion |
+| $\mathbf e_5$ | $(0, 1, 1)$ | oiseau |
 
 On classe l'image $\mathbf{q} = (1, 2, 2)$. Règle de vote, celle de `KNeighborsClassifier` de scikit-learn : chaque voisin vote pour sa classe, et **à égalité de votes, la classe qui vient la première dans l'ordre alphabétique** l'emporte (l'ordre de `classes_`), quelle que soit la distance des voisins.
 
-a) $\cos(\mathbf{q}, \mathbf{e}_5)$, à 3 décimales.
+a) $\cos(\mathbf{q}, \mathbf e_5)$, à 3 décimales.
 b) Le numéro du plus proche voisin de $\mathbf{q}$ au sens du cosinus.
 c) La classe prédite avec $k = 2$.
 d) La classe prédite avec $k = 3$.
 e) Le numéro du vecteur qui a le plus grand produit scalaire avec $\mathbf{q}$, sans normaliser.
-f) La distance euclidienne **au carré** entre $\mathbf{q}$ et $\mathbf{e}_1$, une fois les deux vecteurs ramenés à la norme 1, à 3 décimales.
-g) Vrai ou faux : si l'on divise seulement $\mathbf{e}_2$ par sa norme, le vecteur de plus grand produit scalaire avec $\mathbf{q}$ (toujours sans normaliser les autres) devient le plus proche voisin au sens du cosinus.
+f) La distance euclidienne **au carré** entre $\mathbf{q}$ et $\mathbf e_1$, une fois les deux vecteurs ramenés à la norme 1, à 3 décimales.
+g) Vrai ou faux : si l'on divise seulement $\mathbf e_2$ par sa norme, le vecteur de plus grand produit scalaire avec $\mathbf{q}$ (toujours sans normaliser les autres) devient le plus proche voisin au sens du cosinus.
 
 Dans ta copie : pourquoi prend-on souvent un $k$ impair quand il y a deux classes ? Pourquoi la norme d'un embedding trompe-t-elle un classement par produit scalaire ?
 
@@ -204,8 +204,8 @@ Dans ta copie : pourquoi prend-on souvent un $k$ impair quand il y a deux classe
 **Objectif :** calculer le learning rate de chaque groupe de paramètres à chaque pas, pendant le warmup puis pendant la décroissance en cosinus.
 **Prérequis :** fiche §201.4 · ch. 19 (warmup et cosinus) · **Parcours :** M
 
-On fine-tune un ResNet en quatre groupes de paramètres : la tête ($\ell = 4$), `layer4` ($\ell = 3$), `layer3` ($\ell = 2$) et `layer2` ($\ell = 1$). Le learning rate de pointe du groupe $\ell$ est $\eta_\ell = \eta_{\text{tête}}\,\gamma^{L-\ell}$, avec $L = 4$, $\eta_{\text{tête}} = 10^{-3}$ et $\gamma = 0{,}3$. Le planning, appliqué à chaque groupe par `LambdaLR`, multiplie ce learning rate de pointe par
-$$f(t) = \begin{cases} \dfrac{t}{t_{\text{warmup}}} & \text{si } t < t_{\text{warmup}}, \\[2mm] \dfrac{1}{2}\left(1 + \cos\left(\pi\,\dfrac{t - t_{\text{warmup}}}{t_{\text{total}} - t_{\text{warmup}}}\right)\right) & \text{sinon,} \end{cases}$$
+On fine-tune un ResNet en quatre groupes de paramètres : la tête ($\ell = 4$), `layer4` ($\ell = 3$), `layer3` ($\ell = 2$) et `layer2` ($\ell = 1$). Le learning rate de pointe du groupe $\ell$ est $\eta_\ell = \eta_{\text{tête}} \cdot \gamma^{L-\ell}$, avec $L = 4$, $\eta_{\text{tête}} = 10^{-3}$ et $\gamma = 0{,}3$. Le planning, appliqué à chaque groupe par `LambdaLR`, multiplie ce learning rate de pointe par
+$$f(t) = \begin{cases} \dfrac{t}{t_{\text{warmup}}} & \text{si } t < t_{\text{warmup}}, \cr  \dfrac{1}{2}\left(1 + \cos\left(\pi \cdot \dfrac{t - t_{\text{warmup}}}{t_{\text{total}} - t_{\text{warmup}}}\right)\right) & \text{sinon,} \end{cases}$$
 avec $t_{\text{warmup}} = 5$ et $t_{\text{total}} = 105$ ; $t = 0, 1, 2, \dots$ est le numéro du pas. **Donne les learning rates en unités de $10^{-5}$** (par exemple, $10^{-3}$ s'écrit 100).
 
 a) Le learning rate de pointe de `layer2`, à 1 décimale.
@@ -246,9 +246,9 @@ Une image de CIFAR-10 et les quatre phrases « a photo of a {classe} » ont des 
 
 | Classe | (A) avion | (B) oiseau | (C) bateau | (D) camion |
 |---|---|---|---|---|
-| $\cos(\mathbf{u}_x, \mathbf{v}_c)$ | 0,24 | 0,30 | 0,28 | 0,19 |
+| $\cos(\mathbf u_x, \mathbf v_c)$ | 0,24 | 0,30 | 0,28 | 0,19 |
 
-Le paramètre entraîné du modèle vaut `logit_scale` $= 4{,}60517$, et `config.json` donne `logit_scale_init_value` $= 2{,}6592$. Rappel : $p(c \mid \mathbf{x}) = \dfrac{\exp(s \cos(\mathbf{u}_x, \mathbf{v}_c))}{\sum_{c'} \exp(s \cos(\mathbf{u}_x, \mathbf{v}_{c'}))}$, avec $s = \exp(\texttt{logit\_scale})$.
+Le paramètre entraîné du modèle vaut `logit_scale` $= 4{,}60517$, et `config.json` donne `logit_scale_init_value` $= 2{,}6592$. Rappel : $p(c \mid \mathbf{x}) = \dfrac{\exp(s \cos(\mathbf u_x, \mathbf v_c))}{\sum_{c'} \exp(s \cos(\mathbf u_x, \mathbf v_{c'}))}$, avec $s = \exp(\texttt{logit\_scale})$.
 
 a) $p(\text{oiseau} \mid \mathbf{x})$, à 3 décimales.
 b) $p(\text{bateau} \mid \mathbf{x})$, à 3 décimales.

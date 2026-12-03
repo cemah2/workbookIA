@@ -124,7 +124,7 @@ e) Une loss calculée sur les features d'un réseau pré-entraîné, plutôt que
 a) La moyenne, pixel à pixel, d'une image MNIST de 1 et d'une image de 7 donne : (A) un chiffre plausible, entre les deux ; (B) les deux chiffres superposés, en transparence.
 b) Le point milieu entre les codes latents d'un 1 et d'un 7, passé dans le décodeur d'un VAE, donne plutôt : (A) une forme intermédiaire plausible ; (B) les deux chiffres superposés.
 c) Vrai ou faux : le transfert de style mélange lui aussi des représentations plutôt que des pixels : la structure d'une image (ses activations) et les statistiques des features d'une autre (ses matrices de Gram).
-d) L'interpolation $\mathbf{z}(t) = (1 - t)\,\mathbf{z}_1 + t\,\mathbf{z}_2$ avec $\mathbf{z}_1 = (0, 2)$, $\mathbf{z}_2 = (4, -2)$ et $t = 0{,}25$ : sa première coordonnée.
+d) L'interpolation $\mathbf{z}(t) = (1 - t) \cdot \mathbf z_1 + t \cdot \mathbf z_2$ avec $\mathbf z_1 = (0, 2)$, $\mathbf z_2 = (4, -2)$ et $t = 0{,}25$ : sa première coordonnée.
 e) Vrai ou faux : la matrice de Gram de la moyenne de deux activations, $\frac{1}{2}(F_1 + F_2)$, est la moyenne de leurs deux matrices de Gram.
 
 ### 28.R3 — Ch. 21 : champ récepteur et hiérarchie des filtres de VGG16 🔁 ★ ⏱️ 5 min
@@ -164,14 +164,14 @@ Dans ta copie : pourquoi la photo de contenu et la référence de style n'ont-el
 
 Une couche de trois filtres produit des cartes de 2 × 2. Mises à plat ligne par ligne (en haut à gauche, en haut à droite, en bas à gauche, en bas à droite), elles donnent les trois lignes de $F$ :
 
-$$F = \begin{pmatrix} 1 & 0 & 2 & 1 \\ 0 & 3 & 1 & 1 \\ 2 & 0 & 4 & 2 \end{pmatrix}$$
+$$F = \begin{pmatrix} 1 & 0 & 2 & 1 \cr 0 & 3 & 1 & 1 \cr 2 & 0 & 4 & 2 \end{pmatrix}$$
 
 a) Le coefficient $(1, 2)$ du produit **non normalisé** $F F^\top$.
 b) Le coefficient $(2, 2)$ de $F F^\top$.
 c) Le coefficient $G_{13}$ de la matrice de Gram **normalisée** $G = \frac{1}{CHW} F F^\top$.
 d) $G_{22}$, à 3 décimales.
 e) La somme des neuf coefficients de $G$, à 3 décimales.
-f) La similarité cosinus des filtres 1 et 2, $\frac{G_{12}}{\sqrt{G_{11}\,G_{22}}}$, à 3 décimales.
+f) La similarité cosinus des filtres 1 et 2, $\frac{G_{12}}{\sqrt{G_{11} \cdot G_{22}}}$, à 3 décimales.
 g) Vrai ou faux : si l'on retourne les trois cartes de gauche à droite (la même opération pour chacune), $G$ ne change pas.
 
 Dans ta copie : que vaut la similarité cosinus des filtres 1 et 3, et pourquoi pouvais-tu la prévoir sans calcul ? Une matrice de Gram de six cartes de 8 × 8 a des coefficients qui dépassent 10 alors que les activations restent petites : comment est-ce possible, et que lui manque-t-il ?
@@ -186,7 +186,7 @@ Réponds dans ta copie. On note $N = HW$ le nombre de positions et $G = \frac{1}
 2. Déduis-en que $G(FP) = G(F)$ : mélanger les positions, de la même façon pour tous les canaux, ne change pas la matrice de Gram.
 3. Le résultat reste-t-il vrai pour une matrice $Q$ quelconque telle que $Q Q^\top = I$ (une matrice orthogonale) ? Une telle transformation garde-t-elle encore les valeurs des activations ?
 4. Et si l'on permute les positions d'un **seul** canal ? Donne un exemple avec deux canaux et deux positions où $G$ change.
-5. On note $\mu_i$ et $\sigma_i$ la moyenne et l'écart-type (sur les $N$ positions, l'écart-type de population, qui divise par $N$) des activations du filtre $i$. Montre que $C\,G_{ii} = \mu_i^2 + \sigma_i^2$. Peut-on retrouver $\mu_i$ à partir de la seule matrice $G$ ?
+5. On note $\mu_i$ et $\sigma_i$ la moyenne et l'écart-type (sur les $N$ positions, l'écart-type de population, qui divise par $N$) des activations du filtre $i$. Montre que $C \cdot G_{ii} = \mu_i^2 + \sigma_i^2$. Peut-on retrouver $\mu_i$ à partir de la seule matrice $G$ ?
 6. Qu'en conclus-tu sur ce que la loss de style impose à l'image générée, et sur ce qu'elle laisse libre ? Relie ta réponse aux statistiques d'ordre 3, des tables à trois filtres (annexe du §28.4, fin).
 
 ### Ex 28.4 — Losses de contenu, de style et de variation totale sur un mini-exemple ✏️ ★★ ⏱️ 20 min
@@ -196,8 +196,8 @@ Réponds dans ta copie. On note $N = HW$ le nombre de positions et $G = \frac{1}
 Conventions de la fiche : $L_c = \lVert F(\mathbf{x}) - F(\mathbf{c}) \rVert^2$ (une somme de carrés), $L_s = \lVert G(\mathbf{x}) - G(\mathbf{s}) \rVert_F^2$ (une seule couche, Gram normalisée), $L_{TV}$ la somme des carrés des écarts entre pixels voisins, horizontalement et verticalement.
 
 - **Contenu** : une couche d'un seul canal de 2 × 2 ; mises à plat, $F(\mathbf{x}) = (1, 2, 0, 1)$ et $F(\mathbf{c}) = (1, 0, 1, 1)$.
-- **Style** : une couche de deux canaux à deux positions ; $F(\mathbf{x}) = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$, $F(\mathbf{s}) = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$.
-- **Variation totale** : une image d'un canal de 3 × 3, $\mathbf{x} = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 3 \end{pmatrix}$.
+- **Style** : une couche de deux canaux à deux positions ; $F(\mathbf{x}) = \begin{pmatrix} 1 & 1 \cr 0 & 2 \end{pmatrix}$, $F(\mathbf{s}) = \begin{pmatrix} 2 & 0 \cr 0 & 2 \end{pmatrix}$.
+- **Variation totale** : une image d'un canal de 3 × 3, $\mathbf{x} = \begin{pmatrix} 0 & 1 & 0 \cr 1 & 1 & 1 \cr 0 & 1 & 3 \end{pmatrix}$.
 
 a) $L_c$.
 b) La valeur que rendrait `F.mse_loss(Fx, Fc)` de PyTorch (une **moyenne** des carrés).
@@ -216,7 +216,7 @@ Dans ta copie : dans f), quel terme domine ? Par quel facteur g) multiplie-t-il 
 On note $E(F) = \lVert F F^\top - S \rVert_F^2 = \sum_{i,j} \bigl(\sum_k F_{ik} F_{jk} - S_{ij}\bigr)^2$, où $S$ est une matrice symétrique fixée (la cible). Réponds dans ta copie.
 
 1. Calcule $\frac{\partial}{\partial F_{ab}} \sum_k F_{ik} F_{jk}$ à l'aide du symbole de Kronecker $\delta$.
-2. On pose $D = F F^\top - S$. Montre que $\frac{\partial E}{\partial F_{ab}} = 2 (D F)_{ab} + 2 (D^\top F)_{ab}$, puis que $\frac{\partial E}{\partial F} = 4\,(F F^\top - S)\,F$. Où sers-tu de la symétrie de $S$ ?
+2. On pose $D = F F^\top - S$. Montre que $\frac{\partial E}{\partial F_{ab}} = 2 (D F)_ {ab} + 2 (D^\top F)_ {ab}$, puis que $\frac{\partial E}{\partial F} = 4 \cdot (F F^\top - S) \cdot F$. Où sers-tu de la symétrie de $S$ ?
 3. Avec la normalisation de la fiche, $L_s = \bigl\lVert \frac{1}{N'} F F^\top - G(\mathbf{s}) \bigr\rVert_F^2$, où $N' = CHW$. Écris $\frac{\partial L_s}{\partial F}$.
 4. Vérifie ta formule sur l'Ex 28.4 : calcule la matrice $\frac{\partial L_s}{\partial F(\mathbf{x})}$ ($2 \times 2$).
 5. Que vaut ce gradient si toutes les activations de la couche sont nulles ($F = 0$) ? Derrière une ReLU, une activation nulle vient d'une pré-activation négative ou nulle : que devient alors le gradient qui redescend vers les pixels ? Pourquoi part-on plutôt d'un bruit ou de la photo que d'une image uniforme ?
@@ -245,7 +245,7 @@ Un modèle de 2018 entraîne deux couches de LSTM de 128 cellules sur un texte d
 2. Ceux de l'embedding, puis des deux couches de LSTM.
 3. Le total, et la part de la couche de sortie. Que t'apprend cette répartition ?
 4. Combien de mots d'entraînement par paramètre ? Qu'en déduis-tu sur le risque d'overfitting ?
-5. On garde les 5 000 mots les plus fréquents et un token `<unk>` pour les autres (📦 28.27). Le nombre de paramètres de la couche de sortie ? Avec la loi de Zipf, la part des mots du texte couverts par ces 5 000 mots est d'environ $\frac{\ln 5\,000 + 0{,}577}{\ln 10\,300 + 0{,}577}$ : calcule-la.
+5. On garde les 5 000 mots les plus fréquents et un token `<unk>` pour les autres (📦 28.27). Le nombre de paramètres de la couche de sortie ? Avec la loi de Zipf, la part des mots du texte couverts par ces 5 000 mots est d'environ $\frac{\ln 5\ 000 + 0{,}577}{\ln 10\ 300 + 0{,}577}$ : calcule-la.
 6. Un modèle qui répond au hasard, uniformément sur 10 300 mots : sa cross-entropy (en nats) et sa perplexité. Un modèle de perplexité 150 : combien de mots « hésite-t-il » en moyenne ?
 
 <a id="reflexion"></a>

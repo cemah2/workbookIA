@@ -1017,7 +1017,7 @@ PART_A = Part("A", "Un pas constant sur une vallée, puis ta librairie optim.py"
     Ex("19.14", "🔮", 1, 15, "Pas constant sur une vallée : combien de pas pour le fond ?",
        "prédire, chiffres à l'appui, ce que fait un pas constant sur une vallée en forme de gaussienne renversée.",
        "ch. 5 (descente de gradient) · ✏️ 19.1 · fiche §19.2.2, §19.3.1", thread="synthétique", tracks="R, C", hypothesis=True,
-       body=r"""La vallée de la fiche (§19.2.2) est une gaussienne renversée ; la nôtre s'écrit $L(w) = 1 - e^{-8w^2}$ : son fond est en $w = 0$ ($L = 0$), et elle devient presque plate loin du fond ($L \approx 1$ pour $|w| > 1$). On part de $w_0 = -0{,}6$, haut sur le flanc gauche ($L \approx 0{,}94$), et l'on fait des pas constants $w \leftarrow w - \eta\,L'(w)$ (`descend_14`, fournie). Le réglage classique est $\eta = 1/8$.
+       body=r"""La vallée de la fiche (§19.2.2) est une gaussienne renversée ; la nôtre s'écrit $L(w) = 1 - e^{-8w^2}$ : son fond est en $w = 0$ ($L = 0$), et elle devient presque plate loin du fond ($L \approx 1$ pour $|w| > 1$). On part de $w_0 = -0{,}6$, haut sur le flanc gauche ($L \approx 0{,}94$), et l'on fait des pas constants $w \leftarrow w - \eta \cdot L'(w)$ (`descend_14`, fournie). Le réglage classique est $\eta = 1/8$.
 
 Prédis, **avant** d'exécuter l'expérience (calcule d'abord la courbure du fond, $a = L''(0)$, et compare chaque $\eta$ à $1/a$ et $2/a$ : c'est la règle de la parabole de la fiche) :
 a) `steps_14` : avec $\eta = 1/8$, combien de pas avant que $|w| < 0{,}01$ pour la première fois ? (A) moins de 10 ; (B) de 10 à 50 ; (C) de 50 à 500 ; (D) jamais en 1 000 pas ;
@@ -1061,7 +1061,7 @@ eta1_14 = ...   # d) "A", "B", "C" or "D"''',
 
 Écris `exponential_decay_lr(step, base_lr, gamma)`, `step_decay_lr(step, base_lr, step_size, gamma=0.1)` et `bold_driver_lr(lr, loss, prev_loss, increase=1.05, decrease=0.5, tolerance=0.0)`. **Contrat** (les docstrings, plus ces précisions que vérifient les tests) :
 - les trois rendent un `float` Python, même pour des arguments entiers ;
-- `exponential_decay_lr` vaut $\eta_0\,\gamma^{k}$ et `step_decay_lr` $\eta_0\,\gamma^{\lfloor k/s \rfloor}$ (la division **entière**) ; elles suivent `ExponentialLR` et `StepLR` de PyTorch sur 50 pas ;
+- `exponential_decay_lr` vaut $\eta_0 \cdot \gamma^{k}$ et `step_decay_lr` $\eta_0 \cdot \gamma^{\lfloor k/s \rfloor}$ (la division **entière**) ; elles suivent `ExponentialLR` et `StepLR` de PyTorch sur 50 pas ;
 - `bold_driver_lr` a trois cas, dans cet ordre : une loss plus basse que la précédente fait `lr * increase` ; une loss plus haute que `prev_loss * (1 + tolerance)` fait `lr * decrease` ; sinon (une loss égale, ou une hausse dans la tolérance), `lr` ne change pas ;
 - les arguments invalides lèvent `ValueError` : un pas négatif, `base_lr < 0`, `step_size < 1`, un `gamma` hors de $]0, 1]$, `increase <= 1`, `decrease` hors de $]0, 1[$, `tolerance < 0`.
 
@@ -1083,9 +1083,9 @@ Dans tes notes : avec $\gamma = 0{,}9$ appliqué à chaque **mise à jour** (pas
        body=mylearn_howto() + "\n\n" + STEP_CONTRACT + r"""
 
 Écris `step` pour `SGD`, `Momentum` et `Nesterov`. **Contrat** propre à ces trois classes (avec $g$ le gradient, plus `weight_decay * p` s'il y a un weight decay) :
-- `SGD` : $p \leftarrow p - \eta\,g$ ;
-- `Momentum` : au **premier** pas, la vitesse vaut $b = g$ (une copie) ; ensuite $b \leftarrow \mu\,b + g$ ; puis $p \leftarrow p - \eta\,b$ ($\eta$ appliqué **après** la vitesse, la convention de PyTorch, pas la convention classique $\Delta = \gamma\Delta - \eta g$) ;
-- `Nesterov` : la même vitesse, puis $p \leftarrow p - \eta\,(g + \mu\,b)$, avec la vitesse **déjà mise à jour** ;
+- `SGD` : $p \leftarrow p - \eta \cdot g$ ;
+- `Momentum` : au **premier** pas, la vitesse vaut $b = g$ (une copie) ; ensuite $b \leftarrow \mu \cdot b + g$ ; puis $p \leftarrow p - \eta \cdot b$ ($\eta$ appliqué **après** la vitesse, la convention de PyTorch, pas la convention classique $\Delta = \gamma\Delta - \eta g$) ;
+- `Nesterov` : la même vitesse, puis $p \leftarrow p - \eta \cdot (g + \mu \cdot b)$, avec la vitesse **déjà mise à jour** ;
 - chacune est comparée à `torch.optim.SGD(lr, momentum, dampening=0, nesterov=..., weight_decay)`.
 
 La vérification essaie, pour chaque classe, l'exemple de sa docstring, trois pas sur deux paramètres dont un 0-D (en place, gradients intacts), trois gradients refusés (rien ne doit bouger) et 100 pas sur la fonction de Rosenbrock comparés à `torch.optim`, puis lance les tests (`-k "test_sgd_ or test_momentum_ or test_nesterov_"`).
@@ -1107,17 +1107,17 @@ Dans tes notes : pourquoi la vitesse doit-elle être une **copie** du gradient a
        "`float64`)." + r"""
 
 Écris `step` pour `Adagrad`, `RMSprop` et `Adadelta`. **Contrat** propre à ces trois classes :
-- `Adagrad` : l'accumulateur $s$ part de `initial_accumulator_value` (pas forcément de 0), $s \leftarrow s + g^2$, puis $p \leftarrow p - \eta\,g/(\sqrt{s} + \epsilon)$, `eps` **après** la racine ;
-- `RMSprop` : $v$ part de 0, $v \leftarrow \alpha v + (1 - \alpha)\,g^2$, puis $p \leftarrow p - \eta\,g/(\sqrt{v} + \epsilon)$, `eps` après la racine (`alpha` vaut 0,99 par défaut) ;
-- `Adadelta` : $v$ et $u$ partent de 0 ; $v \leftarrow \rho v + (1 - \rho)\,g^2$, $d = \frac{\sqrt{u + \epsilon}}{\sqrt{v + \epsilon}}\,g$ (avec le $u$ **d'avant**), $u \leftarrow \rho u + (1 - \rho)\,d^2$, puis $p \leftarrow p - \eta\,d$ : `eps` **sous** les deux racines, et `lr` est un multiplicateur (1,0 par défaut) ;
+- `Adagrad` : l'accumulateur $s$ part de `initial_accumulator_value` (pas forcément de 0), $s \leftarrow s + g^2$, puis $p \leftarrow p - \eta \cdot g/(\sqrt{s} + \epsilon)$, `eps` **après** la racine ;
+- `RMSprop` : $v$ part de 0, $v \leftarrow \alpha v + (1 - \alpha) \cdot g^2$, puis $p \leftarrow p - \eta \cdot g/(\sqrt{v} + \epsilon)$, `eps` après la racine (`alpha` vaut 0,99 par défaut) ;
+- `Adadelta` : $v$ et $u$ partent de 0 ; $v \leftarrow \rho v + (1 - \rho) \cdot g^2$, $d = \frac{\sqrt{u + \epsilon}}{\sqrt{v + \epsilon}} \cdot g$ (avec le $u$ **d'avant**), $u \leftarrow \rho u + (1 - \rho) \cdot d^2$, puis $p \leftarrow p - \eta \cdot d$ : `eps` **sous** les deux racines, et `lr` est un multiplicateur (1,0 par défaut) ;
 - chacune est comparée à son équivalent de `torch.optim` (`Adagrad` avec `lr_decay=0`, `RMSprop` avec `momentum=0, centered=False`, `Adadelta`).
 
 La vérification fait les mêmes essais qu'en 19.16, puis lance les tests (`-k "test_adagrad_ or test_rmsprop_ or test_adadelta_"`).
 
 Dans tes notes : au tout premier pas, de combien bouge chaque coordonnée avec Adagrad (et `initial_accumulator_value = 0`) ? Et avec Adadelta, si le gradient vaut 1 ? Qu'est-ce qui fixe la taille des premiers pas d'Adadelta ?""",
        check=RELOAD + CHECK_17, solution=ref_check(CHECK_17, "19.17"),
-       note="Au premier pas d'Adagrad (accumulateur nul), $s = g^2$ et le pas vaut $\\eta\\,g/(|g| + \\epsilon) \\approx "
-            "\\eta\\,\\mathrm{signe}(g)$ : chaque coordonnée bouge d'environ $\\eta$, quelle que soit la taille de son "
+       note="Au premier pas d'Adagrad (accumulateur nul), $s = g^2$ et le pas vaut $\\eta \\cdot g/(|g| + \\epsilon) \\approx "
+            "\\eta\\ \\mathrm{signe}(g)$ : chaque coordonnée bouge d'environ $\\eta$, quelle que soit la taille de son "
             "gradient (comme Adam, ✏️ 19.5). Pour Adadelta, avec $g = 1$, $\\rho = 0{,}9$ et $\\epsilon = 10^{-6}$ : "
             "$v = 0{,}1$, $d = \\sqrt{10^{-6}}/\\sqrt{0{,}1 + 10^{-6}} \\approx 0{,}00316$ (l'exemple de la docstring) : "
             "le premier pas est fixé par $\\sqrt{\\epsilon}$, puisque $u$ part de 0. C'est pourquoi l'`eps` d'Adadelta "
@@ -1130,8 +1130,8 @@ Dans tes notes : au tout premier pas, de combien bouge chaque coordonnée avec A
        body=mylearn_howto() + "\n\nLe **contrat commun des optimiseurs** est celui de 19.16." + r"""
 
 Écris `step` pour `Adam` et `AdamW`. **Contrat** propre à ces deux classes :
-- `Adam` : $m$ et $v$ partent de 0 ; avec $t$ le **nouveau** numéro de pas (1 au premier pas), $m \leftarrow \beta_1 m + (1 - \beta_1)\,g$, $v \leftarrow \beta_2 v + (1 - \beta_2)\,g^2$, $\hat m = m/(1 - \beta_1^t)$, $\hat v = v/(1 - \beta_2^t)$, puis $p \leftarrow p - \eta\,\hat m/(\sqrt{\hat v} + \epsilon)$ ; le `weight_decay` d'Adam est **couplé** : il s'ajoute au gradient et passe par les deux moyennes ;
-- `AdamW` : d'abord $p \leftarrow p\,(1 - \eta\lambda)$ (en place), puis le pas d'Adam calculé sur le gradient **brut** (le weight decay ne passe pas par les moyennes) ; `weight_decay` vaut 0,01 par défaut ;
+- `Adam` : $m$ et $v$ partent de 0 ; avec $t$ le **nouveau** numéro de pas (1 au premier pas), $m \leftarrow \beta_1 m + (1 - \beta_1) \cdot g$, $v \leftarrow \beta_2 v + (1 - \beta_2) \cdot g^2$, $\hat m = m/(1 - \beta_1^t)$, $\hat v = v/(1 - \beta_2^t)$, puis $p \leftarrow p - \eta \cdot \hat m/(\sqrt{\hat v} + \epsilon)$ ; le `weight_decay` d'Adam est **couplé** : il s'ajoute au gradient et passe par les deux moyennes ;
+- `AdamW` : d'abord $p \leftarrow p(1 - \eta\lambda)$ (en place), puis le pas d'Adam calculé sur le gradient **brut** (le weight decay ne passe pas par les moyennes) ; `weight_decay` vaut 0,01 par défaut ;
 - chacune est comparée à `torch.optim.Adam` et `torch.optim.AdamW` (`amsgrad=False`).
 
 La vérification fait les mêmes essais qu'en 19.16, puis lance les tests (`-k "test_adam_ or test_adamw_"`).
@@ -1140,7 +1140,7 @@ Dans tes notes : avec un gradient nul et un weight decay de 0,01, de combien bou
        check=RELOAD + CHECK_18, solution=ref_check(CHECK_18, "19.18"),
        note="Avec AdamW, seul le rétrécissement agit : $w = 1 \\times (1 - 0{,}1 \\times 0{,}01) = 0{,}999$, un pas de 0,001 "
             "(l'exemple de la docstring). Avec Adam, le weight decay **devient** le gradient : $g = 0{,}01 \\times 1 = 0{,}01$, "
-            "et le premier pas d'Adam vaut $\\eta\\,\\mathrm{signe}(g)$ (✏️ 19.5) : $w = 0{,}9$, cent fois plus. Adam "
+            "et le premier pas d'Adam vaut $\\eta\\ \\mathrm{signe}(g)$ (✏️ 19.5) : $w = 0{,}9$, cent fois plus. Adam "
             "normalise le terme de weight decay comme un gradient ordinaire : sa force ne dépend plus de $\\lambda$ "
             "seul, mais de l'échelle des autres gradients du même poids. AdamW le sort de la normalisation (✏️ 19.6)."),
 
@@ -1442,7 +1442,7 @@ far_20 = ...           # c) "A", "B", "C", "D" or "E"''',
             "par $\\sqrt{\\mu}$ à chaque pas, et $|w| \\approx 1{,}4 \\times 10^{-5}$ après 2 000 pas. Le momentum élargit la "
             "plage stable d'une parabole ; il peut aussi faire sortir d'une vallée **bornée**, qui ne retient pas une bille "
             "trop rapide. c) E : la bille finit vers $w \\approx 17{,}9$. Sur la partie plate, $g \\approx 0$ : la vitesse est "
-            "multipliée par $\\mu$ à chaque pas, et la bille parcourt encore $\\eta\\,b\\,\\mu/(1 - \\mu)$, une série "
+            "multipliée par $\\mu$ à chaque pas, et la bille parcourt encore $\\eta \\cdot b \\cdot \\mu/(1 - \\mu)$, une série "
             "géométrique : 99 fois son dernier pas."),
 
     Ex("19.21", "🎨", 2, 30, "Reproduire les figures du chapitre : pas constant, décroissant, momentum, Nesterov",
@@ -1485,7 +1485,7 @@ Dans tes notes : pour chacune des trois erreurs, ce qu'elle produirait **seule**
             "manque la racine : `m_hat / (v_hat + eps)` vaut environ $1/g$, si bien que le pas **grandit** quand le "
             "gradient rapetisse, et explose au fond de la vallée (la loss × 100 divise le pas par 100 : le point 2 le "
             "voit) ; 3) `(1 - beta2) * g` dans le premier moment : $\\hat m$ est cent fois trop petit au premier pas "
-            "($\\hat m_1 = \\frac{1 - \\beta_2}{1 - \\beta_1}\\,g_1 = 0{,}01\\,g_1$), et Adam rampe à $0{,}01\\,\\eta$ "
+            "($\\hat m_1 = \\frac{1 - \\beta_2}{1 - \\beta_1} \\cdot g_1 = 0{,}01 \\cdot g_1$), et Adam rampe à $0{,}01 \\cdot \\eta$ "
             "(le point 2 ne le voit pas : un facteur constant ne dépend pas de l'échelle ; le "
             "point 3, si). Corrigé, le chemin longe la vallée courbe de Rosenbrock et atteint $(0{,}785 ;\\ 0{,}616)$ en "
             "2 000 pas avec $\\eta = 0{,}01$ : Adam avance d'environ $\\eta$ par pas, et le fond de la vallée est long."),
@@ -1744,7 +1744,7 @@ Dans tes notes : pourquoi `"adaptive"` donne-t-il ici exactement les mêmes nomb
             "documentation dit « deux epochs », le code de scikit-learn 1.6 en attend onze) ; ici, la loss baisse à chaque epoch, le planning ne se déclenche jamais, et "
             "l'entraînement est celui de `\"nesterov\"`, nombre pour nombre. `\"invscaling\"` divise par $t^{0{,}5}$, où $t$ "
             "compte les **exemples** vus (pas les epochs) : après 20 epochs de 5 000 images, $\\eta$ vaut "
-            "$0{,}01/\\sqrt{10^5} \\approx 3 \\times 10^{-5}$, et il est déjà divisé par 70 ($\\sqrt{5\\,001}$) après la première ; la loss "
+            "$0{,}01/\\sqrt{10^5} \\approx 3 \\times 10^{-5}$, et il est déjà divisé par 70 ($\\sqrt{5\\ 001}$) après la première ; la loss "
             "s'arrête de baisser très tôt. Le momentum fait gagner beaucoup sur SGD seul, Nesterov fait jeu égal (0,104 contre 0,103), et Adam, avec son "
             "$\\eta$ de $10^{-3}$, va le plus vite ; pour un entraînement plus long, Adam ou Nesterov avec `\"adaptive\"` "
             "(qui baisse $\\eta$ quand la loss plafonne), ou un `power_t` bien plus petit. Les nombres exacts sont dans "
@@ -2065,7 +2065,7 @@ PART_D = Part("D", "Des courses d'optimiseurs, puis le défi",
        "comparer équitablement huit optimiseurs, chacun avec son meilleur learning rate, sur la vallée courbe de Rosenbrock.",
        "Ex 19.18 · ch. 5 (la fonction de Rosenbrock) · fiche §19.2.1, §19.5, §19.6 (encadré sur le No Free Lunch)",
        thread="Rosenbrock", tracks="M, C",
-       body=r"""La fonction de Rosenbrock du ch. 5, $f(x, y) = (1 - x)^2 + 100\,(y - x^2)^2$, a son minimum en $(1, 1)$ au fond d'une vallée longue, étroite et courbe : un banc d'essai classique des optimiseurs. Écris `race_26(name, lr, steps=STEPS_26)`, qui fait tourner **ton** optimiseur `name` (le nom d'une classe de `mylearn.optim`, ses autres hyperparamètres par défaut, `getattr(mylearn.optim, name)`) depuis `ROSEN_START` $= (-1{,}2 ;\ 1)$, avec le gradient `rosen_grad`, et rend les `steps + 1` positions, un tableau de forme `(steps + 1, 2)`. Une course qui explose continue sans s'arrêter : ses positions deviennent `inf` ou `nan` (silence les avertissements de NumPy avec `np.errstate(all="ignore")`).
+       body=r"""La fonction de Rosenbrock du ch. 5, $f(x, y) = (1 - x)^2 + 100 \cdot (y - x^2)^2$, a son minimum en $(1, 1)$ au fond d'une vallée longue, étroite et courbe : un banc d'essai classique des optimiseurs. Écris `race_26(name, lr, steps=STEPS_26)`, qui fait tourner **ton** optimiseur `name` (le nom d'une classe de `mylearn.optim`, ses autres hyperparamètres par défaut, `getattr(mylearn.optim, name)`) depuis `ROSEN_START` $= (-1{,}2 ;\ 1)$, avec le gradient `rosen_grad`, et rend les `steps + 1` positions, un tableau de forme `(steps + 1, 2)`. Une course qui explose continue sans s'arrêter : ses positions deviennent `inf` ou `nan` (silence les avertissements de NumPy avec `np.errstate(all="ignore")`).
 
 La vérification contrôle trois pas de SGD, puis lance la course : pour chacun des huit optimiseurs, les 13 learning rates de `LRS_26` (de $10^{-5}$ à 10, une grille logarithmique), 2 000 pas chacun (5 000 en mode complet) ; elle garde pour chaque optimiseur le learning rate qui finit le plus bas, affiche le tableau, puis trace les meilleurs chemins sur les courbes de niveau et leur loss au fil des pas. Une dizaine de secondes en tout.
 
@@ -2077,7 +2077,7 @@ Dans tes notes : quel optimiseur finit le plus bas, et lequel a la plage de lear
             "Adadelta n'y arrivent avec aucun learning rate en 2 000 pas, Adagrad et RMSprop avec un seul ; AdamW s'arrête "
             "à $1{,}7 \\times 10^{-3}$, parce que son weight decay (0,01 par défaut) tire les poids vers 0 : le minimum de "
             "« la loss plus la décroissance » n'est pas $(1, 1)$. Au-delà de leur bande, SGD, Momentum et Nesterov explosent : "
-            "la courbure du fond de la vallée, environ 1 000 au point $(1, 1)$, impose $\\eta < 2/1\\,000$ au SGD. Les "
+            "la courbure du fond de la vallée, environ 1 000 au point $(1, 1)$, impose $\\eta < 2/1\\ 000$ au SGD. Les "
             "nombres exacts et leur discussion sont dans `05_solutions.md`."),
 
     Ex("19.27", "🔬", 3, 60, "Huit optimiseurs sur MNIST, avec warmup, cosinus et clipping",
@@ -2304,7 +2304,7 @@ def teaser_cells() -> list:
                "4. **Plateau** : qui traverse ? Regarde la jauge $\\sqrt{\\hat v}$ d'Adam, puis baisse $\\beta_2$ à 0,99.\n"
                "5. **Rosenbrock** : qui avance le plus vers $(1 ;\\ 1)$ (l'étoile) en 60 pas ?\n\n"
                "*Regarde les jauges : la vitesse du momentum se remplit quand les gradients s'accordent et se vide quand "
-               "ils alternent ; pour Adam, $\\sqrt{\\hat v}$ garde la mémoire de la taille des gradients.*\n\n"
+               "ils alternent ; pour Adam,* $\\sqrt{\\hat v}$ *garde la mémoire de la taille des gradients.*\n\n"
                "> À la fin du chapitre, tu auras écrit ceci toi-même : les quatre mises à jour de la fonction `race` "
                "sont tes `SGD`, `Momentum`, `Nesterov` (19.16) et `Adam` (19.18) ; après 19.18, la cellule « ta course » "
                "refait cette course avec tes classes et la compare pas à pas."),
@@ -2411,9 +2411,9 @@ else:
     print("ℹ️ Palier 🌟 de 19.17 : Adadelta n'est pas écrit (facultatif ; les courses de 19.26 et 19.27 se feront sans lui).")'''
 EX17.check, EX17.solution = _v5_tests(RELOAD + CHECK_17), _v5_tests(ref_check(CHECK_17, "19.17"))
 EX17.after = [("check", _v5_tests(PALIER_17)), ("solution", _v5_tests(ref_check(PALIER_17, "19.17🌟")))]
-_ADADELTA = ("- `Adadelta` : $v$ et $u$ partent de 0 ; $v \\leftarrow \\rho v + (1 - \\rho)\\,g^2$, $d = \\frac{\\sqrt{u + \\epsilon}}"
-             "{\\sqrt{v + \\epsilon}}\\,g$ (avec le $u$ **d'avant**), $u \\leftarrow \\rho u + (1 - \\rho)\\,d^2$, puis $p \\leftarrow p - "
-             "\\eta\\,d$ : `eps` **sous** les deux racines, et `lr` est un multiplicateur (1,0 par défaut) ;\n")
+_ADADELTA = ("- `Adadelta` : $v$ et $u$ partent de 0 ; $v \\leftarrow \\rho v + (1 - \\rho) \\cdot g^2$, $d = \\frac{\\sqrt{u + \\epsilon}}"
+             "{\\sqrt{v + \\epsilon}} \\cdot g$ (avec le $u$ **d'avant**), $u \\leftarrow \\rho u + (1 - \\rho) \\cdot d^2$, puis $p \\leftarrow p - "
+             "\\eta \\cdot d$ : `eps` **sous** les deux racines, et `lr` est un multiplicateur (1,0 par défaut) ;\n")
 assert EX17.body.count(_ADADELTA) == 1
 EX17.body = (EX17.body.replace(_ADADELTA, "")
              .replace("Écris `step` pour `Adagrad`, `RMSprop` et `Adadelta`. **Contrat** propre à ces trois classes :",
@@ -2426,9 +2426,9 @@ EX17.body = (EX17.body.replace(_ADADELTA, "")
                       "test_adadelta_\"`).",
                       "La vérification fait les mêmes essais qu'en 19.16, puis lance les tests (`-k \"test_adagrad_ or test_rmsprop_\"`).\n\n"
                       "**Palier 🌟 (facultatif)** : `Adadelta` (fiche, annexe « Pour aller plus loin »), comparé à "
-                      "`torch.optim.Adadelta` : $v$ et $u$ partent de 0 ; $v \\leftarrow \\rho v + (1 - \\rho)\\,g^2$, "
-                      "$d = \\frac{\\sqrt{u + \\epsilon}}{\\sqrt{v + \\epsilon}}\\,g$ (avec le $u$ **d'avant**), "
-                      "$u \\leftarrow \\rho u + (1 - \\rho)\\,d^2$, puis $p \\leftarrow p - \\eta\\,d$ : `eps` **sous** les deux "
+                      "`torch.optim.Adadelta` : $v$ et $u$ partent de 0 ; $v \\leftarrow \\rho v + (1 - \\rho) \\cdot g^2$, "
+                      "$d = \\frac{\\sqrt{u + \\epsilon}}{\\sqrt{v + \\epsilon}} \\cdot g$ (avec le $u$ **d'avant**), "
+                      "$u \\leftarrow \\rho u + (1 - \\rho) \\cdot d^2$, puis $p \\leftarrow p - \\eta \\cdot d$ : `eps` **sous** les deux "
                       "racines, et `lr` est un multiplicateur (1,0 par défaut). Sa cellule de vérification vient après celle de "
                       "l'exercice ; les courses de 19.26 et 19.27 l'emmènent s'il est écrit.")
              .replace("Et avec Adadelta, si le gradient vaut 1 ? Qu'est-ce qui fixe la taille des premiers pas d'Adadelta ?",
@@ -2512,7 +2512,7 @@ EX20.after = EX20.after + [
            "**plateau**, la vallée de droite est bornée comme celle de 19.20 : monte $\\mu$ à 0,95 puis à 0,99, et regarde "
            "le momentum et Nesterov franchir la vallée ; sur la **vallée étroite**, une parabole, monte aussi $\\mu$ : la "
            "bille oscille plus longtemps, mais revient. Sans curseurs, le plateau pour $\\mu$ = 0,9 et 0,99.\n\n"
-           "*Regarde la jauge de la vitesse : sur le plat, rien ne la vide qu'un facteur $\\mu$ par pas.*"),
+           "*Regarde la jauge de la vitesse : sur le plat, rien ne la vide qu'un facteur* $\\mu$ *par pas.*"),
     ("code", 'race_widget(mu_max=0.999, landscape="plateau", static_mus=[0.9, 0.99])\nplt.show()')]
 
 # ---- before 19.19: warmup + cosine (A4-34) ---------------------------------------
@@ -2685,7 +2685,7 @@ def objectives_cell() -> list:
                "Adagrad : $s \\leftarrow s + g^2$, $w \\leftarrow w - \\eta g/(\\sqrt{s} + \\epsilon)$ ; RMSprop : "
                "$v \\leftarrow \\alpha v + (1 - \\alpha) g^2$, $w \\leftarrow w - \\eta g/(\\sqrt{v} + \\epsilon)$ ; Adam : "
                "$m \\leftarrow \\beta_1 m + (1 - \\beta_1) g$, $v \\leftarrow \\beta_2 v + (1 - \\beta_2) g^2$, "
-               "$w \\leftarrow w - \\eta\\,\\frac{m/(1 - \\beta_1^t)}{\\sqrt{v/(1 - \\beta_2^t)} + \\epsilon}$ ; AdamW : "
+               "$w \\leftarrow w - \\eta \\cdot \\frac{m/(1 - \\beta_1^t)}{\\sqrt{v/(1 - \\beta_2^t)} + \\epsilon}$ ; AdamW : "
                "$w \\leftarrow w(1 - \\eta\\lambda)$ puis le pas d'Adam. Plannings : $\\eta_0\\gamma^k$, "
                "$\\eta_0\\gamma^{\\lfloor k/s \\rfloor}$, warmup $\\eta_{\\max} t/T_w$ puis cosinus.")]
 

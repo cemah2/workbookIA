@@ -1,7 +1,7 @@
 front;back;tags
 Écris la définition de \(P(A \mid B)\) et dis comment la lire.;\(P(A \mid B) = \frac{P(A, B)}{P(B)}\) : on sait que B s'est produit, et B devient le nouveau mur.;dlwb::ch03::conditionnelle dlwb::cle
 « Ce test repère 99 % des malades. » Quelle probabilité conditionnelle est donnée ? Laquelle veut le patient ?;Donnée : \(P(\text{positif} \mid \text{malade})\), la sensibilité. Le patient veut \(P(\text{malade} \mid \text{positif})\), la precision, qui dépend de la prévalence.;dlwb::ch03::conditionnelle dlwb::cle
-Énonce la règle du produit.;\(P(A, B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)\) : pour avoir A et B, il faut B, puis A sachant B.;dlwb::ch03::jointe dlwb::cle
+Énonce la règle du produit.;\(P(A, B) = P(A \mid B) \cdot P(B) = P(B \mid A) \cdot P(A)\) : pour avoir A et B, il faut B, puis A sachant B.;dlwb::ch03::jointe dlwb::cle
 "<code>pd.crosstab(df.a, df.b, normalize=...)</code> : que donnent ""index"", ""columns"" et ""all"" ?";"<code>""index""</code> : P(colonne | ligne). <code>""columns""</code> : P(ligne | colonne). <code>""all""</code> : les probabilités jointes. Les marges donnent les marginales.";dlwb::ch03::crosstab
 Comment lire « faux négatif » sans se tromper ?;Le second mot est la <b>prédiction</b> (négatif), le premier dit si elle est juste (faux). Un faux négatif est un positif manqué.;dlwb::ch03::matrice_confusion dlwb::cle
 Que renvoie <code>sklearn.metrics.confusion_matrix</code> pour des labels 0 et 1 ?;<code>[[TN, FP], [FN, TP]]</code> : vérité en lignes, prédiction en colonnes, labels triés. Lis toujours les axes.;dlwb::ch03::matrice_confusion

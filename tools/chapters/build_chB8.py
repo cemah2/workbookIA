@@ -825,12 +825,12 @@ def objectives_cell() -> list:
                "**Rappel express.** Cible DQN $y = r + \\gamma(1 - d)\\max_{a'} Q_{\\bar\\theta}(s', a')$ ; Double "
                "DQN : $Q_{\\bar\\theta}(s', \\arg\\max_{a'} Q_\\theta(s', a'))$. Huber : $\\frac12 x^2$ si "
                "$|x| \\le \\delta$, $\\delta(|x| - \\frac{\\delta}{2})$ sinon. $\\nabla_{\\mathbf z} \\log "
-               "\\operatorname{softmax}(\\mathbf z)_a = \\mathbf e_a - \\operatorname{softmax}(\\mathbf z)$. "
-               "$\\delta_t = r_t + \\gamma(1 - \\text{terminated}_t)V(s_{t+1}) - V(s_t)$, $\\hat A_t = \\delta_t + "
-               "\\gamma\\lambda(1 - \\text{done}_t)\\hat A_{t+1}$. PPO : $-\\operatorname{mean}\\min(\\rho \\hat A, "
+               "\\operatorname{softmax}(\\mathbf z)_ a = \\mathbf e_a - \\operatorname{softmax}(\\mathbf z)$. "
+               "$\\delta_t = r_t + \\gamma(1 - \\text{terminated}_ t)V(s_{t+1}) - V(s_t)$, $\\hat A_t = \\delta_t + "
+               "\\gamma\\lambda(1 - \\text{done}_ t)\\hat A_{t+1}$. PPO : $-\\operatorname{mean}\\min(\\rho \\hat A, "
                "\\operatorname{clip}(\\rho, 1 \\pm \\varepsilon)\\hat A)$. Bradley-Terry : $-\\log\\sigma(r_w - r_l)$ ; "
-               "DPO : $-\\log\\sigma\\big(\\beta[(\\log\\pi_w - \\log\\pi^{\\text{ref}}_w) - (\\log\\pi_l - "
-               "\\log\\pi^{\\text{ref}}_l)]\\big)$.")]
+               "DPO : $-\\log\\sigma\\big(\\beta[(\\log\\pi_w - \\log\\pi^{\\text{ref}}_ w) - (\\log\\pi_l - "
+               "\\log\\pi^{\\text{ref}}_ l)]\\big)$.")]
 
 
 def footer_cells(kind: str) -> list:

@@ -65,8 +65,8 @@
  "formulas": [
   "$\\mathbf{Z} = \\mathbf{X}\\mathbf{W} + \\mathbf{b}$, $\\mathbf{X} \\in \\mathbb{R}^{n \\times n_{in}}$, $\\mathbf{W} \\in \\mathbb{R}^{n_{in} \\times n_{out}}$",
   "$\\mathbf{A}^{(\\ell)} = f\\big(\\mathbf{A}^{(\\ell-1)}\\mathbf{W}^{(\\ell)} + \\mathbf{b}^{(\\ell)}\\big)$, $\\mathbf{A}^{(0)} = \\mathbf{X}$",
-  "$P = \\sum_{\\ell=1}^{L} \\left(n_{\\ell-1}\\, n_\\ell + n_\\ell\\right)$",
-  "$\\mathrm{Var}\\big(\\sum_{i=1}^{n} w_i x_i\\big) = n\\,\\mathrm{Var}(w)\\,\\mathbb{E}[x^2]$ (poids centrés, indépendants des entrées)",
+  "$P = \\sum_{\\ell=1}^{L} \\left(n_{\\ell-1} \\cdot n_\\ell + n_\\ell\\right)$",
+  "$\\mathrm{Var}\\big(\\sum_{i=1}^{n} w_i x_i\\big) = n\\ \\mathrm{Var}(w) \\cdot \\mathbb{E}[x^2]$ (poids centrés, indépendants des entrées)",
   "$\\mathcal{U}(-a, a)$ : $\\sigma = a/\\sqrt{3}$",
   "LeCun : $\\mathrm{Var}(w) = 1/n_{in}$",
   "Glorot : $\\mathrm{Var}(w) = 2/(n_{in}+n_{out})$, borne uniforme $\\sqrt{6/(n_{in}+n_{out})}$",

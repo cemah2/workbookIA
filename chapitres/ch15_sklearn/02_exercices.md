@@ -162,7 +162,7 @@ e) Le gain de ce split : l'impureté de la racine moins celle de d) (4 décimale
 a) Le nombre de modèles entraînés par une validation croisée à 5 folds (sans réentraînement final).
 b) Combien de fois chaque exemple sert-il à la validation ?
 c) Et à l'entraînement ?
-d) $n = 1\,003$ exemples et 5 folds sans mélange (`KFold`, qui donne un exemple de plus aux premiers folds quand $k$ ne divise pas $n$) : la taille du plus grand fold.
+d) $n = 1\ 003$ exemples et 5 folds sans mélange (`KFold`, qui donne un exemple de plus aux premiers folds quand $k$ ne divise pas $n$) : la taille du plus grand fold.
 e) Le nombre de modèles entraînés par un leave-one-out sur 40 exemples.
 f) Vrai ou faux : `StratifiedKFold` garde dans chaque fold à peu près les proportions des classes.
 
@@ -218,7 +218,7 @@ Dans ta copie : pourquoi la sigmoïde convient-elle à la régression logistique
 **Objectif :** utiliser une mise à l'échelle min-max et son inverse pour ramener dans les unités d'origine une droite ajustée sur des données transformées, comme au §15.6.1 de la fiche.
 **Prérequis :** ch. 12 (normalisation min-max) · fiche §15.6, §15.6.1 · **Fil rouge :** données synthétiques · **Parcours :** M
 
-Un `MinMaxScaler` est appris sur des points d'entraînement à deux features, $x$ et $y$ : à l'entraînement, $x$ va de $-3$ à $5$ et $y$ de $10$ à $30$. On ajuste ensuite une droite aux points **transformés** et l'on trouve $y' = 0{,}6\,x' + 0{,}25$.
+Un `MinMaxScaler` est appris sur des points d'entraînement à deux features, $x$ et $y$ : à l'entraînement, $x$ va de $-3$ à $5$ et $y$ de $10$ à $30$. On ajuste ensuite une droite aux points **transformés** et l'on trouve $y' = 0{,}6 \cdot x' + 0{,}25$.
 
 a) La valeur transformée $x'$ de $x = 1$.
 b) La prédiction transformée $y'$ en $x = 1$.
@@ -246,7 +246,7 @@ d) Avec $p = 8$ et $d = 2$.
 e) Avec $p = 8$ et $d = 3$.
 f) Avec $p = 20$, $d = 3$ et `include_bias=False`.
 g) Avec $p = 5$, $d = 2$ et `interaction_only=True` (constante comprise).
-h) $n = 100\,000$ exemples, $p = 20$ et $d = 3$ (constante comprise), en `float64` (8 octets par nombre) : la taille du tableau produit, en Go ($10^9$ octets, 2 décimales).
+h) $n = 100\ 000$ exemples, $p = 20$ et $d = 3$ (constante comprise), en `float64` (8 octets par nombre) : la taille du tableau produit, en Go ($10^9$ octets, 2 décimales).
 i) Le plus petit degré $d$ pour lequel $p = 10$ features donnent plus de 1 000 features (constante comprise).
 
 Dans ta copie : démontre la formule $\binom{p + d}{d}$ par l'argument des étoiles et des barres de la fiche. Que vaut le nombre de monômes de degré **exactement** $d$ ? Avec $p = 2$ et un degré qui monte de 1 à 6, comment croît le nombre de features : comme $d$, comme $d^2$, comme $2^d$ ?
@@ -290,7 +290,7 @@ Enregistre-toi ou écris ta réponse, puis compare avec la réponse modèle de `
 
 Les cours de 2018 chargeaient Boston Housing avec `load_boston()`. Ce dataset (Harrison et Rubinfeld, 1978 : 506 districts de la région de Boston, 13 features, le prix médian des logements comme cible) a été retiré de scikit-learn en 2022, à la version 1.2. Lis l'avertissement de la documentation de la version 1.1 ([`load_boston`](https://scikit-learn.org/1.1/modules/generated/sklearn.datasets.load_boston.html)) et l'article de M. Carlisle qu'il cite ([« Racist data destruction? »](https://medium.com/@docintangible/racist-data-destruction-113e3eff54a8)). Réponds dans ta copie.
 
-1. La feature `B` vaut $1\,000\,(B_k - 0{,}63)^2$, où $B_k$ est la part d'habitants noirs de la ville. Pourquoi ses auteurs l'ont-ils construite ainsi, et quelle hypothèse cette forme impose-t-elle ? Pourquoi dit-on qu'elle n'est pas « inversible » ?
+1. La feature `B` vaut $1\ 000 \cdot (B_k - 0{,}63)^2$, où $B_k$ est la part d'habitants noirs de la ville. Pourquoi ses auteurs l'ont-ils construite ainsi, et quelle hypothèse cette forme impose-t-elle ? Pourquoi dit-on qu'elle n'est pas « inversible » ?
 2. Pourquoi supprimer la colonne `B` ne suffit-il pas à rendre ce dataset sans problème pour un exercice sur la prédiction des prix ?
 3. Les mainteneurs ne l'ont pas supprimé sans prévenir : il a d'abord été déprécié en 1.0. Qu'apporte cette procédure aux utilisateurs ? Que doit faire une équipe dont un vieux projet en dépend ?
 4. Le workbook utilise California Housing. Lis sa data card : quelles limites a-t-il, lui aussi (date, unité géographique, valeurs plafonnées) ?

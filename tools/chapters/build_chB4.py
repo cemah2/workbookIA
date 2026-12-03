@@ -664,12 +664,12 @@ def objectives_cell() -> list:
                "résultat d'un outil.\n\n"
                "**Rappel express.** Mémoire des poids $\\approx N \\times$ octets par paramètre (4 en float32, 2 en "
                "bfloat16, $\\approx 0{,}5$ en int4) ; KV cache $= 2 \\times L \\times T \\times n_{kv} d_h \\times$ "
-               "octets par valeur. BM25 : $\\sum_{t \\in q} \\operatorname{idf}(t)\\,\\frac{f_{t,d}(k_1 + 1)}"
-               "{f_{t,d} + k_1(1 - b + b\\,|d| / \\overline{|d|})}$, $\\operatorname{idf}(t) = \\ln\\big(1 + "
-               "\\frac{N - n_t + 0{,}5}{n_t + 0{,}5}\\big)$. RRF : $\\sum_r 1/(k + \\operatorname{rang}_r(d))$, "
+               "octets par valeur. BM25 : $\\sum_{t \\in q} \\operatorname{idf}(t) \\cdot \\frac{f_{t,d}(k_1 + 1)}"
+               "{f_{t,d} + k_1(1 - b + b\\thinspace|d| / \\overline{|d|})}$, $\\operatorname{idf}(t) = \\ln\\big(1 + "
+               "\\frac{N - n_t + 0{,}5}{n_t + 0{,}5}\\big)$. RRF : $\\sum_r 1/(k + \\operatorname{rang}_ r(d))$, "
                "$k = 60$. recall@$k$ $= |\\text{top-}k \\cap \\text{pertinents}| / |\\text{pertinents}|$ ; MRR = "
                "moyenne de $1/\\operatorname{rang}$ du premier pertinent. LoRA : $\\mathbf{W}' = \\mathbf{W} + "
-               "\\frac{\\alpha}{r}\\mathbf{B}\\mathbf{A}$, $\\mathbf{B}_0 = 0$, $r(d + k)$ paramètres au lieu de "
+               "\\frac{\\alpha}{r}\\mathbf{B}\\mathbf{A}$, $\\mathbf B_0 = 0$, $r(d + k)$ paramètres au lieu de "
                "$dk$.")]
 
 

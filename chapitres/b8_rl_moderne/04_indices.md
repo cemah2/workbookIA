@@ -22,7 +22,7 @@ Une table a une ligne par combinaison d'intervalles et une colonne par action. U
 </details>
 <details><summary>Indice 3</summary>
 
-a) $6^4 = 1\,296$ états discrétisés, deux actions chacun : **2 592** cases. Pour b), que rend une passe avant : une valeur, ou toutes les valeurs de l'état ? Pour c), un pas de gradient modifie des poids : qui d'autre s'en sert ? Pour d), écris le gradient de $(Q_\theta(s, a) - y_\theta)^2$ quand $y$ dépend de $\theta$ : a-t-il un terme de plus ? Pour e), 32 exemples en entrée, combien de nombres en sortie par exemple ?
+a) $6^4 = 1\ 296$ états discrétisés, deux actions chacun : **2 592** cases. Pour b), que rend une passe avant : une valeur, ou toutes les valeurs de l'état ? Pour c), un pas de gradient modifie des poids : qui d'autre s'en sert ? Pour d), écris le gradient de $(Q_\theta(s, a) - y_\theta)^2$ quand $y$ dépend de $\theta$ : a-t-il un terme de plus ? Pour e), 32 exemples en entrée, combien de nombres en sortie par exemple ?
 
 </details>
 
@@ -58,7 +58,7 @@ Une transition reste dans une mémoire pleine autant de pas que sa capacité ; �
 </details>
 <details><summary>Indice 3</summary>
 
-a) $10\,000$ pas de séjour, et à chaque pas une probabilité $64/10\,000$ d'être tirée : **64** tirages en moyenne. Pour b), refais ce calcul avec une capacité de 1 000. Pour c), quels poids calculent la cible ? Pour d), calcule $(1 - 0{,}005)^{200}$. Pour e), une transition rare reste-t-elle dans la mémoire après avoir servi une fois ?
+a) $10\ 000$ pas de séjour, et à chaque pas une probabilité $64/10\ 000$ d'être tirée : **64** tirages en moyenne. Pour b), refais ce calcul avec une capacité de 1 000. Pour c), quels poids calculent la cible ? Pour d), calcule $(1 - 0{,}005)^{200}$. Pour e), une transition rare reste-t-elle dans la mémoire après avoir servi une fois ?
 
 </details>
 
@@ -130,7 +130,7 @@ $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$ quand l'épisode continue. $\hat A
 </details>
 <details><summary>Indice 3</summary>
 
-a) $1 + 0{,}9 \times 2{,}5 - 3{,}0 =$ **0,25**. Pour b), que reste-t-il de la somme quand $\gamma\lambda = 0$ ? Pour c), quel réglage porte le hasard de tout le reste de l'épisode ? Pour d), calcule $(0{,}99 \times 0{,}95)^{10}$. Pour e), que reste-t-il du critique dans $G_t - V(s_t)$ ? Pour f), sur quelle valeur $\delta_5$ amorce-t-il, et que vaut $1 - \text{done}_5$ ?
+a) $1 + 0{,}9 \times 2{,}5 - 3{,}0 =$ **0,25**. Pour b), que reste-t-il de la somme quand $\gamma\lambda = 0$ ? Pour c), quel réglage porte le hasard de tout le reste de l'épisode ? Pour d), calcule $(0{,}99 \times 0{,}95)^{10}$. Pour e), que reste-t-il du critique dans $G_t - V(s_t)$ ? Pour f), sur quelle valeur $\delta_5$ amorce-t-il, et que vaut $1 - \text{done}_ 5$ ?
 
 </details>
 
@@ -237,7 +237,7 @@ Relis, au ch. 26, l'encadré 🕰️ « Gym, puis Gymnasium » (§26.3) et le ra
 </details>
 <details><summary>Indice 2</summary>
 
-$y = r + \gamma \max_{a'} Q(s', a')$ tant que $s'$ a un avenir, $y = r$ seulement si $s'$ est **terminal** ; $Q(s, a) \leftarrow Q(s, a) + \alpha\,(y - Q(s, a))$. Une limite de temps coupe l'épisode, pas sa valeur : le mât tenait encore.
+$y = r + \gamma \max_{a'} Q(s', a')$ tant que $s'$ a un avenir, $y = r$ seulement si $s'$ est **terminal** ; $Q(s, a) \leftarrow Q(s, a) + \alpha \cdot (y - Q(s, a))$. Une limite de temps coupe l'épisode, pas sa valeur : le mât tenait encore.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -255,12 +255,12 @@ Relis §19.5.5 (Adam) et §19.9 (« Le gradient clipping ») du ch. 19.
 </details>
 <details><summary>Indice 2</summary>
 
-Au premier pas, $m_1 = (1 - \beta_1) g$ et $v_1 = (1 - \beta_2) g^2$ ; la correction de biais divise par $1 - \beta_1$ et $1 - \beta_2$ ; le pas vaut $\eta\,\hat m / (\sqrt{\hat v} + \epsilon)$. Le clipping par la norme calcule une seule norme sur tous les gradients mis bout à bout, puis un seul facteur $\min(1, c / (\lVert g \rVert + 10^{-6}))$. Il se place entre `backward` et `step`.
+Au premier pas, $m_1 = (1 - \beta_1) g$ et $v_1 = (1 - \beta_2) g^2$ ; la correction de biais divise par $1 - \beta_1$ et $1 - \beta_2$ ; le pas vaut $\eta \cdot \hat m / (\sqrt{\hat v} + \epsilon)$. Le clipping par la norme calcule une seule norme sur tous les gradients mis bout à bout, puis un seul facteur $\min(1, c / (\lVert g \rVert + 10^{-6}))$. Il se place entre `backward` et `step`.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\hat m_1 = g = -40$, $\hat v_1 = g^2 = 1\,600$, pas $\approx 0{,}001 \times (-40) / 40 = -0{,}001$, d'où $w = 1 - (-0{,}001) =$ **1,0010**. Pour b), calcule la norme de $(3 ;\ 4 ;\ 12)$, puis multiplie 3 par $0{,}5 / (\text{norme} + 10^{-6})$. Pour c), à quel moment les gradients existent-ils, et quand l'optimiseur s'en sert-il ? Pour d), où $\epsilon$ apparaît-il dans la formule d'Adam ? Pour e), les composantes sont-elles multipliées par le même facteur ?
+a) $\hat m_1 = g = -40$, $\hat v_1 = g^2 = 1\ 600$, pas $\approx 0{,}001 \times (-40) / 40 = -0{,}001$, d'où $w = 1 - (-0{,}001) =$ **1,0010**. Pour b), calcule la norme de $(3 ;\ 4 ;\ 12)$, puis multiplie 3 par $0{,}5 / (\text{norme} + 10^{-6})$. Pour c), à quel moment les gradients existent-ils, et quand l'optimiseur s'en sert-il ? Pour d), où $\epsilon$ apparaît-il dans la formule d'Adam ? Pour e), les composantes sont-elles multipliées par le même facteur ?
 
 </details>
 
@@ -313,7 +313,7 @@ Relis le rappel maths « la loss de Huber » (§208.2).
 </details>
 <details><summary>Indice 2</summary>
 
-Pour chaque écart, compare $|x|$ au seuil $\delta = 1{,}5$ : en dessous, $\frac12 x^2$ et la dérivée $x$ ; au-dessus, $\delta(|x| - \delta/2)$ et la dérivée $\delta\,\operatorname{signe}(x)$. La loss du mini-batch est une moyenne : son gradient par rapport à une prédiction divise la dérivée de son terme par 3. `smooth_l1_loss(beta=β)` vaut $\ell_\beta / \beta$.
+Pour chaque écart, compare $|x|$ au seuil $\delta = 1{,}5$ : en dessous, $\frac12 x^2$ et la dérivée $x$ ; au-dessus, $\delta(|x| - \delta/2)$ et la dérivée $\delta\ \operatorname{signe}(x)$. La loss du mini-batch est une moyenne : son gradient par rapport à une prédiction divise la dérivée de son terme par 3. `smooth_l1_loss(beta=β)` vaut $\ell_\beta / \beta$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -349,12 +349,12 @@ Relis « GAE : une moyenne de toutes les longueurs », son tableau, et « Fin d'
 </details>
 <details><summary>Indice 2</summary>
 
-D'abord les quatre erreurs TD, $\delta_t = r_t + \gamma\,(1 - \text{terminated}_t)\,\texttt{next\_values}[t] - V(s_t)$ : ici aucun pas n'est `terminated`, tous amorcent. Puis la récursion, à rebours, en partant de $\hat A_4 = 0$ : $\hat A_t = \delta_t + \gamma\lambda\,(1 - \text{done}_t)\,\hat A_{t+1}$, avec $\text{done}_1$ vrai (troncature). La cible du critique vaut $\hat A_t + V(s_t)$. $\gamma\lambda = 0{,}855$ pour $\lambda = 0{,}95$, $0{,}9$ pour $\lambda = 1$.
+D'abord les quatre erreurs TD, $\delta_t = r_t + \gamma \cdot (1 - \text{terminated}_ t)\ \texttt{next\_values}[t] - V(s_t)$ : ici aucun pas n'est `terminated`, tous amorcent. Puis la récursion, à rebours, en partant de $\hat A_4 = 0$ : $\hat A_t = \delta_t + \gamma\lambda \cdot (1 - \text{done}_ t) \cdot \hat A_{t+1}$, avec $\text{done}_ 1$ vrai (troncature). La cible du critique vaut $\hat A_t + V(s_t)$. $\gamma\lambda = 0{,}855$ pour $\lambda = 0{,}95$, $0{,}9$ pour $\lambda = 1$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le pas 1 est tronqué, il amorce sur la vraie dernière observation : $\delta_1 = 1 + 0{,}9 \times 3{,}6 - 3{,}8 =$ **0,44**. Pour b), même formule au pas 3, avec `next_values[3]`. Pour c), que vaut $\hat A_t$ quand $\lambda = 0$ ? Pour d), $\hat A_3 = \delta_3$ (le rollout s'arrête après), puis $\hat A_2 = \delta_2 + 0{,}855\,\hat A_3$. Pour e), $\hat A_1 = \delta_1$ (la récursion s'arrête au pas tronqué), puis $\hat A_0 = \delta_0 + 0{,}855\,\hat A_1$. Pour f), ajoute $V(s_0)$ à e). Pour g) et h), refais e) et d) avec $\gamma\lambda = 0{,}9$. Pour i), remplace $\delta_1$ par $1 - 3{,}8$, puis refais e). Pour j), écris $\hat A_0 + V(s_0)$ avec $\lambda = 1$ et simplifie.
+a) Le pas 1 est tronqué, il amorce sur la vraie dernière observation : $\delta_1 = 1 + 0{,}9 \times 3{,}6 - 3{,}8 =$ **0,44**. Pour b), même formule au pas 3, avec `next_values[3]`. Pour c), que vaut $\hat A_t$ quand $\lambda = 0$ ? Pour d), $\hat A_3 = \delta_3$ (le rollout s'arrête après), puis $\hat A_2 = \delta_2 + 0{,}855 \cdot \hat A_3$. Pour e), $\hat A_1 = \delta_1$ (la récursion s'arrête au pas tronqué), puis $\hat A_0 = \delta_0 + 0{,}855 \cdot \hat A_1$. Pour f), ajoute $V(s_0)$ à e). Pour g) et h), refais e) et d) avec $\gamma\lambda = 0{,}9$. Pour i), remplace $\delta_1$ par $1 - 3{,}8$, puis refais e). Pour j), écris $\hat A_0 + V(s_0)$ avec $\lambda = 1$ et simplifie.
 
 </details>
 
@@ -367,7 +367,7 @@ Relis « L'objectif clippé » (§208.5), sa figure, et l'exemple vérifié avec
 </details>
 <details><summary>Indice 2</summary>
 
-Pour chaque transition : le terme non clippé $\rho\hat A$, le terme clippé $\operatorname{clip}(\rho, 0{,}8, 1{,}2)\,\hat A$, le minimum des deux. La loss est l'opposé de la moyenne des minimums. Gradient : $-\hat A / 4$ si le terme non clippé est le minimum (égalité comprise), 0 si le terme clippé est strictement plus petit. La fraction clippée regarde seulement $|\rho - 1| > \varepsilon$.
+Pour chaque transition : le terme non clippé $\rho\hat A$, le terme clippé $\operatorname{clip}(\rho, 0{,}8, 1{,}2) \cdot \hat A$, le minimum des deux. La loss est l'opposé de la moyenne des minimums. Gradient : $-\hat A / 4$ si le terme non clippé est le minimum (égalité comprise), 0 si le terme clippé est strictement plus petit. La fraction clippée regarde seulement $|\rho - 1| > \varepsilon$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -385,7 +385,7 @@ Relis « Le modèle de récompense de Bradley-Terry » et « DPO : la récompens
 </details>
 <details><summary>Indice 2</summary>
 
-$P = \sigma(d)$ avec $d = r_\phi(y_w) - r_\phi(y_l)$ ; $L = -\ln \sigma(d) = \ln(1 + e^{-d})$ ; sa dérivée par rapport à $r_\phi(y_w)$ vaut $-(1 - \sigma(d))$. DPO : la récompense implicite d'une réponse vaut $\beta\,(\log\pi_\theta - \log\pi_{\text{ref}})$, la marge est la différence des deux récompenses implicites, et la loss vaut $\ln(1 + e^{-\text{marge}})$ ; sa dérivée par rapport à $\log\pi_\theta(y_w \mid x)$ vaut $-\beta\,\sigma(-\text{marge})$.
+$P = \sigma(d)$ avec $d = r_\phi(y_w) - r_\phi(y_l)$ ; $L = -\ln \sigma(d) = \ln(1 + e^{-d})$ ; sa dérivée par rapport à $r_\phi(y_w)$ vaut $-(1 - \sigma(d))$. DPO : la récompense implicite d'une réponse vaut $\beta \cdot (\log\pi_\theta - \log\pi_{\text{ref}})$, la marge est la différence des deux récompenses implicites, et la loss vaut $\ln(1 + e^{-\text{marge}})$ ; sa dérivée par rapport à $\log\pi_\theta(y_w \mid x)$ vaut $-\beta \cdot \sigma(-\text{marge})$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -398,7 +398,7 @@ a) $d = 2{,}3 - 1{,}1 = 1{,}2$, $\sigma(1{,}2) = 1/(1 + e^{-1{,}2}) = 1/1{,}3012
 
 <details><summary>Indice 1</summary>
 
-Relis le rappel maths « l'astuce de la log-dérivée » et « Le théorème du gradient de politique » (§208.3). Tout repose sur deux faits : $\nabla p = p\,\nabla \ln p$, et $\sum_x p_\theta(x) = 1$ pour tout $\theta$.
+Relis le rappel maths « l'astuce de la log-dérivée » et « Le théorème du gradient de politique » (§208.3). Tout repose sur deux faits : $\nabla p = p \cdot \nabla \ln p$, et $\sum_x p_\theta(x) = 1$ pour tout $\theta$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -408,7 +408,7 @@ Relis le rappel maths « l'astuce de la log-dérivée » et « Le théorème du 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\nabla \sum_x p_\theta(x) f(x) = \sum_x f(x)\,\nabla p_\theta(x) = \sum_x f(x)\,p_\theta(x)\,\nabla \ln p_\theta(x)$ : c'est $\mathbb{E}[f\,\nabla \ln p_\theta]$ ; le $\ln$ exige $p_\theta(x) > 0$ : on somme sur les issues possibles, un ensemble qui ne dépend pas de $\theta$. Pour 2, écris $\ln p_\theta(\tau) = \ln\mu(s_0) + \sum_t [\ln \pi_\theta(a_t \mid s_t) + \ln P(s_{t+1} \mid s_t, a_t)]$ et dérive, puis applique 1. avec $f = R$. Pour 3, $\sum_a \nabla \pi_\theta(a \mid s) = \nabla 1$. Pour 4, écris $\mathbb{E}[\,\cdot\,] = \mathbb{E}_{\text{début}}\big[\gamma^{t'} r_{t'}\,\mathbb{E}_{a_t}[\nabla \ln \pi_\theta(a_t \mid s_t) \mid s_t]\big]$. Pour 5, sors $b(s_t)$ de l'espérance sur $a_t$. Pour 6, $\frac{\partial}{\partial z}\ln\pi(1) = 1 - \pi(1)$ et $\frac{\partial}{\partial z}\ln\pi(0) = -\pi(1)$ : écris $g$ dans les deux cas, puis $\mathbb{E}[g]$ et $\mathbb{E}[g^2] - \mathbb{E}[g]^2$ comme des fonctions de $b$.
+1. $\nabla \sum_x p_\theta(x) f(x) = \sum_x f(x) \cdot \nabla p_\theta(x) = \sum_x f(x) \cdot p_\theta(x) \cdot \nabla \ln p_\theta(x)$ : c'est $\mathbb{E}[f \cdot \nabla \ln p_\theta]$ ; le $\ln$ exige $p_\theta(x) > 0$ : on somme sur les issues possibles, un ensemble qui ne dépend pas de $\theta$. Pour 2, écris $\ln p_\theta(\tau) = \ln\mu(s_0) + \sum_t [\ln \pi_\theta(a_t \mid s_t) + \ln P(s_{t+1} \mid s_t, a_t)]$ et dérive, puis applique 1. avec $f = R$. Pour 3, $\sum_a \nabla \pi_\theta(a \mid s) = \nabla 1$. Pour 4, écris $\mathbb{E}[\thinspace\cdot\thinspace] = \mathbb E_{\text{début}}\big[\gamma^{t'} r_{t'} \cdot \mathbb E_{a_t}[\nabla \ln \pi_\theta(a_t \mid s_t) \mid s_t]\big]$. Pour 5, sors $b(s_t)$ de l'espérance sur $a_t$. Pour 6, $\frac{\partial}{\partial z}\ln\pi(1) = 1 - \pi(1)$ et $\frac{\partial}{\partial z}\ln\pi(0) = -\pi(1)$ : écris $g$ dans les deux cas, puis $\mathbb{E}[g]$ et $\mathbb{E}[g^2] - \mathbb{E}[g]^2$ comme des fonctions de $b$.
 
 </details>
 
@@ -421,12 +421,12 @@ Relis « Ce que coûte un pas sur CPU » et le rappel maths « une estimation de
 </details>
 <details><summary>Indice 2</summary>
 
-CartPole : itérations $= 500\,000 / (4 \times 128)$ ; chaque itération fait 128 appels de `step` vectorisés (4 copies, deux passes avant, un tirage) et $4 \times 4$ pas d'Adam. Atari : jours $\times$ 86 400 s $\times$ 60 images ; une mise à jour tous les 4 choix d'action, 32 transitions chacune. AlphaGo Zero : parties $\times$ coups $\times$ simulations ; durée d'une partie $= 200 \times 0{,}4$ s. Compare toujours à un ordre de grandeur humain.
+CartPole : itérations $= 500\ 000 / (4 \times 128)$ ; chaque itération fait 128 appels de `step` vectorisés (4 copies, deux passes avant, un tirage) et $4 \times 4$ pas d'Adam. Atari : jours $\times$ 86 400 s $\times$ 60 images ; une mise à jour tous les 4 choix d'action, 32 transitions chacune. AlphaGo Zero : parties $\times$ coups $\times$ simulations ; durée d'une partie $= 200 \times 0{,}4$ s. Compare toujours à un ordre de grandeur humain.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $500\,000 / 512 \approx 976$ itérations ; $976 \times 128 \approx 125\,000$ appels vectorisés à $4 \times 20 + 2 \times 50 + 200 \approx 380$ µs (l'acteur et le critique), soit environ 48 s de collecte ; $976 \times 16 \approx 15\,600$ pas d'Adam à 3 ms, soit environ 47 s : **un peu plus d'une minute et demie** en tout, et environ cinq fois moins pour les 100 000 pas du défi. Pour 2, calcule $38 \times 86\,400 \times 60$ et compare à 50 millions ; puis $50 \times 10^6 / 4$ mises à jour, $\times 32$, $\times 49$ ; et 38 jours contre 2 heures. Pour 3, $4{,}9 \times 10^6 \times 200$ positions, $\times 1\,600$ passes ; $4{,}9 \times 10^6 \times 80$ s divisés par $3 \times 86\,400$ s ; les passes $\times 0{,}2$ s, en années. Pour 4, mets ces nombres face à ceux d'un humain.
+1. $500\ 000 / 512 \approx 976$ itérations ; $976 \times 128 \approx 125\ 000$ appels vectorisés à $4 \times 20 + 2 \times 50 + 200 \approx 380$ µs (l'acteur et le critique), soit environ 48 s de collecte ; $976 \times 16 \approx 15\ 600$ pas d'Adam à 3 ms, soit environ 47 s : **un peu plus d'une minute et demie** en tout, et environ cinq fois moins pour les 100 000 pas du défi. Pour 2, calcule $38 \times 86\ 400 \times 60$ et compare à 50 millions ; puis $50 \times 10^6 / 4$ mises à jour, $\times 32$, $\times 49$ ; et 38 jours contre 2 heures. Pour 3, $4{,}9 \times 10^6 \times 200$ positions, $\times 1\ 600$ passes ; $4{,}9 \times 10^6 \times 80$ s divisés par $3 \times 86\ 400$ s ; les passes $\times 0{,}2$ s, en années. Pour 4, mets ces nombres face à ceux d'un humain.
 
 </details>
 
@@ -732,7 +732,7 @@ Pour a), range les trois variantes par la dispersion attendue de leur gradient, 
 
 <details><summary>Indice 1</summary>
 
-Relis « REINFORCE » (208.3) et son bloc de code : une loss par épisode, $-\operatorname{mean}_t \log\pi(a_t \mid s_t)(G_t - b)$, dont le gradient se calcule par l'autograd. Pour un gradient **par épisode**, on calcule cette loss épisode par épisode et on demande le gradient sans toucher aux `.grad` du réseau (`torch.autograd.grad`). La dispersion se calcule ensuite sur ces lignes, sans PyTorch.
+Relis « REINFORCE » (208.3) et son bloc de code : une loss par épisode, $-\operatorname{mean}_ t \log\pi(a_t \mid s_t)(G_t - b)$, dont le gradient se calcule par l'autograd. Pour un gradient **par épisode**, on calcule cette loss épisode par épisode et on demande le gradient sans toucher aux `.grad` du réseau (`torch.autograd.grad`). La dispersion se calcule ensuite sur ces lignes, sans PyTorch.
 
 </details>
 <details><summary>Indice 2</summary>

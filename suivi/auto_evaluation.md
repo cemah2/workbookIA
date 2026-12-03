@@ -135,7 +135,7 @@ Les compétences de chaque chapitre (issues des objectifs de sa fiche) sont ajou
 | Calculer la surprise d'un événement en bits et en nats, et le nombre de bits d'un code de longueur fixe | |
 | Calculer l'entropie d'une distribution, et dire quand elle est nulle ou maximale | |
 | Construire un code de Huffman à la main et en Python, encoder et décoder, et le comparer au Morse et à l'entropie | |
-| Calculer une cross-entropy et une divergence KL, démontrer $H(p, q) = H(p) + \mathrm{KL}(p \,\|\, q)$ et expliquer l'asymétrie de la KL | |
+| Calculer une cross-entropy et une divergence KL, démontrer $H(p, q) = H(p) + \mathrm{KL}(p \parallel q)$ et expliquer l'asymétrie de la KL | |
 | Estimer une distribution de lettres ou de mots avec lissage, et réparer une cross-entropy infinie | |
 | Relier cross-entropy, log loss et perplexité à l'entraînement des classifieurs et des modèles de langage | |
 | Mesurer ce que le contexte fait gagner (bigrammes, compresseurs, blocs de lettres) | |
@@ -606,7 +606,7 @@ Les compétences de chaque chapitre (issues des objectifs de sa fiche) sont ajou
 
 | Compétence | Niveau |
 |---|:-:|
-| Dériver la forme fermée $q(\mathbf{x}_t \mid \mathbf{x}_0)$ et le posterior d'un pas, et calculer à la main un pas DDPM et un pas DDIM | |
+| Dériver la forme fermée $q(\mathbf x_t \mid \mathbf x_0)$ et le posterior d'un pas, et calculer à la main un pas DDPM et un pas DDIM | |
 | Calculer un planning de bruit, ses $\bar\alpha_t$ et son rapport signal sur bruit, et choisir entre planning linéaire et cosinus | |
 | Implémenter en NumPy les plannings, le bruitage et les pas d'échantillonnage, et les contrôler par l'aller-retour avec le vrai bruit | |
 | Écrire et entraîner en PyTorch un petit U-Net conditionné par le pas de temps, avec une moyenne exponentielle des poids | |

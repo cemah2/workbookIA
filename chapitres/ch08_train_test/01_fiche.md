@@ -180,8 +180,8 @@ $$n_{\text{test}} = \lceil t \cdot n \rceil, \qquad n_{\text{train}} = n - n_{\t
 > **L'idée.** Un autre jeu de test, tiré de la même façon, aurait donné une accuracy un peu différente : l'erreur type dit de combien, en moyenne. Elle baisse quand le test grandit, mais lentement.
 >
 > **La formule.** Sur un test de $n$ exemples, chaque réponse est juste ou fausse : une loi de **Bernoulli** de paramètre $p$, l'accuracy réelle (ch. 2). L'accuracy mesurée $\hat{p}$ est la moyenne de ces $n$ résultats ; sa variance vaut $p(1-p)/n$, donc son **erreur type** (*standard error*) vaut
-> $$\mathrm{SE}(\hat{p}) = \sqrt{\frac{p\,(1-p)}{n}},$$
-> qu'on estime en remplaçant $p$ par $\hat{p}$. Pour $n$ assez grand, $\hat{p} \pm 1{,}96\,\mathrm{SE}$ contient l'accuracy réelle dans environ 95 % des cas (ch. 2, intervalle de confiance).
+> $$\mathrm{SE}(\hat{p}) = \sqrt{\frac{p(1-p)}{n}},$$
+> qu'on estime en remplaçant $p$ par $\hat{p}$. Pour $n$ assez grand, $\hat{p} \pm 1{,}96\ \mathrm{SE}$ contient l'accuracy réelle dans environ 95 % des cas (ch. 2, intervalle de confiance).
 >
 > **Sur un exemple.** $\hat{p} = 0{,}8$ sur $n = 400$ exemples : $\mathrm{SE} = \sqrt{0{,}8 \times 0{,}2 / 400} = 0{,}02$, et l'intervalle à 95 % va de $0{,}761$ à $0{,}839$.
 >
@@ -260,7 +260,7 @@ La boucle de recherche d'hyperparamètres :
 >
 > **L'idée.** Pour juger une **régression** (une valeur numérique à prédire), on compare l'erreur du modèle à celle de la prédiction la plus naïve : la moyenne $\bar{y}$ des cibles.
 >
-> **La formule.** Avec $SS_{\text{res}} = \sum_i (y_i - \hat{y}_i)^2$ (erreur du modèle) et $SS_{\text{tot}} = \sum_i (y_i - \bar{y})^2$ (erreur de la moyenne),
+> **La formule.** Avec $SS_{\text{res}} = \sum_i (y_i - \hat y_i)^2$ (erreur du modèle) et $SS_{\text{tot}} = \sum_i (y_i - \bar{y})^2$ (erreur de la moyenne),
 > $$R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}}.$$
 > $R^2 = 1$ : prédiction parfaite ; $R^2 = 0$ : pas mieux que la moyenne ; $R^2 < 0$ : pire que la moyenne, ce qui arrive sur des données nouvelles quand un modèle extrapole mal.
 >
@@ -388,7 +388,7 @@ Les évaluations ont deux usages : **estimer**, avant le déploiement, ce que le
 >
 > **L'idée.** Si A et B se valaient, chaque désaccord serait gagné par l'un ou l'autre à pile ou face. On rejoue ce pile ou face des milliers de fois, et l'on regarde si l'écart observé est rare parmi les écarts ainsi fabriqués.
 >
-> **La formule.** On pose une **hypothèse nulle** $H_0$ : « A et B sont aussi bons l'un que l'autre ». Sur chaque exemple $i$ du test, $d_i = 1$ si seul B a raison, $d_i = -1$ si seul A a raison, $d_i = 0$ s'ils sont d'accord ; la statistique observée est $D = \sum_i d_i$. Sous $H_0$, on peut **échanger** les réponses de A et de B sur chaque exemple (changer le signe de $d_i$) sans changer la loi de $D$. Le **test par permutation** (*permutation test*) refait ces échanges au hasard $n_{\text{perm}}$ fois et compte les $C$ tirages où $|D^*| \ge |D|$ ; la **p-valeur** (*p-value*) vaut
+> **La formule.** On pose une **hypothèse nulle** $H_0$ : « A et B sont aussi bons l'un que l'autre ». Sur chaque exemple $i$ du test, $d_i = 1$ si seul B a raison, $d_i = -1$ si seul A a raison, $d_i = 0$ s'ils sont d'accord ; la statistique observée est $D = \sum_i d_i$. Sous $H_0$, on peut **échanger** les réponses de A et de B sur chaque exemple (changer le signe de $d_i$) sans changer la loi de $D$. Le **test par permutation** (*permutation test*) refait ces échanges au hasard $n_{\text{perm}}$ fois et compte les $C$ tirages où $|D^\ast| \ge |D|$ ; la **p-valeur** (*p-value*) vaut
 > $$p = \frac{C + 1}{n_{\text{perm}} + 1},$$
 > la probabilité, **si $H_0$ est vraie**, d'observer un écart au moins aussi extrême (le $+1$ évite d'annoncer une p-valeur nulle).
 >
@@ -428,7 +428,7 @@ Le **bootstrap apparié** (ch. 2) complète la p-valeur par un ordre de grandeur
 - **Ch. 2** : moyenne, écart-type, loi de Bernoulli, tirage sans remise ; l'erreur type et le bootstrap (2.22 à 2.24), réutilisés pour comparer deux modèles.
 - **Ch. 3** : l'accuracy et les autres mesures, qui deviennent des fonctions de score pour `cross_val_score`.
 - **Ch. 5** : la descente de gradient, l'optimiseur de la boucle d'entraînement.
-- **Ch. 7** : le centroïde le plus proche et le plus proche voisin, les deux classifieurs du notebook ; le choix de $k$ et du seuil $t^*$, deux réglages ; `clone` fait mieux que le `copy.deepcopy` des méta-estimateurs de `multiclass.py` (7.22) : un modèle neuf, sans rien d'appris, même à partir d'un modèle déjà entraîné.
+- **Ch. 7** : le centroïde le plus proche et le plus proche voisin, les deux classifieurs du notebook ; le choix de $k$ et du seuil $t^\ast$, deux réglages ; `clone` fait mieux que le `copy.deepcopy` des méta-estimateurs de `multiclass.py` (7.22) : un modèle neuf, sans rien d'appris, même à partir d'un modèle déjà entraîné.
 - **Ch. 9** : overfitting et underfitting, courbes d'apprentissage, early stopping sur la validation, $R^2$ ; ta `cross_val_score` y servira à choisir la régularisation.
 - **Ch. 12** : prétraitement sans fuite (standardisation, imputation, sélection de features ajustées sur l'entraînement).
 - **Ch. 15** : `Pipeline`, `GridSearchCV` et la validation croisée imbriquée avec scikit-learn ; 15.24 refait l'expérience de 8.25 avec un `Pipeline`.

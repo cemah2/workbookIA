@@ -673,16 +673,16 @@ def objectives_cell() -> list:
                "- Évaluer un générateur (distance de Fréchet, plus proches voisins) et le situer face au VAE et au "
                "GAN.\n\n"
                "**Rappel express.** Pas de l'article $t = 1..T$, indice du code $t - 1$. $\\alpha_t = 1 - \\beta_t$, "
-               "$\\bar\\alpha_t = \\prod_{s \\le t} \\alpha_s$, $\\mathbf{x}_t = \\sqrt{\\bar\\alpha_t}\\,\\mathbf{x}_0 + "
-               "\\sqrt{1 - \\bar\\alpha_t}\\,\\boldsymbol{\\varepsilon}$, $\\operatorname{SNR}(t) = \\bar\\alpha_t / (1 - "
+               "$\\bar\\alpha_t = \\prod_{s \\le t} \\alpha_s$, $\\mathbf x_t = \\sqrt{\\bar\\alpha_t} \\cdot \\mathbf x_0 + "
+               "\\sqrt{1 - \\bar\\alpha_t} \\cdot \\boldsymbol{\\varepsilon}$, $\\operatorname{SNR}(t) = \\bar\\alpha_t / (1 - "
                "\\bar\\alpha_t)$. Posterior : $\\tilde\\beta_t = \\frac{1 - \\bar\\alpha_{t-1}}{1 - \\bar\\alpha_t}\\beta_t$. "
-               "DDPM : $\\mathbf{x}_{t-1} = \\frac{1}{\\sqrt{\\alpha_t}}\\big(\\mathbf{x}_t - \\frac{\\beta_t}{\\sqrt{1 - "
-               "\\bar\\alpha_t}}\\boldsymbol{\\varepsilon}_\\theta\\big) + \\sigma_t\\mathbf{z}$, sans bruit au dernier pas. "
-               "DDIM ($\\eta = 0$) : $\\hat{\\mathbf{x}}_0 = (\\mathbf{x}_t - \\sqrt{1 - \\bar\\alpha_t}\\,"
-               "\\boldsymbol{\\varepsilon}_\\theta) / \\sqrt{\\bar\\alpha_t}$, puis $\\mathbf{x}_{t'} = "
-               "\\sqrt{\\bar\\alpha_{t'}}\\,\\hat{\\mathbf{x}}_0 + \\sqrt{1 - \\bar\\alpha_{t'}}\\,\\boldsymbol{\\varepsilon}_\\theta$. "
-               "Guidance : $\\tilde{\\boldsymbol{\\varepsilon}} = (1 + w)\\,\\boldsymbol{\\varepsilon}_\\theta(\\mathbf{x}_t, c) - "
-               "w\\,\\boldsymbol{\\varepsilon}_\\theta(\\mathbf{x}_t, \\varnothing)$, `guidance_scale` $= 1 + w$.")]
+               "DDPM : $\\mathbf x_{t-1} = \\frac{1}{\\sqrt{\\alpha_t}}\\big(\\mathbf x_t - \\frac{\\beta_t}{\\sqrt{1 - "
+               "\\bar\\alpha_t}}\\boldsymbol\\varepsilon_\\theta\\big) + \\sigma_t\\mathbf{z}$, sans bruit au dernier pas. "
+               "DDIM ($\\eta = 0$) : $\\hat{\\mathbf{x}}_ 0 = (\\mathbf x_t - \\sqrt{1 - \\bar\\alpha_t} \\cdot "
+               "\\boldsymbol\\varepsilon_\\theta) / \\sqrt{\\bar\\alpha_t}$, puis $\\mathbf x_{t'} = "
+               "\\sqrt{\\bar\\alpha_{t'}} \\cdot \\hat{\\mathbf{x}}_ 0 + \\sqrt{1 - \\bar\\alpha_{t'}} \\cdot \\boldsymbol\\varepsilon_\\theta$. "
+               "Guidance : $\\tilde{\\boldsymbol{\\varepsilon}} = (1 + w) \\cdot \\boldsymbol\\varepsilon_\\theta(\\mathbf x_t, c) - "
+               "w \\cdot \\boldsymbol\\varepsilon_\\theta(\\mathbf x_t, \\varnothing)$, `guidance_scale` $= 1 + w$.")]
 
 
 def footer_cells(kind: str) -> list:
@@ -756,9 +756,9 @@ def warmup_cells() -> list:
     precomputed by tools/chapters/precompute_chB5.py (no training here)."""
     return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
                "Un petit U-Net entraîné deux minutes sur MNIST part de seize bruits purs et remonte la chaîne : la "
-               "cellule montre quatre de ces chaînes, $\\mathbf{x}_t$ puis l'estimation $\\hat{\\mathbf{x}}_0$ à chaque "
+               "cellule montre quatre de ces chaînes, $\\mathbf x_t$ puis l'estimation $\\hat{\\mathbf{x}}_ 0$ à chaque "
                "étape, et les seize chiffres générés. Regarde l'estimation : elle devient un chiffre bien avant que "
-               "$\\mathbf{x}_t$ soit net. **À la fin du chapitre, tu auras écrit ceci toi-même** : les pas (partie A), le "
+               "$\\mathbf x_t$ soit net. **À la fin du chapitre, tu auras écrit ceci toi-même** : les pas (partie A), le "
                "réseau, son entraînement et son échantillonneur (partie C)."),
             code(WARMUP)]
 

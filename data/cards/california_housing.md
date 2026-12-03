@@ -23,10 +23,10 @@ Recensement américain de 1990, une ligne par *block group* (quartier de 600 à 
 | `Population` | population du quartier |
 | `AveOccup` | nombre moyen de personnes par ménage |
 | `Latitude`, `Longitude` | position du quartier |
-| `MedHouseVal` | **cible** : valeur médiane des logements, en centaines de milliers de dollars (3,5 = 350 000 $) |
+| `MedHouseVal` | **cible** : valeur médiane des logements, en centaines de milliers de dollars (3,5 = 350 000 dollars) |
 
 ## Biais et limites
-- **Valeurs plafonnées** : la cible est tronquée à 5,0 (≥ 500 000 $), l'âge à 52 ans et le revenu à 15. Un modèle ne peut pas apprendre au-delà : à repérer sur un histogramme (ch. 12).
+- **Valeurs plafonnées** : la cible est tronquée à 5,0 (≥ 500 000 dollars), l'âge à 52 ans et le revenu à 15. Un modèle ne peut pas apprendre au-delà : à repérer sur un histogramme (ch. 12).
 - Moyennes par ménage parfois aberrantes (`AveOccup` jusqu'à 1 243) : quartiers atypiques (foyers, résidences).
 - Données de 1990 : les prix d'aujourd'hui n'ont plus rien à voir. C'est un jeu d'entraînement, pas un outil d'estimation.
 

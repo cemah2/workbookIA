@@ -64,7 +64,7 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se saut
 ## L'essentiel en 10 lignes
 
 1. Un encodeur-décodeur récurrent résume la phrase source en **un seul vecteur** : un goulot. L'**attention** laisse le décodeur relire **toute** la source, avec des poids différents à chaque pas.
-2. Chaque position émet une **requête** $\mathbf{q}$, une **clé** $\mathbf{k}$ et une **valeur** $\mathbf{v}$. Le score d'une paire est $\mathbf{q}_i \cdot \mathbf{k}_j / \sqrt{d_k}$ ; une **softmax sur les clés** en fait des poids de somme 1, qui pondèrent la moyenne des valeurs.
+2. Chaque position émet une **requête** $\mathbf{q}$, une **clé** $\mathbf{k}$ et une **valeur** $\mathbf{v}$. Le score d'une paire est $\mathbf q_i \cdot \mathbf k_j / \sqrt{d_k}$ ; une **softmax sur les clés** en fait des poids de somme 1, qui pondèrent la moyenne des valeurs.
 3. On divise par $\sqrt{d_k}$ car le produit scalaire de deux vecteurs aléatoires (composantes indépendantes, centrées, de variance 1) a une variance $d_k$ : sinon la softmax sature et ses gradients s'éteignent.
 4. Un **masque** met $-\infty$ dans les scores interdits : le **masque causal** cache le futur, le **masque de padding** le remplissage. `True` veut dire « autorisé » pour `F.scaled_dot_product_attention`, « masqué » pour `nn.MultiheadAttention`.
 5. L'**attention multi-têtes** répartit les $d$ features entre $H$ têtes de taille $d/H$, chacune avec sa carte d'attention, puis les recolle et les mélange par une projection de sortie : $4d^2$ paramètres (plus les biais), quel que soit $H$.
@@ -118,10 +118,10 @@ Toute la phrase passe par $\mathbf{c}$, un vecteur de taille fixe, qu'elle compt
 
 ### L'idée de Bahdanau : relire la source à chaque pas
 
-D. Bahdanau, K. Cho et Y. Bengio (« Neural Machine Translation by Jointly Learning to Align and Translate », 2014) suppriment le goulot. L'encodeur, un RNN bidirectionnel (ch. 22), garde **tous** ses états $\mathbf{h}_1, \dots, \mathbf{h}_S$, un par mot source. À chaque pas $i$ de la traduction, le décodeur :
-1. compare son état courant $\mathbf{s}_{i-1}$ à **chaque** état de l'encodeur, par un petit réseau qui rend un score $e_{ij}$ (« le mot source $j$ est-il utile pour le mot cible $i$ ? ») ;
+D. Bahdanau, K. Cho et Y. Bengio (« Neural Machine Translation by Jointly Learning to Align and Translate », 2014) suppriment le goulot. L'encodeur, un RNN bidirectionnel (ch. 22), garde **tous** ses états $\mathbf h_1, \dots, \mathbf h_S$, un par mot source. À chaque pas $i$ de la traduction, le décodeur :
+1. compare son état courant $\mathbf s_{i-1}$ à **chaque** état de l'encodeur, par un petit réseau qui rend un score $e_{ij}$ (« le mot source $j$ est-il utile pour le mot cible $i$ ? ») ;
 2. transforme les $S$ scores en poids positifs de somme 1 par une softmax : $\alpha_{ij} = e^{e_{ij}} / \sum_{j'} e^{e_{ij'}}$ ;
-3. calcule un contexte **propre à ce pas** : $\mathbf{c}_i = \sum_j \alpha_{ij}\,\mathbf{h}_j$ ;
+3. calcule un contexte **propre à ce pas** : $\mathbf c_i = \sum_j \alpha_{ij} \cdot \mathbf h_j$ ;
 4. s'en sert pour produire le mot $i$.
 
 Les poids $\alpha_{ij}$ forment l'**attention**. L'article parle d'**alignement** (*alignment*) : quel mot source correspond à quel mot cible. Il est **souple** (*soft*) : une distribution de poids, dérivable, apprise sans aucun alignement annoté. La matrice des poids, une ligne par mot cible et une colonne par mot source, est la première **carte d'attention** (*attention map*, 📈 B3.24).
@@ -129,7 +129,7 @@ Les poids $\alpha_{ij}$ forment l'**attention**. L'article parle d'**alignement*
 <details>
 <summary>📚 Pour aller plus loin — le score de Bahdanau et celui de Luong (≈ 1 min)</summary>
 
-Bahdanau calcule son score par un petit MLP, $e_{ij} = \mathbf{w}^\top \tanh(\mathbf{W}\mathbf{s}_{i-1} + \mathbf{U}\mathbf{h}_j)$ (l'**attention additive**) ; M.-T. Luong, H. Pham et C. Manning (EMNLP 2015) essaient le **produit scalaire** $\mathbf{s}_i \cdot \mathbf{h}_j$ (0B), que le Transformer garde (203.2). Deux effets sont mesurés dans l'article de Bahdanau : la qualité ne s'effondre plus sur les phrases longues, et, de l'anglais au français, les poids suivent la diagonale sauf là où l'adjectif passe après le nom.
+Bahdanau calcule son score par un petit MLP, $e_{ij} = \mathbf{w}^\top \tanh(\mathbf{W}\mathbf s_{i-1} + \mathbf{U}\mathbf h_j)$ (l'**attention additive**) ; M.-T. Luong, H. Pham et C. Manning (EMNLP 2015) essaient le **produit scalaire** $\mathbf s_i \cdot \mathbf h_j$ (0B), que le Transformer garde (203.2). Deux effets sont mesurés dans l'article de Bahdanau : la qualité ne s'effondre plus sur les phrases longues, et, de l'anglais au français, les poids suivent la diagonale sauf là où l'adjectif passe après le nom.
 
 </details>
 
@@ -178,12 +178,12 @@ Ces poids-là sont construits à la main ; dans un vrai modèle, ils sont **appr
 
 ### D'où viennent les requêtes, les clés et les valeurs
 
-Chaque token arrive avec un vecteur $\mathbf{x}_i$ de dimension $d$ (embedding, B2, et position, 203.5). Trois **projections linéaires apprises** en tirent ses trois rôles :
-- une **requête** (*query*) $\mathbf{q}_i = \mathbf{x}_i \mathbf{W}_Q$ : ce que le token cherche ;
-- une **clé** (*key*) $\mathbf{k}_i = \mathbf{x}_i \mathbf{W}_K$ : ce qu'il montre aux autres ;
-- une **valeur** (*value*) $\mathbf{v}_i = \mathbf{x}_i \mathbf{W}_V$ : ce qu'il transmet quand on le regarde.
+Chaque token arrive avec un vecteur $\mathbf x_i$ de dimension $d$ (embedding, B2, et position, 203.5). Trois **projections linéaires apprises** en tirent ses trois rôles :
+- une **requête** (*query*) $\mathbf q_i = \mathbf x_i \mathbf W_Q$ : ce que le token cherche ;
+- une **clé** (*key*) $\mathbf k_i = \mathbf x_i \mathbf W_K$ : ce qu'il montre aux autres ;
+- une **valeur** (*value*) $\mathbf v_i = \mathbf x_i \mathbf W_V$ : ce qu'il transmet quand on le regarde.
 
-Pour toute la séquence, $\mathbf{Q} = \mathbf{X}\mathbf{W}_Q$, $\mathbf{K} = \mathbf{X}\mathbf{W}_K$, $\mathbf{V} = \mathbf{X}\mathbf{W}_V$, de formes $(T, d_k)$, $(T, d_k)$ et $(T, d_v)$ (avec des biais dans GPT-2 et ta librairie). « dort » cherche son sujet, que « chat » annonce par sa clé.
+Pour toute la séquence, $\mathbf{Q} = \mathbf{X}\mathbf W_Q$, $\mathbf{K} = \mathbf{X}\mathbf W_K$, $\mathbf{V} = \mathbf{X}\mathbf W_V$, de formes $(T, d_k)$, $(T, d_k)$ et $(T, d_v)$ (avec des biais dans GPT-2 et ta librairie). « dort » cherche son sujet, que « chat » annonce par sa clé.
 
 ### La formule
 
@@ -192,11 +192,11 @@ Pour toutes les requêtes à la fois :
 $$\operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}} + \mathbf{M}\right)\mathbf{V}, \qquad M_{ij} = -\infty \text{ si la paire } (i, j) \text{ est masquée}, \ 0 \text{ sinon}.$$
 
 Lis-la de l'intérieur vers l'extérieur :
-1. $\mathbf{Q}\mathbf{K}^\top$, de forme $(L, S)$ : la case $(i, j)$ est le produit scalaire $\mathbf{q}_i \cdot \mathbf{k}_j$, le **score** de la requête $i$ pour la clé $j$ ;
+1. $\mathbf{Q}\mathbf{K}^\top$, de forme $(L, S)$ : la case $(i, j)$ est le produit scalaire $\mathbf q_i \cdot \mathbf k_j$, le **score** de la requête $i$ pour la clé $j$ ;
 2. division par $\sqrt{d_k}$ : la **mise à l'échelle** (*scaling*), justifiée plus bas ;
-3. $+\,\mathbf{M}$ : le **masque** (203.3) ; $-\infty$ dans une case donne un poids exactement nul ;
+3. $+\thinspace\mathbf{M}$ : le **masque** (203.3) ; $-\infty$ dans une case donne un poids exactement nul ;
 4. softmax **ligne par ligne**, c'est-à-dire **sur les clés** (le dernier axe) : chaque ligne devient une distribution de poids $\alpha_{ij} \ge 0$ de somme 1, la ligne $i$ de la **carte d'attention** ;
-5. produit par $\mathbf{V}$, de forme $(S, d_v)$ : la sortie $i$ est $\sum_j \alpha_{ij}\,\mathbf{v}_j$, de forme $(L, d_v)$.
+5. produit par $\mathbf{V}$, de forme $(S, d_v)$ : la sortie $i$ est $\sum_j \alpha_{ij} \cdot \mathbf v_j$, de forme $(L, d_v)$.
 
 C'est l'**attention par produit scalaire mis à l'échelle** (*scaled dot-product attention*), `scaled_dot_product_attention` de ta librairie (🔨 B3.12) et de PyTorch.
 
@@ -204,13 +204,13 @@ C'est l'**attention par produit scalaire mis à l'échelle** (*scaled dot-produc
 
 | token $j$ | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
-| clé $\mathbf{k}_j$ | $(1, 1, 0, 0)$ | $(0, 1, 1, 0)$ | $(2, 0, 2, 0)$ | $(0, 0, 0, 2)$ |
-| valeur $\mathbf{v}_j$ | $(1, 0)$ | $(0, 1)$ | $(2, 2)$ | $(-1, 1)$ |
-| score $\mathbf{q} \cdot \mathbf{k}_j / 2$ | $0{,}5$ | $0{,}5$ | $2$ | $0$ |
+| clé $\mathbf k_j$ | $(1, 1, 0, 0)$ | $(0, 1, 1, 0)$ | $(2, 0, 2, 0)$ | $(0, 0, 0, 2)$ |
+| valeur $\mathbf v_j$ | $(1, 0)$ | $(0, 1)$ | $(2, 2)$ | $(-1, 1)$ |
+| score $\mathbf{q} \cdot \mathbf k_j / 2$ | $0{,}5$ | $0{,}5$ | $2$ | $0$ |
 | $e^{\text{score}}$ | $1{,}6487$ | $1{,}6487$ | $7{,}3891$ | $1$ |
 | poids $\alpha_j$ | $0{,}1411$ | $0{,}1411$ | $0{,}6323$ | $0{,}0856$ |
 
-La somme des exponentielles vaut $11{,}6865$. La sortie, $0{,}1411\,(1, 0) + 0{,}1411\,(0, 1) + 0{,}6323\,(2, 2) + 0{,}0856\,(-1, 1) \approx (1{,}3201 ;\ 1{,}4912)$, est surtout la valeur du token 2. Le token 3, de score 0, reçoit quand même un poids : la softmax ne donne jamais exactement 0 à un score fini.
+La somme des exponentielles vaut $11{,}6865$. La sortie, $0{,}1411 \cdot (1, 0) + 0{,}1411 \cdot (0, 1) + 0{,}6323 \cdot (2, 2) + 0{,}0856 \cdot (-1, 1) \approx (1{,}3201 ;\ 1{,}4912)$, est surtout la valeur du token 2. Le token 3, de score 0, reçoit quand même un poids : la softmax ne donne jamais exactement 0 à un score fini.
 
 ![Une requête face à quatre clés : scores divisés par √d_k, poids de la softmax, et sortie égale à la moyenne pondérée des valeurs](figures/qkv.png)
 
@@ -255,7 +255,7 @@ L'écart-type des scores grandit comme $\sqrt{d_k}$ (8 pour $d_k = 64$). Or une 
 <details>
 <summary>📚 Pour aller plus loin — la variance d'un produit, et la vérification numérique (≈ 1 min)</summary>
 
-> 🧮 **Rappel maths — variance du produit de deux variables indépendantes centrées** — Si $X$ et $Y$ sont indépendantes, $\mathbb{E}[XY] = \mathbb{E}[X]\,\mathbb{E}[Y]$, et de même pour $X^2$ et $Y^2$. Si de plus elles sont **centrées** ($\mathbb{E}[X] = \mathbb{E}[Y] = 0$), le produit $XY$ est centré, et $\operatorname{Var}(XY) = \mathbb{E}[X^2 Y^2] - 0 = \mathbb{E}[X^2]\,\mathbb{E}[Y^2] = \operatorname{Var}(X)\,\operatorname{Var}(Y)$. Exemple : deux pièces qui valent $-1$ ou $+1$ avec la même probabilité ont chacune une variance 1 ; leur produit vaut aussi $\pm 1$, de variance $1 = 1 \times 1$. Sans le centrage, la formule est fausse : il faut ajouter des termes en $\mathbb{E}[X]^2$ et $\mathbb{E}[Y]^2$. Avec la variance d'une **somme** de variables indépendantes (ch. 2), c'est tout ce qu'il faut pour la formule ci-dessus (∂ B3.6).
+> 🧮 **Rappel maths — variance du produit de deux variables indépendantes centrées** — Si $X$ et $Y$ sont indépendantes, $\mathbb{E}[XY] = \mathbb{E}[X] \cdot \mathbb{E}[Y]$, et de même pour $X^2$ et $Y^2$. Si de plus elles sont **centrées** ($\mathbb{E}[X] = \mathbb{E}[Y] = 0$), le produit $XY$ est centré, et $\operatorname{Var}(XY) = \mathbb{E}[X^2 Y^2] - 0 = \mathbb{E}[X^2] \cdot \mathbb{E}[Y^2] = \operatorname{Var}(X)\ \operatorname{Var}(Y)$. Exemple : deux pièces qui valent $-1$ ou $+1$ avec la même probabilité ont chacune une variance 1 ; leur produit vaut aussi $\pm 1$, de variance $1 = 1 \times 1$. Sans le centrage, la formule est fausse : il faut ajouter des termes en $\mathbb{E}[X]^2$ et $\mathbb{E}[Y]^2$. Avec la variance d'une **somme** de variables indépendantes (ch. 2), c'est tout ce qu'il faut pour la formule ci-dessus (∂ B3.6).
 
 ```python
 rng = np.random.default_rng(0)
@@ -280,7 +280,7 @@ for dk in (4, 64, 512):
 
 Tout dépend de l'origine des trois rôles (🧠 Q5) :
 - dans l'**auto-attention** (*self-attention*), $\mathbf{Q}$, $\mathbf{K}$ et $\mathbf{V}$ viennent de la **même** séquence $\mathbf{X}$ : chaque token regarde les tokens de sa propre séquence, et $L = S = T$ ;
-- dans l'**attention croisée** (*cross-attention*), les requêtes viennent d'une séquence (la traduction en cours) et les clés et valeurs d'une **autre** (la sortie de l'encodeur) : $\mathbf{Q} = \mathbf{Y}\mathbf{W}_Q$, $\mathbf{K} = \mathbf{X}\mathbf{W}_K$, $\mathbf{V} = \mathbf{X}\mathbf{W}_V$, et $L \ne S$ en général. C'est l'attention de Bahdanau, sans RNN.
+- dans l'**attention croisée** (*cross-attention*), les requêtes viennent d'une séquence (la traduction en cours) et les clés et valeurs d'une **autre** (la sortie de l'encodeur) : $\mathbf{Q} = \mathbf{Y}\mathbf W_Q$, $\mathbf{K} = \mathbf{X}\mathbf W_K$, $\mathbf{V} = \mathbf{X}\mathbf W_V$, et $L \ne S$ en général. C'est l'attention de Bahdanau, sans RNN.
 
 Ta fonction `multi_head_attention(query, key, value, ...)` couvre les deux cas : `x, x, x` pour une auto-attention, `y, x, x` pour une attention croisée.
 
@@ -288,7 +288,7 @@ Ta fonction `multi_head_attention(query, key, value, ...)` couvre les deux cas :
 
 Un modèle qui génère de gauche à droite apprend à prédire le token $t + 1$ à partir des tokens $0$ à $t$ (203.8). S'il pouvait regarder le token $t + 1$, la réponse, il tricherait à l'entraînement, et ce token n'existe pas encore à la génération. Le **masque causal** (*causal mask*) interdit à chaque requête $i$ les clés $j > i$ (🧠 Q4) :
 
-$$M_{ij} = \begin{cases} 0 & \text{si } j \le i \\ -\infty & \text{si } j > i \end{cases}$$
+$$M_{ij} = \begin{cases} 0 & \text{si } j \le i \cr -\infty & \text{si } j > i \end{cases}$$
 
 En booléen (`True` = autorisé), c'est une matrice **triangulaire inférieure**, `torch.tril(torch.ones(T, T, dtype=torch.bool))` : la ligne $i$ a $i + 1$ cases vraies. Le futur hachuré de l'animation de 203.2, c'est lui.
 
@@ -313,7 +313,7 @@ Avec un masque causal, **modifier un token futur ne change rien aux sorties pass
 
 On complète les séquences courtes d'un batch par un token de padding (`[PAD]`, B2), qu'aucune requête ne doit regarder. Le **masque de padding** (*padding mask*) est vrai sur les vrais tokens, faux sur le padding :
 
-$$m_{n,j} = \big(j < \text{longueur}_n\big), \qquad \text{forme } (N, S),$$
+$$m_{n,j} = \big(j < \text{longueur}_ n\big), \qquad \text{forme } (N, S),$$
 
 soit `torch.arange(S) < lengths[:, None]`, le **masque d'attention** d'un tokenizer (B2). Il porte sur les **clés** : pour des scores $(N, H, L, S)$, on le met en forme $(N, 1, 1, S)$, et il se combine au masque causal par un ET. C'est `padding_mask(lengths, max_len)` de ta librairie (🔨 B3.12). Deux remarques :
 - les **requêtes** de padding calculent une sortie sans sens : on l'écarte dans la **loss** (`ignore_index`, 203.8, 🐛 B3.17) ;
@@ -400,13 +400,13 @@ print(w_bad[0, 0, 3])                                     # tensor([nan, nan, na
 
 Une attention rend, pour chaque token, **un** seul « regard ». Or un token a souvent besoin de plusieurs informations à la fois (le sujet d'un verbe, un mot voisin). L'**attention multi-têtes** (*multi-head attention*, MHA) fait $H$ attentions en parallèle, chacune avec ses projections et sa carte d'attention (🧠 Q6) : ce sont les **têtes d'attention** (*attention heads*), à ne pas confondre avec la tête d'un modèle (ch. 23).
 
-$$\operatorname{MHA}(\mathbf{X}) = \operatorname{concat}(\text{tête}_1, \dots, \text{tête}_H)\,\mathbf{W}_O, \qquad \text{tête}_h = \operatorname{Attention}(\mathbf{X}\mathbf{W}_Q^h, \mathbf{X}\mathbf{W}_K^h, \mathbf{X}\mathbf{W}_V^h).$$
+$$\operatorname{MHA}(\mathbf{X}) = \operatorname{concat}(\text{tête}_ 1, \dots, \text{tête}_ H) \cdot \mathbf W_O, \qquad \text{tête}_ h = \operatorname{Attention}(\mathbf{X}\mathbf W_Q^h, \mathbf{X}\mathbf W_K^h, \mathbf{X}\mathbf W_V^h).$$
 
-Chaque $\mathbf{W}_Q^h$ a la forme $(d, d_h)$ avec $d_h = d / H$ : chaque tête travaille dans un **sous-espace** de dimension $d_h$. Leurs $H$ sorties $(T, d_h)$, mises **côte à côte**, refont une matrice $(T, d)$, que la **projection de sortie** $\mathbf{W}_O$ $(d, d)$ mélange. L'article de 2017 prend $d = 512$, $H = 8$, $d_h = 64$ : le calcul total est celui d'**une** tête de taille $d$.
+Chaque $\mathbf W_Q^h$ a la forme $(d, d_h)$ avec $d_h = d / H$ : chaque tête travaille dans un **sous-espace** de dimension $d_h$. Leurs $H$ sorties $(T, d_h)$, mises **côte à côte**, refont une matrice $(T, d)$, que la **projection de sortie** $\mathbf W_O$ $(d, d)$ mélange. L'article de 2017 prend $d = 512$, $H = 8$, $d_h = 64$ : le calcul total est celui d'**une** tête de taille $d$.
 
 ### Une seule matrice pour toutes les têtes
 
-En pratique, les $H$ matrices $\mathbf{W}_Q^h$ forment une seule matrice $\mathbf{W}_Q$ $(d, d)$ : un produit calcule les requêtes de toutes les têtes, la tête $h$ étant le bloc de colonnes $h\,d_h$ à $(h + 1)\,d_h - 1$. Il reste à **découper** :
+En pratique, les $H$ matrices $\mathbf W_Q^h$ forment une seule matrice $\mathbf W_Q$ $(d, d)$ : un produit calcule les requêtes de toutes les têtes, la tête $h$ étant le bloc de colonnes $h \cdot d_h$ à $(h + 1) \cdot d_h - 1$. Il reste à **découper** :
 
 $$(N, T, d) \xrightarrow{\text{reshape}} (N, T, H, d_h) \xrightarrow{\text{échanger les axes 1 et 2}} (N, H, T, d_h).$$
 
@@ -421,7 +421,7 @@ $$(N, T, d) \xrightarrow{\text{reshape}} (N, T, H, d_h) \xrightarrow{\text{écha
 
 ![Le découpage en têtes : (N, T, d) devient (N, T, H, d_h) par un reshape, puis (N, H, T, d_h) par un échange d'axes ; merge_heads fait le chemin inverse](figures/tetes.png)
 
-*À regarder : chaque couleur est un bloc de $d_h$ features ; après l'échange d'axes, une tête contient sa couleur pour **tous** les tokens.*
+*À regarder : chaque couleur est un bloc de* $d_h$ *features ; après l'échange d'axes, une tête contient sa couleur pour **tous** les tokens.*
 
 Le **reshape** coupe le dernier axe en $H$ blocs ; l'**échange d'axes** met les têtes avant le temps, pour que chaque tête voie une séquence complète $(T, d_h)$. Le chemin inverse fait la concaténation. Ce sont `split_heads` et `merge_heads` de ta librairie (🔨 B3.14) ; en PyTorch, `x.view(N, T, H, d_h).transpose(1, 2)` et `y.transpose(1, 2).reshape(N, T, d)`.
 
@@ -431,7 +431,7 @@ Le **reshape** coupe le dernier axe en $H$ blocs ; l'**échange d'axes** met les
 
 Quatre matrices $(d, d)$ et quatre biais $(d,)$ :
 
-$$\#\text{paramètres}(\text{MHA}) = 4d^2 + 4d,$$
+$$\sharp\text{paramètres}(\text{MHA}) = 4d^2 + 4d,$$
 
 **indépendamment de $H$** : changer le nombre de têtes redécoupe les mêmes matrices (✏️ B3.3).
 
@@ -483,9 +483,9 @@ Vaswani et ses coauteurs **ajoutent** à l'embedding de chaque token un vecteur 
 
 $$PE_{p, 2i} = \sin\left(\frac{p}{10000^{2i/d}}\right), \qquad PE_{p, 2i+1} = \cos\left(\frac{p}{10000^{2i/d}}\right), \qquad i = 0, \dots, \tfrac{d}{2} - 1.$$
 
-La paire $(2i, 2i + 1)$ est un sinus et un cosinus de fréquence angulaire $\omega_i = 10000^{-2i/d}$. **Pourquoi ?** Parce qu'un décalage de $k$ positions agit sur chaque paire comme une **rotation** d'angle $k\,\omega_i$, la même pour toutes les positions (formules d'addition) :
+La paire $(2i, 2i + 1)$ est un sinus et un cosinus de fréquence angulaire $\omega_i = 10000^{-2i/d}$. **Pourquoi ?** Parce qu'un décalage de $k$ positions agit sur chaque paire comme une **rotation** d'angle $k \cdot \omega_i$, la même pour toutes les positions (formules d'addition) :
 
-$$\begin{pmatrix} PE_{p+k,\,2i} \\ PE_{p+k,\,2i+1} \end{pmatrix} = \begin{pmatrix} \cos k\omega_i & \sin k\omega_i \\ -\sin k\omega_i & \cos k\omega_i \end{pmatrix} \begin{pmatrix} PE_{p,\,2i} \\ PE_{p,\,2i+1} \end{pmatrix}.$$
+$$\begin{pmatrix} PE_{p+k,\thinspace 2i} \cr PE_{p+k,\thinspace 2i+1} \end{pmatrix} = \begin{pmatrix} \cos k\omega_i & \sin k\omega_i \cr -\sin k\omega_i & \cos k\omega_i \end{pmatrix} \begin{pmatrix} PE_{p,\thinspace 2i} \cr PE_{p,\thinspace 2i+1} \end{pmatrix}.$$
 
 La matrice ne dépend que de $k$ : « regarde trois positions plus loin » est une transformation linéaire fixe, et $PE_p \cdot PE_{p'}$ ne dépend que de $p - p'$. C'est `positional_encoding` de ta librairie (🔨 B3.15, ✏️ B3.4), qui resservira en B5.
 
@@ -508,7 +508,7 @@ print(np.allclose(G[5, 9], G[20, 24]), G[5, 9].round(4))         # True 5.5597: 
 
 ### Les positions apprises
 
-Plus simple : une table `nn.Embedding(T_max, d)` d'**embeddings de position appris** (*learned positional embeddings*), ajoutée à celle des tokens : $\mathbf{x}_p = \mathbf{E}[\text{token}_p] + \mathbf{P}[p]$ (GPT-2, BERT, ViT, ton mini-GPT, 📦 B3.19). Au-delà de $T_{\max}$, aucune ligne.
+Plus simple : une table `nn.Embedding(T_max, d)` d'**embeddings de position appris** (*learned positional embeddings*), ajoutée à celle des tokens : $\mathbf x_p = \mathbf{E}[\text{token}_ p] + \mathbf{P}[p]$ (GPT-2, BERT, ViT, ton mini-GPT, 📦 B3.19). Au-delà de $T_{\max}$, aucune ligne.
 
 ### RoPE : tourner les requêtes et les clés
 
@@ -527,7 +527,7 @@ J. Su et ses coauteurs (« RoFormer », 2021) **tournent** les requêtes et les 
 
 *Regarde le produit q · k pendant que la paire glisse : les deux flèches tournent, le nombre ne bouge pas tant que l'écart vaut 3. — [version fixe](figures/anim_rope.png) · [pas à pas](figures/anim_rope_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
-On découpe les $d_h$ coordonnées en $d_h / 2$ **paires**, et l'on tourne la paire $i$ d'un angle $p\,\theta_i$, avec $\theta_i = \text{base}^{-2i/d_h}$ (base 10 000, ou 500 000 dans Llama 3). En notant $R_{m\theta}$ la rotation de la position $m$ :
+On découpe les $d_h$ coordonnées en $d_h / 2$ **paires**, et l'on tourne la paire $i$ d'un angle $p \cdot \theta_i$, avec $\theta_i = \text{base}^{-2i/d_h}$ (base 10 000, ou 500 000 dans Llama 3). En notant $R_{m\theta}$ la rotation de la position $m$ :
 
 $$\langle R_{m\theta} \mathbf{q}, R_{n\theta} \mathbf{k} \rangle = \langle \mathbf{q}, R_{(n-m)\theta} \mathbf{k} \rangle.$$
 
@@ -540,8 +540,8 @@ Le score ne dépend que de l'**écart** $n - m$ (et des contenus) : une position
 <summary>📚 Pour aller plus loin — la rotation d'un vecteur du plan, un exemple chiffré, allonger le contexte (≈ 3 min)</summary>
 
 > 🧮 **Rappel maths — la rotation d'un vecteur du plan** — Tourner le vecteur $(x_1, x_2)$ d'un angle $\theta$ (dans le sens inverse des aiguilles d'une montre) donne $(x_1\cos\theta - x_2\sin\theta,\ x_1\sin\theta + x_2\cos\theta)$, soit, en écrivant le vecteur en colonne, le produit par la **matrice de rotation**
-> $$R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}.$$
-> Exemple : $(1, 0)$ tourné de $90°$ ($\theta = \pi/2$) donne $(0, 1)$. Trois propriétés suffisent pour ce chapitre : tourner de $\alpha$ puis de $\beta$, c'est tourner de $\alpha + \beta$, soit $R_\beta R_\alpha = R_{\alpha + \beta}$ (formules d'addition) ; la transposée défait la rotation, $R_\theta^\top = R_{-\theta}$ ; et une rotation garde les longueurs, $\lVert R_\theta \mathbf{x}\rVert = \lVert \mathbf{x} \rVert$ (car $\cos^2 + \sin^2 = 1$). La matrice de l'encodage sinusoïdal ci-dessus est $R_{-k\omega_i}$, écrite pour le vecteur (sin, cos). Dans $R_{m\theta}$, l'indice est un angle : la rotation de la position $m$ tourne chaque paire $i$ de $m\,\theta_i$.
+> $$R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \cr \sin\theta & \cos\theta \end{pmatrix}.$$
+> Exemple : $(1, 0)$ tourné de $90°$ ($\theta = \pi/2$) donne $(0, 1)$. Trois propriétés suffisent pour ce chapitre : tourner de $\alpha$ puis de $\beta$, c'est tourner de $\alpha + \beta$, soit $R_\beta R_\alpha = R_{\alpha + \beta}$ (formules d'addition) ; la transposée défait la rotation, $R_\theta^\top = R_{-\theta}$ ; et une rotation garde les longueurs, $\lVert R_\theta \mathbf{x}\rVert = \lVert \mathbf{x} \rVert$ (car $\cos^2 + \sin^2 = 1$). La matrice de l'encodage sinusoïdal ci-dessus est $R_{-k\omega_i}$, écrite pour le vecteur (sin, cos). Dans $R_{m\theta}$, l'indice est un angle : la rotation de la position $m$ tourne chaque paire $i$ de $m \cdot \theta_i$.
 
 *Exemple* en dimension 2, avec $\theta = 0{,}5$ radian par position, $\mathbf{q} = (1, 2)$ et $\mathbf{k} = (3, -1)$ :
 
@@ -559,7 +559,7 @@ for m, n in [(0, 3), (4, 7), (10, 13), (7, 4)]:
 # 7 4 -6.9117    (the gap is -3, not 3: the order matters)
 ```
 
-En code, la convention « rotate half » s'écrit `q * cos + rotate_half(q) * sin` ; transformers permute les colonnes de $\mathbf{W}_Q$ et $\mathbf{W}_K$ en convertissant les poids de Meta. Qwen3 prend une base de 1 000 000.
+En code, la convention « rotate half » s'écrit `q * cos + rotate_half(q) * sin` ; transformers permute les colonnes de $\mathbf W_Q$ et $\mathbf W_K$ en convertissant les poids de Meta. Qwen3 prend une base de 1 000 000.
 
 **Allonger le contexte.** Un modèle entraîné sur 8 192 positions voit, au-delà, des angles de RoPE qu'il n'a jamais rencontrés, et se dégrade vite. Plusieurs méthodes **étirent** les fréquences au lieu de réentraîner de zéro : l'interpolation de positions, NTK, **YaRN** (B. Peng et coll., 2023). Les `config.json` les déclarent dans `rope_scaling` : Llama 3.1 8B étire 8 192 positions d'un facteur 8 (`"rope_type": "llama3"`), gpt-oss-20b en étire 4 096 d'un facteur 32 (`"rope_type": "yarn"`), jusqu'à 131 072. Une autre famille ajoute aux scores un biais **linéaire** en la distance, sans aucun encodage : **ALiBi** (O. Press, N. Smith et M. Lewis, 2021).
 
@@ -575,7 +575,7 @@ Un Transformer empile des **blocs** identiques (12 dans GPT-2 small, 32 dans Lla
 - l'**attention multi-têtes** fait **communiquer** les tokens : c'est la seule opération qui mélange les positions ;
 - un **MLP** à deux couches denses (*feed-forward network*, FFN), appliqué à **chaque token séparément**, fait **calculer** chaque token sur ce qu'il a rassemblé ($F = 4d$, GELU, ch. 17) :
 
-$$\operatorname{MLP}(\mathbf{x}) = \operatorname{GELU}(\mathbf{x}\mathbf{W}_1 + \mathbf{b}_1)\,\mathbf{W}_2 + \mathbf{b}_2, \qquad \mathbf{W}_1 : (d, F), \quad \mathbf{W}_2 : (F, d).$$
+$$\operatorname{MLP}(\mathbf{x}) = \operatorname{GELU}(\mathbf{x}\mathbf W_1 + \mathbf b_1)\mathbf W_2 + \mathbf b_2, \qquad \mathbf W_1 : (d, F), \quad \mathbf W_2 : (F, d).$$
 
 Chaque sous-couche a sa **connexion résiduelle** (une voie directe pour le gradient) et sa **layer norm** (ch. 20, 🔁 R3), qui normalise chaque **token** sur ses $d$ features.
 
@@ -587,13 +587,13 @@ Chaque sous-couche a sa **connexion résiduelle** (une voie directe pour le grad
 
 L'article de 2017 place la layer norm **après** l'addition résiduelle (**post-LN**) ; GPT-2 la met **à l'entrée** de chaque sous-couche, plus une layer norm finale (**pré-LN**) :
 
-$$\text{post-LN : } \mathbf{h} = \operatorname{LN}_1\big(\mathbf{x} + \operatorname{MHA}(\mathbf{x})\big), \quad \mathbf{y} = \operatorname{LN}_2\big(\mathbf{h} + \operatorname{MLP}(\mathbf{h})\big) ; \qquad \text{pré-LN : } \mathbf{h} = \mathbf{x} + \operatorname{MHA}(\operatorname{LN}_1(\mathbf{x})), \quad \mathbf{y} = \mathbf{h} + \operatorname{MLP}(\operatorname{LN}_2(\mathbf{h})).$$
+$$\text{post-LN : } \mathbf{h} = \operatorname{LN}_ 1\big(\mathbf{x} + \operatorname{MHA}(\mathbf{x})\big), \quad \mathbf{y} = \operatorname{LN}_ 2\big(\mathbf{h} + \operatorname{MLP}(\mathbf{h})\big) ; \qquad \text{pré-LN : } \mathbf{h} = \mathbf{x} + \operatorname{MHA}(\operatorname{LN}_ 1(\mathbf{x})), \quad \mathbf{y} = \mathbf{h} + \operatorname{MLP}(\operatorname{LN}_ 2(\mathbf{h})).$$
 
 En pré-LN, le **chemin résiduel** ne traverse **aucune** normalisation : chaque bloc **ajoute** sa contribution au flux. En post-LN, les gradients proches de la sortie sont **grands** à l'initialisation, et il faut un **warmup** long (R. Xiong et coll., 2020 ; 🧠 Q8). Presque tous les modèles de langue sont pré-LN, comme ta `transformer_block` (🔨 B3.16), écrite en trois marches (sous-couche d'attention, sous-couche MLP, bloc) et validée contre `nn.TransformerEncoderLayer(..., norm_first=True)` ; avec un masque causal, c'est un bloc de GPT (🔬 B3.25 compare les deux).
 
 ### Compter les paramètres d'un bloc
 
-> ✋ **Arrête-toi — où sont les poids d'un bloc ?** — Un bloc de dimension $d = 1\,000$, avec $F = 4d$ : environ combien de paramètres, et qui en a le plus, l'attention ou le MLP ?
+> ✋ **Arrête-toi — où sont les poids d'un bloc ?** — Un bloc de dimension $d = 1\ 000$, avec $F = 4d$ : environ combien de paramètres, et qui en a le plus, l'attention ou le MLP ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -604,7 +604,7 @@ En pré-LN, le **chemin résiduel** ne traverse **aucune** normalisation : chaqu
 
 Avec des biais partout : l'attention $4d^2 + 4d$, le MLP $8d^2 + 5d$ (avec $F = 4d$), deux layer norms $4d$ :
 
-$$\#\text{paramètres}(\text{bloc}) \approx 12\,d^2 \qquad (\text{attention } 4d^2,\ \text{MLP } 8d^2 \text{ avec } F = 4d),$$
+$$\sharp\text{paramètres}(\text{bloc}) \approx 12 \cdot d^2 \qquad (\text{attention } 4d^2,\ \text{MLP } 8d^2 \text{ avec } F = 4d),$$
 
 les termes en $13d$ étant négligeables (✏️ B3.5 fait le compte exact de GPT-2 small).
 
@@ -616,9 +616,9 @@ layer = nn.TransformerEncoderLayer(256, 8, 1024, dropout=0.0, activation="gelu",
 print(sum(p.numel() for p in layer.parameters()), 12 * 256**2)   # 789760 786432
 ```
 
-L'écart, $789\,760 - 786\,432 = 3\,328 = 13 \times 256$, ce sont les biais et les layer norms. Cette couche passe par `nn.MultiheadAttention` : elle attend le masque inversé (203.3) ; `norm_first=False`, le défaut, donne le post-LN.
+L'écart, $789\ 760 - 786\ 432 = 3\ 328 = 13 \times 256$, ce sont les biais et les layer norms. Cette couche passe par `nn.MultiheadAttention` : elle attend le masque inversé (203.3) ; `norm_first=False`, le défaut, donne le post-LN.
 
-*Exemple : GPT-2 medium.* Son `config.json` donne 24 blocs, $d = 1\,024$, un vocabulaire de 50 257 tokens et 1 024 positions. Un bloc compte $12 \times 1\,024^2 + 13 \times 1\,024 = 12\,596\,224$ paramètres, les 24 blocs $302\,309\,376$ ; la table des tokens $50\,257 \times 1\,024 = 51\,463\,168$, celle des positions $1\,024 \times 1\,024 = 1\,048\,576$, la layer norm finale $2\,048$ ; la couche de sortie réutilise la table des tokens (poids liés, B2). Total : $354\,823\,168$, exactement ce que compte `sum(p.numel() for p in model.parameters())` sur le modèle de transformers.
+*Exemple : GPT-2 medium.* Son `config.json` donne 24 blocs, $d = 1\ 024$, un vocabulaire de 50 257 tokens et 1 024 positions. Un bloc compte $12 \times 1\ 024^2 + 13 \times 1\ 024 = 12\ 596\ 224$ paramètres, les 24 blocs $302\ 309\ 376$ ; la table des tokens $50\ 257 \times 1\ 024 = 51\ 463\ 168$, celle des positions $1\ 024 \times 1\ 024 = 1\ 048\ 576$, la layer norm finale $2\ 048$ ; la couche de sortie réutilise la table des tokens (poids liés, B2). Total : $354\ 823\ 168$, exactement ce que compte `sum(p.numel() for p in model.parameters())` sur le modèle de transformers.
 
 </details>
 
@@ -688,10 +688,10 @@ Les cibles sont les entrées **décalées d'un token** (🧠 Q10) : $T$ exemples
 ### Le modèle
 
 Ton mini-GPT (📦 B3.19) est un décodeur de caractères sur Holmes, comparable au LSTM du ch. 22 :
-1. une table d'**embeddings de tokens** $\mathbf{E}$, de forme $(V, d)$ (B2), et une table de **positions apprises** $\mathbf{P}$, de forme $(T_{\max}, d)$ : $\mathbf{x}_t = \mathbf{E}[\text{id}_t] + \mathbf{P}[t]$ ;
+1. une table d'**embeddings de tokens** $\mathbf{E}$, de forme $(V, d)$ (B2), et une table de **positions apprises** $\mathbf{P}$, de forme $(T_{\max}, d)$ : $\mathbf x_t = \mathbf{E}[\text{id}_ t] + \mathbf{P}[t]$ ;
 2. une pile de blocs pré-LN (203.6), chacun avec une auto-attention causale ;
 3. une layer norm finale ;
-4. une couche de sortie qui rend $V$ logits par position, avec des **poids liés** (B2) : $\text{logits}_t = \mathbf{h}_t\,\mathbf{E}^\top$, sans paramètre de plus.
+4. une couche de sortie qui rend $V$ logits par position, avec des **poids liés** (B2) : $\text{logits}_ t = \mathbf h_t\mathbf{E}^\top$, sans paramètre de plus.
 
 Avec 4 blocs, 4 têtes, $d = 128$ et $T_{\max} = 128$, il compte environ 0,8 million de paramètres. Où sont ses poids ?
 
@@ -736,7 +736,7 @@ $$L = -\frac{1}{T}\sum_{t} \log p(x_{t+1} \mid x_{\le t}), \qquad \text{perplexi
 >
 > <details><summary>Réponse</summary>
 >
-> $\log 32\,000 \approx 10{,}37$ nats : la cross-entropy d'une distribution uniforme sur $V$ tokens vaut $\log V$.
+> $\log 32\ 000 \approx 10{,}37$ nats : la cross-entropy d'une distribution uniforme sur $V$ tokens vaut $\log V$.
 >
 > </details>
 
@@ -751,7 +751,7 @@ targets = torch.tensor([[1, 4, 0], [2, -100, -100]])        # -100: positions to
 loss = F.cross_entropy(logits.reshape(-1, 5), targets.reshape(-1))   # ignore_index=-100 by default
 ```
 
-nanoGPT passe `ignore_index=-1`. Pour le vocabulaire de GPT-2, la loss de départ vaut $\log 50\,257 \approx 10{,}825$. Un modèle à 2,8 nats par token sur un texte de 4 caractères par token en moyenne fait $2{,}8 / 4 = 0{,}7$ nat par caractère (environ 1,01 bit par caractère, une perplexité par caractère de $e^{0{,}7} \approx 2{,}01$), alors que sa perplexité par token, $e^{2{,}8} \approx 16{,}4$, ne se compare à rien.
+nanoGPT passe `ignore_index=-1`. Pour le vocabulaire de GPT-2, la loss de départ vaut $\log 50\ 257 \approx 10{,}825$. Un modèle à 2,8 nats par token sur un texte de 4 caractères par token en moyenne fait $2{,}8 / 4 = 0{,}7$ nat par caractère (environ 1,01 bit par caractère, une perplexité par caractère de $e^{0{,}7} \approx 2{,}01$), alors que sa perplexité par token, $e^{2{,}8} \approx 16{,}4$, ne se compare à rien.
 
 </details>
 
@@ -810,7 +810,7 @@ Sans précaution, chaque nouveau token relance le modèle sur **toute** la séqu
 >
 > <details><summary>Réponse</summary>
 >
-> 1 000 fois sans cache, une à chaque pas, toujours identique ; une seule fois avec un cache. Sur les 1 000 tokens, cela fait environ $1\,000^2 / 2$ clés calculées contre 1 000.
+> 1 000 fois sans cache, une à chaque pas, toujours identique ; une seule fois avec un cache. Sur les 1 000 tokens, cela fait environ $1\ 000^2 / 2$ clés calculées contre 1 000.
 >
 > </details>
 
@@ -858,7 +858,7 @@ $$\text{KV cache} = 2 \times L \times T \times d \times \text{octets par valeur}
 
 par séquence ; avec la GQA (203.4), $d$ devient $n_{kv} \times d_h$, le nombre de têtes de clés et valeurs fois leur taille. *Exemple* : Llama 3.1 8B (32 couches, 8 têtes de clés et valeurs de taille 128, bfloat16 de 2 octets), à 131 072 tokens de contexte :
 
-$$2 \times 32 \times 131\,072 \times (8 \times 128) \times 2 = 17\,179\,869\,184 \text{ octets} = 16 \text{ Gio},$$
+$$2 \times 32 \times 131\ 072 \times (8 \times 128) \times 2 = 17\ 179\ 869\ 184 \text{ octets} = 16 \text{ Gio},$$
 
 soit 128 Kio par token (1 Gio $= 2^{30}$ octets), et **autant que ses poids** (8 milliards de paramètres en bfloat16 : environ 16 Go) pour **une seule** conversation à pleine longueur. Sans GQA (32 têtes de clés), ce serait 64 Gio. C'est ce qui limite le nombre de requêtes servies en même temps (💼 B3.E4, 🧮 B3.8).
 
@@ -881,15 +881,15 @@ Compte les FLOPs d'une passe avant **par token et par couche** (une multiplicati
 - les couches denses (quatre projections, le MLP) : 2 FLOPs par paramètre, soit $2 \times 12d^2 = 24d^2$ ;
 - l'attention elle-même : le score de la requête avec chaque clé, puis la somme pondérée des valeurs, soit $4Td$ face à $T$ clés ; avec un masque causal, une requête voit en moyenne la moitié des clés, d'où environ $2Td$.
 
-Le premier terme ne dépend pas de la longueur, le second lui est **proportionnel** : sur $T$ tokens, la couche coûte $O(Td^2)$ dans les couches denses et $O(T^2 d)$ dans l'attention. Le rapport, pour un décodeur causal, vaut $2Td / 24d^2 = T / (12d)$ : l'attention ne domine qu'au-delà de $T = 12d$ tokens. Pour $d = 4\,096$, le seuil est à 49 152 tokens : sur un prompt court, presque tout le calcul est dans les couches denses ; sur un roman entier, l'attention en fait la plus grosse part (🧠 Q12, 💼 B3.E2).
+Le premier terme ne dépend pas de la longueur, le second lui est **proportionnel** : sur $T$ tokens, la couche coûte $O(Td^2)$ dans les couches denses et $O(T^2 d)$ dans l'attention. Le rapport, pour un décodeur causal, vaut $2Td / 24d^2 = T / (12d)$ : l'attention ne domine qu'au-delà de $T = 12d$ tokens. Pour $d = 4\ 096$, le seuil est à 49 152 tokens : sur un prompt court, presque tout le calcul est dans les couches denses ; sur un roman entier, l'attention en fait la plus grosse part (🧠 Q12, 💼 B3.E2).
 
 ### La mémoire : la matrice $T \times T$
 
-Une implémentation directe range les scores, puis les poids, de forme $(N, H, T, T)$, dans chaque couche. En float32, pour **une** séquence, $H = 32$ têtes et $T = 8\,192$ tokens : $32 \times 8\,192^2 \times 4$ octets $= 8$ Gio **par couche**. La mémoire croît comme $T^2$ : doubler le contexte la multiplie par 4.
+Une implémentation directe range les scores, puis les poids, de forme $(N, H, T, T)$, dans chaque couche. En float32, pour **une** séquence, $H = 32$ têtes et $T = 8\ 192$ tokens : $32 \times 8\ 192^2 \times 4$ octets $= 8$ Gio **par couche**. La mémoire croît comme $T^2$ : doubler le contexte la multiplie par 4.
 
 ![À gauche, la mémoire de la matrice d'attention d'une couche croît comme T² ; à droite, la part de l'attention dans le calcul d'une couche franchit la moitié à T = 12 d](figures/cout.png)
 
-*À regarder : à droite, chaque courbe franchit 50 % à $T = 12d$ ; plus le modèle est large, plus tard l'attention domine.*
+*À regarder : à droite, chaque courbe franchit 50 % à* $T = 12d$ *; plus le modèle est large, plus tard l'attention domine.*
 
 > 🕰️ **Mise à jour (2026) — FlashAttention** — **En 2018 :** l'attention écrit puis relit sa matrice $T \times T$. · **Aujourd'hui :** FlashAttention (T. Dao et coll., 2022) découpe $\mathbf{Q}$, $\mathbf{K}$, $\mathbf{V}$ en blocs qui tiennent dans la mémoire rapide du GPU et calcule la softmax **par morceaux** : même résultat **exact**, mémoire **linéaire** en $T$ ; les FLOPs restent en $T^2$. `F.scaled_dot_product_attention` l'appelle quand le matériel le permet (🔬 B3.27). · **Faut-il quand même l'apprendre ?** Le principe, oui ; le noyau, non. · *Source :* [Dao et coll., arXiv:2205.14135](https://arxiv.org/abs/2205.14135).
 
@@ -918,7 +918,7 @@ for start in range(0, 1000, 128):                                 # keys by bloc
 print(np.allclose(acc / l, reference))                            # True: exact, never the full row of weights
 ```
 
-Les autres voies vers les contextes longs : partager les clés (GQA, 203.4) réduit le cache, pas le calcul ; l'attention à **fenêtre glissante** ne laisse chaque token voir que ses $w$ prédécesseurs, pour un coût en $O(Tw)$ ; on peut aussi étirer les positions (YaRN, 203.5) ou mêler l'attention à une récurrence (les hybrides de 203.1). Selon l'article de FlashAttention : 15 % de gain sur BERT-large, 3 fois plus vite sur GPT-2 avec 1 024 tokens. FlashAttention-2 (T. Dao, 2023) et FlashAttention-3 (J. Shah, T. Dao et coll., 2024, GPU H100) l'accélèrent encore. À $T = 131\,072$, la matrice directe d'une couche pèserait 2 Tio. L'attention à fenêtre glissante : 4 096 dans Mistral 7B v0.1, 128 une couche sur deux dans gpt-oss ; des motifs **creux** espacent les clés regardées (Sparse Transformer, R. Child et coll., 2019) ou ajoutent à la fenêtre quelques tokens globaux (Longformer, I. Beltagy et coll., 2020).
+Les autres voies vers les contextes longs : partager les clés (GQA, 203.4) réduit le cache, pas le calcul ; l'attention à **fenêtre glissante** ne laisse chaque token voir que ses $w$ prédécesseurs, pour un coût en $O(Tw)$ ; on peut aussi étirer les positions (YaRN, 203.5) ou mêler l'attention à une récurrence (les hybrides de 203.1). Selon l'article de FlashAttention : 15 % de gain sur BERT-large, 3 fois plus vite sur GPT-2 avec 1 024 tokens. FlashAttention-2 (T. Dao, 2023) et FlashAttention-3 (J. Shah, T. Dao et coll., 2024, GPU H100) l'accélèrent encore. À $T = 131\ 072$, la matrice directe d'une couche pèserait 2 Tio. L'attention à fenêtre glissante : 4 096 dans Mistral 7B v0.1, 128 une couche sur deux dans gpt-oss ; des motifs **creux** espacent les clés regardées (Sparse Transformer, R. Child et coll., 2019) ou ajoutent à la fenêtre quelques tokens globaux (Longformer, I. Beltagy et coll., 2020).
 
 </details>
 
@@ -926,7 +926,7 @@ Les autres voies vers les contextes longs : partager les clés (GQA, 203.4) réd
 
 Le calcul d'entraînement d'un Transformer se compte ainsi, le terme de l'attention étant négligé tant que $T < 12d$ :
 
-$$\text{FLOPs d'entraînement} \approx 6\,N\,D \qquad (N \text{ paramètres}, D \text{ tokens}),$$
+$$\text{FLOPs d'entraînement} \approx 6 \cdot N \cdot D \qquad (N \text{ paramètres}, D \text{ tokens}),$$
 
 2 FLOPs par paramètre et par token pour la passe avant, environ 4 pour la passe arrière (le gradient des entrées et celui des poids, ch. 18). *Exemple* : Llama 3 405B, $N = 405 \times 10^9$, $D = 15{,}6 \times 10^{12}$ tokens : $6ND \approx 3{,}79 \times 10^{25}$ FLOPs, le $3{,}8 \times 10^{25}$ qu'annonce son rapport technique (🧮 B3.8).
 

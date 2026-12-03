@@ -73,7 +73,7 @@ Une pièce truquée tombe sur pile avec la probabilité $p_\theta(\text{pile}) =
 a) Que vaut la fonction score $\frac{d}{d\theta} \ln p_\theta(\text{face})$, à 2 décimales ?
 b) Que vaut l'espérance de la fonction score, sur les deux issues, à 2 décimales ?
 c) Laquelle de ces baselines **biaise** le gradient de REINFORCE ? (A) la moyenne des retours des 20 épisodes précédents ; (B) un critique $V_w(s_t)$ ; (C) le retour $G_t$ du même pas.
-d) Vrai ou faux : sur CartPole, une baseline constante $b = 1\,000$, très loin des retours observés, laisse l'espérance du gradient inchangée mais en augmente la variance, par rapport à l'absence de baseline.
+d) Vrai ou faux : sur CartPole, une baseline constante $b = 1\ 000$, très loin des retours observés, laisse l'espérance du gradient inchangée mais en augmente la variance, par rapport à l'absence de baseline.
 e) Vrai ou faux : la baseline corrige aussi un biais de l'estimation de REINFORCE.
 
 ### B8.Q7 — Avantage, erreur TD et GAE : ce que règle λ 🧠 ★★ ⏱️ 3 min
@@ -206,7 +206,7 @@ Trois écarts $x = Q_\theta(s, a) - y$ d'un mini-batch : $x = (0{,}6 ;\ -2{,}4 ;
 a) $\ell_{1{,}5}(0{,}6)$, à 2 décimales.
 b) $\ell_{1{,}5}(-2{,}4)$, à 3 décimales.
 c) La loss du mini-batch, à 2 décimales.
-d) La dérivée $\ell'_{1{,}5}(-2{,}4)$, à 1 décimale.
+d) La dérivée $\ell'_ {1{,}5}(-2{,}4)$, à 1 décimale.
 e) Le gradient de la loss du mini-batch par rapport à $Q_\theta(s_3, a_3)$ (dont l'écart vaut $x_3 = 3{,}2$), à 2 décimales.
 f) Le même gradient si la loss du mini-batch était la moyenne des $\frac{1}{2}x^2$, à 3 décimales.
 g) La valeur de `F.smooth_l1_loss(pred, y, beta=1.5)` sur le même mini-batch, à 3 décimales.
@@ -218,7 +218,7 @@ Dans ta copie : pourquoi un gradient borné protège-t-il l'apprentissage quand 
 **Objectif :** calculer à la main le gradient du log d'une politique softmax, faire un pas de REINFORCE et voir son effet sur la politique.
 **Prérequis :** ch. 17 (softmax, log-softmax) · ch. 18 (gradient de la cross-entropy par rapport aux logits) · ch. 6 (entropie) · fiche §208.3 · **Parcours :** M
 
-Une politique softmax à trois actions a les logits $\mathbf{z} = (0{,}5 ;\ 1{,}5 ;\ -0{,}5)$ dans l'état $s$. L'agent a joué l'action 2 et l'avantage estimé de ce choix vaut $\hat A = -2$. On fait un pas de montée de gradient sur $\hat A \log \pi(2)$, directement sur les logits, avec un pas de 0,1 : $\mathbf{z} \leftarrow \mathbf{z} + 0{,}1\,\hat A\,\nabla_{\mathbf{z}} \log \pi(2)$.
+Une politique softmax à trois actions a les logits $\mathbf{z} = (0{,}5 ;\ 1{,}5 ;\ -0{,}5)$ dans l'état $s$. L'agent a joué l'action 2 et l'avantage estimé de ce choix vaut $\hat A = -2$. On fait un pas de montée de gradient sur $\hat A \log \pi(2)$, directement sur les logits, avec un pas de 0,1 : $\mathbf{z} \leftarrow \mathbf{z} + 0{,}1 \cdot \hat A \cdot \nabla_{\mathbf{z}} \log \pi(2)$.
 
 a) $\pi(2)$, à 4 décimales.
 b) $\pi(1)$, à 4 décimales.
@@ -261,7 +261,7 @@ Dans ta copie : pourquoi $\hat A_1$ est-il le même pour les trois valeurs de $\
 **Objectif :** calculer l'objectif clippé de PPO et son gradient par rapport aux ratios dans les quatre cas (signe de l'avantage, ratio sous ou au-dessus de l'intervalle), et distinguer fraction clippée et gradient nul.
 **Prérequis :** Ex B8.3 · fiche §208.5 (« l'objectif clippé ») · figure 1 de Schulman et coll. (2017), reprise par la fiche · **Parcours :** R, M
 
-Quatre transitions, $\varepsilon = 0{,}2$ : ratios $\rho = (1{,}4 ;\ 0{,}6 ;\ 0{,}75 ;\ 1{,}35)$, avantages $\hat A = (2{,}0 ;\ 1{,}5 ;\ -1{,}2 ;\ -0{,}8)$. La loss est $-\frac{1}{4}\sum_i \min\big(\rho_i \hat A_i,\ \operatorname{clip}(\rho_i, 1 - \varepsilon, 1 + \varepsilon)\,\hat A_i\big)$, comme `clipped_surrogate` ; son gradient par rapport à $\rho_i$ vaut $-\hat A_i / 4$ quand le terme non clippé est le minimum, 0 quand le terme clippé est strictement plus petit.
+Quatre transitions, $\varepsilon = 0{,}2$ : ratios $\rho = (1{,}4 ;\ 0{,}6 ;\ 0{,}75 ;\ 1{,}35)$, avantages $\hat A = (2{,}0 ;\ 1{,}5 ;\ -1{,}2 ;\ -0{,}8)$. La loss est $-\frac{1}{4}\sum_i \min\big(\rho_i \hat A_i,\ \operatorname{clip}(\rho_i, 1 - \varepsilon, 1 + \varepsilon) \cdot \hat A_i\big)$, comme `clipped_surrogate` ; son gradient par rapport à $\rho_i$ vaut $-\hat A_i / 4$ quand le terme non clippé est le minimum, 0 quand le terme clippé est strictement plus petit.
 
 a) Le terme $\min(\cdot)$ de la transition 0, à 2 décimales.
 b) Le terme $\min(\cdot)$ de la transition 2, à 2 décimales.
@@ -297,22 +297,22 @@ h) La loss DPO avec $\beta = 0{,}1$, à 3 décimales.
 i) La loss DPO avec $\beta = 0{,}5$, à 3 décimales.
 j) La dérivée de la loss DPO ($\beta = 0{,}1$) par rapport à $\log \pi_\theta(y_w \mid x)$, à 4 décimales.
 
-Dans ta copie : écris la loss de b) sous la forme qu'on calcule sans risque de $\log 0$, et dis ce que donnerait le calcul naïf pour un écart de $-1\,000$. Pourquoi d) dépasse-t-elle $\ln 2$, et b) non ? Que vaudrait la loss DPO si la politique était égale à la référence ? Comment j) change-t-il quand la politique s'éloigne encore de la référence dans le bon sens ?
+Dans ta copie : écris la loss de b) sous la forme qu'on calcule sans risque de $\log 0$, et dis ce que donnerait le calcul naïf pour un écart de $-1\ 000$. Pourquoi d) dépasse-t-elle $\ln 2$, et b) non ? Que vaudrait la loss DPO si la politique était égale à la référence ? Comment j) change-t-il quand la politique s'éloigne encore de la référence dans le bon sens ?
 
 ### Ex B8.7 — Le gradient de politique en une étape : l'astuce de la log-dérivée, puis la baseline sans biais ∂ ★★★ ⏱️ 40 min
 **Objectif :** démontrer le théorème du gradient de politique sous la forme de REINFORCE, puis que soustraire une baseline qui ne dépend pas de l'action ne change pas son espérance.
 **Prérequis :** 0B (dérivée d'un logarithme, espérance) · ch. 11 (bandit, politique softmax) · fiche §208.3 (rappel maths « l'astuce de la log-dérivée ») · **Parcours :** M
 
 On note $\tau = (s_0, a_0, r_0, s_1, a_1, r_1, \dots, s_{T})$ un épisode de longueur $T$, de loi
-$$p_\theta(\tau) = \mu(s_0) \prod_{t=0}^{T-1} \pi_\theta(a_t \mid s_t)\,P(s_{t+1} \mid s_t, a_t),$$
-où $\mu$ est la loi de l'état initial et $P$ la dynamique de l'environnement, qui ne dépendent pas de $\theta$. La récompense $r_t$ est une fonction de $(s_t, a_t, s_{t+1})$. $J(\theta) = \mathbb{E}_{\tau \sim p_\theta}[R(\tau)]$, avec $R(\tau) = \sum_{t=0}^{T-1} \gamma^t r_t$. Les sommes sont finies (actions et états discrets) : on peut dériver sous le signe somme. On admet que $T$ est fixé.
+$$p_\theta(\tau) = \mu(s_0) \prod_{t=0}^{T-1} \pi_\theta(a_t \mid s_t) \cdot P(s_{t+1} \mid s_t, a_t),$$
+où $\mu$ est la loi de l'état initial et $P$ la dynamique de l'environnement, qui ne dépendent pas de $\theta$. La récompense $r_t$ est une fonction de $(s_t, a_t, s_{t+1})$. $J(\theta) = \mathbb E_{\tau \sim p_\theta}[R(\tau)]$, avec $R(\tau) = \sum_{t=0}^{T-1} \gamma^t r_t$. Les sommes sont finies (actions et états discrets) : on peut dériver sous le signe somme. On admet que $T$ est fixé.
 
-1. **L'astuce.** Pour une loi discrète $p_\theta(x)$ et une fonction $f(x)$ qui ne dépend pas de $\theta$, montre que $\nabla_\theta \mathbb{E}_{p_\theta}[f] = \mathbb{E}_{p_\theta}[f \,\nabla_\theta \ln p_\theta]$. Où as-tu supposé $p_\theta(x) > 0$ ?
+1. **L'astuce.** Pour une loi discrète $p_\theta(x)$ et une fonction $f(x)$ qui ne dépend pas de $\theta$, montre que $\nabla_\theta \mathbb E_{p_\theta}[f] = \mathbb E_{p_\theta}[f \cdot \nabla_\theta \ln p_\theta]$. Où as-tu supposé $p_\theta(x) > 0$ ?
 2. **L'environnement disparaît.** Montre que $\nabla_\theta \ln p_\theta(\tau) = \sum_{t=0}^{T-1} \nabla_\theta \ln \pi_\theta(a_t \mid s_t)$. Déduis-en une première forme : $\nabla_\theta J = \mathbb{E}\big[R(\tau) \sum_t \nabla_\theta \ln \pi_\theta(a_t \mid s_t)\big]$.
-3. **La fonction score est d'espérance nulle.** Montre que, pour tout état $s$, $\mathbb{E}_{a \sim \pi_\theta(\cdot \mid s)}[\nabla_\theta \ln \pi_\theta(a \mid s)] = 0$. Vérifie-le pour une politique softmax à deux actions de logits $(z_0, z_1)$, en calculant les deux composantes.
-4. **La causalité.** Soit $t' < t$. Montre que $\mathbb{E}\big[\gamma^{t'} r_{t'}\,\nabla_\theta \ln \pi_\theta(a_t \mid s_t)\big] = 0$ (conditionne sur le début de l'épisode jusqu'à $s_t$, puis utilise 3.). Déduis-en la forme de REINFORCE : $\nabla_\theta J = \mathbb{E}\big[\sum_t \nabla_\theta \ln \pi_\theta(a_t \mid s_t)\,\gamma^t G_t\big]$, avec $G_t = \sum_{k \ge t} \gamma^{k - t} r_k$. (La forme qu'on implémente, celle de la fiche, laisse tomber le facteur $\gamma^t$ : on le dit, et c'est un biais connu et accepté.)
-5. **La baseline.** Soit $b(s)$ une fonction de l'état seul. Montre que $\mathbb{E}\big[\nabla_\theta \ln \pi_\theta(a_t \mid s_t)\,b(s_t)\big] = 0$, et conclus que remplacer $G_t$ par $G_t - b(s_t)$ ne change pas l'espérance du gradient. Pourquoi l'argument tombe-t-il si $b$ dépend de $a_t$ ?
-6. **La variance, sur un bandit.** Un seul état, deux actions, politique softmax de logits $(0, z)$ en $z = 0$, donc $\pi = (\frac12 ;\ \frac12)$. L'action 0 rapporte toujours 2, l'action 1 toujours 4. On estime $\frac{\partial J}{\partial z}$ par un seul tirage : $g = (R - b)\,\frac{\partial}{\partial z}\ln \pi(a)$. Calcule la vraie valeur de $\frac{\partial J}{\partial z}$, puis l'espérance et la variance de $g$ en fonction de $b$. Pour quelle valeur de $b$ la variance est-elle minimale, et combien vaut-elle alors ? Et pour $b = 0$ ?
+3. **La fonction score est d'espérance nulle.** Montre que, pour tout état $s$, $\mathbb E_{a \sim \pi_\theta(\cdot \mid s)}[\nabla_\theta \ln \pi_\theta(a \mid s)] = 0$. Vérifie-le pour une politique softmax à deux actions de logits $(z_0, z_1)$, en calculant les deux composantes.
+4. **La causalité.** Soit $t' < t$. Montre que $\mathbb{E}\big[\gamma^{t'} r_{t'} \cdot \nabla_\theta \ln \pi_\theta(a_t \mid s_t)\big] = 0$ (conditionne sur le début de l'épisode jusqu'à $s_t$, puis utilise 3.). Déduis-en la forme de REINFORCE : $\nabla_\theta J = \mathbb{E}\big[\sum_t \nabla_\theta \ln \pi_\theta(a_t \mid s_t) \cdot \gamma^t G_t\big]$, avec $G_t = \sum_{k \ge t} \gamma^{k - t} r_k$. (La forme qu'on implémente, celle de la fiche, laisse tomber le facteur $\gamma^t$ : on le dit, et c'est un biais connu et accepté.)
+5. **La baseline.** Soit $b(s)$ une fonction de l'état seul. Montre que $\mathbb{E}\big[\nabla_\theta \ln \pi_\theta(a_t \mid s_t) \cdot b(s_t)\big] = 0$, et conclus que remplacer $G_t$ par $G_t - b(s_t)$ ne change pas l'espérance du gradient. Pourquoi l'argument tombe-t-il si $b$ dépend de $a_t$ ?
+6. **La variance, sur un bandit.** Un seul état, deux actions, politique softmax de logits $(0, z)$ en $z = 0$, donc $\pi = (\frac12 ;\ \frac12)$. L'action 0 rapporte toujours 2, l'action 1 toujours 4. On estime $\frac{\partial J}{\partial z}$ par un seul tirage : $g = (R - b) \cdot \frac{\partial}{\partial z}\ln \pi(a)$. Calcule la vraie valeur de $\frac{\partial J}{\partial z}$, puis l'espérance et la variance de $g$ en fonction de $b$. Pour quelle valeur de $b$ la variance est-elle minimale, et combien vaut-elle alors ? Et pour $b = 0$ ?
 
 ### Ex B8.8 — Fermi : combien d'interactions ? CartPole, Atari (DQN 2015), AlphaGo Zero et le temps CPU correspondant 🧮 ★★ ⏱️ 15 min
 **Objectif :** chiffrer à la louche le nombre d'interactions et de passes de réseau qu'ont demandées trois succès du RL, et ce qu'elles coûteraient sur ton CPU.

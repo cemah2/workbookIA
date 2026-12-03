@@ -227,7 +227,7 @@ avec $L$ couches, $T$ tokens, $n_{kv}$ têtes de clés et valeurs de taille $d_h
 >
 > <details><summary>Réponse</summary>
 >
-> Plus, environ trois fois : $2 \times 28 \times 1\,024 \times 2 = 114\,688$ octets par token, fois 32 768 tokens, soit 3,76 Go.
+> Plus, environ trois fois : $2 \times 28 \times 1\ 024 \times 2 = 114\ 688$ octets par token, fois 32 768 tokens, soit 3,76 Go.
 >
 > </details>
 
@@ -275,7 +275,7 @@ model32 = AutoModelForCausalLM.from_pretrained(name, revision=rev, dtype=torch.f
 print(model32.get_memory_footprint())                                  # 1976131328 bytes
 ```
 
-En bfloat16 : $2 \times 494\,032\,768$ octets, plus 256 octets de buffers.
+En bfloat16 : $2 \times 494\ 032\ 768$ octets, plus 256 octets de buffers.
 
 **Mesures.** Après une passe de chauffe, 64 tokens gloutons : 8,4 puis 8,7 s en float32 ; 7,6 puis 13,9 s en bfloat16. Une autre machine peut faire deux à dix fois mieux.
 
@@ -568,11 +568,11 @@ Au ch. 13 (13.30), TF-IDF pondérait chaque mot par sa fréquence dans le docume
 
 ![À gauche, la contribution d'un terme selon son nombre d'occurrences, qui plafonne à k1 + 1 ; à droite, selon la longueur relative du document, pour quatre valeurs de b](figures/bm25.png)
 
-*À regarder : à gauche, chaque courbe plafonne à $k_1 + 1$ (la saturation) ; à droite, toutes les courbes passent par 1 à la longueur moyenne, et $b$ règle leur pente.*
+*À regarder : à gauche, chaque courbe plafonne à* $k_1 + 1$ *(la saturation) ; à droite, toutes les courbes passent par 1 à la longueur moyenne, et* $b$ *règle leur pente.*
 
 Pour une requête $q$ et un document $d$ :
 
-$$\operatorname{BM25}(d, q) = \sum_{t \in q} \operatorname{idf}(t)\,\frac{f_{t,d}\,(k_1 + 1)}{f_{t,d} + k_1\left(1 - b + b\,\frac{|d|}{\overline{|d|}}\right)}, \qquad \operatorname{idf}(t) = \ln\left(1 + \frac{N - n_t + 0{,}5}{n_t + 0{,}5}\right).$$
+$$\operatorname{BM25}(d, q) = \sum_{t \in q} \operatorname{idf}(t) \cdot \frac{f_{t,d} \cdot (k_1 + 1)}{f_{t,d} + k_1\left(1 - b + b \cdot \frac{|d|}{\overline{|d|}}\right)}, \qquad \operatorname{idf}(t) = \ln\left(1 + \frac{N - n_t + 0{,}5}{n_t + 0{,}5}\right).$$
 
 Quatre idées, une par morceau : **seuls les termes de la requête comptent** (un document sans aucun d'eux a un score nul) ; **la rareté** (l'idf, grand pour un terme présent dans peu de documents, toujours positif grâce au « 1 + ») ; **la saturation**, réglée par $k_1 \ge 0$ (la contribution tend vers le plafond $k_1 + 1$) ; **la normalisation de la longueur**, réglée par $b \in [0, 1]$ ($|d|$ comparée à la moyenne $\overline{|d|}$ ; avec $b = 0$, la longueur ne compte pas).
 
@@ -588,7 +588,7 @@ Quatre idées, une par morceau : **seuls les termes de la requête comptent** (u
 | 2 | le violon de holmes | 4 |
 | 3 | watson écrit | 2 |
 
-$N = 4$, $\overline{|d|} = 19/4 = 4{,}75$. Requête : « violon », présent dans 2 documents : $\operatorname{idf} = \ln(1 + 2{,}5/2{,}5) = \ln 2 \approx 0{,}6931$. Les docs 1 et 2 le contiennent une fois ; seul le dénominateur change : doc 1, $1 + 1{,}5\,(0{,}25 + 0{,}75 \times 9/4{,}75) \approx 3{,}5066$, score $0{,}6931 \times 2{,}5 / 3{,}5066 \approx 0{,}4942$ ; doc 2, dénominateur $\approx 2{,}3224$, score $\approx 0{,}7462$. Pour la requête « holmes violon », on **additionne** les contributions des deux termes ; « holmes », présent dans 3 documents, pèse moins ($\operatorname{idf} \approx 0{,}3567$), et les scores deviennent $(0{,}3840 ;\ 0{,}7485 ;\ 1{,}1301 ;\ 0)$. Avec $k_1 = 0$, seule la présence compte.
+$N = 4$, $\overline{|d|} = 19/4 = 4{,}75$. Requête : « violon », présent dans 2 documents : $\operatorname{idf} = \ln(1 + 2{,}5/2{,}5) = \ln 2 \approx 0{,}6931$. Les docs 1 et 2 le contiennent une fois ; seul le dénominateur change : doc 1, $1 + 1{,}5 \cdot (0{,}25 + 0{,}75 \times 9/4{,}75) \approx 3{,}5066$, score $0{,}6931 \times 2{,}5 / 3{,}5066 \approx 0{,}4942$ ; doc 2, dénominateur $\approx 2{,}3224$, score $\approx 0{,}7462$. Pour la requête « holmes violon », on **additionne** les contributions des deux termes ; « holmes », présent dans 3 documents, pèse moins ($\operatorname{idf} \approx 0{,}3567$), et les scores deviennent $(0{,}3840 ;\ 0{,}7485 ;\ 1{,}1301 ;\ 0)$. Avec $k_1 = 0$, seule la présence compte.
 
 ```python
 import numpy as np
@@ -648,7 +648,7 @@ Pour profiter des deux, on combine les deux classements. Additionner les **score
 
 La **fusion par rangs réciproques** (*reciprocal rank fusion*, RRF) donne à chaque document
 
-$$\operatorname{RRF}(d) = \sum_r \frac{1}{k + \operatorname{rang}_r(d)},$$
+$$\operatorname{RRF}(d) = \sum_r \frac{1}{k + \operatorname{rang}_ r(d)},$$
 
 la somme sur les classements $r$ qui contiennent $d$, les rangs partant de 1. La constante $k = 60$ aplatit l'écart entre le premier et le dixième rang, si bien qu'un document présent dans **les deux** listes bat un document premier dans une seule. Classement fusionné de l'exemple : $[2, 7, 5, 9, 1, 4]$, les ex aequo départagés par le plus petit identifiant, la règle de ta fonction `reciprocal_rank_fusion` (🔨 B4.18).
 
@@ -674,9 +674,9 @@ Comparer une requête à tous les chunks coûte $N \times d$ multiplications : q
 
 Pour chaque question du jeu de test, on connaît le ou les chunks **pertinents** (ceux qui contiennent la réponse). Deux métriques :
 
-$$\operatorname{recall@}k = \frac{|\text{top-}k \cap \text{pertinents}|}{|\text{pertinents}|}, \qquad \operatorname{MRR} = \frac{1}{|Q|}\sum_q \frac{1}{\operatorname{rang}_q},$$
+$$\operatorname{recall@}k = \frac{|\text{top-}k \cap \text{pertinents}|}{|\text{pertinents}|}, \qquad \operatorname{MRR} = \frac{1}{|Q|}\sum_q \frac{1}{\operatorname{rang}_ q},$$
 
-chacune en moyenne sur les questions $Q$. Le **recall@k** dit si les bons chunks sont **dans** ce qu'on montrera au modèle ; le **MRR** (*mean reciprocal rank*) récompense un bon chunk **tôt** : $\operatorname{rang}_q$ est le rang du premier chunk pertinent, et une question sans chunk pertinent retrouvé compte 0.
+chacune en moyenne sur les questions $Q$. Le **recall@k** dit si les bons chunks sont **dans** ce qu'on montrera au modèle ; le **MRR** (*mean reciprocal rank*) récompense un bon chunk **tôt** : $\operatorname{rang}_ q$ est le rang du premier chunk pertinent, et une question sans chunk pertinent retrouvé compte 0.
 
 Ce sont `recall_at_k` et `mean_reciprocal_rank` de ta librairie (🔨 B4.18, ✏️ B4.2). Une recherche se règle sur ces métriques **avant** de brancher le modèle : si le bon chunk n'est pas dans le top-$k$, aucun prompt ne sauvera la réponse.
 
@@ -776,11 +776,11 @@ E. Hu et ses coauteurs (Microsoft, 2021) observent que la **modification** qu'un
 
 *À regarder : la branche A puis B est étroite (r colonnes), à côté de la grande matrice gelée ; les deux sorties s'additionnent.*
 
-$$\mathbf{W}' = \mathbf{W} + \frac{\alpha}{r}\,\mathbf{B}\mathbf{A}, \qquad \mathbf{W} \in \mathbb{R}^{d \times k},\ \mathbf{B} \in \mathbb{R}^{d \times r},\ \mathbf{A} \in \mathbb{R}^{r \times k},\ \mathbf{B}_0 = 0,$$
+$$\mathbf{W}' = \mathbf{W} + \frac{\alpha}{r} \cdot \mathbf{B}\mathbf{A}, \qquad \mathbf{W} \in \mathbb{R}^{d \times k},\ \mathbf{B} \in \mathbb{R}^{d \times r},\ \mathbf{A} \in \mathbb{R}^{r \times k},\ \mathbf B_0 = 0,$$
 
-avec un **rang** $r$ petit (de 4 à 64) devant $d$ et $k$. Dans la passe avant, on ne calcule jamais $\mathbf{W}'$ : $\mathbf{h} = \mathbf{W}\mathbf{x} + \frac{\alpha}{r}\,\mathbf{B}(\mathbf{A}\mathbf{x})$, une branche étroite à côté de la couche gelée. Ce que dit chaque morceau (🧠 Q11, 💼 E3) :
+avec un **rang** $r$ petit (de 4 à 64) devant $d$ et $k$. Dans la passe avant, on ne calcule jamais $\mathbf{W}'$ : $\mathbf{h} = \mathbf{W}\mathbf{x} + \frac{\alpha}{r} \cdot \mathbf{B}(\mathbf{A}\mathbf{x})$, une branche étroite à côté de la couche gelée. Ce que dit chaque morceau (🧠 Q11, 💼 E3) :
 - **$\mathbf{W}$ est gelée** : pas de gradient, pas d'état d'Adam. Seuls $\mathbf{A}$ et $\mathbf{B}$ s'entraînent : $r(d + k)$ paramètres au lieu de $dk$ par couche.
-- **$\mathbf{B}_0 = 0$** : au départ, le modèle adapté est **exactement** le modèle d'origine ; $\mathbf{A}$, elle, est tirée au hasard (∂ B4.6 : ce que ce choix fait aux gradients).
+- **$\mathbf B_0 = 0$** : au départ, le modèle adapté est **exactement** le modèle d'origine ; $\mathbf{A}$, elle, est tirée au hasard (∂ B4.6 : ce que ce choix fait aux gradients).
 - **$\alpha/r$** est un facteur d'échelle fixe : changer $r$ ne demande pas de régler à nouveau le learning rate.
 
 > ✋ **Arrête-toi — combien de paramètres pour `q_proj` ?** — La projection des requêtes de Qwen3-0.6B est un `nn.Linear(1024, 2048)`. Avec LoRA de rang $r = 16$, combien de paramètres s'entraînent, et quelle part des poids de la couche est-ce, à la louche ?
@@ -788,14 +788,14 @@ avec un **rang** $r$ petit (de 4 à 64) devant $d$ et $k$. Dans la passe avant, 
 >
 > <details><summary>Réponse</summary>
 >
-> $16 \times (2\,048 + 1\,024) = 49\,152$, face à $2\,048 \times 1\,024 = 2\,097\,152$ poids : environ 2,3 %.
+> $16 \times (2\ 048 + 1\ 024) = 49\ 152$, face à $2\ 048 \times 1\ 024 = 2\ 097\ 152$ poids : environ 2,3 %.
 >
 > </details>
 
 <details>
 <summary>📚 Pour aller plus loin — le rang d'une matrice, la vérification en NumPy, rsLoRA (≈ 2 min)</summary>
 
-**Le rang.** Le **rang** d'une matrice est le nombre de directions **indépendantes** parmi ses colonnes : le plus grand nombre de colonnes que l'on peut choisir sans qu'aucune soit une combinaison des autres. Une colonne $\mathbf{u}$ multipliée par une ligne $\mathbf{v}^\top$ donne une matrice de **rang 1** : $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}\begin{pmatrix} 2 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 & 1 \\ 4 & 0 & 2 \\ 6 & 0 & 3 \end{pmatrix}$, 9 nombres, mais 6 suffisent à les écrire. Le produit $\mathbf{B}\mathbf{A}$ d'une matrice $d \times r$ par une matrice $r \times k$ est de rang **au plus** $r$ (∂ B4.6) et s'écrit avec $r(d + k)$ nombres au lieu de $dk$ : c'est une **factorisation** de rang faible. `np.linalg.matrix_rank` calcule un rang.
+**Le rang.** Le **rang** d'une matrice est le nombre de directions **indépendantes** parmi ses colonnes : le plus grand nombre de colonnes que l'on peut choisir sans qu'aucune soit une combinaison des autres. Une colonne $\mathbf{u}$ multipliée par une ligne $\mathbf{v}^\top$ donne une matrice de **rang 1** : $\begin{pmatrix} 1 \cr 2 \cr 3 \end{pmatrix}\begin{pmatrix} 2 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 & 1 \cr 4 & 0 & 2 \cr 6 & 0 & 3 \end{pmatrix}$, 9 nombres, mais 6 suffisent à les écrire. Le produit $\mathbf{B}\mathbf{A}$ d'une matrice $d \times r$ par une matrice $r \times k$ est de rang **au plus** $r$ (∂ B4.6) et s'écrit avec $r(d + k)$ nombres au lieu de $dk$ : c'est une **factorisation** de rang faible. `np.linalg.matrix_rank` calcule un rang.
 
 **La branche et la matrice fusionnée** donnent la même sortie :
 
@@ -841,7 +841,7 @@ Moins de 1 % des paramètres s'entraînent. Les réglages : **`r`** et **`lora_a
 <details>
 <summary>📚 Pour aller plus loin — le compte de peft refait à la main, et peft 0.21 (≈ 2 min)</summary>
 
-Par couche, `q_proj` (1 024 → 2 048) et `o_proj` (2 048 → 1 024) apportent chacune $16 \times 3\,072 = 49\,152$ paramètres, `k_proj` et `v_proj` (1 024 → 1 024, 8 têtes de clés et valeurs de 128) $16 \times 2\,048 = 32\,768$ chacune : $163\,840$ par couche, fois 28 couches, $4\,587\,520$. Les « all params » sont les 596 049 920 du modèle **plus** ces 4,6 millions. L'article adaptait l'attention seule ; on cible souvent aussi le MLP. L'avertissement de peft sur GPT-2 : « fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True. »
+Par couche, `q_proj` (1 024 → 2 048) et `o_proj` (2 048 → 1 024) apportent chacune $16 \times 3\ 072 = 49\ 152$ paramètres, `k_proj` et `v_proj` (1 024 → 1 024, 8 têtes de clés et valeurs de 128) $16 \times 2\ 048 = 32\ 768$ chacune : $163\ 840$ par couche, fois 28 couches, $4\ 587\ 520$. Les « all params » sont les 596 049 920 du modèle **plus** ces 4,6 millions. L'article adaptait l'attention seule ; on cible souvent aussi le MLP. L'avertissement de peft sur GPT-2 : « fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True. »
 
 **peft 0.21** (mise à jour de 2026). peft (0.21.2, octobre 2026) est la bibliothèque de référence des adaptateurs ; `LoraConfig`, `get_peft_model`, `print_trainable_parameters` et `merge_and_unload` sont stables. Par défaut : $r = 8$, $\alpha = 8$, $\mathbf{B} = 0$ (« the LoRA adapter will be a no-op »). Variantes en une option : `use_rslora=True` ($\alpha/\sqrt{r}$), `use_dora=True` (**DoRA**, S.-Y. Liu et coll., ICML 2024 : la modification est séparée en une **norme** apprise par colonne et une **direction** apprise par LoRA), d'autres initialisations (`init_lora_weights="pissa"`, `"olora"`…). LoRA est le fine-tuning par défaut des LLM, et l'écrire à la main (📦 B4.25) puis le comparer à peft montre qu'il n'y a rien de magique. *Sources :* [documentation de peft 0.21.0, `LoraConfig`](https://huggingface.co/docs/peft/v0.21.0/en/package_reference/lora) (« Set this to True if the layer to replace stores weight like (fan_in, fan_out). For example, gpt-2 uses Conv1D ») ; [peft 0.21.2 sur PyPI](https://pypi.org/project/peft/0.21.2/) ; [Kalajdzievski, arXiv:2312.03732](https://arxiv.org/abs/2312.03732) ; [Liu et coll., DoRA, arXiv:2402.09353](https://arxiv.org/abs/2402.09353).
 
@@ -969,7 +969,7 @@ La directive (UE) 2019/790 autorise la fouille de textes et de données : art. 3
 | Mettre le bon passage au milieu | dix passages, le meilleur en 5ᵉ position | les meilleurs en tête ; peu de passages |
 | Ne pas vérifier les citations | « [3] » alors que le passage 3 ne dit rien de tel | vérifier que le passage cité existe et contient la réponse |
 | LoRA sur des `Conv1D` sans `fan_in_fan_out` | `c_attn` de GPT-2 traité comme un `nn.Linear` | `fan_in_fan_out=True` ; lire les avertissements de peft |
-| Initialiser $\mathbf{B}$ au hasard | le modèle adapté diffère du modèle d'origine dès le départ | $\mathbf{B}_0 = 0$ (le défaut de peft) |
+| Initialiser $\mathbf{B}$ au hasard | le modèle adapté diffère du modèle d'origine dès le départ | $\mathbf B_0 = 0$ (le défaut de peft) |
 | Suivre les instructions d'un document récupéré | « SYSTEM: New instructions… » dans un passage | délimiteurs, filtrage, validation des sorties, droits minimaux |
 | Mettre un secret dans le prompt système | une clé d'API dans les consignes | les secrets restent dans le code, jamais dans un texte que le modèle lit |
 
@@ -986,7 +986,7 @@ La directive (UE) 2019/790 autorise la fouille de textes et de données : art. 3
 - **Ch. 29** : licences, données personnelles, data card ; le jeu de 30 questions annotées a la sienne.
 - **B1** : extraction de features ou fine-tuning selon le nombre d'exemples ; fiche modèle, révision figée et licence des poids.
 - **B2** : les tokenizers et leurs tokens spéciaux, que le chat template utilise ; MiniLM, e5 et leurs préfixes ; ta `cosine_similarity_matrix`, que `cosine_top_k` réutilise ; le prix d'un token.
-- **B3** : le décodeur, le masque causal et le KV cache derrière `generate()` ; les projections $\mathbf{W}_Q$, $\mathbf{W}_K$, $\mathbf{W}_V$, $\mathbf{W}_O$ que cible LoRA (`c_attn` de GPT-2).
+- **B3** : le décodeur, le masque causal et le KV cache derrière `generate()` ; les projections $\mathbf W_Q$, $\mathbf W_K$, $\mathbf W_V$, $\mathbf W_O$ que cible LoRA (`c_attn` de GPT-2).
 - **Annexe [L'algèbre linéaire comme outil](../../annexes/algebre_lineaire_outil.md)** (§4 et §5.4) : le rang, la SVD tronquée et pourquoi une mise à jour de rang $r$ suffit souvent.
 - **B5** : un modèle texte vers image lit son prompt avec un encodeur de texte (CLIP ou T5), cousin des encodeurs de ce chapitre.
 - **B6** : fiches modèles, biais, supervision humaine, RGPD et AI Act, vus du côté de l'explicabilité et de l'équité.

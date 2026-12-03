@@ -153,7 +153,7 @@ Dix requêtes servies l'une après l'autre ont pris (en secondes) : 0,8 · 0,9 �
 a) Le p50 (la médiane) ? (2 décimales)
 b) Le p95, par interpolation linéaire (`np.percentile`) ? (3 décimales)
 c) Le débit, en requêtes par seconde ? (3 décimales)
-d) Une requête envoie 900 tokens et en reçoit 60. L'API facture 0,15 $ par million de tokens envoyés et 0,60 $ par million de tokens reçus. Combien coûtent 10 000 requêtes, en dollars ? (2 décimales)
+d) Une requête envoie 900 tokens et en reçoit 60. L'API facture 0,15 dollar par million de tokens envoyés et 0,60 dollar par million de tokens reçus. Combien coûtent 10 000 requêtes, en dollars ? (2 décimales)
 e) Un modèle a 16 couches, 8 têtes de clés et de valeurs de dimension 64, en float16. Combien de Mio le KV cache d'**une** séquence de 4 096 tokens prend-il ? (un entier)
 f) Et pour un batch de 8 séquences de 4 096 tokens, en Gio ? (1 décimale)
 g) Sur ce serveur, un batch de 8 requêtes prend 2,4 s, une requête seule 1,0 s. Vrai ou faux : le batch donne un meilleur débit, mais chaque requête du batch attend 2,4 s au lieu de 1,0 s.
@@ -162,7 +162,7 @@ g) Sur ce serveur, un batch de 8 requêtes prend 2,4 s, une requête seule 1,0 s
 **Objectif :** estimer le coût mensuel d'un assistant et choisir entre une API et un serveur à soi.
 **Prérequis :** fiche §211.6 · **Parcours :** R, M
 
-Une entreprise de 2 000 employés veut un assistant qui répond sur ses documents internes. Hypothèses : chaque employé pose 5 questions par jour ouvré, 20 jours ouvrés par mois ; une requête envoie 2 000 tokens (la question et cinq passages) et en reçoit 200. L'API facture 0,15 $ par million de tokens envoyés et 0,60 $ par million reçus. Un GPU loué coûte 1,50 $ de l'heure, allumé tout le mois (730 h).
+Une entreprise de 2 000 employés veut un assistant qui répond sur ses documents internes. Hypothèses : chaque employé pose 5 questions par jour ouvré, 20 jours ouvrés par mois ; une requête envoie 2 000 tokens (la question et cinq passages) et en reçoit 200. L'API facture 0,15 dollar par million de tokens envoyés et 0,60 dollar par million reçus. Un GPU loué coûte 1,50 dollar de l'heure, allumé tout le mois (730 h).
 
 a) Combien de requêtes par mois ? (un entier)
 b) Le coût mensuel de l'API, en dollars ? (un entier, arrondi)

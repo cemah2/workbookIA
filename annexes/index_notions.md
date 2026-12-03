@@ -492,11 +492,11 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **code, variables latentes** (*latent variables*) — enseignée : [ch. 25, 25.5.1 · Les variables latentes de près][s471] · exercices : 0A.Q5, 0B.35, 6.4, 6.6, 6.18, 6.24–25, 6.Q7, 6.Q10, 8.28 (+ 45) · approfondie : ch. 6 · réutilisée : ch. 6
 - **codes adaptatifs** — enseignée : [ch. 6, 6.6 · Les codes adaptatifs][s246] · exercices : 6.Q7
 - **codes de longueur fixe** — enseignée : [ch. 6, Feuille de route][s778]
-- coefficient → voir [coefficient binomial](#c), [coefficient de détermination ($R^2$)](#c), [coefficient de silhouette](#c)
+- coefficient → voir [coefficient binomial](#c), [coefficient de détermination (R²)](#c), [coefficient de silhouette](#c)
 - **coefficient binomial** (*binomial coefficient, « n choose k »*) — enseignée : [ch. 0B, 101.1.7 · Dénombrement : principe multiplicatif, factorielle,…][s13] · exercices : 0B.12, 7.1, 15.4 · réutilisée : ch. 7, 14, 15
 - **coefficient de détermination ($R^2$)** (*coefficient of determination*) — enseignée : [ch. 8][s276]
 - **coefficient de silhouette** (*silhouette coefficient*) — enseignée : [ch. 7, Combien de clusters ?][s266] · exercices : 7.28
-- *coefficient of determination* → voir [coefficient de détermination ($R^2$)](#c)
+- *coefficient of determination* → voir [coefficient de détermination (R²)](#c)
 - **cognition incarnée** (*embodied cognition*) — enseignée : [ch. 10, 10.2 · Les vrais neurones][s53]
 - *Cohen's kappa* → voir [kappa de Cohen, kappa quadratique](#k)
 - cohérence → voir [précision locale, absence, cohérence](#p)
@@ -862,7 +862,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *distance concentration* → voir [concentration des distances](#c)
 - **distance de domaine** (*domain gap*) — enseignée : [ch. B1, La distance de domaine][s530] · exercices : B1.16, B1.22
 - **distance de Fréchet** (*Fréchet distance*) — enseignée : [ch. B5, La distance de Fréchet][s503] ; [ch. 27, 27.8 · Mesurer un générateur][s502] · exercices : 27.22–23, 27.28, B5.10, B5.25, B5.28–29, B5.31, B5.Q10, B5.R2 (+ 4)
-- **distance de Manhattan** (*Manhattan distance, $L^1$ distance*) — enseignée : [ch. 13, 13.3 · Les k plus proches voisins][s264] · exercices : 13.1
+- **distance de Manhattan** (*Manhattan distance, L¹ distance*) — enseignée : [ch. 13, 13.3 · Les k plus proches voisins][s264] · exercices : 13.1
 - **distance de Wasserstein (1D)** (*Wasserstein distance, earth mover's distance*) — enseignée : [ch. 27, 27.8 · Mesurer un générateur][s502] · exercices : 27.11, 27.19
 - **distance de Wasserstein 1D** — enseignée : [ch. 27, 27.8 · Mesurer un générateur][s502] · exercices : 27.11
 - **distances** — enseignée : [ch. 12, 12.5 · Normaliser et standardiser][s181] ; [ch. 13, 13.3 · Les k plus proches voisins][s264] · exercices : 2.25, 7.13, 7.20, 13.1, 13.4, 13.9, 13.14–15, 13.34, 13.R1 (+ 26) · approfondie : ch. 7
@@ -1176,8 +1176,8 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *feedback* → voir [rétroaction](#r)
 - *feedback loop* → voir [boucle de rétroaction](#b)
 - fenêtre → voir [fenêtre glissante](#f), [fenêtre glissante (attention)](#f), [fenêtres de séries temporelles](#f)
-- **fenêtre glissante** (*sliding window*) — enseignée : [ch. 22, 22.2 · Introduction : des fenêtres pour une couche dense][s431] ; [ch. B3, La mémoire : la matrice $T \times T$][s432]
-- **fenêtre glissante (attention)** (*sliding window attention*) — enseignée : [ch. B3, La mémoire : la matrice $T \times T$][s432]
+- **fenêtre glissante** (*sliding window*) — enseignée : [ch. 22, 22.2 · Introduction : des fenêtres pour une couche dense][s431] ; [ch. B3, La mémoire : la matrice T × T][s432]
+- **fenêtre glissante (attention)** (*sliding window attention*) — enseignée : [ch. B3, La mémoire : la matrice T × T][s432]
 - **fenêtres de séries temporelles** — enseignée : [ch. 22, 22.2 · Introduction : des fenêtres pour une couche dense][s431]
 - **fermeture** (*closure*) — enseignée : [ch. 0A, 100.5.4 · Fermetures (*closures*)][s82] · exercices : 0A.42–43, 0A.Q7, 18.26 · réutilisée : ch. 18
 - **fermetures (closures)** — enseignée : [ch. 0A, 100.5.4 · Fermetures (*closures*)][s82] · exercices : 0A.42–43, 18.26 · réutilisée : ch. 18
@@ -1616,7 +1616,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 ## K
 
 - **k plus proches voisins (kNN)** (*k-nearest neighbors*) — enseignée : [ch. 13, 13.3 · Les k plus proches voisins][s264] · exercices : 13.1, 13.E1, 26.Q1, B1.2, B1.13, B1.Q5, B1.Q8, B2.R1, B4.R3 · réutilisée : ch. B1, B4
-- **k-fold** (*validation croisée à $k$ plis*) — enseignée : [ch. 8, 8.5.1 · La validation croisée à k folds][s275] · exercices : 8.14, 8.19, 8.21, 8.23, 8.Q10 · réutilisée : ch. 12, 15
+- **k-fold** (*validation croisée à k plis*) — enseignée : [ch. 8, 8.5.1 · La validation croisée à k folds][s275] · exercices : 8.14, 8.19, 8.21, 8.23, 8.Q10 · réutilisée : ch. 12, 15
 - **k-fold répétée** (*repeated k-fold*) — enseignée : [ch. 8, 8.5.1 · La validation croisée à k folds][s275]
 - **k-fold stratifiée** — enseignée : [ch. 8, 8.5.1 · La validation croisée à k folds][s275] · exercices : 8.21
 - **k-means** (*k-moyennes*) — enseignée : [ch. 7, Sans labels : k-means][s173] · évoquée : [ch. 1, Les quatre fils rouges du workbook][s163] · exercices : 7.3, 7.12, 7.17, 7.25–27, 7.E2, 7.Q8, CP2.3, 13.Q3 (+ 15) · réutilisée : ch. 8, 15
@@ -1651,8 +1651,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *L2 penalty* → voir [Ridge (pénalité L2)](#r)
 - *L2 starting point* → voir [L2-SP](#l)
 - **L2-SP** (*L2 starting point*) — enseignée : [ch. B1, Rester près des poids pré-entraînés : la pénalité L2-SP][s528] · exercices : B1.6, B1.Q9
-- *$L^1$ distance* → voir [distance de Manhattan](#d)
-- *$L_\text{simple}$* → voir [loss simplifiée](#l)
+- *L<sub>simple</sub>* → voir [loss simplifiée](#l)
 - **label** (*étiquette*) — enseignée : [ch. 0A, 100.9.2 · Sélectionner : colonnes, `loc`, `iloc`, filtres][s5] · exercices : 0A.65, 1.9, 1.21, 1.Q3, 1.Q9, 7.17, 7.31, 7.E3, 7.Q1, 23.Q9 (+ 7)
 - *label dropout* → voir [abandon du label (guidance sans classifieur)](#a)
 - **label smoothing** (*lissage des étiquettes*) — enseignée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s114] ; [ch. 9, Pénalité sur les poids, dropout, batchnorm][s25] · exercices : 24.31, B3.11
@@ -1781,7 +1780,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **loss perceptuelle** (*perceptual loss*) — enseignée : [ch. 28, 28.4.2 · Vue d'ensemble][s513] · exercices : 28.R1
 - **loss quantile** (*pinball loss, quantile loss*) — enseignée : [ch. 9][s293]
 - *loss scaling* → voir [mise à l'échelle de la loss](#m)
-- **loss simplifiée** (*simplified objective, $L_\text{simple}$*) — enseignée : [ch. B5, La loss simplifiée][s633] · exercices : B5.19, B5.23
+- **loss simplifiée** (*simplified objective, L<sub>simple</sub>*) — enseignée : [ch. B5, La loss simplifiée][s633] · exercices : B5.19, B5.23
 - **losses de contenu, de style et de variation totale** — enseignée : [ch. 28, Feuille de route][s819] · exercices : 28.4
 - **losses et leurs gradients (MSE, BCE sur logits, cross-entropy softmax)** — enseignée : [ch. 18, 18.13 · Les losses calculées sur les logits][s376]
 - *lossless compression* → voir [compression sans perte](#c), [compression avec ou sans perte](#c)
@@ -1792,6 +1791,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **LSTM et GRU (ordre des portes PyTorch)** — enseignée : [ch. 22, 22.7 · LSTM et GRU][s439] · exercices : 22.11, 22.19, 22.E2, 22.Q7
 - **LSTM pour séries (fenêtres, scaler, RMSE)** — enseignée : [ch. 24, 24.5.1 · Générer des séries][s811]
 - **LSUV** (*layer-sequential unit-variance*) — enseignée : [ch. 16, 16.5 · Diagnostiquer l'évanouissement et l'explosion des activations][s366]
+- *L¹ distance* → voir [distance de Manhattan](#d)
 
 ## M
 
@@ -2376,9 +2376,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *post-hoc explanation* → voir [explication post hoc](#e)
 - post-LN → voir [pré-LN, post-LN](#p)
 - **posterior** (*a posteriori, loi a posteriori*) — enseignée : [ch. 4, 4.6.1 · La boucle posterior → prior][s45] · exercices : 4.1–3, 4.5, 4.7, 4.16, 4.18, 4.22, 4.Q6, 4.Q9 (+ 9)
-- **posterior (d'un pas)** (*forward process posterior*) — enseignée : [ch. B5, Le posterior : un pas en arrière quand on connaît $\mathbf{x}_0$][s631] · exercices : B5.4, B5.7, B5.11, B5.16–17, B5.19, B5.Q8
+- **posterior (d'un pas)** (*forward process posterior*) — enseignée : [ch. B5, Le posterior : un pas en arrière quand on connaît x₀][s631] · exercices : B5.4, B5.7, B5.11, B5.16–17, B5.19, B5.Q8
 - *posterior collapse* → voir [effondrement du posterior](#e)
-- **posterior gaussien** — enseignée : [ch. B5, Le posterior : un pas en arrière quand on connaît $\mathbf{x}_0$][s631]
+- **posterior gaussien** — enseignée : [ch. B5, Le posterior : un pas en arrière quand on connaît x₀][s631]
 - PPMI → voir [PMI, PPMI](#p)
 - **PPMI + SVD** — enseignée : [ch. B2, Les plus proches voisins][s823] · exercices : B2.24
 - PPO → voir [objectif clippé, PPO](#o)
@@ -2626,7 +2626,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **régularisation L2 (Ridge)** — enseignée : [ch. 9, La pénalité L2 : Ridge][s290] · exercices : 9.E3, 10.R1, 19.6, 20.17, CP4.12, B1.6 · réutilisée : ch. 19, 20
 - *regularization* → voir [régularisation](#r)
 - *regularization path* → voir [chemin de régularisation](#c)
-- *regularization strength* → voir [force de régularisation ($\lambda$, `alpha`, `C`)](#f)
+- *regularization strength* → voir [force de régularisation (λ, `alpha`, `C`)](#f)
 - **REINFORCE** — enseignée : [ch. B8, REINFORCE][s708] · exercices : B8.3, B8.7, B8.16–17, B8.Q6, B8.Q9
 - **REINFORCE avec baseline** — enseignée : [ch. B8, 208.3 · Gradient de politique : politique paramétrée, REINFORCE,…][s495] · exercices : B8.3, B8.7, B8.16–17, B8.E1, B8.Q5–Q6, B8.Q9, B8.R3
 - *reinforcement* → voir [renforcement, punition](#r)
@@ -2879,7 +2879,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *soft update* → voir [mise à jour douce (de Polyak)](#m)
 - *soft voting* → voir [vote dur, vote souple](#v)
 - **softmax** — enseignée : [ch. 17, 17.8 · La softmax][s256] · évoquée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s114] · exercices : 17.6–7, 17.15–16, 17.19, 17.E3, 17.Q11, 18.8, 18.14, 18.E5 (+ 50) · approfondie : ch. 18, 26 · réutilisée : ch. 18, 20, 21, 22, 23, 24, 26, B2, B3, B8
-- **softmax en ligne** (*online softmax*) — enseignée : [ch. B3, La mémoire : la matrice $T \times T$][s432]
+- **softmax en ligne** (*online softmax*) — enseignée : [ch. B3, La mémoire : la matrice T × T][s432]
 - *softmax Jacobian* → voir [Jacobienne de la softmax](#j)
 - *softmax policy* → voir [politique softmax, de Boltzmann](#p)
 - **softplus** — enseignée : [ch. 17, 17.6 · Les fonctions lisses][s113] · exercices : 17.2, 17.4, 17.13, 17.22, 17.Q10
@@ -3261,7 +3261,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *valid* → voir [valide](#v)
 - validation → voir [validation croisée](#v), [validation croisée et recherche d'hyperparamètres](#v), [validation croisée imbriquée](#v), [validation croisée k-fold](#v), [validation externe](#v), [validation glissante](#v)
 - **validation croisée** (*cross-validation*) — enseignée : [ch. 8, 8.5 · La validation croisée][s59] ; [ch. 24, 24.3.2 · La validation croisée][s60] · exercices : 8.5, 8.25, 8.E3, 8.Q9, CP2.10, 13.18, 15.27, 15.R3, CP3.11, 24.17 (+ 62) · réutilisée : ch. 13, 14, 24, B9
-- *validation croisée à $k$ plis* → voir [k-fold](#k)
+- *validation croisée à k plis* → voir [k-fold](#k)
 - **validation croisée et recherche d'hyperparamètres** — enseignée : [ch. 24, 24.3.4 · La recherche d'hyperparamètres][s351]
 - **validation croisée imbriquée** (*nested cross-validation*) — enseignée : [ch. 8, 8.5.1 · La validation croisée à k folds][s275] · exercices : 8.2, CP2.5, 15.1, 15.24, 15.31, CP3.14, B9.23, B9.R3 · réutilisée : ch. B9
 - **validation croisée k-fold** — enseignée : [ch. 8, 8.5.1 · La validation croisée à k folds][s275] · exercices : 8.1, 8.5, 8.14–15, 8.19, 8.21–22, 8.E3, 8.E5, 8.Q10
@@ -4025,7 +4025,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 [s628]: ../chapitres/b5_diffusion/01_fiche.md#la-forme-fermée
 [s629]: ../chapitres/b5_diffusion/01_fiche.md#un-pas-de-bruit
 [s630]: ../chapitres/b5_diffusion/01_fiche.md#le-rapport-signal-sur-bruit
-[s631]: ../chapitres/b5_diffusion/01_fiche.md#le-posterior--un-pas-en-arrière-quand-on-connaît-mathbfx_0
+[s631]: ../chapitres/b5_diffusion/01_fiche.md#le-posterior--un-pas-en-arrière-quand-on-connaît-mathbf-x_0
 [s632]: ../chapitres/b5_diffusion/01_fiche.md#le-lien-avec-lelbo
 [s633]: ../chapitres/b5_diffusion/01_fiche.md#la-loss-simplifiée
 [s634]: ../chapitres/b5_diffusion/01_fiche.md#lalgorithme

@@ -309,7 +309,7 @@ def objectives_cell() -> list:
                "de bord de production.\n\n"
                "**Rappel express.** F1 de tokens : $2PR/(P + R)$ sur des sacs de mots normalisés. Kappa : "
                "$(p_o - p_e)/(1 - p_e)$. Chevauchement : la part des n-grammes d'un texte présents dans le corpus. "
-               "KV cache : $2 L\\, n_{kv}\\, d_{tête}\\, T$ nombres par séquence. Un taux sur $n$ réponses a une "
+               "KV cache : $2 L \\cdot n_{kv} \\cdot d_{tête} \\cdot T$ nombres par séquence. Un taux sur $n$ réponses a une "
                "erreur type d'environ $\\sqrt{p(1-p)/n}$ : on le rapporte avec son intervalle.")]
 
 

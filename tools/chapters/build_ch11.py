@@ -1233,7 +1233,7 @@ wb.record("11.17f", more_data_fixes_bias_17, mistakes={"un biais de collecte ne 
             "simulation : seule la part 2/5 tombe à moins de 10 points de 0,357), 35 % avec 20 manchots, et 3 % avec 100 : tirer une règle de 5 manchots est une **généralisation hâtive**. À "
             "Biscoe, la part de Gentoo monte à 0,730, et à Torgersen elle tombe à 0 : c'est un **échantillon biaisé**, "
             "et l'erreur type, qui ne mesure que le hasard du tirage, n'en dit rien. Avec une capture proportionnelle "
-            "à la masse, l'espérance d'une masse capturée vaut $\\sum m^2 / \\sum m \\approx 4\\,361$ g, contre "
+            "à la masse, l'espérance d'une masse capturée vaut $\\sum m^2 / \\sum m \\approx 4\\ 361$ g, contre "
             "4 207 g pour la population : 154 g de trop. Peser dix fois plus de manchots capturés de la même façon "
             "rendrait l'estimation plus **stable**, autour de 4 361 g, mais pas plus **juste** (f : `False`). La parade "
             "est dans la collecte (tirer au hasard dans toute la population, ou stratifier par île, ch. 8) ou dans une "
@@ -1529,7 +1529,7 @@ Dans tes notes : pourquoi `np.argmax` seul ne convient-il pas au début d'une pa
 2. `reward = bandit.pull(arm)`, puis `counts[arm] += 1` ;
 3. `q_values[arm] = incremental_update(q_values[arm], reward, step)` avec `step = 1 / counts[arm]` si `step_size` vaut `None`, sinon `step = step_size`.
 
-Le dictionnaire renvoyé contient les bras joués, les récompenses, `optimal` (le bras joué avait-il la meilleure moyenne ?), le **pseudo-regret cumulé** (`np.cumsum` des écarts $q_* - q_*(A_t)$, calculés avec `bandit.means`), et les estimations et compteurs finaux.
+Le dictionnaire renvoyé contient les bras joués, les récompenses, `optimal` (le bras joué avait-il la meilleure moyenne ?), le **pseudo-regret cumulé** (`np.cumsum` des écarts $q_\ast - q_\ast(A_t)$, calculés avec `bandit.means`), et les estimations et compteurs finaux.
 
 Écris ensuite `testbed_21(epsilon, n_runs, n_steps, seed)`, qui fait jouer l'agent ε-greedy de **ta** librairie sur `n_runs` bandits gaussiens à 10 bras, dont les moyennes sont tirées de $\mathcal{N}(0, 1)$, et renvoie la récompense moyenne et la part d'action optimale à chaque pas (moyennes sur les parties). Tire les moyennes, la graine de chaque bandit et celle de chaque politique du générateur `rng` créé au début : la courbe est alors reproductible.
 
@@ -1607,7 +1607,7 @@ wb.record("11.22c", sample_average_22, mistakes={
        body=MYLEARN_SHORT + r"""
 
 Écris :
-- `ucb_action(q_values, counts, t, c=2.0)` : un bras jamais tiré d'abord (le plus petit indice) ; sinon l'indice du maximum de $Q(a) + c\sqrt{\ln t \,/\, N(a)}$ (le **premier** maximum en cas d'égalité : la règle est déterministe) ; une `ValueError` si les deux tableaux n'ont pas la même forme, si $t < 1$ ou si $c < 0$ ;
+- `ucb_action(q_values, counts, t, c=2.0)` : un bras jamais tiré d'abord (le plus petit indice) ; sinon l'indice du maximum de $Q(a) + c\sqrt{\ln t \thinspace/\thinspace N(a)}$ (le **premier** maximum en cas d'égalité : la règle est déterministe) ; une `ValueError` si les deux tableaux n'ont pas la même forme, si $t < 1$ ou si $c < 0$ ;
 - `thompson_action(successes, failures, rng=None)` : tire $\theta_a \sim \mathrm{Beta}(1 + s_a, 1 + f_a)$ pour chaque bras (`rng.beta` accepte des tableaux) et renvoie l'indice du plus grand tirage ; une `ValueError` si les formes diffèrent ou si un compteur est négatif.
 
 La vérification essaie les exemples de la docstring, compare les fréquences de choix de Thompson à celles de la figure de la fiche (trois bras : 6 succès et 4 échecs, 1 et 1, 18 et 22), puis lance les tests. La cellule suivante fait jouer ε-greedy, UCB1 et Thompson sur un bandit difficile (quatre bras proches).
@@ -2388,7 +2388,7 @@ def objectives_cell() -> list:
                "le meilleur bras avec la probabilité $1 - \\varepsilon + \\varepsilon/K$ ; UCB : "
                "$\\arg\\max_a Q(a) + c\\sqrt{\\ln t / N(a)}$, bras jamais tirés d'abord ; Thompson : tirer "
                "$\\theta_a \\sim \\mathrm{Beta}(1 + s_a, 1 + f_a)$ et jouer le plus grand ; pseudo-regret : "
-               "$\\sum_t (q_* - q_*(A_t))$ ; erreur type d'une proportion : $\\sqrt{p(1-p)/n}$ ; un syllogisme est "
+               "$\\sum_t (q_\\ast - q_\\ast(A_t))$ ; erreur type d'une proportion : $\\sqrt{p(1-p)/n}$ ; un syllogisme est "
                "valide si aucun monde ne rend ses prémisses vraies et sa conclusion fausse ($2^8 = 256$ mondes de Venn). "
                "En Python : `re`, `collections.Counter`, `itertools.product`, `json`, "
                "`rng.beta`, `np.flatnonzero`.")]

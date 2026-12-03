@@ -1197,7 +1197,7 @@ wb.record("16.18e", accuracy_18, decimals=4,
           mistakes={"c'est l'accord avec CLF_18.predict ; on demande l'accuracy face aux vrais labels Y_TEST_18": agree_18})
 wb.record("16.18f", tanh_agree_18, decimals=2,
           mistakes={"relis la question : avec np.tanh au lieu de ReLU, les prédictions changent-elles ?": agree_18})''',
-       note="Le réseau a $784 \\times 64 + 64 + 64 \\times 10 + 10 = 50\\,890$ paramètres, et `coefs_[0]` la forme "
+       note="Le réseau a $784 \\times 64 + 64 + 64 \\times 10 + 10 = 50\\ 890$ paramètres, et `coefs_[0]` la forme "
             "`(784, 64)` : la convention de ta librairie. Avec ReLU et la softmax, ta passe avant retrouve **toutes** "
             "les prédictions et les probabilités de scikit-learn, à l'arrondi près (ici, un écart nul) : accuracy de "
             "test 0,939. Avec tanh et les **mêmes** poids, à peine plus de trois prédictions sur quatre restent les "
@@ -1837,7 +1837,7 @@ def teaser_cells() -> list:
 # ---- the manipulation after 16.23 (A4-07) -----------------------------------
 GAIN_MD = ("### 🎛️ Le gain d'une couche, sur vingt couches (manipulation, rien à écrire)\n\n"
            "Le réseau de 16.23, réduit à son principe : vingt couches de 256 neurones, des entrées de variance 1, "
-           "des poids de variance $g / n_{in}$. Le curseur règle le **gain** $g = n_{in}\\,\\mathrm{Var}(w)$ "
+           "des poids de variance $g / n_{in}$. Le curseur règle le **gain** $g = n_{in}\\ \\mathrm{Var}(w)$ "
            "(0,25 à 4), le menu l'activation. En haut, l'histogramme des activations de chaque couche ; en bas, "
            "l'écart-type par couche (échelle logarithmique, pointillé : le facteur prédit) et la part des "
            "neurones dont la pente est presque nulle. Cherche le gain qui garde ReLU à plat (relie-le à He), "
@@ -1958,7 +1958,7 @@ def objectives_cell() -> list:
                "$(n, n_{in})$, $\\mathbf{W}$ $(n_{in}, n_{out})$, $\\mathbf{b}$ $(n_{out},)$ ; un MLP : "
                "$\\mathbf{A}^{(\\ell)} = f(\\mathbf{A}^{(\\ell-1)}\\mathbf{W}^{(\\ell)} + \\mathbf{b}^{(\\ell)})$, "
                "$\\mathbf{A}^{(0)} = \\mathbf{X}$ ; paramètres : $P = \\sum_\\ell (n_{\\ell-1} n_\\ell + n_\\ell)$ ; "
-               "variance d'une somme pondérée : $\\mathrm{Var}(z) = n_{in}\\,\\mathrm{Var}(w)\\,\\mathbb{E}[x^2]$ ; "
+               "variance d'une somme pondérée : $\\mathrm{Var}(z) = n_{in}\\ \\mathrm{Var}(w) \\cdot \\mathbb{E}[x^2]$ ; "
                "LeCun $\\mathrm{Var}(w) = 1/n_{in}$, Glorot $2/(n_{in} + n_{out})$, He $2/n_{in}$ ; "
                "$\\mathcal{U}(-a, a)$ a l'écart-type $a/\\sqrt{3}$. En NumPy : `X @ W + b`, `rng = "
                "np.random.default_rng(seed)`, `rng.normal(0.0, std, size)`, `rng.uniform(-a, a, size)` ; en PyTorch, "

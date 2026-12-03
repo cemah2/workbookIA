@@ -2251,7 +2251,7 @@ puis la compare à la p-valeur exacte du test de McNemar (`scipy.stats.binomtest
 d) la p-valeur.
 e) `significant_26` : d'après b) et c), B bat-il A au seuil de 5 % ? (`True` ou `False`)
 
-Dans tes notes : pourquoi seuls les désaccords comptent-ils ? Que veut dire la p-valeur de b), et que ne veut-elle **pas** dire ? Combien de manchots de test faudrait-il, à peu près, pour départager A et B ? Pourquoi la p-valeur de d) ne peut-elle pas descendre sous $1 / 10\,001$ ?""",
+Dans tes notes : pourquoi seuls les désaccords comptent-ils ? Que veut dire la p-valeur de b), et que ne veut-elle **pas** dire ? Combien de manchots de test faudrait-il, à peu près, pour départager A et B ? Pourquoi la p-valeur de d) ne peut-elle pas descendre sous $1 / 10\ 001$ ?""",
        given=DATA_26, todo=TODO_26, check=RELOAD + CHECK_26,
        solution=SOLUTION_26 + solved(CHECK_26, "8.26"),
        record=r'''d_26 = correct_B_26 - correct_A_26
@@ -2272,7 +2272,7 @@ wb.record("8.26e", significant_26, mistakes={"compare la p-valeur de b) à 0,05,
             "B se valent : il faudrait plus de désaccords, donc un test bien plus grand (avec la même proportion "
             "de désaccords, au moins 6 désaccords tous favorables à B, soit environ deux fois plus de manchots, "
             "pour descendre sous 0,05). Contre les mesures brutes (0,67), B gagne les 31 désaccords : aucune des "
-            "10 000 permutations n'atteint 31, et la p-valeur vaut son minimum, $1/10\\,001 \\approx 0{,}0001$."),
+            "10 000 permutations n'atteint 31, et la p-valeur vaut son minimum, $1/10\\ 001 \\approx 0{,}0001$."),
 
     Ex("8.27", "🏆", 3, 60, "Défi : la meilleure paire de features, choisie sans toucher au test",
        "choisir un modèle avec les seules données d'entraînement, et le valider une seule fois sur le test.",

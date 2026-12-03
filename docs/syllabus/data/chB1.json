@@ -83,13 +83,13 @@
   "licences de poids et fiches modèles"
  ],
  "formulas": [
-  "$\\hat{\\mathbf{y}} = \\operatorname{softmax}(\\mathbf{W}\\,\\phi(\\mathbf{x}) + \\mathbf{b})$ (linear probe sur l'embedding figé $\\phi(\\mathbf{x})$)",
+  "$\\hat{\\mathbf{y}} = \\operatorname{softmax}(\\mathbf{W} \\cdot \\phi(\\mathbf{x}) + \\mathbf{b})$ (linear probe sur l'embedding figé $\\phi(\\mathbf{x})$)",
   "paramètres d'une tête linéaire : $d \\times K + K$",
-  "$\\eta_\\ell = \\eta_{\\text{tête}}\\,\\gamma^{L-\\ell}$ avec $\\gamma < 1$ (learning rates discriminatifs)",
-  "$\\eta_t = \\eta_{\\max}\\,\\min\\left(1, \\frac{t}{t_{\\text{warmup}}}\\right)$ (warmup linéaire)",
+  "$\\eta_\\ell = \\eta_{\\text{tête}} \\cdot \\gamma^{L-\\ell}$ avec $\\gamma < 1$ (learning rates discriminatifs)",
+  "$\\eta_t = \\eta_{\\max} \\cdot \\min\\left(1, \\frac{t}{t_{\\text{warmup}}}\\right)$ (warmup linéaire)",
   "$\\Omega(\\theta) = \\frac{\\lambda}{2}\\lVert\\theta - \\theta_0\\rVert^2$, $\\nabla\\Omega = \\lambda(\\theta - \\theta_0)$ (L2-SP)",
-  "$p(c \\mid \\mathbf{x}) = \\frac{\\exp(s \\cos(\\mathbf{u}_x, \\mathbf{v}_c))}{\\sum_{c'} \\exp(s \\cos(\\mathbf{u}_x, \\mathbf{v}_{c'}))}$ (zéro-shot CLIP, $s$ = logit_scale)",
-  "$\\mathbf{m}_c = \\frac{1}{|S_c|}\\sum_{\\mathbf{x} \\in S_c} \\phi(\\mathbf{x})$ (prototype de classe)"
+  "$p(c \\mid \\mathbf{x}) = \\frac{\\exp(s \\cos(\\mathbf u_x, \\mathbf v_c))}{\\sum_{c'} \\exp(s \\cos(\\mathbf u_x, \\mathbf v_{c'}))}$ (zéro-shot CLIP, $s$ = logit_scale)",
+  "$\\mathbf m_c = \\frac{1}{|S_c|}\\sum_{\\mathbf{x} \\in S_c} \\phi(\\mathbf{x})$ (prototype de classe)"
  ],
  "examples": [
   "ResNet-18 ImageNet adapté à CIFAR-10 (1 000 → 10 classes) → Ex B1.1, B1.4, B1.13, B1.17, B1.19",

@@ -255,11 +255,11 @@ i) Explique en une phrase, sur cet exemple, la différence entre $P(V \mid C)$ e
 **Prérequis :** Ex 3.3 · fiche §3.4 à §3.6 · 0B (ensembles) · **Parcours :** M
 
 On part de la définition $P(A \mid B) = \frac{P(A, B)}{P(B)}$ quand $P(B) > 0$.
-1. Montre que $P(A, B) = P(A \mid B)\,P(B)$, puis que $P(A, B) = P(B \mid A)\,P(A)$ quand $P(A) > 0$.
-2. Déduis-en que $P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$. À quelle condition sur $P(A)$ et $P(B)$ a-t-on $P(A \mid B) = P(B \mid A)$ ? (Cette formule est la règle de Bayes du ch. 4.)
-3. B et « non B » découpent le mur en deux régions qui ne se chevauchent pas. Explique avec les aires pourquoi $P(A) = P(A, B) + P(A, \text{non } B)$, puis montre que $P(A) = P(A \mid B)\,P(B) + P(A \mid \text{non } B)\,P(\text{non } B)$ quand $0 < P(B) < 1$ : c'est la **formule des probabilités totales**.
+1. Montre que $P(A, B) = P(A \mid B) \cdot P(B)$, puis que $P(A, B) = P(B \mid A) \cdot P(A)$ quand $P(A) > 0$.
+2. Déduis-en que $P(A \mid B) = \frac{P(B \mid A) \cdot P(A)}{P(B)}$. À quelle condition sur $P(A)$ et $P(B)$ a-t-on $P(A \mid B) = P(B \mid A)$ ? (Cette formule est la règle de Bayes du ch. 4.)
+3. B et « non B » découpent le mur en deux régions qui ne se chevauchent pas. Explique avec les aires pourquoi $P(A) = P(A, B) + P(A, \text{non } B)$, puis montre que $P(A) = P(A \mid B) \cdot P(B) + P(A \mid \text{non } B) \cdot P(\text{non } B)$ quand $0 < P(B) < 1$ : c'est la **formule des probabilités totales**.
 4. Généralise la question 3 : si une variable $B$ prend les valeurs $b_1, \ldots, b_K$ (des régions sans chevauchement qui couvrent tout le mur, chacune de probabilité non nulle), démontre la formule générale de la fiche (§3.6). Vérifie-la ensuite sur la ligne « femelle » de la table des manchots de la fiche.
-5. Montre que si A et B sont indépendants, c'est-à-dire si $P(A, B) = P(A)\,P(B)$, alors $P(A \mid B) = P(A)$ (avec $P(B) > 0$).
+5. Montre que si A et B sont indépendants, c'est-à-dire si $P(A, B) = P(A) \cdot P(B)$, alors $P(A \mid B) = P(A)$ (avec $P(B) > 0$).
 6. Vérifie les formules des questions 1 et 3 sur les chiffres du glacier (Ex 3.3), avec A = V et B = C.
 
 ### Ex 3.5 — Toutes les mesures du tableau récapitulatif ✏️ ★★ ⏱️ 20 min
@@ -334,11 +334,11 @@ m) L'article affirme d'abord qu'un taux de vrais négatifs de 0,98 signifie que 
 **Prérequis :** Ex 3.2 · fiche §3.7.11 (encadré 🧮) · **Parcours :** M
 
 Pour deux nombres $a > 0$ et $b > 0$, la moyenne harmonique est $H = \frac{2}{\frac{1}{a} + \frac{1}{b}}$ et la moyenne arithmétique (ordinaire) est $M = \frac{a + b}{2}$.
-1. Montre que $H = \frac{2ab}{a + b}$. Déduis-en que le F1 (moyenne harmonique de $P$ et $R$) vaut $\frac{2\,TP}{2\,TP + FP + FN}$.
+1. Montre que $H = \frac{2ab}{a + b}$. Déduis-en que le F1 (moyenne harmonique de $P$ et $R$) vaut $\frac{2 \cdot TP}{2 \cdot TP + FP + FN}$.
 2. Montre que $M - H = \frac{(a - b)^2}{2(a + b)}$. Déduis-en que $H \le M$, avec égalité seulement si $a = b$.
 3. Montre que $\min(a, b) \le H \le 2 \min(a, b)$. Que veut dire cette inégalité pour un modèle dont le recall vaut 0,05 ?
 4. La precision vaut 1. Que deviennent $M$ et le F1 quand le recall tend vers 0 ?
-5. À partir de $F_\beta = \frac{(1 + \beta^2)\,P R}{\beta^2 P + R}$, retrouve $F_\beta = \frac{(1 + \beta^2)\,TP}{(1 + \beta^2)\,TP + \beta^2 FN + FP}$. Sur le même jeu de test, qui compte 55 positifs, le premier modèle en trouve 45 (10 FN) avec 10 FP, le second en trouve 50 (5 FN) avec 25 FP. Lequel a le meilleur $F_2$, alors qu'il fait plus d'erreurs ? Et le meilleur $F_1$ ? Explique-le avec la formule.
+5. À partir de $F_\beta = \frac{(1 + \beta^2) \cdot P R}{\beta^2 P + R}$, retrouve $F_\beta = \frac{(1 + \beta^2) \cdot TP}{(1 + \beta^2) \cdot TP + \beta^2 FN + FP}$. Sur le même jeu de test, qui compte 55 positifs, le premier modèle en trouve 45 (10 FN) avec 10 FP, le second en trouve 50 (5 FN) avec 25 FP. Lequel a le meilleur $F_2$, alors qu'il fait plus d'erreurs ? Et le meilleur $F_1$ ? Explique-le avec la formule.
 6. Tu fais un aller à 60 km/h et le retour, sur la même route, à 20 km/h. Quelle est ta vitesse moyenne sur l'aller-retour ? Pourquoi est-ce une moyenne harmonique ?
 
 <a id="reflexion"></a>

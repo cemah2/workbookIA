@@ -76,10 +76,10 @@
   "rétention par cohorte"
  ],
  "formulas": [
-  "$\\text{lignes}(A \\bowtie B) = \\sum_k n_A(k)\\, n_B(k)$ (jointure interne sur la clé $k$)",
-  "$\\text{lignes}(A ⟕ B) = \\sum_k n_A(k)\\,\\max(n_B(k), 1)$ (jointure à gauche)",
+  "$\\text{lignes}(A \\bowtie B) = \\sum_k n_A(k) \\cdot n_B(k)$ (jointure interne sur la clé $k$)",
+  "$\\text{lignes}(A ⟕ B) = \\sum_k n_A(k) \\cdot \\max(n_B(k), 1)$ (jointure à gauche)",
   "fenêtre d'observation $[t - w,\\ t)$, horizon du label $[t,\\ t + h)$",
-  "$\\text{rétention}(c, k) = \\frac{\\#\\{\\text{clients de la cohorte } c \\text{ actifs au mois } k\\}}{\\#\\{\\text{clients de la cohorte } c\\}}$",
+  "$\\text{rétention}(c, k) = \\frac{\\sharp\\lbrace\\text{clients de la cohorte } c \\text{ actifs au mois } k\\rbrace}{\\sharp\\lbrace\\text{clients de la cohorte } c\\rbrace}$",
   "pages lues par un index B-tree $\\approx \\lceil \\log_f N \\rceil$ ($f$ : clés par page)"
  ],
  "examples": [

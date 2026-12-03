@@ -145,7 +145,7 @@ Un filtre anti-spam compte les mots de 1 000 e-mails : 200 sont des spams, 800 s
 5. Un e-mail contient les deux mots : $P(\text{spam} \mid \text{gratuit, urgent})$, avec les effectifs de la question 2 (3 décimales). C'est le calcul du classifieur Naïve Bayes du ch. 13.
 
 ### 4.R3 — 0B : trois faces de suite avec une pièce truquée 🔁 ★ ⏱️ 5 min
-*0B (probabilités, $\prod$, logarithmes) · parcours R, M*
+*0B (probabilités,* $\prod$*, logarithmes) · parcours R, M*
 
 Une pièce a un biais de 0,7.
 1. Quelle est la probabilité d'obtenir face, face, face ?
@@ -192,10 +192,10 @@ f) Que retrouves-tu en e), et pourquoi ? Compare d) à la baisse due à une face
 **Objectif :** démontrer la règle de Bayes à partir de la règle du produit, et en tirer ses formes utiles.
 **Prérequis :** Ex 3.4 · fiche §4.4.1, §4.4.2 (🧮 cotes) · **Parcours :** M
 
-1. Écris la règle du produit dans ses deux versions (∂ 3.4) et démontre que $P(H \mid O) = \frac{P(O \mid H)\,P(H)}{P(O)}$. Quelle condition faut-il sur $P(O)$ ?
+1. Écris la règle du produit dans ses deux versions (∂ 3.4) et démontre que $P(H \mid O) = \frac{P(O \mid H) \cdot P(H)}{P(O)}$. Quelle condition faut-il sur $P(O)$ ?
 2. Les hypothèses $H_1, \ldots, H_K$ s'excluent deux à deux, couvrent tous les cas et ont chacune un prior non nul. Écris $P(O)$ avec la formule des probabilités totales, puis la règle de Bayes pour $H_i$ avec ce dénominateur.
-3. Montre que les posteriors $P(H_1 \mid O), \ldots, P(H_K \mid O)$ somment à 1, et que $P(H_i \mid O)$ est proportionnel à $P(O \mid H_i)\,P(H_i)$, avec un coefficient qui ne dépend pas de $i$.
-4. Démontre la forme « cotes » (quand $P(O \mid H_2)\,P(H_2) > 0$) : $\frac{P(H_1 \mid O)}{P(H_2 \mid O)} = \frac{P(O \mid H_1)}{P(O \mid H_2)} \times \frac{P(H_1)}{P(H_2)}$. Applique-la à l'exercice 4.1 : retrouve $P(\text{truquée} \mid \text{face})$ sans calculer l'évidence.
+3. Montre que les posteriors $P(H_1 \mid O), \ldots, P(H_K \mid O)$ somment à 1, et que $P(H_i \mid O)$ est proportionnel à $P(O \mid H_i) \cdot P(H_i)$, avec un coefficient qui ne dépend pas de $i$.
+4. Démontre la forme « cotes » (quand $P(O \mid H_2) \cdot P(H_2) > 0$) : $\frac{P(H_1 \mid O)}{P(H_2 \mid O)} = \frac{P(O \mid H_1)}{P(O \mid H_2)} \times \frac{P(H_1)}{P(H_2)}$. Applique-la à l'exercice 4.1 : retrouve $P(\text{truquée} \mid \text{face})$ sans calculer l'évidence.
 5. Montre que si $P(O \mid H_i)$ a la même valeur $q > 0$ pour toutes les hypothèses, le posterior est égal au prior. Interprète ce résultat.
 
 ### Ex 4.4 — Vie extraterrestre : lire la sonde avec Bayes ✏️ ★★ ⏱️ 20 min
@@ -213,7 +213,7 @@ Dans la région où tu vas l'utiliser, l'expérience montre que 5 % des planète
 
 a) La sensibilité (recall) $P(\text{détecté} \mid \text{habitée})$ (2 décimales).
 b) La spécificité $P(\text{rien} \mid \text{stérile})$ (2 décimales).
-c) Sur une nouvelle planète de la région, la sonde ne détecte rien : $P(\text{habitée} \mid \text{rien})$, exprimée en millièmes, c'est-à-dire $P \times 1\,000$ (2 décimales).
+c) Sur une nouvelle planète de la région, la sonde ne détecte rien : $P(\text{habitée} \mid \text{rien})$, exprimée en millièmes, c'est-à-dire $P \times 1\ 000$ (2 décimales).
 d) Sur une autre planète de la région, elle détecte la vie : $P(\text{habitée} \mid \text{détecté})$ (3 décimales).
 e) La precision de la sonde, mesurée sur les 2 000 planètes du test (3 décimales).
 f) Sur 10 000 planètes de la région, combien de fausses alertes (planètes stériles où la sonde détecte la vie) attend-on ?
@@ -237,7 +237,7 @@ g) Pourquoi les deux méthodes donnent-elles le même résultat, et pourquoi l'o
 **Objectif :** mettre à jour une distribution sur cinq hypothèses, lancer après lancer.
 **Prérequis :** Ex 4.5 · fiche §4.7 · **Fil rouge :** synthétique · **Parcours :** M
 
-L'archéologue de la fiche (§4.7) pense que les pièces très truquées sont rares. Pour une pièce de son coffre, elle retient cinq hypothèses sur le biais, $\theta \in \{0 ;\ 0{,}25 ;\ 0{,}5 ;\ 0{,}75 ;\ 1\}$, avec le prior $[0{,}1 ;\ 0{,}2 ;\ 0{,}4 ;\ 0{,}2 ;\ 0{,}1]$. On lance la pièce : face, puis pile, puis face. Donne les listes dans l'ordre des $\theta$ croissants.
+L'archéologue de la fiche (§4.7) pense que les pièces très truquées sont rares. Pour une pièce de son coffre, elle retient cinq hypothèses sur le biais, $\theta \in \lbrace 0 ;\ 0{,}25 ;\ 0{,}5 ;\ 0{,}75 ;\ 1\rbrace$, avec le prior $[0{,}1 ;\ 0{,}2 ;\ 0{,}4 ;\ 0{,}2 ;\ 0{,}1]$. On lance la pièce : face, puis pile, puis face. Donne les listes dans l'ordre des $\theta$ croissants.
 
 a) Le posterior après la première face (liste, 2 décimales).
 b) Le posterior après face puis pile (liste, 3 décimales).

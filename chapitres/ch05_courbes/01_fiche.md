@@ -40,7 +40,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 <details>
 <summary>Lire les formules</summary>
 
-$f(x)$ est une fonction d'une variable ; sa dérivée se note $f'(x)$, sa dérivée seconde $f''(x)$. Pour plusieurs variables, on regroupe les entrées dans un vecteur en gras, $\mathbf{x} = (x_1, \ldots, x_n)$, et l'on note $f(\mathbf{x})$. Le gradient se note $\nabla f(\mathbf{x})$ (« nabla f ») ; $\mathbf{e}_i$ est le vecteur qui vaut 1 en position $i$ et 0 ailleurs ; $\|\mathbf{v}\|$ est la norme d'un vecteur (0B). Le **pas** d'une différence finie se note $h$ ; le **learning rate** se note $\eta$ (êta) comme au ch. 1. Cinq encadrés 🧮 introduisent trois notions (la dérivée seconde, les nombres à virgule flottante, la pente dans une direction) et deux outils (lignes de niveau et flèches avec matplotlib ; `requires_grad` et `backward()` avec PyTorch).
+$f(x)$ est une fonction d'une variable ; sa dérivée se note $f'(x)$, sa dérivée seconde $f''(x)$. Pour plusieurs variables, on regroupe les entrées dans un vecteur en gras, $\mathbf{x} = (x_1, \ldots, x_n)$, et l'on note $f(\mathbf{x})$. Le gradient se note $\nabla f(\mathbf{x})$ (« nabla f ») ; $\mathbf e_i$ est le vecteur qui vaut 1 en position $i$ et 0 ailleurs ; $\Vert\mathbf{v}\Vert$ est la norme d'un vecteur (0B). Le **pas** d'une différence finie se note $h$ ; le **learning rate** se note $\eta$ (êta) comme au ch. 1. Cinq encadrés 🧮 introduisent trois notions (la dérivée seconde, les nombres à virgule flottante, la pente dans une direction) et deux outils (lignes de niveau et flèches avec matplotlib ; `requires_grad` et `backward()` avec PyTorch).
 
 </details>
 
@@ -72,7 +72,7 @@ $f(x)$ est une fonction d'une variable ; sa dérivée se note $f'(x)$, sa dériv
 6. Sur ordinateur, on approche la dérivée par une **différence finie**. La différence **centrée** $\frac{f(x + h) - f(x - h)}{2h}$ est bien plus précise que la différence avant, et le pas $h$ se choisit avec soin (🔮 5.12, 🔬 5.13).
 7. Le **gradient** $\nabla f$ rassemble les dérivées partielles : il pointe vers la **plus grande montée**, sa norme est cette pente, et $-\nabla f$ indique la plus grande descente (c'est par là que coule l'eau).
 8. Là où le gradient s'annule (**point critique**), on peut être sur un maximum, un minimum, un plateau ou un **point selle**, qui monte dans une direction et descend dans une autre.
-9. La **descente de gradient** répète $\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$ : trop grand, $\eta$ fait osciller ou diverger ; trop petit, il fait ramper. C'est ainsi qu'apprend un réseau (ch. 18 et 19).
+9. La **descente de gradient** répète $\mathbf{x} \leftarrow \mathbf{x} - \eta \cdot \nabla f(\mathbf{x})$ : trop grand, $\eta$ fait osciller ou diverger ; trop petit, il fait ramper. C'est ainsi qu'apprend un réseau (ch. 18 et 19).
 10. Les bibliothèques calculent les gradients **exactement** (aux arrondis près) par **différentiation automatique** ; en deep learning, les différences finies ne servent plus guère qu'à les **vérifier**.
 
 ![La carte du chapitre en trois panneaux : une courbe avec trois tangentes (pente positive, négative, nulle au creux), une surface vue par ses lignes de niveau avec les flèches du gradient qui montent perpendiculairement aux lignes, et une descente pas à pas vers le fond du bol, dont les pas rétrécissent](figures/carte_chapitre.png)
@@ -112,7 +112,7 @@ Chacun de ces défauts empêche d'avoir une pente bien définie, unique et finie
 
 ### Extrema globaux et locaux
 
-Entraîner un modèle, c'est chercher le point le plus bas d'une loss : les extrema sont au centre de tout. Sur tout le domaine, la plus grande valeur est le **maximum global**, la plus petite le **minimum global**. Autour d'un point seulement, c'est un **maximum local** : $x^*$ est un maximum local si $f(x^*) \ge f(x)$ pour tous les $x$ assez proches de $x^*$ (de même pour un minimum local, avec $\le$). Un extremum global situé à l'intérieur du domaine est aussi local ; l'inverse est faux.
+Entraîner un modèle, c'est chercher le point le plus bas d'une loss : les extrema sont au centre de tout. Sur tout le domaine, la plus grande valeur est le **maximum global**, la plus petite le **minimum global**. Autour d'un point seulement, c'est un **maximum local** : $x^\ast$ est un maximum local si $f(x^\ast) \ge f(x)$ pour tous les $x$ assez proches de $x^\ast$ (de même pour un minimum local, avec $\le$). Un extremum global situé à l'intérieur du domaine est aussi local ; l'inverse est faux.
 
 > ✋ **Arrête-toi — les extrema de x⁴ − 2x²** — Dessine $f(x) = x^4 - 2x^2$ de tête (elle vaut 0 en 0, est négative entre $-\sqrt 2$ et $\sqrt 2$ sauf en 0, et file vers $+\infty$ des deux côtés). Combien a-t-elle de minima globaux, et a-t-elle un maximum global ?
 > Écris ta réponse avant de lire la suite.
@@ -150,7 +150,7 @@ une variante symétrique de la définition de 0B, $f'(x) = \lim_{h \to 0} \frac{
 
 ![Les sécantes symétriques de exp se resserrent sur la tangente](figures/secantes.png)
 
-*À regarder : à droite, pour un même $h$, la pente centrée (carrés) colle à la dérivée bien avant la pente avant (ronds).*
+*À regarder : à droite, pour un même* $h$*, la pente centrée (carrés) colle à la dérivée bien avant la pente avant (ronds).*
 
 *Mini-exemple* avec $f(x) = e^x$ en 0, dont la dérivée vaut $e^0 = 1$ : la sécante symétrique a pour pente $\frac{e^{h} - e^{-h}}{2h}$, soit 1,175 pour $h = 1$, 1,042 pour $h = 0{,}5$ et 1,0017 pour $h = 0{,}1$. La sécante « avant », de 0 à $h$, est beaucoup plus loin du compte : $\frac{e^{0{,}1} - 1}{0{,}1} \approx 1{,}052$ pour $h = 0{,}1$.
 
@@ -160,15 +160,15 @@ une variante symétrique de la définition de 0B, $f'(x) = \lim_{h \to 0} \frac{
 
 > 📐 **Conventions de la fiche — « plateau »** — Un vrai plateau est une **zone** entière où la courbe est plate. Un point isolé de pente nulle où la courbe continue de monter (ou de descendre) s'appelle un **point d'inflexion à tangente horizontale** ; c'est le cas de $x^3$ en 0. On lit parfois *plateau* pour les deux cas : la fiche réserve le mot à la zone plate.
 
-> 🧮 **Rappel maths — dérivée seconde et courbure** — La **dérivée seconde** $f''(x)$ est la dérivée de la dérivée : elle dit comment la pente elle-même varie. Si $f''(x) > 0$, la pente augmente : la courbe tourne vers le haut, en forme de **cuvette** (on dit qu'elle est **convexe** autour de ce point). Si $f''(x) < 0$, elle tourne vers le bas, en forme de **dôme** (**concave**). D'où un test pour un point où $f'(x^*) = 0$ : $f''(x^*) > 0$ indique un minimum local, $f''(x^*) < 0$ un maximum local, et $f''(x^*) = 0$ ne permet pas de conclure ($x^3$, $x^4$ et $-x^4$ ont tous trois $f'(0) = f''(0) = 0$, et ce sont trois cas différents). Avec $f(x) = x^4 - 2x^2$ : $f''(x) = 12x^2 - 4$ vaut $-4$ en 0 (maximum local) et 8 en $\pm 1$ (minima). Sur ordinateur, on l'approche par la **différence seconde** $\frac{f(x + h) - 2f(x) + f(x - h)}{h^2}$ : la différence entre la pente à droite et la pente à gauche, divisée par $h$.
+> 🧮 **Rappel maths — dérivée seconde et courbure** — La **dérivée seconde** $f''(x)$ est la dérivée de la dérivée : elle dit comment la pente elle-même varie. Si $f''(x) > 0$, la pente augmente : la courbe tourne vers le haut, en forme de **cuvette** (on dit qu'elle est **convexe** autour de ce point). Si $f''(x) < 0$, elle tourne vers le bas, en forme de **dôme** (**concave**). D'où un test pour un point où $f'(x^\ast) = 0$ : $f''(x^\ast) > 0$ indique un minimum local, $f''(x^\ast) < 0$ un maximum local, et $f''(x^\ast) = 0$ ne permet pas de conclure ($x^3$, $x^4$ et $-x^4$ ont tous trois $f'(0) = f''(0) = 0$, et ce sont trois cas différents). Avec $f(x) = x^4 - 2x^2$ : $f''(x) = 12x^2 - 4$ vaut $-4$ en 0 (maximum local) et 8 en $\pm 1$ (minima). Sur ordinateur, on l'approche par la **différence seconde** $\frac{f(x + h) - 2f(x) + f(x - h)}{h^2}$ : la différence entre la pente à droite et la pente à gauche, divisée par $h$.
 
 ### Suivre la pente jusqu'à un extremum
 
 L'algorithme de base : en un point, calculer la dérivée, faire un petit pas dans le sens de son signe (pour monter) ou dans le sens opposé (pour descendre), recommencer, et s'arrêter quand la dérivée s'annule. Pour que les pas soient grands là où la pente est forte et rapetissent près de l'extremum, il faut que le pas soit **proportionnel** à la dérivée : c'est la **descente de gradient** à une variable,
 
-$$x \leftarrow x - \eta\, f'(x) \quad \text{(descente)}, \qquad x \leftarrow x + \eta\, f'(x) \quad \text{(montée)},$$
+$$x \leftarrow x - \eta \cdot f'(x) \quad \text{(descente)}, \qquad x \leftarrow x + \eta \cdot f'(x) \quad \text{(montée)},$$
 
-où $\eta > 0$ est le **learning rate**. Comme le pas vaut $\eta\,|f'(x)|$, il rétrécit tout seul quand la pente s'aplatit, et l'on peut s'arrêter quand $|f'(x)|$ devient assez petit.
+où $\eta > 0$ est le **learning rate**. Comme le pas vaut $\eta\thinspace|f'(x)|$, il rétrécit tout seul quand la pente s'aplatit, et l'on peut s'arrêter quand $|f'(x)|$ devient assez petit.
 
 > ✋ **Arrête-toi — deux pas sur une parabole** — $f(x) = (x - 2)^2 + 1$, donc $f'(x) = 2(x - 2)$. Pars de $x_0 = 0$ avec $\eta = 0{,}2$ : où es-tu après deux pas ? Et de quel facteur la distance au minimum (en $x = 2$) est-elle multipliée à chaque pas ?
 > Écris ta réponse avant de lire la suite.
@@ -191,7 +191,7 @@ où $\eta > 0$ est le **learning rate**. Comme le pas vaut $\eta\,|f'(x)|$, il r
 
 Un ordinateur ne calcule pas de limite. Il **approche** la dérivée avec un petit pas $h$ fixé : c'est une **différence finie**. Trois formules sont courantes :
 
-$$\underbrace{\frac{f(x + h) - f(x)}{h}}_{\text{avant (forward)}} \qquad \underbrace{\frac{f(x) - f(x - h)}{h}}_{\text{arrière (backward)}} \qquad \underbrace{\frac{f(x + h) - f(x - h)}{2h}}_{\text{centrée (central)}}$$
+$$\underbrace{\frac{f(x + h) - f(x)}{h}}_ {\text{avant (forward)}} \qquad \underbrace{\frac{f(x) - f(x - h)}{h}}_ {\text{arrière (backward)}} \qquad \underbrace{\frac{f(x + h) - f(x - h)}{2h}}_ {\text{centrée (central)}}$$
 
 La différence **centrée** est la moyenne des deux autres. Son erreur, appelée **erreur de troncature** (*truncation error*) parce qu'elle vient de la formule elle-même, diminue comme $h^2$ ; celle des différences avant et arrière, comme $h$ seulement. Diviser $h$ par 10 divise donc l'erreur centrée par environ 100, et l'erreur avant par environ 10. Tu le démontreras sur $x^3$ par un calcul exact (∂ 5.6), et tu le mesureras en 🔬 5.13 ; le mini-exemple de $e^x$ ci-dessus le montre déjà. La **différence seconde** du §5.3 s'écrit de la même façon, avec trois évaluations de $f$.
 
@@ -210,7 +210,7 @@ En Python, chacune tient en une ligne et marche aussi sur un tableau de points, 
 
 > 🧮 **Rappel outil — les nombres à virgule flottante** — Un `float` Python (un `float64` de NumPy) garde environ **16 chiffres significatifs** : sa précision relative est $\varepsilon \approx 2{,}2 \times 10^{-16}$ (`np.finfo(float).eps`). Chaque opération arrondit donc son résultat. Le pire arrive quand on **soustrait deux nombres presque égaux** : les chiffres communs s'annulent, et il ne reste que les derniers, ceux qui portent l'erreur d'arrondi. `(1 + 1e-12) - 1` donne `1.000088900582341e-12` : une erreur relative de presque $10^{-4}$, alors que chaque nombre était exact à $10^{-16}$ près. On parle d'**annulation catastrophique** (*catastrophic cancellation*).
 
-**Le dilemme du pas $h$.** Le numérateur $f(x + h) - f(x - h)$ est justement une soustraction de deux nombres presque égaux. Ses erreurs d'arrondi, de l'ordre de $\varepsilon\,|f(x)|$, sont ensuite **divisées par $2h$** : cette **erreur d'arrondi** (*round-off error*) grandit quand $h$ diminue, comme $\frac{\varepsilon}{h}$. L'erreur totale additionne donc une partie qui baisse avec $h$ (la troncature) et une partie qui monte (l'arrondi) : il existe un **meilleur pas**, ni trop grand ni trop petit, et un $h$ minuscule ($10^{-15}$) donne une très mauvaise dérivée. Où se trouve ce meilleur pas, et pourquoi n'est-il pas le même pour la différence avant ? Prédis-le en 🔮 5.12, mesure-le en 🔬 5.13, puis déplace le curseur du pas $h$ dans le notebook pour voir les deux termes se croiser. Les pas par défaut de `mylearn.calculus` ($10^{-5}$ pour la pente, $10^{-4}$ pour la dérivée seconde) viennent de ce compromis. Pour la dérivée seconde, la division par $h^2$ amplifie encore plus l'arrondi : il faut un $h$ plus grand.
+**Le dilemme du pas $h$.** Le numérateur $f(x + h) - f(x - h)$ est justement une soustraction de deux nombres presque égaux. Ses erreurs d'arrondi, de l'ordre de $\varepsilon\thinspace|f(x)|$, sont ensuite **divisées par $2h$** : cette **erreur d'arrondi** (*round-off error*) grandit quand $h$ diminue, comme $\frac{\varepsilon}{h}$. L'erreur totale additionne donc une partie qui baisse avec $h$ (la troncature) et une partie qui monte (l'arrondi) : il existe un **meilleur pas**, ni trop grand ni trop petit, et un $h$ minuscule ($10^{-15}$) donne une très mauvaise dérivée. Où se trouve ce meilleur pas, et pourquoi n'est-il pas le même pour la différence avant ? Prédis-le en 🔮 5.12, mesure-le en 🔬 5.13, puis déplace le curseur du pas $h$ dans le notebook pour voir les deux termes se croiser. Les pas par défaut de `mylearn.calculus` ($10^{-5}$ pour la pente, $10^{-4}$ pour la dérivée seconde) viennent de ce compromis. Pour la dérivée seconde, la division par $h^2$ amplifie encore plus l'arrondi : il faut un $h$ plus grand.
 
 > 🕰️ **Mise à jour (2026) — calculer une dérivée avec SciPy** — **En 2018 :** `scipy.misc.derivative`, une différence finie à pas fixe, était l'outil tout fait. · **Aujourd'hui :** dépréciée depuis SciPy 1.10, disparue en 1.15 avec tout `scipy.misc` ; depuis la 1.15, `scipy.differentiate` (`derivative`, `jacobian`, `hessian`) choisit son pas lui-même. Pour les réseaux, on n'utilise ni l'une ni l'autre : la différentiation automatique (plus bas) donne le gradient exact. · **Faut-il quand même l'apprendre ?** Oui : les différences finies restent l'outil pour **vérifier** un gradient (*gradient checking*, ch. 18).
 > <details><summary>Sources</summary>
@@ -231,7 +231,7 @@ En formules (0B, §101.6.3), le gradient rassemble les dérivées partielles :
 
 $$\nabla f(\mathbf{x}) = \left(\frac{\partial f}{\partial x_1}(\mathbf{x}), \ldots, \frac{\partial f}{\partial x_n}(\mathbf{x})\right).$$
 
-Ses propriétés : il pointe vers la plus grande montée ; sa **norme** $\|\nabla f(\mathbf{x})\|$ est la pente dans cette direction (on dit aussi sa *magnitude*) ; $-\nabla f$ pointe vers la plus grande descente ; et il est **perpendiculaire aux lignes de niveau**. L'encadré suivant démontre les quatre.
+Ses propriétés : il pointe vers la plus grande montée ; sa **norme** $\Vert\nabla f(\mathbf{x})\Vert$ est la pente dans cette direction (on dit aussi sa *magnitude*) ; $-\nabla f$ pointe vers la plus grande descente ; et il est **perpendiculaire aux lignes de niveau**. L'encadré suivant démontre les quatre.
 
 > ✋ **Arrête-toi — la pente dans une direction** — En un point, le gradient vaut $(4, 1)$. Si tu pars dans la direction du vecteur unitaire $(0{,}6 ;\ 0{,}8)$, la pente est-elle plus grande ou plus petite que la norme du gradient, $\sqrt{17} \approx 4{,}12$ ? Dans quelle direction serait-elle nulle ?
 > Écris ta réponse avant de lire la suite.
@@ -242,13 +242,13 @@ Ses propriétés : il pointe vers la plus grande montée ; sa **norme** $\|\nabl
 >
 > </details>
 
-> 🧮 **Rappel maths — la pente dans une direction** — Partons de $\mathbf{x}$ dans la direction d'un vecteur **unitaire** $\mathbf{u}$ (de norme 1). Pour un petit pas $t$, $f(\mathbf{x} + t\,\mathbf{u}) \approx f(\mathbf{x}) + t\,\nabla f(\mathbf{x}) \cdot \mathbf{u}$ : la **pente dans la direction $\mathbf{u}$** (dérivée directionnelle) est le produit scalaire $\nabla f(\mathbf{x}) \cdot \mathbf{u}$ (0B, §101.3.3). Or $\nabla f \cdot \mathbf{u} = \|\nabla f\|\,\|\mathbf{u}\| \cos\theta = \|\nabla f\| \cos\theta$, où $\theta$ est l'angle entre $\mathbf{u}$ et le gradient. Cette pente est **maximale** pour $\theta = 0$ ($\mathbf{u}$ dans le sens du gradient) et vaut alors $\|\nabla f\|$ ; elle est **minimale**, égale à $-\|\nabla f\|$, pour $\theta = 180°$ (contre le gradient) ; elle est **nulle** pour $\theta = 90°$ : on longe alors une ligne de niveau. *Mini-exemple* : $f(x, y) = x^2 + xy$ en $(1, 2)$ a pour gradient $(2x + y, x) = (4, 1)$ : c'est le cas de l'✋ ci-dessus.
+> 🧮 **Rappel maths — la pente dans une direction** — Partons de $\mathbf{x}$ dans la direction d'un vecteur **unitaire** $\mathbf{u}$ (de norme 1). Pour un petit pas $t$, $f(\mathbf{x} + t \cdot \mathbf{u}) \approx f(\mathbf{x}) + t \cdot \nabla f(\mathbf{x}) \cdot \mathbf{u}$ : la **pente dans la direction $\mathbf{u}$** (dérivée directionnelle) est le produit scalaire $\nabla f(\mathbf{x}) \cdot \mathbf{u}$ (0B, §101.3.3). Or $\nabla f \cdot \mathbf{u} = \Vert\nabla f\Vert\thinspace\Vert\mathbf{u}\Vert \cos\theta = \Vert\nabla f\Vert \cos\theta$, où $\theta$ est l'angle entre $\mathbf{u}$ et le gradient. Cette pente est **maximale** pour $\theta = 0$ ($\mathbf{u}$ dans le sens du gradient) et vaut alors $\Vert\nabla f\Vert$ ; elle est **minimale**, égale à $-\Vert\nabla f\Vert$, pour $\theta = 180°$ (contre le gradient) ; elle est **nulle** pour $\theta = 90°$ : on longe alors une ligne de niveau. *Mini-exemple* : $f(x, y) = x^2 + xy$ en $(1, 2)$ a pour gradient $(2x + y, x) = (4, 1)$ : c'est le cas de l'✋ ci-dessus.
 
 > 🧮 **Rappel outil — lignes de niveau et flèches avec matplotlib** — Pour dessiner $f(x, y)$ à plat : `X, Y = np.meshgrid(xs, ys)` fabrique la grille des points, `Z = f(X, Y)` calcule les hauteurs (la fonction doit accepter des tableaux), `ax.contour(X, Y, Z, levels=...)` trace les lignes de niveau (`contourf` les remplit de couleurs), et `ax.quiver(X, Y, U, V)` dessine une flèche $(U, V)$ en chaque point, par exemple le gradient. N'oublie pas `ax.set_aspect("equal")`, sans quoi les angles droits ne le sont plus. `wb.plot.plot_contour(f, path=...)` fait la grille, les hauteurs et les lignes de niveau, et ajoute une trajectoire ; les flèches (`ax.quiver`) et `set_aspect("equal")` restent à ajouter (5.22).
 
 **Calculer un gradient sur ordinateur.** On applique la différence centrée à chaque coordonnée, l'une après l'autre, en laissant les autres fixes :
 
-$$\frac{\partial f}{\partial x_i}(\mathbf{x}) \approx \frac{f(\mathbf{x} + h\,\mathbf{e}_i) - f(\mathbf{x} - h\,\mathbf{e}_i)}{2h}.$$
+$$\frac{\partial f}{\partial x_i}(\mathbf{x}) \approx \frac{f(\mathbf{x} + h \cdot \mathbf e_i) - f(\mathbf{x} - h \cdot \mathbf e_i)}{2h}.$$
 
 Il faut donc **deux évaluations de $f$ par variable** : $2n$ évaluations pour $n$ variables. C'est rapide pour 2 variables, ruineux pour un million (🧮 5.9). Le point $\mathbf{x}$ peut avoir n'importe quelle forme : les poids d'une couche forment une matrice, et le gradient a la même forme. Un piège classique : modifier les coordonnées du tableau **reçu** au lieu d'une copie, ou travailler sur un tableau d'entiers (🐛 5.16).
 
@@ -279,7 +279,7 @@ Que fait une descente de gradient près d'un point selle ? Elle y est **attirée
 
 Pour descendre, on suit l'eau : on calcule le gradient là où l'on est, on fait un petit pas **contre** lui, et l'on recommence. C'est la **descente de gradient** :
 
-$$\mathbf{x}_{t+1} = \mathbf{x}_t - \eta\,\nabla f(\mathbf{x}_t),$$
+$$\mathbf x_{t+1} = \mathbf x_t - \eta \cdot \nabla f(\mathbf x_t),$$
 
 et la **montée de gradient** remplace le signe moins par un plus. On s'arrête après un nombre de pas fixé, ou quand la norme du gradient passe sous un seuil (la surface est presque plate). Appliquée à l'erreur d'un réseau, c'est l'apprentissage, que le ch. 18 détaillera.
 
@@ -294,7 +294,7 @@ et la **montée de gradient** remplace le signe moins par un plus. On s'arrête 
 
 **Un learning rate pour plusieurs courbures.** Sur une surface, la courbure n'est pas la même dans toutes les directions, et un seul $\eta$ doit convenir à toutes. Le **plus grand** learning rate possible est fixé par la direction **la plus courbée**, et la vitesse par la direction **la plus plate**. Plus ces deux courbures sont différentes, plus la descente est lente (🔬 5.19).
 
-La fonction de **Rosenbrock**, $f(x, y) = (a - x)^2 + b\,(y - x^2)^2$, est l'exemple classique de ce problème (avec $a = 1$ et $b = 100$). Son minimum, $(a, a^2) = (1, 1)$, est au fond d'une vallée étroite et courbe (∂ 5.7) : la pente est très forte en travers de la vallée, très faible le long de son fond. La descente tombe vite dans la vallée, puis en suit le fond, à petits pas. Elle te servira de banc d'essai jusqu'au ch. 19 (🏆 5.25).
+La fonction de **Rosenbrock**, $f(x, y) = (a - x)^2 + b \cdot (y - x^2)^2$, est l'exemple classique de ce problème (avec $a = 1$ et $b = 100$). Son minimum, $(a, a^2) = (1, 1)$, est au fond d'une vallée étroite et courbe (∂ 5.7) : la pente est très forte en travers de la vallée, très faible le long de son fond. La descente tombe vite dans la vallée, puis en suit le fond, à petits pas. Elle te servira de banc d'essai jusqu'au ch. 19 (🏆 5.25).
 
 ![Descente de gradient dans la vallée de Rosenbrock](figures/rosenbrock.png)
 
@@ -319,7 +319,7 @@ C'est la **différentiation automatique en mode inverse** (*reverse-mode automat
 > loss.backward()                          # chain rule, from loss back to p
 > p.grad                                   # tensor([-2.0000,  1.5000], dtype=torch.float64)
 > ```
-> Ici $\frac{\partial\,\text{loss}}{\partial p_0} = 2p_0 + 3p_1 = -2$ et $\frac{\partial\,\text{loss}}{\partial p_1} = 3p_0 = 1{,}5$. C'est tout ce qu'il faut pour l'aperçu facultatif 5.21 ; le ch. 20 reprend le reste.
+> Ici $\frac{\partial\ \text{loss}}{\partial p_0} = 2p_0 + 3p_1 = -2$ et $\frac{\partial\ \text{loss}}{\partial p_1} = 3p_0 = 1{,}5$. C'est tout ce qu'il faut pour l'aperçu facultatif 5.21 ; le ch. 20 reprend le reste.
 
 **Différences finies ou différentiation automatique ?**
 
@@ -349,7 +349,7 @@ C'est la **différentiation automatique en mode inverse** (*reverse-mode automat
 | la différence avant quand on veut de la précision | erreur en $h$ au lieu de $h^2$ | la différence centrée |
 | modifier le tableau de l'appelant dans un gradient numérique | le point de départ « bouge » tout seul | travailler sur une copie : `np.array(x, dtype=float)` |
 | un point de départ en entiers | `x[i] += 1e-5` dans un tableau d'entiers : la valeur est tronquée vers 0 ($-0{,}99999 \to 0$), et le gradient est absurde | travailler sur une copie en `float` |
-| descendre dans le sens du gradient | `x = x + lr * grad` pour minimiser | le **moins** : $\mathbf{x} - \eta\,\nabla f$ |
+| descendre dans le sens du gradient | `x = x + lr * grad` pour minimiser | le **moins** : $\mathbf{x} - \eta \cdot \nabla f$ |
 | un learning rate trop grand | la loss grimpe, souvent en dents de scie, puis explose | le diviser par 2 ou 10, tracer la loss |
 | tester un point critique seulement sur les axes | $xy$ en $(0, 0)$ semble « plat » | regarder aussi les diagonales |
 | comparer un gradient `float32` avec une tolérance faite pour `float64` | une vérification du gradient qui échoue à tort | vérifier en `float64` |

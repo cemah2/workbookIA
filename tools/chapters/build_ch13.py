@@ -1127,7 +1127,7 @@ PART_B = Part("B", "Les machines à vecteurs de support",
        body=r"""`X_16` : 200 points de deux classes (0 et 1), deux nuages gaussiens qui se chevauchent un peu. On entraîne `SVC(kernel="linear", C=C)` pour les trois valeurs de `CS_16` ; sa fonction de décision est $f(\mathbf{x}) = \mathbf{w} \cdot \mathbf{x} + b$, et la bande est l'ensemble des points où $-1 < f(\mathbf{x}) < 1$. Calcule :
 a) `n_support_16` : la liste des nombres totaux de vecteurs de support, un par valeur de `CS_16` (dans cet ordre) ;
 b) `width_16` : pour $C = 1$, la largeur de la bande, la distance entre les droites $f(\mathbf{x}) = -1$ et $f(\mathbf{x}) = 1$ ;
-c) `inside_16` : pour $C = 1$, le nombre de points tels que $y_i f(\mathbf{x}_i) < 0{,}999$, avec $y_i = -1$ pour la classe 0 et $+1$ pour la classe 1 (les points dans la bande ou du mauvais côté ; le seuil 0,999 tolère l'arrondi des points posés sur un bord).
+c) `inside_16` : pour $C = 1$, le nombre de points tels que $y_i f(\mathbf x_i) < 0{,}999$, avec $y_i = -1$ pour la classe 0 et $+1$ pour la classe 1 (les points dans la bande ou du mauvais côté ; le seuil 0,999 tolère l'arrondi des points posés sur un bord).
 
 La vérification contrôle a) à c), puis trace les trois bandes, vecteurs de support entourés.
 
@@ -1190,7 +1190,7 @@ d) `overfit_18` : la liste `[accuracy d'entraînement, accuracy de test]` de `SV
 
 La vérification contrôle a) à d), puis trace la carte des accuracies de validation croisée et deux frontières.
 
-Dans tes notes : décris la carte : où sont les bonnes combinaisons ? Que fait un noyau de $\gamma = 1\,000$ autour de chaque vecteur de support, et pourquoi C n'y change presque rien ? Pourquoi la grille est-elle logarithmique ?""",
+Dans tes notes : décris la carte : où sont les bonnes combinaisons ? Que fait un noyau de $\gamma = 1\ 000$ autour de chaque vecteur de support, et pourquoi C n'y change presque rien ? Pourquoi la grille est-elle logarithmique ?""",
        given=GIVEN_18, todo=TODO_18, check=CHECK_18, solution=SOLUTION_18 + as_printed(CHECK_18, "13.18"),
        record=r'''wb.record("13.18a", best_18, mistakes={"l'ordre demandé est [C, gamma]": best_18[::-1]})
 wb.record("13.18b", best_cv_18, decimals=4,
@@ -1203,10 +1203,10 @@ wb.record("13.18d", overfit_18, decimals=4,
        note="La meilleure combinaison est $C = 1$, $\\gamma = 10$ (0,929 en validation croisée, 0,95 en test). La "
             "carte montre une bande de bonnes valeurs autour de $\\gamma = 10$ à 100, et une compensation entre les "
             "deux réglages : un petit $\\gamma$ (frontière trop lisse, 0,56 à 0,87) se rattrape en partie par un grand "
-            "C. Avec $\\gamma = 1\\,000$, le noyau d'un vecteur de support vaut $e^{-1000 d^2}$ : il tombe à 0,37 dès "
+            "C. Avec $\\gamma = 1\\ 000$, le noyau d'un vecteur de support vaut $e^{-1000 d^2}$ : il tombe à 0,37 dès "
             "$d \\approx 0{,}03$, si bien que chaque point d'entraînement crée sa petite bosse et que presque tous "
             "deviennent vecteurs de support. L'entraînement est parfait (1,0), le test chute à 0,83, et C n'y change "
-            "presque rien (0,74 à 0,75 en validation croisée de $C = 1$ à $1\\,000$) : la frontière est déjà aussi souple que "
+            "presque rien (0,74 à 0,75 en validation croisée de $C = 1$ à $1\\ 000$) : la frontière est déjà aussi souple que "
             "possible. La grille est logarithmique parce que C et $\\gamma$ agissent par ordres de grandeur."),
 ])
 
@@ -2023,7 +2023,7 @@ La vérification essaie les exemples des docstrings, compare tes moyennes, tes v
 
 Dans tes notes : sur MNIST, pourquoi le produit des probabilités donne-t-il `nan` ? À quoi sert `epsilon_` (pense à un pixel toujours noir dans une classe) ? Pourquoi Naïve Bayes gaussien classe-t-il si mal les chiffres, comparé à un kNN ?""",
        check=RELOAD + CHECK_28, solution=ref_check(CHECK_28, "13.28"),
-       note="Sur MNIST, les log-probabilités jointes vont d'environ $-10^{11}$ à $+4\\,560$ : un pixel presque "
+       note="Sur MNIST, les log-probabilités jointes vont d'environ $-10^{11}$ à $+4\\ 560$ : un pixel presque "
             "constant dans une classe a une variance minuscule (de l'ordre de `epsilon_`), si bien que sa densité est "
             "énorme (log-densité très positive) quand le pixel a sa valeur habituelle, et infime dès qu'il s'en "
             "écarte. L'exponentielle déborde vers `inf` pour la meilleure classe et vaut 0 pour les autres : la "
@@ -2571,7 +2571,7 @@ wb.record("13.33b", 2, choices=[1, 2, 3, 4],
        body=r"""`TRAIN_34` : 2 000 images de MNIST, `TEST_34` : 500, pixels dans $[0, 1]$. Un kNN passe son temps à calculer des distances : trois façons de calculer la matrice `(len(A), len(B))` des distances euclidiennes, et un outil de mesure. Écris :
 - `distances_loop_34(A, B)` : deux boucles Python sur les lignes (NumPy pour la distance d'une paire) ;
 - `distances_broadcast_34(A, B)` : une seule différence par broadcasting, `A[:, None, :] - B[None, :, :]`, sans boucle ;
-- `distances_dot_34(A, B)` : l'identité $\lVert\mathbf{a} - \mathbf{b}\rVert^2 = \lVert\mathbf{a}\rVert^2 - 2\,\mathbf{a}\cdot\mathbf{b} + \lVert\mathbf{b}\rVert^2$, avec un seul produit matriciel pour tous les $\mathbf{a}\cdot\mathbf{b}$ ; elle ne doit **jamais** rendre `nan` ;
+- `distances_dot_34(A, B)` : l'identité $\lVert\mathbf{a} - \mathbf{b}\rVert^2 = \lVert\mathbf{a}\rVert^2 - 2 \cdot \mathbf{a}\cdot\mathbf{b} + \lVert\mathbf{b}\rVert^2$, avec un seul produit matriciel pour tous les $\mathbf{a}\cdot\mathbf{b}$ ; elle ne doit **jamais** rendre `nan` ;
 - `timed_34(function, *args, repeat=3)` : la plus petite de `repeat` durées de `function(*args)`, mesurées avec `time.perf_counter()` (le minimum écarte les mesures ralenties par autre chose ; `timeit` fait la même chose).
 
 La vérification compare les trois versions à `scipy.spatial.distance.cdist`, mesure chacune sur un morceau du problème et estime son temps pour les 500 × 2 000 distances, compte les `nan` de l'identité, puis classe les images de test par leur plus proche voisin avec tes distances. Ne lance pas la version par broadcasting sur tout le problème : la vérification affiche la mémoire qu'elle demanderait. Cet exercice se corrige avec `05_solutions.md`.
@@ -2584,7 +2584,7 @@ Dans tes notes : classe les trois versions par vitesse ; pourquoi le broadcastin
             "(6,3 Go, d'où sa mesure sur un morceau) et passe son temps à écrire et relire la mémoire. Le produit "
             "matriciel calcule tout en quelques centièmes de seconde : la bibliothèque d'algèbre linéaire découpe le "
             "calcul en blocs qui tiennent dans le cache du processeur, sur plusieurs cœurs. Entre une image et "
-            "elle-même, $\\lVert\\mathbf{a}\\rVert^2 - 2\\,\\mathbf{a}\\cdot\\mathbf{a} + \\lVert\\mathbf{a}\\rVert^2$ "
+            "elle-même, $\\lVert\\mathbf{a}\\rVert^2 - 2 \\cdot \\mathbf{a}\\cdot\\mathbf{a} + \\lVert\\mathbf{a}\\rVert^2$ "
             "vaut 0 en théorie, mais l'arrondi des deux calculs (une somme de carrés, un produit matriciel) peut "
             "laisser $-10^{-12}$ : sa racine vaut `nan`. `np.maximum(..., 0)` avant la racine règle le problème. "
             "Les pixels entiers de 0 à 255 ne le montrent pas : leurs sommes sont exactes en `float64`."),

@@ -104,7 +104,7 @@ PART_A = Part("A", "Ta librairie NumPy : attention.py",
 - `causal_mask(q_len, kv_len=None)` : le masque `(L, S)` de booléens $M_{ij} = (j \le i + S - L)$, aligné **en bas à droite** : la dernière requête voit toutes les clés (cas du KV cache, où les $S - L$ premières clés sont en cache) ; il coïncide avec `is_causal=True` de `F.scaled_dot_product_attention` quand $L = S$, pas quand $L < S$. `ValueError` si `q_len < 1` ou `kv_len < q_len`.
 - `padding_mask(lengths, max_len)` : le masque `(N, S)` de booléens, `True` sur les vrais tokens, `False` sur le padding ; `ValueError` pour une longueur < 1 ou > `max_len`.
 - `scaled_dot_product_attention(q, k, v, mask=None, scale=None)` rend le couple `(output, weights)` :
-  - $\operatorname{softmax}(\mathbf{q}\mathbf{k}^\top \cdot \text{scale} + \mathbf{M})\,\mathbf{v}$ sur les deux derniers axes ; les axes de tête (batch, têtes) sont gardés et diffusés, et `mask` se diffuse sur `(..., L, S)` : `(L, S)`, `(N, 1, 1, S)`… ;
+  - $\operatorname{softmax}(\mathbf{q}\mathbf{k}^\top \cdot \text{scale} + \mathbf{M})\mathbf{v}$ sur les deux derniers axes ; les axes de tête (batch, têtes) sont gardés et diffusés, et `mask` se diffuse sur `(..., L, S)` : `(L, S)`, `(N, 1, 1, S)`… ;
   - une clé masquée reçoit un poids de 0 **exactement**, et chaque ligne de poids somme à 1 ;
   - `scale` : seul `None` donne $1/\sqrt{d_k}$ ; `scale=0.0` est une échelle comme une autre (des scores nuls) ;
   - `ValueError` si les formes sont incompatibles, ou si une ligne du masque n'autorise **aucune** clé, y compris quand cette ligne vient d'un masque 4-D `(N, 1, 1, S)` (une séquence entièrement masquée). `F.scaled_dot_product_attention` rendrait une ligne de zéros et `nn.MultiheadAttention` des `nan` : ta librairie refuse.
@@ -155,7 +155,7 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
               ("md", "🎛️ **Manipulation** (fournie, non notée) : la division par $\\sqrt{d_k}$ pour toute dimension. Choisis "
                      "$d_k$ et coche ou décoche la division : à gauche l'histogramme de 2 000 scores $\\mathbf{q} \\cdot "
                      "\\mathbf{k}$, au milieu une ligne d'attention sur 16 clés, à droite la norme du gradient de la softmax "
-                     "selon $d_k$. Regarde le poids maximal de la ligne quand tu retires la division à $d_k = 1\\,024$, puis "
+                     "selon $d_k$. Regarde le poids maximal de la ligne quand tu retires la division à $d_k = 1\\ 024$, puis "
                      "où tombe le gradient (∂ B3.6)."),
               ("code", C.SCALE_WIDGET_13)]),
 
@@ -167,14 +167,14 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
        body=mylearn_howto() + r"""
 
 **Contrat**
-- `split_heads(x, n_heads)` : `(N, T, D)` → `(N, H, T, D // H)` ; la tête $h$ reçoit les features $h\,d_h$ à $(h + 1)\,d_h - 1$ de chaque token ($d_h = D / H$). `ValueError` si `x` n'est pas 3-D ou si $H$ ne divise pas $D$.
+- `split_heads(x, n_heads)` : `(N, T, D)` → `(N, H, T, D // H)` ; la tête $h$ reçoit les features $h \cdot d_h$ à $(h + 1) \cdot d_h - 1$ de chaque token ($d_h = D / H$). `ValueError` si `x` n'est pas 3-D ou si $H$ ne divise pas $D$.
 - `merge_heads(x)` : l'inverse, `(N, H, T, d_h)` → `(N, T, H d_h)`, la tête 0 d'abord ; `merge_heads(split_heads(x, H))` redonne `x`. `ValueError` si `x` n'est pas 4-D.
 - `multi_head_attention(query, key, value, params, n_heads, mask=None)` rend le couple `(output, weights)`, de formes `(N, L, D)` et `(N, H, L, S)` :
-  - $\mathbf{Q} = \text{query}\,\mathbf{W}_q + \mathbf{b}_q$ (de même $\mathbf{K}$ avec `key` et $\mathbf{V}$ avec `value`), le découpage en têtes, ta `scaled_dot_product_attention` (B3.12) dans chaque tête avec son échelle par défaut, le recollage, puis la projection de sortie $\mathbf{W}_o$, $\mathbf{b}_o$ ; l'auto-attention est `query = key = value = x` ;
+  - $\mathbf{Q} = \text{query} \cdot \mathbf W_q + \mathbf b_q$ (de même $\mathbf{K}$ avec `key` et $\mathbf{V}$ avec `value`), le découpage en têtes, ta `scaled_dot_product_attention` (B3.12) dans chaque tête avec son échelle par défaut, le recollage, puis la projection de sortie $\mathbf W_o$, $\mathbf b_o$ ; l'auto-attention est `query = key = value = x` ;
   - `params` : `W_q`, `W_k`, `W_v`, `W_o` de forme `(D, D)` et `b_q`, `b_k`, `b_v`, `b_o` de forme `(D,)`, dans un mapping quelconque (aussi en lecture seule, `MappingProxyType`) ; ses autres clés sont ignorées (les paramètres d'un bloc entier passent) ; un paramètre manquant lève `ValueError`, pas `KeyError` ;
   - `mask` (`True` = autorisé) de forme `(L, S)`, `(N, 1, 1, S)`, `(N, 1, L, S)` ou `(N, H, L, S)` ; les tests prennent aussi de l'attention croisée, où $L \ne S$.
 
-La première cellule de vérification essaie tes deux fonctions de têtes sur l'exemple de la docstring, contre `view(N, T, H, d_h).transpose(1, 2)` de PyTorch, puis l'aller-retour et deux refus. Elle compare ensuite ton attention multi-têtes à `nn.MultiheadAttention` aux mêmes poids (la fonction `params_from_mha` de la cellule des outils montre la conversion : PyTorch range $\mathbf{W}_q^\top$, $\mathbf{W}_k^\top$, $\mathbf{W}_v^\top$ empilées dans `in_proj_weight`, et attend le masque inversé, `~mask`), en auto-attention causale puis en attention croisée avec un masque de padding, et essaie un paramètre manquant. La seconde lance les 48 tests de l'exercice (`-k "test_split_heads_ or test_merge_heads_ or test_multi_head_attention_"`).
+La première cellule de vérification essaie tes deux fonctions de têtes sur l'exemple de la docstring, contre `view(N, T, H, d_h).transpose(1, 2)` de PyTorch, puis l'aller-retour et deux refus. Elle compare ensuite ton attention multi-têtes à `nn.MultiheadAttention` aux mêmes poids (la fonction `params_from_mha` de la cellule des outils montre la conversion : PyTorch range $\mathbf W_q^\top$, $\mathbf W_k^\top$, $\mathbf W_v^\top$ empilées dans `in_proj_weight`, et attend le masque inversé, `~mask`), en auto-attention causale puis en attention croisée avec un masque de padding, et essaie un paramètre manquant. La seconde lance les 48 tests de l'exercice (`-k "test_split_heads_ or test_merge_heads_ or test_multi_head_attention_"`).
 
 Dans tes notes : un reshape direct `(N, T, D)` → `(N, H, T, d_h)`, sans échange d'axes, donne la bonne forme : quelles features reçoit alors chaque tête (fiche §203.4) ? Pourquoi `params_from_mha` transpose-t-elle chaque bloc de `in_proj_weight` ? Que changerait une échelle $1/\sqrt{D}$ au lieu de $1/\sqrt{d_h}$ ?""",
        check=RELOAD + C.CHECK_14, solution=C.CHECK_14,
@@ -188,7 +188,7 @@ Dans tes notes : un reshape direct `(N, T, D)` → `(N, H, T, d_h)`, sans échan
        body=mylearn_howto() + r"""
 
 **Contrat**
-- `positional_encoding(seq_len, d_model, base=10000.0)` : le tableau `(T, D)` en float64 de $PE_{p, 2i} = \sin(p / \text{base}^{2i/D})$ et $PE_{p, 2i+1} = \cos(p / \text{base}^{2i/D})$, pour $i = 0 \dots D/2 - 1$. `base = 1` est accepté ; `ValueError` si `d_model` est impair, ou si `seq_len`, `d_model` ou `base` est < 1. Les tests vont jusqu'à $T = 1\,000$ : B5 s'en resservira.
+- `positional_encoding(seq_len, d_model, base=10000.0)` : le tableau `(T, D)` en float64 de $PE_{p, 2i} = \sin(p / \text{base}^{2i/D})$ et $PE_{p, 2i+1} = \cos(p / \text{base}^{2i/D})$, pour $i = 0 \dots D/2 - 1$. `base = 1` est accepté ; `ValueError` si `d_model` est impair, ou si `seq_len`, `d_model` ou `base` est < 1. Les tests vont jusqu'à $T = 1\ 000$ : B5 s'en resservira.
 - `apply_rope(x, positions=None, base=10000.0)` : `x` de forme `(..., T, d)`, $d$ pair, une requête ou une clé par position ; la convention **« rotate half »** de Hugging Face (Llama) : la dimension $i$ est appariée avec $i + d/2$ (pour $i < d/2$), pas avec $i + 1$ comme dans l'article de RoFormer, et la paire $(x_1, x_2)$ tourne de l'angle $\theta = \text{position} \cdot \text{base}^{-2i/d}$ :
   $(x_1 \cos\theta - x_2 \sin\theta,\ x_2 \cos\theta + x_1 \sin\theta)$ ;
   - `positions` : exactement $T$ positions (`np.arange(T)` si `None`) ; une seule position pour $T$ vecteurs est refusée, même si NumPy la diffuserait ;
@@ -210,7 +210,7 @@ Dans tes notes : pourquoi RoPE tourne-t-il les requêtes et les clés, mais pas 
        body=mylearn_howto() + r"""
 
 **Contrat** de `transformer_block(x, params, n_heads, mask=None, eps=1e-5)`, le bloc pré-LN de GPT-2, sans dropout :
-- $\mathbf{h} = \mathbf{x} + \operatorname{MHA}(\operatorname{LN}_1(\mathbf{x}))$ en auto-attention (ta `multi_head_attention`, avec `mask`), puis $\text{out} = \mathbf{h} + \operatorname{gelu}(\operatorname{LN}_2(\mathbf{h})\,\mathbf{W}_1 + \mathbf{b}_1)\,\mathbf{W}_2 + \mathbf{b}_2$ ;
+- $\mathbf{h} = \mathbf{x} + \operatorname{MHA}(\operatorname{LN}_ 1(\mathbf{x}))$ en auto-attention (ta `multi_head_attention`, avec `mask`), puis $\text{out} = \mathbf{h} + \operatorname{gelu}(\operatorname{LN}_ 2(\mathbf{h})\mathbf W_1 + \mathbf b_1)\mathbf W_2 + \mathbf b_2$ ;
 - la GELU **exacte** (avec la fonction d'erreur), pas l'approximation tanh ; `eps` sert aux **deux** layer norms ;
 - `params` : les clés de `multi_head_attention`, plus `ln1_gamma`, `ln1_beta`, `ln2_gamma`, `ln2_beta` de forme `(D,)`, `W_1` `(D, F)`, `b_1` `(F,)`, `W_2` `(F, D)` et `b_2` `(D,)` ; la largeur $F$ du MLP se lit dans `W_1` ; un paramètre manquant lève `ValueError` ;
 - rend `(N, T, D)` ; `x` et `params` ne sont pas modifiés.
@@ -295,7 +295,7 @@ PART_B = Part("B", "Le mini-GPT en PyTorch",
        "Ex B3.14 · ch. 20 (`nn.Module`, dropout) · fiche §203.3 (encadré 🕰️ sur `F.scaled_dot_product_attention`), "
        "§203.4", tracks="R, M, C",
        body=r"""**Contrat** de `CausalSelfAttention_18(d_model, n_head, dropout=0.0)`, un `nn.Module` :
-- exactement deux couches denses, avec biais : `qkv = nn.Linear(d_model, 3 * d_model)`, dont les sorties sont, dans l'ordre, les requêtes, les clés puis les valeurs ; et `proj = nn.Linear(d_model, d_model)`, la projection de sortie $\mathbf{W}_O$ ; `ValueError` si `n_head` ne divise pas `d_model` ;
+- exactement deux couches denses, avec biais : `qkv = nn.Linear(d_model, 3 * d_model)`, dont les sorties sont, dans l'ordre, les requêtes, les clés puis les valeurs ; et `proj = nn.Linear(d_model, d_model)`, la projection de sortie $\mathbf W_O$ ; `ValueError` si `n_head` ne divise pas `d_model` ;
 - `forward(x)` : `x` de forme `(N, T, d_model)` → `(N, T, d_model)` : le découpage en `n_head` têtes comme ton `split_heads` (B3.14), l'attention causale par `F.scaled_dot_product_attention` avec son échelle par défaut, le recollage des têtes comme `merge_heads`, puis `proj` ;
 - dropout : `dropout` sur les poids d'attention (`dropout_p`) et un `nn.Dropout(dropout)` sur la sortie de `proj`, en mode train seulement ; en mode eval, aucun dropout (`dropout_p = 0`, fiche §203.3) ;
 - ni `nn.MultiheadAttention` ni `nn.Transformer…`.
@@ -315,7 +315,7 @@ Dans tes notes : quel écart maximal mesures-tu entre tes deux versions, et d'o�
 - `MiniGPT_19(vocab_size, block_size=128, n_layer=4, n_head=4, d_model=128, dropout=0.0)` :
   - `tok_emb` (`nn.Embedding(vocab_size, d_model)`), `pos_emb` (des positions apprises, `nn.Embedding(block_size, d_model)`), un `nn.Dropout(dropout)` sur leur somme, `blocks` (un `nn.ModuleList` de `n_layer` `Block_19`), `ln_f` (`nn.LayerNorm(d_model)`) et `head` (`nn.Linear(d_model, vocab_size, bias=False)`) ;
   - **poids liés** : `head.weight` **est** `tok_emb.weight`, le même tenseur, compté une fois ;
-  - **initialisation de nanoGPT** (fiche §203.8) : les poids des couches denses et des deux tables selon $\mathcal{N}(0;\ 0{,}02^2)$, les biais à zéro, et les deux projections qui écrivent dans le chemin résiduel de chaque bloc, `attn.proj` et `mlp[2]`, selon $\mathcal{N}\big(0;\ (0{,}02 / \sqrt{2\,n_{\text{layer}}})^2\big)$ ; les layer norms gardent $\gamma = 1$ et $\beta = 0$ ;
+  - **initialisation de nanoGPT** (fiche §203.8) : les poids des couches denses et des deux tables selon $\mathcal{N}(0;\ 0{,}02^2)$, les biais à zéro, et les deux projections qui écrivent dans le chemin résiduel de chaque bloc, `attn.proj` et `mlp[2]`, selon $\mathcal{N}\big(0;\ (0{,}02 / \sqrt{2 \cdot n_{\text{layer}}})^2\big)$ ; les layer norms gardent $\gamma = 1$ et $\beta = 0$ ;
   - `self.block_size` garde `block_size` ; `forward(idx)` : des ids `(N, T)` int64 → des logits `(N, T, vocab_size)` ; `ValueError` si `T > block_size` ;
   - le `state_dict` a les noms et les formes de `wbgpt.expected_state_shapes()` (affiche-le pour comparer).
 - Ni `nn.Transformer…` ni `nn.MultiheadAttention`.

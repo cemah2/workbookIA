@@ -112,7 +112,7 @@ Pense à la loss comme à un paysage : où sont les poids pré-entraînés, et q
 </details>
 <details><summary>Indice 3</summary>
 
-a) **A** : les poids sont déjà bons, au fond d'une vallée ; de grands pas les en feraient sortir. Pour b), que vaut la loss quand la tête est aléatoire ? Pour c), lis « LP-FT » de gauche à droite. Pour d), dans $\eta_\ell = \eta_{\text{tête}}\,\gamma^{L-\ell}$ avec $\gamma < 1$, quel groupe a le plus grand exposant ? Pour e), à quoi sert un warmup (ch. 19), et pourquoi en a-t-on besoin ici ?
+a) **A** : les poids sont déjà bons, au fond d'une vallée ; de grands pas les en feraient sortir. Pour b), que vaut la loss quand la tête est aléatoire ? Pour c), lis « LP-FT » de gauche à droite. Pour d), dans $\eta_\ell = \eta_{\text{tête}} \cdot \gamma^{L-\ell}$ avec $\gamma < 1$, quel groupe a le plus grand exposant ? Pour e), à quoi sert un warmup (ch. 19), et pourquoi en a-t-on besoin ici ?
 
 </details>
 
@@ -242,7 +242,7 @@ Geler, c'est empêcher le calcul et l'usage du gradient d'un paramètre : quel a
 </details>
 <details><summary>Indice 3</summary>
 
-a) **B** : `p.requires_grad_(False)` pour chaque paramètre. Pour b), sépare ce que fait `eval()` et ce que fait `requires_grad`. Pour c), calcule $1\,280 \times 4 + 4$. Pour d), quelle est la valeur par défaut de `requires_grad` d'un paramètre neuf ? Pour e), lequel des trois appels refuse d'exécuter du code caché dans un fichier ?
+a) **B** : `p.requires_grad_(False)` pour chaque paramètre. Pour b), sépare ce que fait `eval()` et ce que fait `requires_grad`. Pour c), calcule $1\ 280 \times 4 + 4$. Pour d), quelle est la valeur par défaut de `requires_grad` d'un paramètre neuf ? Pour e), lequel des trois appels refuse d'exécuter du code caché dans un fichier ?
 
 </details>
 
@@ -295,12 +295,12 @@ Relis « Les k plus proches voisins sur des embeddings » (§201.3) et l'exemple
 </details>
 <details><summary>Indice 2</summary>
 
-Calcule une fois pour toutes la norme de $\mathbf{q}$, puis pour chaque $\mathbf{e}_i$ son produit scalaire avec $\mathbf{q}$ et sa norme ; range les six cosinus dans l'ordre décroissant. Pour les votes, compte les classes des $k$ premiers et applique la règle de l'énoncé en cas d'égalité. Pour f), la fiche donne une relation entre distance au carré et cosinus pour des vecteurs de norme 1.
+Calcule une fois pour toutes la norme de $\mathbf{q}$, puis pour chaque $\mathbf e_i$ son produit scalaire avec $\mathbf{q}$ et sa norme ; range les six cosinus dans l'ordre décroissant. Pour les votes, compte les classes des $k$ premiers et applique la règle de l'énoncé en cas d'égalité. Pour f), la fiche donne une relation entre distance au carré et cosinus pour des vecteurs de norme 1.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\mathbf{q} \cdot \mathbf{e}_5 = 0 + 2 + 2 = 4$, $\lVert\mathbf{q}\rVert = 3$, $\lVert\mathbf{e}_5\rVert = \sqrt{2}$ : $\cos = 4 / (3\sqrt{2}) \approx$ **0,943**. Pour b), calcule de même les cinq autres cosinus et prends le plus grand. Pour c) et d), compte les classes des 2 puis des 3 premiers voisins. Pour e), compare les six produits scalaires bruts. Pour f), applique la relation de la fiche à $\cos(\mathbf{q}, \mathbf{e}_1)$. Pour g), après la division, refais la comparaison de e) : les autres vecteurs ont-ils changé ?
+a) $\mathbf{q} \cdot \mathbf e_5 = 0 + 2 + 2 = 4$, $\lVert\mathbf{q}\rVert = 3$, $\lVert\mathbf e_5\rVert = \sqrt{2}$ : $\cos = 4 / (3\sqrt{2}) \approx$ **0,943**. Pour b), calcule de même les cinq autres cosinus et prends le plus grand. Pour c) et d), compte les classes des 2 puis des 3 premiers voisins. Pour e), compare les six produits scalaires bruts. Pour f), applique la relation de la fiche à $\cos(\mathbf{q}, \mathbf e_1)$. Pour g), après la division, refais la comparaison de e) : les autres vecteurs ont-ils changé ?
 
 </details>
 
@@ -336,7 +336,7 @@ Une couche dense : $d \times K + K$. Une convolution sans biais : (côté du noy
 </details>
 <details><summary>Indice 3</summary>
 
-a) $512 \times 10 + 10 =$ **5 130**. Pour b), $11\,689\,512 - (512 \times 1\,000 + 1\,000) + $ la nouvelle tête. Pour c), $3 \times 3 \times 512 \times 512$. Pour d), additionne bloc 0 (trois convolutions, dont celle du raccourci, et trois batchnorms) et bloc 1 (deux convolutions, deux batchnorms). Pour e), `layer4` plus la tête ; pour f), e) divisé par b), fois 100. Pour g), retire de e) les $\gamma$ et $\beta$ des batchnorms de `layer4`. Pour h), sépare le mode d'une couche et son `requires_grad`.
+a) $512 \times 10 + 10 =$ **5 130**. Pour b), $11\ 689\ 512 - (512 \times 1\ 000 + 1\ 000) +$ la nouvelle tête. Pour c), $3 \times 3 \times 512 \times 512$. Pour d), additionne bloc 0 (trois convolutions, dont celle du raccourci, et trois batchnorms) et bloc 1 (deux convolutions, deux batchnorms). Pour e), `layer4` plus la tête ; pour f), e) divisé par b), fois 100. Pour g), retire de e) les $\gamma$ et $\beta$ des batchnorms de `layer4`. Pour h), sépare le mode d'une couche et son `requires_grad`.
 
 </details>
 
@@ -354,7 +354,7 @@ Calcule d'abord $s = e^{4{,}60517}$. Multiplie chaque cosinus par $s$ pour obten
 </details>
 <details><summary>Indice 3</summary>
 
-a) $s \approx 100$ ; logits 24, 30, 28, 19 ; écarts au plus grand : −6, 0, −2, −11 ; $p(\text{oiseau}) = 1 / (e^{-6} + 1 + e^{-2} + e^{-11}) \approx$ **0,879**. Pour b) et d), même dénominateur, avec l'exponentielle de l'écart de la classe au numérateur. Pour c), $e^{s\,(0{,}30 - 0{,}28)}$. Pour e), refais a) avec $s = e^{2{,}6592}$. Pour f), le rapport de c) contient-il le dénominateur de la softmax ?
+a) $s \approx 100$ ; logits 24, 30, 28, 19 ; écarts au plus grand : −6, 0, −2, −11 ; $p(\text{oiseau}) = 1 / (e^{-6} + 1 + e^{-2} + e^{-11}) \approx$ **0,879**. Pour b) et d), même dénominateur, avec l'exponentielle de l'écart de la classe au numérateur. Pour c), $e^{s \cdot (0{,}30 - 0{,}28)}$. Pour e), refais a) avec $s = e^{2{,}6592}$. Pour f), le rapport de c) contient-il le dénominateur de la softmax ?
 
 </details>
 
@@ -367,12 +367,12 @@ Relis « Rester près des poids pré-entraînés : la pénalité L2-SP » (§201
 </details>
 <details><summary>Indice 2</summary>
 
-Dans la somme qui définit $\Omega$, seul le terme $j$ dépend de $\theta_j$. Pour 2, remplace $\nabla\Omega$ dans $\theta_{t+1} = \theta_t - \eta\,(\nabla L + \nabla\Omega)$, puis retranche $\theta_0$ des deux côtés : on obtient une suite géométrique. Pour 4 et 5, pose $\delta = \theta - \theta_0$, puis cherche le point où le gradient total s'annule.
+Dans la somme qui définit $\Omega$, seul le terme $j$ dépend de $\theta_j$. Pour 2, remplace $\nabla\Omega$ dans $\theta_{t+1} = \theta_t - \eta \cdot (\nabla L + \nabla\Omega)$, puis retranche $\theta_0$ des deux côtés : on obtient une suite géométrique. Pour 4 et 5, pose $\delta = \theta - \theta_0$, puis cherche le point où le gradient total s'annule.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\frac{\partial \Omega}{\partial \theta_j} = \frac{\lambda}{2} \times 2(\theta_j - \theta_{0,j}) = \lambda(\theta_j - \theta_{0,j})$, d'où $\nabla\Omega = \lambda(\theta - \theta_0)$. Pour 2, l'écart est multiplié à chaque pas par le même facteur : quelles conditions sur ce facteur pour qu'il rapetisse sans changer de signe ? Pour 3, calcule ce facteur, élève-le à la puissance 10, et cherche le plus petit $t$ tel que (facteur)$^t \le 1/2$. Pour 5, annule $\lambda_1(\theta - \theta_0) + \lambda_2\,\theta$. Pour 6, annule $\mathbf{g} + \lambda(\theta - \theta_0)$. Pour 7, que fait Adam d'un gradient avant de l'appliquer (ch. 19) ?
+1. $\frac{\partial \Omega}{\partial \theta_j} = \frac{\lambda}{2} \times 2(\theta_j - \theta_{0,j}) = \lambda(\theta_j - \theta_{0,j})$, d'où $\nabla\Omega = \lambda(\theta - \theta_0)$. Pour 2, l'écart est multiplié à chaque pas par le même facteur : quelles conditions sur ce facteur pour qu'il rapetisse sans changer de signe ? Pour 3, calcule ce facteur, élève-le à la puissance 10, et cherche le plus petit $t$ tel que (facteur)$^t \le 1/2$. Pour 5, annule $\lambda_1(\theta - \theta_0) + \lambda_2 \cdot \theta$. Pour 6, annule $\mathbf{g} + \lambda(\theta - \theta_0)$. Pour 7, que fait Adam d'un gradient avant de l'appliquer (ch. 19) ?
 
 </details>
 
@@ -390,7 +390,7 @@ Images vues = epochs × images du dataset ; opérations par image d'entraînemen
 </details>
 <details><summary>Indice 3</summary>
 
-1. $90 \times 1\,281\,167 \times 3 \times 4{,}1 \times 10^9 \approx 1{,}42 \times 10^{18}$ opérations ; divise par $10^{13}$ op/s, puis par 3 600 pour des GPU-heures ; l'énergie et le coût suivent. Pour 2, multiplie par 30, et compte les annotations : images × 3 × 0,02 €. Pour 3, même calcul avec 10 epochs de 5 000 images, puis deux débits. Pour 4, $5\,000 \times 4{,}1 \times 10^9$ opérations sur le CPU. Pour 5, fais les rapports ; pour CLIP, $12 \times 24 \times 256$ GPU-heures. Pour 6, pense à la recherche qui a précédé, à la collecte, et au stockage.
+1. $90 \times 1\ 281\ 167 \times 3 \times 4{,}1 \times 10^9 \approx 1{,}42 \times 10^{18}$ opérations ; divise par $10^{13}$ op/s, puis par 3 600 pour des GPU-heures ; l'énergie et le coût suivent. Pour 2, multiplie par 30, et compte les annotations : images × 3 × 0,02 €. Pour 3, même calcul avec 10 epochs de 5 000 images, puis deux débits. Pour 4, $5\ 000 \times 4{,}1 \times 10^9$ opérations sur le CPU. Pour 5, fais les rapports ; pour CLIP, $12 \times 24 \times 256$ GPU-heures. Pour 6, pense à la recherche qui a précédé, à la collecte, et au stockage.
 
 </details>
 

@@ -90,7 +90,7 @@ a) Le chevauchement des 4, 7 et 9 signifie : (A) le modèle les distingue mal et
 b) Décoder un point d'une zone vide, loin de tout exemple, donne : (A) un chiffre net ; (B) une forme imprévisible, car le décodeur n'a jamais reçu de code de cette région ; (C) une image noire.
 c) Faire la moyenne des codes de deux images puis la décoder est un mélange : (A) de contenu ; (B) paramétrique.
 d) Vrai ou faux : la moyenne des codes d'un 2 et d'un 4 se décode forcément en un chiffre.
-e) Le milieu des codes $\mathbf{z}_0 = (2, 6)$ et $\mathbf{z}_1 = (8, 0)$, comme vecteur.
+e) Le milieu des codes $\mathbf z_0 = (2, 6)$ et $\mathbf z_1 = (8, 0)$, comme vecteur.
 
 ### 25.Q9 — Autoencodeur linéaire et ACP 🧠 ⏱️ 3 min
 *Fiche §25.6 · parcours R, M*
@@ -99,7 +99,7 @@ a) Un autoencodeur **linéaire** (sans activation) à $d$ latents, entraîné à
 b) Vrai ou faux : un autoencodeur profond à ReLU donne toujours la même chose que l'ACP.
 c) Vrai ou faux : sur des données non centrées (et qu'on ne centre pas avant), l'autoencodeur linéaire a besoin de biais pour retrouver l'ACP.
 d) Ce qu'un autoencodeur non linéaire peut faire de plus que l'ACP : (A) suivre une surface courbe (une variété) avec peu de latents ; (B) garantir une erreur nulle ; (C) se passer de données ; (D) fournir des axes orthogonaux classés par variance.
-e) Dans le plan, la première composante principale de données centrées est $\mathbf{u} = (0{,}6\,;\ 0{,}8)$. Le code (un seul latent) que donne l'autoencodeur linéaire optimal d'encodeur $\mathbf{u}$ au point $\mathbf{x} = (5, 0)$.
+e) Dans le plan, la première composante principale de données centrées est $\mathbf{u} = (0{,}6\thinspace;\ 0{,}8)$. Le code (un seul latent) que donne l'autoencodeur linéaire optimal d'encodeur $\mathbf{u}$ au point $\mathbf{x} = (5, 0)$.
 
 ### 25.Q10 — Autoencodeurs convolutifs et débruiteurs 🧠 ⏱️ 3 min
 *Fiche §25.7, §25.7.1, §25.8 · parcours R*
@@ -151,9 +151,9 @@ c) Vrai ou faux : un autoencodeur de séquences peut utiliser un LSTM comme enco
 ### 25.R3 — Ch. 6 : la divergence KL, ce que mesure le terme de régularisation du VAE 🔁 ★ ⏱️ 5 min
 *Ch. 6 (divergence KL) · parcours R, M*
 
-a) $\mathrm{KL}(P \,\|\, Q)$ en **bits** pour $P = (0{,}5\ ;\ 0{,}5)$ et $Q = (0{,}25\ ;\ 0{,}75)$, à 2 décimales.
-b) Vrai ou faux : $\mathrm{KL}(P \,\|\, Q) = \mathrm{KL}(Q \,\|\, P)$ pour toutes les lois $P$ et $Q$.
-c) Vrai ou faux : $\mathrm{KL}(P \,\|\, P) = 0$ pour toute loi $P$.
+a) $\mathrm{KL}(P \parallel Q)$ en **bits** pour $P = (0{,}5\ ;\ 0{,}5)$ et $Q = (0{,}25\ ;\ 0{,}75)$, à 2 décimales.
+b) Vrai ou faux : $\mathrm{KL}(P \parallel Q) = \mathrm{KL}(Q \parallel P)$ pour toutes les lois $P$ et $Q$.
+c) Vrai ou faux : $\mathrm{KL}(P \parallel P) = 0$ pour toute loi $P$.
 d) Vrai ou faux : une divergence KL n'est jamais négative.
 e) La divergence de a) en **nats**, à 2 décimales.
 
@@ -227,7 +227,7 @@ Dans ta copie : compare h) au nombre de pixels d'une image. Pourquoi n'est-ce pa
 **Objectif :** choisir les réglages d'une convolution transposée pour retrouver la taille d'une image.
 **Prérequis :** ch. 21 (convolution transposée) · fiche §25.7 (rappel maths), §25.8 · **Fil rouge :** MNIST · **Parcours :** M
 
-$H_{out} = (H_{in} - 1)\,s - 2p + k + p_{out}$ pour `ConvTranspose2d(kernel_size=k, stride=s, padding=p, output_padding=` $p_{out}$ `)`, et $H_{out} = \lfloor (H_{in} + 2p - k)/s \rfloor + 1$ pour `Conv2d`. Les images sont carrées : on ne suit que la hauteur.
+$H_{out} = (H_{in} - 1) \cdot s - 2p + k + p_{out}$ pour `ConvTranspose2d(kernel_size=k, stride=s, padding=p, output_padding=` $p_{out}$ `)`, et $H_{out} = \lfloor (H_{in} + 2p - k)/s \rfloor + 1$ pour `Conv2d`. Les images sont carrées : on ne suit que la hauteur.
 
 a) La hauteur de sortie de `ConvTranspose2d(k=3, s=2, p=1)` sur une entrée de hauteur 7.
 b) La même avec `output_padding=1`.
@@ -244,7 +244,7 @@ Dans ta copie : quelle valeur d'`output_padding` donnerait 8 au lieu de g) ? Pou
 **Objectif :** comprendre, par le calcul, pourquoi la reparamétrisation laisse passer le gradient.
 **Prérequis :** ch. 18 (règle de la chaîne) · ch. 2 (loi normale) · fiche §25.9.2 · **Parcours :** R, M
 
-On écrit le code d'un latent $z = \mu + \sigma\,\varepsilon$ avec $\sigma = e^{s/2}$, où $s = \log \sigma^2$ est la sortie de l'encodeur et $\varepsilon \sim \mathcal{N}(0, 1)$ un nombre tiré à part. Réponds dans ta copie, avec la démarche.
+On écrit le code d'un latent $z = \mu + \sigma \cdot \varepsilon$ avec $\sigma = e^{s/2}$, où $s = \log \sigma^2$ est la sortie de l'encodeur et $\varepsilon \sim \mathcal{N}(0, 1)$ un nombre tiré à part. Réponds dans ta copie, avec la démarche.
 
 1. Calcule $\partial z/\partial \mu$ et $\partial z/\partial \sigma$, puis $\partial \sigma/\partial s$, et déduis-en $\partial z/\partial s$ en fonction de $\sigma$ et $\varepsilon$.
 2. Le décodeur et la loss donnent $\partial L/\partial z$, notée $g$. Écris $\partial L/\partial \mu$ et $\partial L/\partial s$ par la règle de la chaîne. Que vaut $\partial L/\partial s$ quand $\varepsilon = 0$ ? Pourquoi est-ce logique ?
@@ -256,7 +256,7 @@ On écrit le code d'un latent $z = \mu + \sigma\,\varepsilon$ avec $\sigma = e^{
 **Objectif :** calculer où se trouvent les codes typiques d'un prior gaussien, et ce que devient le milieu de deux codes.
 **Prérequis :** ch. 2 (loi normale, variance) · 0B (racine carrée, exponentielle) · fiche §25.5.3 (rappels maths), §25.9.1 · **Parcours :** M
 
-On tire $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_d)$ : $d$ coordonnées indépendantes de moyenne 0 et de variance 1.
+On tire $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf I_d)$ : $d$ coordonnées indépendantes de moyenne 0 et de variance 1.
 
 a) $\mathbb{E}\lVert\mathbf{z}\rVert^2$ pour $d = 20$.
 b) La norme typique d'un tirage pour $d = 20$, prise égale à $\sqrt{\mathbb{E}\lVert\mathbf{z}\rVert^2}$, à 2 décimales.
@@ -267,7 +267,7 @@ c) La probabilité qu'un tirage en dimension 2 tombe à une distance au plus 1 d
 d) La probabilité qu'il tombe à une distance au plus 3, à 3 décimales.
 e) Le rayon $r$ du disque qui contient la moitié des tirages en dimension 2, à 2 décimales.
 
-On prend maintenant deux tirages indépendants $\mathbf{z}_0$ et $\mathbf{z}_1$ en dimension $d = 20$, et leur milieu $\mathbf{m} = (\mathbf{z}_0 + \mathbf{z}_1)/2$.
+On prend maintenant deux tirages indépendants $\mathbf z_0$ et $\mathbf z_1$ en dimension $d = 20$, et leur milieu $\mathbf{m} = (\mathbf z_0 + \mathbf z_1)/2$.
 
 f) $\mathbb{E}\lVert\mathbf{m}\rVert^2$.
 g) La norme typique du milieu, $\sqrt{\mathbb{E}\lVert\mathbf{m}\rVert^2}$, à 2 décimales.
@@ -279,11 +279,11 @@ Dans ta copie : comment se compare le milieu g) aux tirages b) ? Pourquoi un dé
 **Objectif :** dériver la forme fermée de la divergence KL du VAE, puis l'appliquer.
 **Prérequis :** ch. 6 (divergence KL) · Ex 25.5 · fiche §25.9.1 (rappel maths sur la gaussienne), §25.9.2 · **Parcours :** M
 
-On note $q = \mathcal{N}(\mu, \sigma^2)$ et $p = \mathcal{N}(0, 1)$, et $\mathrm{KL}(q \,\|\, p) = \mathbb{E}_{z \sim q}\left[\ln q(z) - \ln p(z)\right]$, la version continue de la divergence du ch. 6. Dans ta copie, avec la démarche :
+On note $q = \mathcal{N}(\mu, \sigma^2)$ et $p = \mathcal{N}(0, 1)$, et $\mathrm{KL}(q \parallel p) = \mathbb E_{z \sim q}\left[\ln q(z) - \ln p(z)\right]$, la version continue de la divergence du ch. 6. Dans ta copie, avec la démarche :
 
 1. Écris $\ln q(z)$ et $\ln p(z)$ à partir de la densité de la gaussienne (fiche).
-2. Calcule $\mathbb{E}_q[\ln q(z)]$, puis $\mathbb{E}_q[\ln p(z)]$, à l'aide de $\mathbb{E}[(z - \mu)^2] = \sigma^2$ et $\mathbb{E}[z^2] = \mu^2 + \sigma^2$.
-3. Déduis-en $\mathrm{KL}(q \,\|\, p) = \tfrac{1}{2}\left(\mu^2 + \sigma^2 - 1 - \ln \sigma^2\right)$.
+2. Calcule $\mathbb E_q[\ln q(z)]$, puis $\mathbb E_q[\ln p(z)]$, à l'aide de $\mathbb{E}[(z - \mu)^2] = \sigma^2$ et $\mathbb{E}[z^2] = \mu^2 + \sigma^2$.
+3. Déduis-en $\mathrm{KL}(q \parallel p) = \tfrac{1}{2}\left(\mu^2 + \sigma^2 - 1 - \ln \sigma^2\right)$.
 4. Écris-la en fonction de $s = \ln\sigma^2$, et calcule ses dérivées partielles par rapport à $\mu$ et à $s$.
 
 Puis les valeurs (en nats sauf mention contraire) :
@@ -303,12 +303,12 @@ Dans ta copie : pour $\mu$ fixé, quelle valeur de $\sigma^2$ rend la KL minimal
 **Objectif :** montrer, dans le plan, que le meilleur autoencodeur linéaire à un latent projette sur la première composante principale, et qu'il n'en retrouve que la droite.
 **Prérequis :** ch. 12 (ACP, covariance, vecteurs propres) · fiche §25.6 · **Parcours :** M
 
-Des données $\mathbf{x}_i$ du plan sont centrées, de matrice de covariance $\mathbf{C} = \frac{1}{n}\sum_i \mathbf{x}_i\mathbf{x}_i^\top$. Un autoencodeur linéaire à un latent a un encodeur $\mathbf{a}$ et un décodeur $\mathbf{b}$ (deux vecteurs du plan) : $z = \mathbf{a}^\top\mathbf{x}$ et $\hat{\mathbf{x}} = z\,\mathbf{b}$. Sa loss est $L(\mathbf{a}, \mathbf{b}) = \frac{1}{n}\sum_i \lVert \mathbf{x}_i - \hat{\mathbf{x}}_i \rVert^2$. Réponds dans ta copie.
+Des données $\mathbf x_i$ du plan sont centrées, de matrice de covariance $\mathbf{C} = \frac{1}{n}\sum_i \mathbf x_i\mathbf x_i^\top$. Un autoencodeur linéaire à un latent a un encodeur $\mathbf{a}$ et un décodeur $\mathbf{b}$ (deux vecteurs du plan) : $z = \mathbf{a}^\top\mathbf{x}$ et $\hat{\mathbf{x}} = z \cdot \mathbf{b}$. Sa loss est $L(\mathbf{a}, \mathbf{b}) = \frac{1}{n}\sum_i \lVert \mathbf x_i - \hat{\mathbf{x}}_ i \rVert^2$. Réponds dans ta copie.
 
-1. Cas **lié** : $\mathbf{a} = \mathbf{b} = \mathbf{w}$ avec $\lVert\mathbf{w}\rVert = 1$. Montre que $\hat{\mathbf{x}}$ est la projection orthogonale de $\mathbf{x}$ sur la droite de $\mathbf{w}$, puis que $L = \operatorname{tr}(\mathbf{C}) - \mathbf{w}^\top\mathbf{C}\,\mathbf{w}$ (Pythagore).
-2. Déduis-en que minimiser $L$ revient à maximiser $\mathbf{w}^\top\mathbf{C}\,\mathbf{w}$ sur le cercle unité, et que le maximum est atteint pour un vecteur propre de la plus grande valeur propre de $\mathbf{C}$ (écris $\mathbf{w}$ dans la base des vecteurs propres).
-3. Application : $\mathbf{C} = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$. Calcule ses valeurs propres et un vecteur propre unitaire de la plus grande. Calcule $L$ pour ce $\mathbf{w}$, puis pour $\mathbf{w} = (1, 0)$.
-4. Cas **non lié** : montre que, pour tout nombre $c \ne 0$, les paires $(\mathbf{a}, \mathbf{b})$ et $(c\,\mathbf{a}, \mathbf{b}/c)$ donnent les mêmes reconstructions. Qu'est-ce que l'autoencodeur ne peut donc pas déterminer ? Avec $d$ latents, quelle transformation du code joue le même rôle, et pourquoi dit-on qu'il retrouve le **sous-espace** de l'ACP mais pas ses axes ?
+1. Cas **lié** : $\mathbf{a} = \mathbf{b} = \mathbf{w}$ avec $\lVert\mathbf{w}\rVert = 1$. Montre que $\hat{\mathbf{x}}$ est la projection orthogonale de $\mathbf{x}$ sur la droite de $\mathbf{w}$, puis que $L = \operatorname{tr}(\mathbf{C}) - \mathbf{w}^\top\mathbf{C}\mathbf{w}$ (Pythagore).
+2. Déduis-en que minimiser $L$ revient à maximiser $\mathbf{w}^\top\mathbf{C}\mathbf{w}$ sur le cercle unité, et que le maximum est atteint pour un vecteur propre de la plus grande valeur propre de $\mathbf{C}$ (écris $\mathbf{w}$ dans la base des vecteurs propres).
+3. Application : $\mathbf{C} = \begin{pmatrix} 5 & 2 \cr 2 & 2 \end{pmatrix}$. Calcule ses valeurs propres et un vecteur propre unitaire de la plus grande. Calcule $L$ pour ce $\mathbf{w}$, puis pour $\mathbf{w} = (1, 0)$.
+4. Cas **non lié** : montre que, pour tout nombre $c \ne 0$, les paires $(\mathbf{a}, \mathbf{b})$ et $(c \cdot \mathbf{a}, \mathbf{b}/c)$ donnent les mêmes reconstructions. Qu'est-ce que l'autoencodeur ne peut donc pas déterminer ? Avec $d$ latents, quelle transformation du code joue le même rôle, et pourquoi dit-on qu'il retrouve le **sous-espace** de l'ACP mais pas ses axes ?
 5. Si les données ne sont pas centrées, que faut-il ajouter à l'autoencodeur pour retrouver le même résultat ? Puis : des points répartis sur un cercle de rayon 1 autour de l'origine. Que fait la meilleure ACP à une composante ? Pourquoi un autoencodeur non linéaire à un latent pourrait-il faire bien mieux (pense à l'angle) ?
 
 ### Ex 25.9 — Compression réelle : le décodeur n'est pas gratuit 🧮 ★★ ⏱️ 15 min

@@ -264,7 +264,7 @@ Dans tes notes : avec 6 intervalles, quelle règle donne la valeur exacte pour $
 
 La cellule de vérification compare chaque fonction à une référence (l'autograd de `wbx`) sur quatre images, avec des classes que le CNN ne prédit pas. L'expérience trace, pour 6 images et la vraie classe, la saillance, $\lvert$gradient × entrée$\rvert$, et $\lvert$IG$\rvert$ depuis l'image noire et depuis l'image floutée (la somme des valeurs absolues des trois canaux), puis compare la somme des attributions à $f(\mathbf{x}) - f(\mathbf{x}')$.
 
-Dans tes notes : laquelle des trois cartes est la plus bruitée, et laquelle se concentre le plus sur l'objet ? La complétude tient-elle pour les gradients intégrés, et pour gradient × entrée ? Avec 50 intervalles, à combien près ? Que change la ligne de référence floutée : que vaut $f(\mathbf{x}')$, quels pixels reçoivent une attribution presque nulle, et pourquoi (le facteur $x_i - x'_i$) ? Quelle référence choisirais-tu pour un objet noir sur fond clair ?""",
+Dans tes notes : laquelle des trois cartes est la plus bruitée, et laquelle se concentre le plus sur l'objet ? La complétude tient-elle pour les gradients intégrés, et pour gradient × entrée ? Avec 50 intervalles, à combien près ? Que change la ligne de référence floutée : que vaut $f(\mathbf{x}')$, quels pixels reçoivent une attribution presque nulle, et pourquoi (le facteur $x_i - x'_ i$) ? Quelle référence choisirais-tu pour un objet noir sur fond clair ?""",
        given=C.GIVEN_19, todo=C.TODO_19, check=C.CHECK_19, solution=C.SOLUTION_19 + "\n\n\n" + C.CHECK_19,
        after=[("code", C.EXPERIMENT_19)]),
 

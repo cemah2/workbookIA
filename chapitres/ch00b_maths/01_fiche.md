@@ -149,23 +149,23 @@ $$\sum_{i=1}^{n} x_i = x_1 + x_2 + \dots + x_n$$
 
 On lit « somme pour $i$ allant de 1 à $n$ de $x_i$ ». La variable $i$ est un **indice muet** : $\sum_{i=1}^{n} x_i$ et $\sum_{k=1}^{n} x_k$ désignent la même somme. En Python, c'est exactement une boucle : `sum(x[i] for i in range(n))`, avec des indices qui commencent à 0.
 
-Exemples : $\sum_{i=1}^{4} i^2 = 1 + 4 + 9 + 16 = 30$ ; $\sum_{k=0}^{3} 2^k = 1 + 2 + 4 + 8 = 15$ ; et une somme d'une constante compte les termes : $\sum_{i=1}^{n} c = n\,c$.
+Exemples : $\sum_{i=1}^{4} i^2 = 1 + 4 + 9 + 16 = 30$ ; $\sum_{k=0}^{3} 2^k = 1 + 2 + 4 + 8 = 15$ ; et une somme d'une constante compte les termes : $\sum_{i=1}^{n} c = n \cdot c$.
 
 Le symbole $\Pi$ (pi majuscule) note un **produit** : $\prod_{i=1}^{n} x_i = x_1 \times x_2 \times \dots \times x_n$. Par exemple $\prod_{i=1}^{4} i = 1 \times 2 \times 3 \times 4 = 24$.
 
-Deux règles servent tout le temps : on sort les constantes et on sépare les sommes, $\sum_i (a\,x_i + b\,y_i) = a \sum_i x_i + b \sum_i y_i$ ; mais **on ne sépare pas un produit**, $\sum_i x_i y_i \neq \left(\sum_i x_i\right)\left(\sum_i y_i\right)$ en général.
+Deux règles servent tout le temps : on sort les constantes et on sépare les sommes, $\sum_i (a \cdot x_i + b \cdot y_i) = a \sum_i x_i + b \sum_i y_i$ ; mais **on ne sépare pas un produit**, $\sum_i x_i y_i \neq \left(\sum_i x_i\right)\left(\sum_i y_i\right)$ en général.
 
-**En ML**, presque tout est une somme : la **loss** (*perte*), le nombre qui mesure l'erreur d'un modèle, est une moyenne sur les exemples, $L = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2$, où $\hat{y}_i$ (« y chapeau ») est la prédiction pour l'exemple $i$ et $y_i$ la vraie valeur ; la probabilité d'un dataset est un produit $\prod_i p_i$ (101.7.2), que le logarithme transforme en somme (101.2.4).
+**En ML**, presque tout est une somme : la **loss** (*perte*), le nombre qui mesure l'erreur d'un modèle, est une moyenne sur les exemples, $L = \frac{1}{n}\sum_{i=1}^{n} (\hat y_i - y_i)^2$, où $\hat y_i$ (« y chapeau ») est la prédiction pour l'exemple $i$ et $y_i$ la vraie valeur ; la probabilité d'un dataset est un produit $\prod_i p_i$ (101.7.2), que le logarithme transforme en somme (101.2.4).
 
 ### 101.1.4 · Moyenne, moyenne pondérée, somme pondérée, moyenne mobile
 
 La **moyenne** de $n$ nombres est $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$. La **moyenne pondérée** donne à chaque valeur un poids $w_i \geq 0$ ; les notes 12 (coefficient 2), 15 (coefficient 1) et 9 (coefficient 3) donnent $\frac{24 + 15 + 27}{6} = 11$ :
 
-$$\bar{x}_w = \frac{\sum_i w_i\,x_i}{\sum_i w_i}$$
+$$\bar x_w = \frac{\sum_i w_i \cdot x_i}{\sum_i w_i}$$
 
 Une **somme pondérée** ne divise pas par la somme des poids, et les poids peuvent être négatifs. Avec un **biais** $b$ en plus, c'est **le calcul d'un neurone** (ch. 10) : les **poids** $w_i$ disent l'importance de chaque entrée, le biais décale le résultat, et tous sont appris pendant l'entraînement :
 
-$$z = \sum_{i=1}^{n} w_i\,x_i + b$$
+$$z = \sum_{i=1}^{n} w_i \cdot x_i + b$$
 
 > ✋ **Arrête-toi — ton premier neurone** — Avec $\mathbf{w} = (0{,}5 ; -1 ; 2)$, $\mathbf{x} = (4 ; 1 ; 0{,}5)$ et $b = 0{,}5$, que vaut $z$ ?
 > Écris ta réponse avant de lire la suite.
@@ -201,7 +201,7 @@ array([4.  , 5.67, 6.  ])
 
 ### 101.1.5 · Suites géométriques et leur somme
 
-Une **suite géométrique** multiplie chaque terme par le même nombre $q$, la **raison** : $u_{k+1} = q\,u_k$, donc $u_k = u_0\,q^k$. Son comportement ne dépend que de $q$ :
+Une **suite géométrique** multiplie chaque terme par le même nombre $q$, la **raison** : $u_{k+1} = q \cdot u_k$, donc $u_k = u_0 \cdot q^k$. Son comportement ne dépend que de $q$ :
 - si $|q| < 1$, $q^k$ **fond** vers 0 : $0{,}5^{10} \approx 0{,}001$ ;
 - si $|q| > 1$, $|q^k|$ **explose** : $2^{10} = 1024$ ;
 - si $q = 1$, elle reste constante ; si $q < 0$, elle change de signe à chaque étape.
@@ -217,7 +217,7 @@ Une **suite géométrique** multiplie chaque terme par le même nombre $q$, la *
 
 ![qᵏ pour q = 0,5 ; 0,9 ; 0,99 et 1,05, en échelle logarithmique](figures/suites_geometriques.png)
 
-*À regarder : en échelle logarithmique, chaque suite est une droite ; sa pente, c'est $\ln q$. Il faut environ 69 étapes à $0{,}99^k$ pour passer sous 0,5 (on saura le calculer avec les logarithmes, 101.2.4).*
+*À regarder : en échelle logarithmique, chaque suite est une droite ; sa pente, c'est* $\ln q$*. Il faut environ 69 étapes à* $0{,}99^k$ *pour passer sous 0,5 (on saura le calculer avec les logarithmes, 101.2.4).*
 
 La **somme** des $n$ premiers termes se calcule sans les additionner un par un. Pour $q \neq 1$ :
 
@@ -248,7 +248,7 @@ Avec $q = 0{,}5$ et $n = 4$ : $1 + 0{,}5 + 0{,}25 + 0{,}125 = 1{,}875$, et la fo
 
 ### 101.1.6 · Ensembles : union, intersection, complémentaire, cardinal
 
-Un **ensemble** est une collection d'éléments sans ordre ni doublon, noté entre accolades : $\{2, 4, 6\}$. On écrit $x \in A$ (« $x$ appartient à $A$ ») et $\varnothing$ pour l'ensemble vide. Le **cardinal** $|A|$ est son nombre d'éléments. Dans un univers $\Omega$ :
+Un **ensemble** est une collection d'éléments sans ordre ni doublon, noté entre accolades : $\lbrace 2, 4, 6\rbrace$. On écrit $x \in A$ (« $x$ appartient à $A$ ») et $\varnothing$ pour l'ensemble vide. Le **cardinal** $|A|$ est son nombre d'éléments. Dans un univers $\Omega$ :
 
 | Opération | Notation | Contient | Python (0A.19) |
 |---|---|---|---|
@@ -266,7 +266,7 @@ Deux ensembles sans élément commun ($A \cap B = \varnothing$) sont dits **disj
 <details>
 <summary>Un exemple, et en Python</summary>
 
-Dans $\Omega = \{1, \dots, 10\}$ : $A$ = les nombres pairs, $B$ = les multiples de 3. $A \cap B = \{6\}$, donc $|A \cup B| = 5 + 3 - 1 = 7$, et $\bar{A} = \{1, 3, 5, 7, 9\}$.
+Dans $\Omega = \lbrace 1, \dots, 10\rbrace$ : $A$ = les nombres pairs, $B$ = les multiples de 3. $A \cap B = \lbrace 6\rbrace$, donc $|A \cup B| = 5 + 3 - 1 = 7$, et $\bar{A} = \lbrace 1, 3, 5, 7, 9\rbrace$.
 
 ```python
 >>> omega = set(range(1, 11))
@@ -282,11 +282,11 @@ Dans $\Omega = \{1, \dots, 10\}$ : $A$ = les nombres pairs, $B$ = les multiples 
 
 **Principe multiplicatif** : un choix en deux étapes, avec $a$ possibilités pour la première et $b$ pour la seconde, offre $a \times b$ possibilités. Une grille de 3 learning rates (*taux d'apprentissage* : la taille des pas de l'entraînement, 101.6.3), 3 tailles de batch et 2 nombres d'epochs contient $3 \times 3 \times 2 = 18$ réglages (0A.46).
 
-La **factorielle** $n! = n \times (n - 1) \times \dots \times 2 \times 1$ compte les façons de **ranger** $n$ objets dans un ordre : $5! = 120$ (et, par convention, $0! = 1$). Elle grandit très vite : $10! = 3\,628\,800$.
+La **factorielle** $n! = n \times (n - 1) \times \dots \times 2 \times 1$ compte les façons de **ranger** $n$ objets dans un ordre : $5! = 120$ (et, par convention, $0! = 1$). Elle grandit très vite : $10! = 3\ 628\ 800$.
 
 Le **coefficient binomial** $\binom{n}{k}$ (lire « $k$ parmi $n$ ») compte les façons de **choisir** $k$ objets parmi $n$, sans tenir compte de l'ordre :
 
-$$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$
+$$\binom{n}{k} = \frac{n!}{k! \cdot (n-k)!}$$
 
 Exemple : les paires de features parmi 4, $\binom{4}{2} = \frac{24}{2 \times 2} = 6$ (0A.46) ; le cas $k = 2$ revient souvent, $\binom{K}{2} = \frac{K(K-1)}{2}$, comme les 45 duels « un-contre-un » entre les 10 chiffres de MNIST (ch. 7). En Python : `math.factorial(5)`, `math.comb(10, 2)`.
 
@@ -324,7 +324,7 @@ Une poignée de fonctions revient sans cesse en ML ; voici leurs allures, à rec
 
 Une **fonction** $f$ associe à chaque nombre $x$ de son **ensemble de définition** un unique nombre $f(x)$ ; son **graphe** est l'ensemble des points $(x, f(x))$. En Python : une fonction qui prend un nombre et en renvoie un.
 
-Une fonction **affine** s'écrit $f(x) = a\,x + b$ : son graphe est une droite. $b = f(0)$ est l'**ordonnée à l'origine**, et $a$ est la **pente** (ou coefficient directeur) : quand $x$ augmente de 1, $f(x)$ augmente de $a$. Entre deux points de la droite,
+Une fonction **affine** s'écrit $f(x) = a \cdot x + b$ : son graphe est une droite. $b = f(0)$ est l'**ordonnée à l'origine**, et $a$ est la **pente** (ou coefficient directeur) : quand $x$ augmente de 1, $f(x)$ augmente de $a$. Entre deux points de la droite,
 
 $$a = \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}$$
 
@@ -335,11 +335,11 @@ La droite qui passe par $(1, 3)$ et $(3, 7)$ a pour pente $a = \frac{7 - 3}{3 - 
 
 </details>
 
-**En ML**, la régression linéaire (ch. 9) cherche la droite $\hat{y} = w\,x + b$ la plus proche des données ; un neurone sans fonction d'activation calcule une fonction affine de ses entrées.
+**En ML**, la régression linéaire (ch. 9) cherche la droite $\hat{y} = w \cdot x + b$ la plus proche des données ; un neurone sans fonction d'activation calcule une fonction affine de ses entrées.
 
 ### 101.2.2 · Polynômes et paraboles
 
-Un **polynôme** est une somme de puissances entières de $x$ multipliées par des coefficients : $3x^3 - x + 7$ est de **degré** 3. Le degré 2 donne une **parabole**, $f(x) = a\,x^2 + b\,x + c$ ($a \neq 0$) :
+Un **polynôme** est une somme de puissances entières de $x$ multipliées par des coefficients : $3x^3 - x + 7$ est de **degré** 3. Le degré 2 donne une **parabole**, $f(x) = a \cdot x^2 + b \cdot x + c$ ($a \neq 0$) :
 - elle est tournée vers le haut si $a > 0$ (elle a un **minimum**), vers le bas si $a < 0$ ;
 - son **sommet** est en $x = -\frac{b}{2a}$ ;
 - ses **racines** (les $x$ où $f(x) = 0$) dépendent du **discriminant** $\Delta = b^2 - 4ac$ : deux racines $\frac{-b \pm \sqrt{\Delta}}{2a}$ si $\Delta > 0$, une seule si $\Delta = 0$, aucune (réelle) si $\Delta < 0$.
@@ -357,9 +357,9 @@ $x^2 - 2x - 3$ : $\Delta = 4 + 12 = 16$, racines $\frac{2 \pm 4}{2}$, soit $-1$ 
 
 L'**exponentielle** $x \mapsto e^x$ (ou $\exp(x)$) utilise le nombre $e \approx 2{,}718$ ; ses propriétés sont celles des puissances :
 
-$$e^0 = 1 \qquad e^{a+b} = e^a\,e^b \qquad e^{-a} = \frac{1}{e^a} \qquad (e^a)^b = e^{ab}$$
+$$e^0 = 1 \qquad e^{a+b} = e^a \cdot e^b \qquad e^{-a} = \frac{1}{e^a} \qquad (e^a)^b = e^{ab}$$
 
-Elle est **toujours strictement positive**, croissante, et **explose** : $e^2 \approx 7{,}4$, $e^{10} \approx 22\,026$, et elle finit par dépasser n'importe quel polynôme. Vers $-\infty$, elle tend vers 0 : $e^{-2} \approx 0{,}135$, $e^{-10} \approx 0{,}000045$.
+Elle est **toujours strictement positive**, croissante, et **explose** : $e^2 \approx 7{,}4$, $e^{10} \approx 22\ 026$, et elle finit par dépasser n'importe quel polynôme. Vers $-\infty$, elle tend vers 0 : $e^{-2} \approx 0{,}135$, $e^{-10} \approx 0{,}000045$.
 
 **En ML**, l'exponentielle transforme des scores quelconques en nombres positifs : c'est le cœur de la sigmoïde (101.2.5) et du **softmax** (ch. 17), qui change une liste de scores en probabilités. Elle déborde vite : `np.exp(1000)` vaut `inf` (0B.37). En Python : `math.exp(1)`, et `np.exp` sur tout un array.
 
@@ -425,7 +425,7 @@ $$\sigma(x) = \frac{1}{1 + e^{-x}}$$
 - elle est croissante, en forme de « S » (figure de 101.2) ;
 - **symétrie** : $\sigma(-x) = 1 - \sigma(x)$. Par exemple $\sigma(2) \approx 0{,}881$ et $\sigma(-2) \approx 0{,}119$.
 
-La **tangente hyperbolique** $\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}$ est la même courbe en « S », recentrée dans $]-1, 1[$ : $\tanh(x) = 2\,\sigma(2x) - 1$, impaire, $\tanh(0) = 0$ (vérifié en 0B.17 ; le ch. 17 l'étudie comme fonction d'activation).
+La **tangente hyperbolique** $\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}$ est la même courbe en « S », recentrée dans $]-1, 1[$ : $\tanh(x) = 2 \cdot \sigma(2x) - 1$, impaire, $\tanh(0) = 0$ (vérifié en 0B.17 ; le ch. 17 l'étudie comme fonction d'activation).
 
 **En ML**, la sigmoïde transforme un score en **probabilité** (régression logistique, ch. 13) ; la pente de son « S » dépend de l'échelle du score ($\sigma(4x)$ est raide, $\sigma(x / 4)$ molle), ce que tu régleras au curseur dans le notebook, après 0B.36. Sa dérivée viendra au ch. 13. En Python : `1 / (1 + math.exp(-x))`, `math.tanh`.
 
@@ -470,7 +470,7 @@ Un **vecteur** de dimension $n$ est une liste ordonnée de $n$ nombres, ses **co
 
 Deux opérations se font **composante par composante** :
 - la **somme** : $\mathbf{a} + \mathbf{b} = (a_1 + b_1, \dots, a_n + b_n)$ (les deux vecteurs doivent avoir la même dimension) ;
-- le **produit par un scalaire** (un nombre) $c$ : $c\,\mathbf{a} = (c\,a_1, \dots, c\,a_n)$.
+- le **produit par un scalaire** (un nombre) $c$ : $c \cdot \mathbf{a} = (c \cdot a_1, \dots, c \cdot a_n)$.
 
 Exemple : $\mathbf{a} = (3, 1)$ et $\mathbf{b} = (1, 2)$ donnent $\mathbf{a} + \mathbf{b} = (4, 3)$, $2\mathbf{a} = (6, 2)$ et $\mathbf{a} - \mathbf{b} = (2, -1)$. Géométriquement, on met les flèches bout à bout.
 
@@ -484,11 +484,11 @@ Exemple : $\mathbf{a} = (3, 1)$ et $\mathbf{b} = (1, 2)$ donnent $\mathbf{a} + \
 
 La **norme** euclidienne (ou norme L2) d'un vecteur est sa longueur, par le théorème de Pythagore :
 
-$$\|\mathbf{x}\|_2 = \sqrt{\sum_{i=1}^{n} x_i^2}$$
+$$\Vert\mathbf{x}\Vert_2 = \sqrt{\sum_{i=1}^{n} x_i^2}$$
 
-Pour $\mathbf{x} = (3, 4)$ : $\|\mathbf{x}\|_2 = \sqrt{9 + 16} = 5$. On utilise aussi la norme **L1**, $\|\mathbf{x}\|_1 = \sum_i |x_i|$ (ici 7), et la norme **L∞**, $\|\mathbf{x}\|_\infty = \max_i |x_i|$ (ici 4). Sans précision, « la norme » est la norme L2. Un vecteur de norme 1 est dit **unitaire** : $\frac{\mathbf{x}}{\|\mathbf{x}\|}$ garde la direction de $\mathbf{x}$ avec une longueur 1.
+Pour $\mathbf{x} = (3, 4)$ : $\Vert\mathbf{x}\Vert_2 = \sqrt{9 + 16} = 5$. On utilise aussi la norme **L1**, $\Vert\mathbf{x}\Vert_1 = \sum_i |x_i|$ (ici 7), et la norme **L∞**, $\Vert\mathbf{x}\Vert_\infty = \max_i |x_i|$ (ici 4). Sans précision, « la norme » est la norme L2. Un vecteur de norme 1 est dit **unitaire** : $\frac{\mathbf{x}}{\Vert\mathbf{x}\Vert}$ garde la direction de $\mathbf{x}$ avec une longueur 1.
 
-La **distance** entre deux points est la norme de leur différence : $d(\mathbf{a}, \mathbf{b}) = \|\mathbf{a} - \mathbf{b}\|$. Deux manchots de Penguins, décrits par (bec, nageoire) en mm, $(39{,}1 ; 181)$ et $(46{,}5 ; 217)$, sont à la distance $\sqrt{7{,}4^2 + 36^2} \approx 36{,}75$ mm : la nageoire, mesurée sur une échelle plus grande, écrase la différence de bec, et c'est pourquoi on **standardise** les colonnes avant de calculer des distances (0A.52, ch. 12).
+La **distance** entre deux points est la norme de leur différence : $d(\mathbf{a}, \mathbf{b}) = \Vert\mathbf{a} - \mathbf{b}\Vert$. Deux manchots de Penguins, décrits par (bec, nageoire) en mm, $(39{,}1 ; 181)$ et $(46{,}5 ; 217)$, sont à la distance $\sqrt{7{,}4^2 + 36^2} \approx 36{,}75$ mm : la nageoire, mesurée sur une échelle plus grande, écrase la différence de bec, et c'est pourquoi on **standardise** les colonnes avant de calculer des distances (0A.52, ch. 12).
 
 **En ML**, les distances décident des plus proches voisins (ch. 13) et des groupes du k-means (ch. 7) ; les normes L1 et L2 des poids servent à la régularisation (ch. 9). En NumPy : `np.linalg.norm(x, ord=…)`.
 
@@ -496,9 +496,9 @@ La **distance** entre deux points est la norme de leur différence : $d(\mathbf{
 
 Le **produit scalaire** (*dot product*) de deux vecteurs de même dimension est un **nombre** :
 
-$$\mathbf{a} \cdot \mathbf{b} = \sum_{i=1}^{n} a_i\,b_i$$
+$$\mathbf{a} \cdot \mathbf{b} = \sum_{i=1}^{n} a_i \cdot b_i$$
 
-Avec $\mathbf{a} = (3, 1)$ et $\mathbf{b} = (1, 2)$ : $\mathbf{a} \cdot \mathbf{b} = 3 + 2 = 5$. Ses propriétés : $\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$ ; $\mathbf{a} \cdot (\mathbf{b} + \mathbf{c}) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}$ ; $(k\,\mathbf{a}) \cdot \mathbf{b} = k\,(\mathbf{a} \cdot \mathbf{b})$ ; et $\mathbf{a} \cdot \mathbf{a} = \|\mathbf{a}\|^2$.
+Avec $\mathbf{a} = (3, 1)$ et $\mathbf{b} = (1, 2)$ : $\mathbf{a} \cdot \mathbf{b} = 3 + 2 = 5$. Ses propriétés : $\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}$ ; $\mathbf{a} \cdot (\mathbf{b} + \mathbf{c}) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}$ ; $(k \cdot \mathbf{a}) \cdot \mathbf{b} = k \cdot (\mathbf{a} \cdot \mathbf{b})$ ; et $\mathbf{a} \cdot \mathbf{a} = \Vert\mathbf{a}\Vert^2$.
 
 > ✋ **Arrête-toi — le produit scalaire et l'angle** — $\mathbf{a} = (2, 1)$ et $\mathbf{b} = (-1, 2)$ : calcule $\mathbf{a} \cdot \mathbf{b}$, puis dessine les deux flèches. Quel angle font-elles ?
 > Écris ta réponse avant de lire la suite.
@@ -511,18 +511,18 @@ Avec $\mathbf{a} = (3, 1)$ et $\mathbf{b} = (1, 2)$ : $\mathbf{a} \cdot \mathbf{
 
 Lecture **géométrique** : si $\theta$ est l'angle entre les deux flèches,
 
-$$\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\|\,\|\mathbf{b}\|\,\cos\theta$$
+$$\mathbf{a} \cdot \mathbf{b} = \Vert\mathbf{a}\Vert\thinspace\Vert\mathbf{b}\Vert \cdot \cos\theta$$
 
 Il est positif quand les vecteurs vont dans des directions proches, nul quand ils sont **orthogonaux** ($\theta = 90°$), négatif quand ils s'opposent. En isolant le cosinus, on obtient la **similarité cosinus** :
 
-$$\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|}$$
+$$\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\Vert\mathbf{a}\Vert\thinspace\Vert\mathbf{b}\Vert}$$
 
-Ici $\cos(\mathbf{a}, \mathbf{b}) = \frac{5}{\sqrt{10}\,\sqrt{5}} \approx 0{,}707$ : l'angle vaut 45°. La similarité cosinus est comprise entre $-1$ et $1$, donc $|\mathbf{a}\cdot\mathbf{b}| \le \lVert \mathbf{a} \rVert\,\lVert \mathbf{b} \rVert$ (l'**inégalité de Cauchy-Schwarz**, avec égalité quand les vecteurs sont alignés). Elle **ne change pas si l'on allonge un vecteur** : elle compare des directions, pas des longueurs (0B.41).
+Ici $\cos(\mathbf{a}, \mathbf{b}) = \frac{5}{\sqrt{10} \cdot \sqrt{5}} \approx 0{,}707$ : l'angle vaut 45°. La similarité cosinus est comprise entre $-1$ et $1$, donc $|\mathbf{a}\cdot\mathbf{b}| \le \lVert \mathbf{a} \rVert\thinspace\lVert \mathbf{b} \rVert$ (l'**inégalité de Cauchy-Schwarz**, avec égalité quand les vecteurs sont alignés). Elle **ne change pas si l'on allonge un vecteur** : elle compare des directions, pas des longueurs (0B.41).
 
 <details>
 <summary>Le produit scalaire comme une ombre (le curseur du notebook, avant 0B.39)</summary>
 
-Dans le notebook (avant 0B.39), tu feras tourner l'angle au curseur et tu verras la **projection** de $\mathbf{b}$ sur $\mathbf{a}$, l'ombre de longueur $\|\mathbf{b}\|\cos\theta$ : le produit scalaire, c'est cette ombre multipliée par $\|\mathbf{a}\|$.
+Dans le notebook (avant 0B.39), tu feras tourner l'angle au curseur et tu verras la **projection** de $\mathbf{b}$ sur $\mathbf{a}$, l'ombre de longueur $\Vert\mathbf{b}\Vert\cos\theta$ : le produit scalaire, c'est cette ombre multipliée par $\Vert\mathbf{a}\Vert$.
 
 </details>
 
@@ -536,9 +536,9 @@ Dans le notebook (avant 0B.39), tu feras tourner l'angle au curseur et tu verras
 
 Le **produit de Hadamard** $\mathbf{a} \odot \mathbf{b}$ multiplie composante par composante et donne un **vecteur** :
 
-$$(\mathbf{a} \odot \mathbf{b})_i = a_i\,b_i$$
+$$(\mathbf{a} \odot \mathbf{b})_ i = a_i \cdot b_i$$
 
-$(1, 2, 3) \odot (4, 5, 6) = (4, 10, 18)$, dont la somme, $32$, est le produit scalaire : $\mathbf{a} \cdot \mathbf{b} = \sum_i (\mathbf{a} \odot \mathbf{b})_i$. En NumPy, c'est simplement `a * b` (et `(a * b).sum()` vaut `a @ b`).
+$(1, 2, 3) \odot (4, 5, 6) = (4, 10, 18)$, dont la somme, $32$, est le produit scalaire : $\mathbf{a} \cdot \mathbf{b} = \sum_i (\mathbf{a} \odot \mathbf{b})_ i$. En NumPy, c'est simplement `a * b` (et `(a * b).sum()` vaut `a @ b`).
 
 **En ML**, il applique un **masque** (dropout, ch. 20 : des 0 et des 1), combine les « portes » des LSTM (ch. 22) et, partout en rétropropagation, multiplie un gradient par la dérivée d'une activation (ch. 18).
 
@@ -548,13 +548,13 @@ $(1, 2, 3) \odot (4, 5, 6) = (4, 10, 18)$, dont la somme, $32$, est le produit s
 
 Une **matrice** de forme $(m, n)$ est un tableau de nombres à $m$ lignes et $n$ colonnes ; on écrit $\mathbf{A} \in \mathbb{R}^{m \times n}$. L'élément $A_{ij}$ est à la ligne $i$ et à la colonne $j$ :
 
-$$\mathbf{A} = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix} \qquad \text{forme } (2, 3), \quad A_{12} = 2, \quad A_{23} = 6$$
+$$\mathbf{A} = \begin{pmatrix} 1 & 2 & 3 \cr 4 & 5 & 6 \end{pmatrix} \qquad \text{forme } (2, 3), \quad A_{12} = 2, \quad A_{23} = 6$$
 
 ⚠️ En maths, les indices commencent à 1 ; en Python, à 0 : $A_{23}$ s'écrit `A[1, 2]`.
 
-La **transposée** $\mathbf{A}^\top$ échange lignes et colonnes, $(\mathbf{A}^\top)_{ij} = A_{ji}$ ; elle a la forme $(n, m)$, et $(\mathbf{A}^\top)^\top = \mathbf{A}$ :
+La **transposée** $\mathbf{A}^\top$ échange lignes et colonnes, $(\mathbf{A}^\top)_ {ij} = A_{ji}$ ; elle a la forme $(n, m)$, et $(\mathbf{A}^\top)^\top = \mathbf{A}$ :
 
-$$\mathbf{A}^\top = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix}$$
+$$\mathbf{A}^\top = \begin{pmatrix} 1 & 4 \cr 2 & 5 \cr 3 & 6 \end{pmatrix}$$
 
 **Un dataset est une matrice** : $\mathbf{X}$ de forme `(n_samples, n_features)` a une **ligne par exemple** (un manchot) et une **colonne par feature**, comme les 333 manchots × 4 mesures de 0A.35 ; les poids d'une couche de réseau forment aussi une matrice (101.4.3). En NumPy : `A.shape`, `A[1, 2]`, `A.T`.
 
@@ -562,7 +562,7 @@ $$\mathbf{A}^\top = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix}$$
 
 Une matrice $\mathbf{A}$ de forme $(m, n)$ fois un vecteur $\mathbf{v}$ de dimension $n$ donne un vecteur de dimension $m$ : **chaque composante est le produit scalaire d'une ligne de $\mathbf{A}$ avec $\mathbf{v}$**,
 
-$$(\mathbf{A}\mathbf{v})_i = \sum_{j=1}^{n} A_{ij}\,v_j$$
+$$(\mathbf{A}\mathbf{v})_ i = \sum_{j=1}^{n} A_{ij} \cdot v_j$$
 
 > ✋ **Arrête-toi — un produit matrice-vecteur** — Avec la matrice $\mathbf{A}$ de 101.4.1 et $\mathbf{v} = (1, 0, -1)$, calcule $\mathbf{A}\mathbf{v}$ : sa dimension d'abord, puis ses composantes.
 > Écris ta réponse avant de lire la suite.
@@ -575,7 +575,7 @@ $$(\mathbf{A}\mathbf{v})_i = \sum_{j=1}^{n} A_{ij}\,v_j$$
 
 **Deuxième lecture** : $\mathbf{A}\mathbf{v}$ est une **combinaison des colonnes** de $\mathbf{A}$, pondérées par les composantes de $\mathbf{v}$ : $1 \times (1, 4) + 0 \times (2, 5) + (-1) \times (3, 6) = (-2, -2)$. Les deux lectures donnent le même résultat ; la seconde explique pourquoi $\mathbf{A}\mathbf{v}$ « mélange » les colonnes. En NumPy : `A @ v`.
 
-**En ML**, un modèle linéaire prédit **tout le dataset d'un coup** : $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$, avec $\mathbf{X}$ de forme `(n_samples, n_features)` et $\mathbf{w}$ de dimension `n_features` ; chaque prédiction $\hat{y}_i = \mathbf{x}_i \cdot \mathbf{w} + b$ est le produit scalaire de la ligne $i$ de $\mathbf{X}$ avec les poids, plus le biais.
+**En ML**, un modèle linéaire prédit **tout le dataset d'un coup** : $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$, avec $\mathbf{X}$ de forme `(n_samples, n_features)` et $\mathbf{w}$ de dimension `n_features` ; chaque prédiction $\hat y_i = \mathbf x_i \cdot \mathbf{w} + b$ est le produit scalaire de la ligne $i$ de $\mathbf{X}$ avec les poids, plus le biais.
 
 > 📐 **Conventions de la fiche — vecteurs lignes et vecteurs colonnes** — Les manuels de maths écrivent les vecteurs en **colonnes** et une couche $\mathbf{y} = \mathbf{W}\mathbf{x}$ ; le code ML et ce workbook mettent un exemple par **ligne** et calculent sur tout un batch $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$, avec $\mathbf{W}$ de forme `(n_in, n_out)`. On passe de l'une à l'autre par une transposée, $(\mathbf{W}\mathbf{x})^\top = \mathbf{x}^\top\mathbf{W}^\top$ (101.4.3) : vérifie toujours les formes.
 > <details><summary>Et PyTorch ?</summary>
@@ -601,7 +601,7 @@ $$(\mathbf{A}\mathbf{v})_i = \sum_{j=1}^{n} A_{ij}\,v_j$$
 
 Le **produit matriciel** de $\mathbf{A}$, de forme $(m, n)$, par $\mathbf{B}$, de forme $(n, p)$, est la matrice $\mathbf{A}\mathbf{B}$ de forme $(m, p)$ dont l'élément $(i, j)$ est le produit scalaire de la **ligne $i$ de $\mathbf{A}$** et de la **colonne $j$ de $\mathbf{B}$** :
 
-$$(\mathbf{A}\mathbf{B})_{ij} = \sum_{k=1}^{n} A_{ik}\,B_{kj}$$
+$$(\mathbf{A}\mathbf{B})_ {ij} = \sum_{k=1}^{n} A_{ik} \cdot B_{kj}$$
 
 **Règle d'or : $(m, n) \times (n, p) \to (m, p)$.** Le produit n'existe que si le nombre de colonnes de $\mathbf{A}$ est égal au nombre de lignes de $\mathbf{B}$ (les deux dimensions « intérieures ») ; elles « s'annulent », et il reste les deux dimensions extérieures. Avant tout calcul, **écris les formes**.
 
@@ -610,16 +610,16 @@ Trois propriétés à retenir :
 - il est **associatif** : $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$, mais les deux ordres de calcul n'ont pas le même coût (0B.30, 0B.54) ;
 - la transposée d'un produit **inverse l'ordre** : $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top$.
 
-**Coût** : un produit $(m, n) \times (n, p)$ coûte $m\,n\,p$ multiplications ($n$ par élément, $m \times p$ éléments). **En ML**, une couche dense calcule $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$ sur un batch, $(64, 784) \times (784, 128) \to (64, 128)$, soit $6{,}4 \times 10^6$ multiplications : les GPU sont faits pour ces produits.
+**Coût** : un produit $(m, n) \times (n, p)$ coûte $m \cdot n \cdot p$ multiplications ($n$ par élément, $m \times p$ éléments). **En ML**, une couche dense calcule $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$ sur un batch, $(64, 784) \times (784, 128) \to (64, 128)$, soit $6{,}4 \times 10^6$ multiplications : les GPU sont faits pour ces produits.
 
 ⚠️ En NumPy, `A * B` est le produit **élément par élément** (Hadamard, 101.3.4), pas le produit matriciel : c'est `A @ B` (0B.45). Des formes incompatibles lèvent `ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0`. `.T` ne change rien à un vecteur `(n,)` ; pour une colonne, `v[:, None]`.
 
 <details>
 <summary>Un exemple à la main, et en Python</summary>
 
-Avec $\mathbf{A} = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ et $\mathbf{B} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ :
+Avec $\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 3 & 4 \end{pmatrix}$ et $\mathbf{B} = \begin{pmatrix} 0 & 1 \cr 1 & 0 \end{pmatrix}$ :
 
-$$\mathbf{A}\mathbf{B} = \begin{pmatrix} 1 \times 0 + 2 \times 1 & 1 \times 1 + 2 \times 0 \\ 3 \times 0 + 4 \times 1 & 3 \times 1 + 4 \times 0 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix} \qquad \mathbf{B}\mathbf{A} = \begin{pmatrix} 3 & 4 \\ 1 & 2 \end{pmatrix}$$
+$$\mathbf{A}\mathbf{B} = \begin{pmatrix} 1 \times 0 + 2 \times 1 & 1 \times 1 + 2 \times 0 \cr 3 \times 0 + 4 \times 1 & 3 \times 1 + 4 \times 0 \end{pmatrix} = \begin{pmatrix} 2 & 1 \cr 4 & 3 \end{pmatrix} \qquad \mathbf{B}\mathbf{A} = \begin{pmatrix} 3 & 4 \cr 1 & 2 \end{pmatrix}$$
 
 ```python
 >>> A, B = np.array([[1, 2], [3, 4]]), np.array([[0, 1], [1, 0]])
@@ -641,22 +641,22 @@ ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with
 
 ### 101.4.4 · Identité et idée de l'inverse
 
-La **matrice identité** $\mathbf{I}_n$ a des 1 sur la diagonale et des 0 ailleurs ; elle joue le rôle du nombre 1 : pour $\mathbf{A}$ de forme $(m, n)$, $\mathbf{A}\mathbf{I}_n = \mathbf{A}$ et $\mathbf{I}_m\mathbf{A} = \mathbf{A}$ (l'identité doit avoir la bonne taille) ; et $\mathbf{I}\mathbf{v} = \mathbf{v}$.
+La **matrice identité** $\mathbf I_n$ a des 1 sur la diagonale et des 0 ailleurs ; elle joue le rôle du nombre 1 : pour $\mathbf{A}$ de forme $(m, n)$, $\mathbf{A}\mathbf I_n = \mathbf{A}$ et $\mathbf I_m\mathbf{A} = \mathbf{A}$ (l'identité doit avoir la bonne taille) ; et $\mathbf{I}\mathbf{v} = \mathbf{v}$.
 
 L'**inverse** d'une matrice carrée $\mathbf{A}$, si elle existe, est la matrice $\mathbf{A}^{-1}$ telle que $\mathbf{A}\mathbf{A}^{-1} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}$. Pour une matrice $2 \times 2$, il existe une formule, qui n'a de sens que si le **déterminant** $ad - bc$ n'est pas nul :
 
-$$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
+$$\begin{pmatrix} a & b \cr c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \cr -c & a \end{pmatrix}$$
 
-Toutes les matrices ne sont pas inversibles : $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ a un déterminant nul (sa deuxième ligne est le double de la première).
+Toutes les matrices ne sont pas inversibles : $\begin{pmatrix} 1 & 2 \cr 2 & 4 \end{pmatrix}$ a un déterminant nul (sa deuxième ligne est le double de la première).
 
 **En ML**, on résout des systèmes linéaires (les moindres carrés de la régression linéaire, ch. 9), mais en pratique on n'inverse presque jamais une matrice : `np.linalg.solve` est plus rapide et plus précis (0B.46, facultatif).
 
 <details>
 <summary>📚 Pour aller plus loin — l'inverse résout un système (≈ 3 min)</summary>
 
-$\mathbf{A} = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$ a pour déterminant $2 \times 3 - 1 \times 5 = 1$, et $\mathbf{A}^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$. Le système $2x + y = 3$, $5x + 3y = 8$ s'écrit $\mathbf{A}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 8 \end{pmatrix}$, donc
+$\mathbf{A} = \begin{pmatrix} 2 & 1 \cr 5 & 3 \end{pmatrix}$ a pour déterminant $2 \times 3 - 1 \times 5 = 1$, et $\mathbf{A}^{-1} = \begin{pmatrix} 3 & -1 \cr -5 & 2 \end{pmatrix}$. Le système $2x + y = 3$, $5x + 3y = 8$ s'écrit $\mathbf{A}\begin{pmatrix} x \cr y \end{pmatrix} = \begin{pmatrix} 3 \cr 8 \end{pmatrix}$, donc
 
-$$\begin{pmatrix} x \\ y \end{pmatrix} = \mathbf{A}^{-1}\begin{pmatrix} 3 \\ 8 \end{pmatrix} = \begin{pmatrix} 9 - 8 \\ -15 + 16 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$$
+$$\begin{pmatrix} x \cr y \end{pmatrix} = \mathbf{A}^{-1}\begin{pmatrix} 3 \cr 8 \end{pmatrix} = \begin{pmatrix} 9 - 8 \cr -15 + 16 \end{pmatrix} = \begin{pmatrix} 1 \cr 1 \end{pmatrix}$$
 
 Vérification : $2 + 1 = 3$ et $5 + 3 = 8$.
 
@@ -697,7 +697,7 @@ Quand $h$ devient très petit, la sécante se rapproche de la **tangente** au gr
 
 $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$
 
-Ici $f'(1) = 2$. Ce que dit la dérivée : c'est la **vitesse de variation** de $f$ (si $f'(a) = 2$, un petit pas $h$ fait varier $f$ d'environ $2h$), d'où l'**approximation linéaire** $f(a + h) \approx f(a) + f'(a)\,h$ et l'équation de la tangente $y = f(a) + f'(a)(x - a)$ ; son **signe** dit si $f$ monte ($f' > 0$) ou descend ($f' < 0$) autour de $a$.
+Ici $f'(1) = 2$. Ce que dit la dérivée : c'est la **vitesse de variation** de $f$ (si $f'(a) = 2$, un petit pas $h$ fait varier $f$ d'environ $2h$), d'où l'**approximation linéaire** $f(a + h) \approx f(a) + f'(a) \cdot h$ et l'équation de la tangente $y = f(a) + f'(a)(x - a)$ ; son **signe** dit si $f$ monte ($f' > 0$) ou descend ($f' < 0$) autour de $a$.
 
 En code, on **estime** une dérivée avec un petit $h$ : la pente centrée $\frac{f(a + h) - f(a - h)}{2h}$ est plus précise que le taux d'accroissement simple (avec $h = 10^{-5}$, elle donne `2.0` ici). Tu t'en serviras pour vérifier tes calculs à la main (0B.47) ; le ch. 5 étudie le choix de $h$.
 
@@ -708,7 +708,7 @@ On ne repasse pas par la limite à chaque fois : quelques dérivées usuelles et
 | Fonction | Dérivée | Remarque |
 |---|---|---|
 | $c$ (constante) | $0$ | |
-| $x^n$ | $n\,x^{n-1}$ | aussi pour $n$ négatif ou fractionnaire |
+| $x^n$ | $n \cdot x^{n-1}$ | aussi pour $n$ négatif ou fractionnaire |
 | $\sqrt{x} = x^{1/2}$ | $\frac{1}{2\sqrt{x}}$ | $x > 0$ |
 | $\frac{1}{x} = x^{-1}$ | $-\frac{1}{x^2}$ | $x \neq 0$ |
 | $e^x$ | $e^x$ | l'exponentielle est sa propre dérivée |
@@ -717,9 +717,9 @@ On ne repasse pas par la limite à chaque fois : quelques dérivées usuelles et
 | Règle | Formule | Un exemple |
 |---|---|---|
 | somme | $(u + v)' = u' + v'$ | $(3x^2 - 5x + 2)' = 6x - 5$ |
-| constante multiplicative | $(k\,u)' = k\,u'$ | $(4\ln x)' = \frac{4}{x}$ |
-| produit | $(u\,v)' = u'\,v + u\,v'$ | $(x\,e^x)' = 1 \times e^x + x\,e^x = (1 + x)\,e^x$ |
-| quotient | $\left(\frac{u}{v}\right)' = \frac{u'\,v - u\,v'}{v^2}$ | $\left(\frac{\ln x}{x}\right)' = \frac{\frac{1}{x} \times x - \ln x}{x^2} = \frac{1 - \ln x}{x^2}$ |
+| constante multiplicative | $(k \cdot u)' = k \cdot u'$ | $(4\ln x)' = \frac{4}{x}$ |
+| produit | $(u \cdot v)' = u' \cdot v + u \cdot v'$ | $(x \cdot e^x)' = 1 \times e^x + x \cdot e^x = (1 + x) \cdot e^x$ |
+| quotient | $\left(\frac{u}{v}\right)' = \frac{u' \cdot v - u \cdot v'}{v^2}$ | $\left(\frac{\ln x}{x}\right)' = \frac{\frac{1}{x} \times x - \ln x}{x^2} = \frac{1 - \ln x}{x^2}$ |
 
 ⚠️ La dérivée d'un produit **n'est pas** le produit des dérivées : $(x \cdot x)' = 2x$, pas $1 \times 1$.
 
@@ -740,11 +740,11 @@ $$\frac{dz}{dx} = \frac{dz}{dy} \times \frac{dy}{dx}$$
 >
 > <details><summary>Réponse</summary>
 >
-> $u = -x^2$, $z = e^u$ : $\frac{dz}{dx} = e^u \times (-2x) = -2x\,e^{-x^2}$. Puis $u = 1 + x^2$, $z = \ln u$ : $\frac{dz}{dx} = \frac{1}{u} \times 2x = \frac{2x}{1 + x^2}$. L'oubli classique : la dérivée intérieure ($-2x$, $2x$).
+> $u = -x^2$, $z = e^u$ : $\frac{dz}{dx} = e^u \times (-2x) = -2x \cdot e^{-x^2}$. Puis $u = 1 + x^2$, $z = \ln u$ : $\frac{dz}{dx} = \frac{1}{u} \times 2x = \frac{2x}{1 + x^2}$. L'oubli classique : la dérivée intérieure ($-2x$, $2x$).
 >
 > </details>
 
-**En ML**, c'est **la** règle de l'entraînement. Une prédiction $\hat{y} = w\,x + b$ et sa loss $L = (\hat{y} - y)^2$ forment une chaîne $w \to \hat{y} \to L$ :
+**En ML**, c'est **la** règle de l'entraînement. Une prédiction $\hat{y} = w \cdot x + b$ et sa loss $L = (\hat{y} - y)^2$ forment une chaîne $w \to \hat{y} \to L$ :
 
 $$\frac{dL}{dw} = \frac{dL}{d\hat{y}} \times \frac{d\hat{y}}{dw} = 2(\hat{y} - y) \times x$$
 
@@ -770,7 +770,7 @@ Le signe de la dérivée donne le sens de variation :
 
 ![Une fonction et sa dérivée : f′ s'annule aux extremums](figures/variations.png)
 
-*À regarder : $f'$ (en bas) coupe l'axe exactement sous le sommet et le creux de $f$ (en haut) ; son signe dit où $f$ monte.*
+*À regarder :* $f'$ *(en bas) coupe l'axe exactement sous le sommet et le creux de* $f$ *(en haut) ; son signe dit où* $f$ *monte.*
 
 <details>
 <summary>L'exemple de la figure, avec son tableau de signes</summary>
@@ -819,7 +819,7 @@ Ses trois propriétés fondamentales :
 
 Pour **descendre**, on va donc dans la direction **opposée** au gradient. Un **pas de descente de gradient**, avec un learning rate $\eta$, s'écrit :
 
-$$\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$$
+$$\mathbf{x} \leftarrow \mathbf{x} - \eta \cdot \nabla f(\mathbf{x})$$
 
 > ✋ **Arrête-toi — un pas de descente** — Pour $f(x, y) = x^2 + 4y^2$ au point $(2, 1)$ : calcule $\nabla f(2, 1)$, puis le point atteint après un pas avec $\eta = 0{,}1$, et la nouvelle valeur de $f$. A-t-on descendu ?
 > Écris ta réponse avant de lire la suite.
@@ -832,7 +832,7 @@ $$\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$$
 
 ![Lignes de niveau de x² + 4y², flèches du gradient et un pas de descente depuis (2, 1)](figures/lignes_de_niveau.png)
 
-*À regarder : les flèches coupent les ellipses à angle droit, et elles sont plus longues là où les lignes sont serrées (selon $y$).*
+*À regarder : les flèches coupent les ellipses à angle droit, et elles sont plus longues là où les lignes sont serrées (selon* $y$).
 
 **En ML**, les « variables » sont les poids du modèle, parfois des milliards, et $f$ est la loss ; l'entraînement répète des pas de descente (ch. 5 et 19). Le learning rate se règle : trop petit, on avance à peine ; trop grand, on saute par-dessus la vallée et l'on zigzague dans la direction raide, ce que tu verras au curseur dans le notebook, après 0B.50. Calculer ce gradient efficacement est le travail de la rétropropagation (ch. 18).
 
@@ -853,14 +853,14 @@ $$\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$$
 
 Une petite variation de $x$ se propage par $u$ **et** par $v$ ; les deux effets s'**additionnent** :
 
-$$\frac{dz}{dx} = \frac{\partial z}{\partial u}\,\frac{du}{dx} + \frac{\partial z}{\partial v}\,\frac{dv}{dx}$$
+$$\frac{dz}{dx} = \frac{\partial z}{\partial u} \cdot \frac{du}{dx} + \frac{\partial z}{\partial v} \cdot \frac{dv}{dx}$$
 
 **Un terme par chemin**, et le long de chaque chemin on multiplie les dérivées.
 
 <details>
 <summary>L'exemple de l'animation, en formules</summary>
 
-$z = u\,v$, avec $u = x^2$ et $v = 3x + 1$. Les dérivées sur les arêtes sont $\frac{\partial z}{\partial u} = v$, $\frac{\partial z}{\partial v} = u$, $\frac{du}{dx} = 2x$ et $\frac{dv}{dx} = 3$, d'où
+$z = u \cdot v$, avec $u = x^2$ et $v = 3x + 1$. Les dérivées sur les arêtes sont $\frac{\partial z}{\partial u} = v$, $\frac{\partial z}{\partial v} = u$, $\frac{du}{dx} = 2x$ et $\frac{dv}{dx} = 3$, d'où
 
 $$\frac{dz}{dx} = v \times 2x + u \times 3 = (3x + 1) \times 2x + 3x^2$$
 
@@ -874,7 +874,7 @@ En $x = 1$ : $4 \times 2 + 1 \times 3 = 11$ (vérification : $z = 3x^3 + x^2$, d
 
 ### 101.7.1 · Expérience aléatoire, événement, probabilité, complémentaire
 
-Une **expérience aléatoire** (lancer deux dés) a un ensemble d'**issues**, l'**univers** $\Omega$ : ici $|\Omega| = 36$ couples. Un **événement** est un ensemble d'issues (101.1.6) : « la somme vaut 7 » $= \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$.
+Une **expérience aléatoire** (lancer deux dés) a un ensemble d'**issues**, l'**univers** $\Omega$ : ici $|\Omega| = 36$ couples. Un **événement** est un ensemble d'issues (101.1.6) : « la somme vaut 7 » $= \lbrace(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\rbrace$.
 
 Une **probabilité** $P$ associe à chaque événement un nombre entre 0 et 1, avec $P(\Omega) = 1$. Quand toutes les issues sont **équiprobables** :
 
@@ -901,12 +901,12 @@ Deux règles, qui découlent des ensembles :
 
 Deux événements $A$ et $B$ sont **indépendants** quand savoir que l'un s'est produit ne change rien aux chances de l'autre. En formule :
 
-$$P(A \cap B) = P(A)\,P(B)$$
+$$P(A \cap B) = P(A) \cdot P(B)$$
 
 <details>
 <summary>Exemple : une pièce et un dé (indépendants), puis un seul dé (pas indépendants)</summary>
 
-Une pièce et un dé : « pile » et « le dé donne 6 » sont indépendants, $P(A \cap B) = \frac{1}{12} = \frac{1}{2} \times \frac{1}{6}$. Mais sur **un seul** dé, $A$ = « pair » $= \{2, 4, 6\}$ et $B$ = « au moins 4 » $= \{4, 5, 6\}$ : $A \cap B = \{4, 6\}$, donc $P(A \cap B) = \frac{1}{3}$, alors que $P(A)\,P(B) = \frac{1}{4}$. **Pas** indépendants : savoir que le résultat est au moins 4 rend « pair » plus probable.
+Une pièce et un dé : « pile » et « le dé donne 6 » sont indépendants, $P(A \cap B) = \frac{1}{12} = \frac{1}{2} \times \frac{1}{6}$. Mais sur **un seul** dé, $A$ = « pair » $= \lbrace 2, 4, 6\rbrace$ et $B$ = « au moins 4 » $= \lbrace 4, 5, 6\rbrace$ : $A \cap B = \lbrace 4, 6\rbrace$, donc $P(A \cap B) = \frac{1}{3}$, alors que $P(A) \cdot P(B) = \frac{1}{4}$. **Pas** indépendants : savoir que le résultat est au moins 4 rend « pair » plus probable.
 
 </details>
 
@@ -920,7 +920,7 @@ Une **variable aléatoire** $X$ associe un nombre à chaque issue : le résultat
 
 L'**espérance** $\mathbb{E}[X]$ est la moyenne des valeurs **pondérée par leurs probabilités** (101.1.4) :
 
-$$\mathbb{E}[X] = \sum_{k=1}^{K} x_k\,p_k$$
+$$\mathbb{E}[X] = \sum_{k=1}^{K} x_k \cdot p_k$$
 
 > ✋ **Arrête-toi — l'espérance d'un dé** — Quelle est l'espérance du résultat d'un dé équilibré ? Est-ce une valeur que le dé peut donner ?
 > Écris ta réponse avant de lire la suite.
@@ -933,7 +933,7 @@ $$\mathbb{E}[X] = \sum_{k=1}^{K} x_k\,p_k$$
 
 Un jeu où l'on gagne 10 € avec probabilité 0,1 et où l'on perd 1 € sinon : $\mathbb{E}[X] = 10 \times 0{,}1 - 1 \times 0{,}9 = 0{,}1$ € par partie, en moyenne sur beaucoup de parties.
 
-L'espérance est **linéaire** : $\mathbb{E}[aX + b] = a\,\mathbb{E}[X] + b$ (démontré en 0B.28) ; on admet aussi que $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$ **toujours**, même quand $X$ et $Y$ sont liées.
+L'espérance est **linéaire** : $\mathbb{E}[aX + b] = a \cdot \mathbb{E}[X] + b$ (démontré en 0B.28) ; on admet aussi que $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$ **toujours**, même quand $X$ et $Y$ sont liées.
 
 **En ML**, la loss est l'espérance de l'erreur sur les données, estimée par la moyenne sur un échantillon (101.7.5, ch. 2 et 8) ; en apprentissage par renforcement, on maximise une récompense espérée (ch. 26).
 
@@ -945,7 +945,7 @@ $$\mathrm{Var}(X) = \mathbb{E}\left[(X - \mathbb{E}[X])^2\right] = \mathbb{E}[X^
 
 La deuxième formule (démontrée en 0B.28) est souvent plus rapide. Pour un dé : $\mathbb{E}[X^2] = \frac{91}{6}$, donc $\mathrm{Var}(X) = \frac{91}{6} - 3{,}5^2 = \frac{35}{12} \approx 2{,}92$ et $\sigma \approx 1{,}71$ ; pour le jeu de 101.7.3, $\mathrm{Var}(X) = 10{,}9 - 0{,}01 = 10{,}89$ et $\sigma = 3{,}3$ €.
 
-Une règle utile : $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$. Ajouter une constante ne change pas la dispersion ; multiplier par $a$ multiplie l'écart-type par $|a|$.
+Une règle utile : $\mathrm{Var}(aX + b) = a^2\ \mathrm{Var}(X)$. Ajouter une constante ne change pas la dispersion ; multiplier par $a$ multiplie l'écart-type par $|a|$.
 
 **En ML** : standardiser une colonne (0A.52), c'est la ramener à une moyenne 0 et un écart-type 1 ; l'écart-type d'un score sur plusieurs graines dit si une amélioration est réelle (ch. 8).
 
@@ -999,7 +999,7 @@ Les ⚠️ de la fiche, réunis en un tableau à relire avant le checkpoint.
 | aller dans le sens du gradient pour minimiser | $\mathbf{x} + \eta \nabla f$ | on **soustrait** : $\mathbf{x} - \eta \nabla f$ |
 | une seule branche de la chaîne | $\frac{dz}{dx} = \frac{\partial z}{\partial u}\frac{du}{dx}$ seulement | additionner **tous** les chemins |
 | incompatibles = indépendants | | deux événements incompatibles (non impossibles) sont dépendants |
-| $\mathrm{Var}(aX) = a\,\mathrm{Var}(X)$ | | $\mathrm{Var}(aX) = a^2\,\mathrm{Var}(X)$ |
+| $\mathrm{Var}(aX) = a\ \mathrm{Var}(X)$ | | $\mathrm{Var}(aX) = a^2\ \mathrm{Var}(X)$ |
 
 </details>
 

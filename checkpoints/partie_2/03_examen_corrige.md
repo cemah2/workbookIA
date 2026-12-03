@@ -18,7 +18,7 @@ Chaque affirmation : **[0,1]** pour le verdict ; **[0,2]** pour une justificatio
 
 **a) Faux** (ch. 7). k-means compare des distances euclidiennes : changer l'échelle d'une feature change les distances, donc les affectations et les centres. Chez les manchots, la masse (en grammes, écart-type d'environ 800) écrase la longueur du bec (en millimètres, écart-type d'environ 5) : sans standardisation, la distance entre deux manchots est presque la seule différence de masse, et les clusters se découpent selon la masse. Standardiser (z-scores, avec les statistiques de l'entraînement) redonne à chaque feature un poids comparable.
 
-**b) Faux** (ch. 7). Le cube central a un côté deux fois plus petit, donc un volume $\left(\frac{1}{2}\right)^{10} = \frac{1}{1\,024}$ fois celui du grand cube : environ **0,1 %** des points y tombent, pas plus de la moitié (0,25 pour ce calcul). En grande dimension, presque tout le volume est loin du centre, dans les couches extérieures et vers les coins ; c'est la même idée que l'écorce de l'orange, $1 - (1 - \varepsilon)^d$.
+**b) Faux** (ch. 7). Le cube central a un côté deux fois plus petit, donc un volume $\left(\frac{1}{2}\right)^{10} = \frac{1}{1\ 024}$ fois celui du grand cube : environ **0,1 %** des points y tombent, pas plus de la moitié (0,25 pour ce calcul). En grande dimension, presque tout le volume est loin du centre, dans les couches extérieures et vers les coins ; c'est la même idée que l'écorce de l'orange, $1 - (1 - \varepsilon)^d$.
 
 **c) Faux** (ch. 8). Le meilleur des 50 scores a été **choisi parce qu'il était le plus haut** : même si les 50 réglages se valaient, le maximum de 50 estimations bruitées dépasse en moyenne leur vraie valeur. C'est le biais d'optimisme de la sélection ; seul un jeu jamais consulté pendant le choix, le test, mesure honnêtement le réglage retenu.
 
@@ -26,9 +26,9 @@ Chaque affirmation : **[0,1]** pour le verdict ; **[0,2]** pour une justificatio
 
 **e) Vrai** (ch. 9). Avec $\lambda = 0$, la solution minimise exactement l'erreur d'entraînement ; augmenter $\lambda$ donne plus de poids à la pénalité, et la solution échange de l'erreur d'entraînement contre des poids plus petits. Cette idée rapporte la moitié de la justification (0,1) : elle compare $\lambda = 0$ à $\lambda > 0$, pas deux valeurs quelconques. Toute la justification (0,2) demande l'argument pour deux valeurs $\lambda_1 < \lambda_2$ : si l'optimum de $\lambda_2$ avait une erreur plus basse, il lui faudrait des poids plus grands (sinon il battrait l'optimum de $\lambda_1$ sur l'objectif de $\lambda_1$), et ces poids plus grands lui coûteraient plus avec $\lambda_2$ qu'avec $\lambda_1$ : une contradiction. La preuve complète, pour $\lambda_1 < \lambda_2$ de minima $w_1$ et $w_2$ : $E(w_1) + \lambda_1 \lVert w_1 \rVert^2 \le E(w_2) + \lambda_1 \lVert w_2 \rVert^2$ et $E(w_2) + \lambda_2 \lVert w_2 \rVert^2 \le E(w_1) + \lambda_2 \lVert w_1 \rVert^2$ ; en les additionnant, $(\lambda_2 - \lambda_1)(\lVert w_2 \rVert^2 - \lVert w_1 \rVert^2) \le 0$, donc $\lVert w_2 \rVert \le \lVert w_1 \rVert$, puis la première inégalité donne $E(w_1) \le E(w_2)$. CP2.6 c) le vérifie sur un exemple (1,9 puis 2,8).
 
-**f) Faux** (ch. 9). $R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2}$ compare l'erreur du modèle à celle de la moyenne $\bar{y}$ du jeu mesuré : il vaut 1 pour un modèle parfait, 0 pour un modèle qui ne fait pas mieux que la moyenne, et il devient **négatif** quand le modèle fait pire. Sur ses données d'entraînement, une régression linéaire avec ordonnée à l'origine ajustée par moindres carrés a un $R^2$ entre 0 et 1 ; sur un jeu de validation, rien ne l'empêche de devenir négatif, par exemple pour un modèle qui surapprend. Contre-exemple : cibles 1, 2, 3 et prédictions 3, 2, 1, soit $\sum (y - \hat{y})^2 = 8$, $\sum (y - \bar{y})^2 = 2$ et $R^2 = 1 - 4 = -3$. Malgré son nom, le $R^2$ n'est pas un carré.
+**f) Faux** (ch. 9). $R^2 = 1 - \frac{\sum_i (y_i - \hat y_i)^2}{\sum_i (y_i - \bar{y})^2}$ compare l'erreur du modèle à celle de la moyenne $\bar{y}$ du jeu mesuré : il vaut 1 pour un modèle parfait, 0 pour un modèle qui ne fait pas mieux que la moyenne, et il devient **négatif** quand le modèle fait pire. Sur ses données d'entraînement, une régression linéaire avec ordonnée à l'origine ajustée par moindres carrés a un $R^2$ entre 0 et 1 ; sur un jeu de validation, rien ne l'empêche de devenir négatif, par exemple pour un modèle qui surapprend. Contre-exemple : cibles 1, 2, 3 et prédictions 3, 2, 1, soit $\sum (y - \hat{y})^2 = 8$, $\sum (y - \bar{y})^2 = 2$ et $R^2 = 1 - 4 = -3$. Malgré son nom, le $R^2$ n'est pas un carré.
 
-**g) Vrai** (ch. 10). Par récurrence : au départ, $(\mathbf{w}, b) = (0, 0)$ dans les deux cas. Si, avant un exemple, les poids avec $\eta = 10$ valent 10 fois ceux avec $\eta = 1$, alors $z$ est multiplié par 10, son signe ne change pas (une somme nulle reste nulle), et le test $y\,z \le 0$ donne la même réponse ; la correction éventuelle, $\eta\,y\,\mathbf{x}$, est elle aussi multipliée par 10. Mêmes erreurs aux mêmes moments, donc mêmes prédictions (0,25 pour ce raisonnement). Attention : c'est faux avec un départ aléatoire (10.17).
+**g) Vrai** (ch. 10). Par récurrence : au départ, $(\mathbf{w}, b) = (0, 0)$ dans les deux cas. Si, avant un exemple, les poids avec $\eta = 10$ valent 10 fois ceux avec $\eta = 1$, alors $z$ est multiplié par 10, son signe ne change pas (une somme nulle reste nulle), et le test $y \cdot z \le 0$ donne la même réponse ; la correction éventuelle, $\eta \cdot y \cdot \mathbf{x}$, est elle aussi multipliée par 10. Mêmes erreurs aux mêmes moments, donc mêmes prédictions (0,25 pour ce raisonnement). Attention : c'est faux avec un départ aléatoire (10.17).
 
 **h) Vrai** (ch. 11). Un raisonnement déductif valide garantit que, si les prémisses sont vraies, la conclusion l'est aussi. Si la conclusion est fausse, les prémisses ne peuvent donc pas être toutes vraies (c'est un *modus tollens*). Exemple : « tous les nombres premiers sont impairs ; 2 est premier ; donc 2 est impair » est valide, sa conclusion est fausse, et sa majeure aussi.
 
@@ -54,12 +54,12 @@ Les distances au carré aux centres de départ $c_1 = P_2 = (3 ; 6)$ et $c_2 = P
 
 | Point | $d^2(\cdot, c_1)$ | $d^2(\cdot, c_2)$ | Cluster |
 |---|---|---|---|
-| $P_1\,(2 ; 6)$ | 1 | 4 | 1 |
-| $P_2\,(3 ; 6)$ | 0 | 1 | 1 |
-| $P_3\,(4 ; 6)$ | 1 | 0 | 2 |
-| $P_4\,(6 ; 4)$ | 9 + 4 = 13 | 4 + 4 = 8 | 2 |
-| $P_5\,(9 ; 5)$ | 36 + 1 = 37 | 25 + 1 = 26 | 2 |
-| $P_6\,(9 ; 6)$ | 36 | 25 | 2 |
+| $P_1 \cdot (2 ; 6)$ | 1 | 4 | 1 |
+| $P_2 \cdot (3 ; 6)$ | 0 | 1 | 1 |
+| $P_3 \cdot (4 ; 6)$ | 1 | 0 | 2 |
+| $P_4 \cdot (6 ; 4)$ | 9 + 4 = 13 | 4 + 4 = 8 | 2 |
+| $P_5 \cdot (9 ; 5)$ | 36 + 1 = 37 | 25 + 1 = 26 | 2 |
+| $P_6 \cdot (9 ; 6)$ | 36 | 25 | 2 |
 
 a) **[0,2]** **[1, 1, 2, 2, 2, 2]**.
 b) **[0,2]** $1 + 0 + 0 + 8 + 26 + 25 =$ **60**.
@@ -77,14 +77,14 @@ j) **[0,2]** « Mauvais » parce que les deux centres de départ sont dans le m�
 
 ## CP2.4 — Densité et écorce ✏️ · 1 point
 
-a) **[0,2]** $\frac{2\,000}{4^3} =$ **31,25** et $\frac{2\,000}{4^6} = \frac{2\,000}{4\,096} \approx$ **0,488** : en dimension 6, il y a deux fois plus de cases que d'échantillons, donc plus de la moitié des cases sont forcément vides (environ 61 % pour des points tirés uniformément, puisque $(1 - 1/4\,096)^{2\,000} \approx 0{,}61$). Une densité est une moyenne, pas une probabilité.
-b) **[0,15]** $n = \rho\,b^d = 2 \times 4^8 = 2 \times 65\,536 =$ **131 072**.
-c) **[0,2]** $\frac{2\,000}{4^8} \approx 0{,}031$ et $\frac{2\,000}{4^9} \approx 0{,}0076$ : **9**.
+a) **[0,2]** $\frac{2\ 000}{4^3} =$ **31,25** et $\frac{2\ 000}{4^6} = \frac{2\ 000}{4\ 096} \approx$ **0,488** : en dimension 6, il y a deux fois plus de cases que d'échantillons, donc plus de la moitié des cases sont forcément vides (environ 61 % pour des points tirés uniformément, puisque $(1 - 1/4\ 096)^{2\ 000} \approx 0{,}61$). Une densité est une moyenne, pas une probabilité.
+b) **[0,15]** $n = \rho \cdot b^d = 2 \times 4^8 = 2 \times 65\ 536 =$ **131 072**.
+c) **[0,2]** $\frac{2\ 000}{4^8} \approx 0{,}031$ et $\frac{2\ 000}{4^9} \approx 0{,}0076$ : **9**.
 d) **[0,15]** La boule intérieure, de rayon 0,9, garde $0{,}9^9 \approx 0{,}387$ du volume ; la peau a le reste : $1 - 0{,}9^9 \approx$ **0,613**.
 e) **[0,15]** Il faut $0{,}9^d < 0{,}1$, soit $d > \frac{\ln 0{,}1}{\ln 0{,}9} \approx 21{,}9$ : en dimension 21, la boule intérieure garde encore $0{,}9^{21} \approx 0{,}109$ du volume ; en dimension **22**, $0{,}9^{22} \approx 0{,}098$.
 f) **[0,15]** $1 - 0{,}95^{30} \approx 1 - 0{,}215 =$ **0,785** : plus des trois quarts du volume sont dans une peau de 5 % du rayon.
 
-**Erreurs fréquentes** : $b \times d$ cases au lieu de $b^d$ ; $0{,}9^d$ ou $0{,}95^{30}$, la part du volume à l'intérieur, donnée pour la peau ; $1 - 0{,}1\,d$ au lieu de $1 - 0{,}9^d$ (les rayons se multiplient, ils ne s'additionnent pas) ; en e), la dimension 21, où la peau n'a pas encore 90 % du volume.
+**Erreurs fréquentes** : $b \times d$ cases au lieu de $b^d$ ; $0{,}9^d$ ou $0{,}95^{30}$, la part du volume à l'intérieur, donnée pour la peau ; $1 - 0{,}1 \cdot d$ au lieu de $1 - 0{,}9^d$ (les rayons se multiplient, ils ne s'additionnent pas) ; en e), la dimension 21, où la peau n'a pas encore 90 % du volume.
 **Remédiation** : 7.4, 7.Q9, 7.Q11, 7.20 ; fiche du ch. 7, §7.6.1 (« tout est dans l'écorce »).
 
 ## CP2.5 — Plan d'évaluation ✏️ · 1,5 point
@@ -93,7 +93,7 @@ a) **[0,15]** $\lceil 0{,}2 \times 333 \rceil = \lceil 66{,}6 \rceil =$ **67** ;
 b) **[0,2]** $266 = 5 \times 53 + 1$ : le premier fold reçoit un manchot de plus, **[54, 53, 53, 53, 53]**.
 c) **[0,2]** $3 \times 5 = 15$ réglages, 5 entraînements chacun, plus le réentraînement final : $15 \times 5 + 1 =$ **76**.
 d) **[0,2]** Chaque tour extérieur refait toute la recherche de c) : $5 \times 76 =$ **380**, sans la recherche finale qui produirait le modèle livré (elle ajouterait 76 entraînements, 456 en tout). Le prix d'une estimation honnête de toute la procédure.
-e) **[0,25]** $\mathrm{SE} = \sqrt{0{,}94 \times 0{,}06 / 67} \approx 0{,}0290$, et $1{,}96 \times 0{,}0290 \approx 0{,}0569$ : **[0,029 ; 0,057]**. L'intervalle va d'environ 0,883 à 0,997 : sur 67 manchots, 0,94 n'est connu qu'à ±6 points près. La formule $\hat{p} \pm 1{,}96\,\mathrm{SE}$ est grossière avec si peu d'erreurs (environ 4) : d'autres intervalles (celui de Wilson, par exemple) sont plus justes, mais l'ordre de grandeur est le bon.
+e) **[0,25]** $\mathrm{SE} = \sqrt{0{,}94 \times 0{,}06 / 67} \approx 0{,}0290$, et $1{,}96 \times 0{,}0290 \approx 0{,}0569$ : **[0,029 ; 0,057]**. L'intervalle va d'environ 0,883 à 0,997 : sur 67 manchots, 0,94 n'est connu qu'à ±6 points près. La formule $\hat{p} \pm 1{,}96\ \mathrm{SE}$ est grossière avec si peu d'erreurs (environ 4) : d'autres intervalles (celui de Wilson, par exemple) sont plus justes, mais l'ordre de grandeur est le bon.
 f) **[0,5]** (0,1 par protocole bien classé) Fuites : **1, 2 et 5**.
 - **1** : la moyenne des masses connues contient celles des futurs manchots de test ; le prétraitement a vu le test avant le découpage (une petite fuite, mais une fuite).
 - **2** : la standardisation a vu les manchots des folds de validation : la validation croisée est (un peu) optimiste. Le test reste propre, puisqu'il est hors de ce calcul.
@@ -106,20 +106,20 @@ f) **[0,5]** (0,1 par protocole bien classé) Fuites : **1, 2 et 5**.
 
 ## CP2.6 — Ridge en dimension 1 ∂ · 2 points
 
-1. **[0,25]** $\frac{\partial L}{\partial b} = -2 \sum_i (y_i - w\,x_i - b) = 0 \iff \sum_i y_i - w \sum_i x_i - n\,b = 0 \iff b = \bar{y} - w\,\bar{x}$.
+1. **[0,25]** $\frac{\partial L}{\partial b} = -2 \sum_i (y_i - w \cdot x_i - b) = 0 \iff \sum_i y_i - w \sum_i x_i - n \cdot b = 0 \iff b = \bar{y} - w \cdot \bar{x}$.
 
-2. **[0,35]** Avec $b = \bar{y} - w\,\bar{x}$, chaque résidu s'écrit $y_i - w\,x_i - b = (y_i - \bar{y}) - w\,(x_i - \bar{x})$ (0,1). Donc
-$$L(w) = \sum_i \big((y_i - \bar{y}) - w\,(x_i - \bar{x})\big)^2 + \lambda\,w^2 = S_{yy} - 2\,w\,S_{xy} + w^2\,(S_{xx} + \lambda),$$
-avec $S_{yy} = \sum_i (y_i - \bar{y})^2$. $L'(w) = -2\,S_{xy} + 2\,w\,(S_{xx} + \lambda) = 0 \iff w^* = \frac{S_{xy}}{S_{xx} + \lambda}$ (0,15). $L''(w) = 2\,(S_{xx} + \lambda) > 0$ dès que les $x_i$ ne sont pas tous égaux (ou que $\lambda > 0$) : une parabole tournée vers le haut, donc un minimum (0,1).
+2. **[0,35]** Avec $b = \bar{y} - w \cdot \bar{x}$, chaque résidu s'écrit $y_i - w \cdot x_i - b = (y_i - \bar{y}) - w \cdot (x_i - \bar{x})$ (0,1). Donc
+$$L(w) = \sum_i \big((y_i - \bar{y}) - w \cdot (x_i - \bar{x})\big)^2 + \lambda \cdot w^2 = S_{yy} - 2 \cdot w \cdot S_{xy} + w^2 \cdot (S_{xx} + \lambda),$$
+avec $S_{yy} = \sum_i (y_i - \bar{y})^2$. $L'(w) = -2 \cdot S_{xy} + 2 \cdot w \cdot (S_{xx} + \lambda) = 0 \iff w^\ast = \frac{S_{xy}}{S_{xx} + \lambda}$ (0,15). $L''(w) = 2 \cdot (S_{xx} + \lambda) > 0$ dès que les $x_i$ ne sont pas tous égaux (ou que $\lambda > 0$) : une parabole tournée vers le haut, donc un minimum (0,1).
 
-3. **[0,25]** $w^* = \frac{S_{xx}}{S_{xx} + \lambda}\,w_{\text{MC}}$ : la pente des moindres carrés multipliée par un facteur de **rétrécissement** compris entre 0 et 1, égal à 1 pour $\lambda = 0$ (0,1). Quand $\lambda \to +\infty$, $w^* \to 0$ et $b \to \bar{y}$ : le modèle prédit la **moyenne** $\bar{y}$ pour tout $x$ (0,1), pas 0, parce que $b$ n'est pas pénalisé : la pénalité aplatit la droite sans toucher à son niveau (0,05).
+3. **[0,25]** $w^\ast = \frac{S_{xx}}{S_{xx} + \lambda} \cdot w_{\text{MC}}$ : la pente des moindres carrés multipliée par un facteur de **rétrécissement** compris entre 0 et 1, égal à 1 pour $\lambda = 0$ (0,1). Quand $\lambda \to +\infty$, $w^\ast \to 0$ et $b \to \bar{y}$ : le modèle prédit la **moyenne** $\bar{y}$ pour tout $x$ (0,1), pas 0, parce que $b$ n'est pas pénalisé : la pénalité aplatit la droite sans toucher à son niveau (0,05).
 
 Données : $\bar{x} = 3$, $\bar{y} = 4$, écarts de $x$ : −2, −1, 0, 1, 2 ; écarts de $y$ : −2, −1, 1, 0, 2. $S_{xx} = 10$, $S_{xy} = 4 + 1 + 0 + 0 + 4 = 9$, $S_{yy} = 10$.
 
-a) **[0,2]** $w^* = \frac{9}{10} = 0{,}9$ et $b = 4 - 0{,}9 \times 3 = 1{,}3$ : **[0,9 ; 1,3]**.
-b) **[0,2]** $w^* = \frac{9}{15} = 0{,}6$ et $b = 4 - 0{,}6 \times 3 = 2{,}2$ : **[0,6 ; 2,2]**.
-c) **[0,25]** $\lambda = 0$ : prédictions 2,2 ; 3,1 ; 4,0 ; 4,9 ; 5,8, résidus −0,2 ; −0,1 ; 1 ; −0,9 ; 0,2, somme des carrés **1,9**. $\lambda = 5$ : prédictions 2,8 ; 3,4 ; 4,0 ; 4,6 ; 5,2, résidus −0,8 ; −0,4 ; 1 ; −0,6 ; 0,8, somme **2,8**. Plus court : $S_{yy} - 2\,w\,S_{xy} + w^2 S_{xx}$, soit $10 - 16{,}2 + 8{,}1$ et $10 - 10{,}8 + 3{,}6$. Réponse : **[1,9 ; 2,8]**.
-d) **[0,3]** Avec $x' = 10\,x$ : $\bar{x}' = 30$, $S_{x'x'} = 100\,S_{xx} = 1\,000$, $S_{x'y} = 10\,S_{xy} = 90$. $w' = \frac{90}{1\,005} \approx 0{,}08955$ et $b' = 4 - 30\,w' \approx 1{,}3134$ ; pour $x' = 50$ : $1{,}3134 + 50 \times 0{,}08955 \approx$ **5,791** (0,15). Le modèle de b) prédit $2{,}2 + 0{,}6 \times 5 = 5{,}2$ pour ce même point, et la droite des moindres carrés 5,8 : dans la nouvelle unité, $\lambda = 5$ ne rétrécit presque plus rien (facteur $\frac{1\,000}{1\,005} \approx 0{,}995$, contre $\frac{10}{15} \approx 0{,}67$ avant). Le même $\lambda$ n'a pas la même force selon l'unité des features (0,1) : on **standardise** les features avant Ridge, avec la moyenne et l'écart-type de l'entraînement, pour que la pénalité traite toutes les features de la même façon (0,05).
+a) **[0,2]** $w^\ast = \frac{9}{10} = 0{,}9$ et $b = 4 - 0{,}9 \times 3 = 1{,}3$ : **[0,9 ; 1,3]**.
+b) **[0,2]** $w^\ast = \frac{9}{15} = 0{,}6$ et $b = 4 - 0{,}6 \times 3 = 2{,}2$ : **[0,6 ; 2,2]**.
+c) **[0,25]** $\lambda = 0$ : prédictions 2,2 ; 3,1 ; 4,0 ; 4,9 ; 5,8, résidus −0,2 ; −0,1 ; 1 ; −0,9 ; 0,2, somme des carrés **1,9**. $\lambda = 5$ : prédictions 2,8 ; 3,4 ; 4,0 ; 4,6 ; 5,2, résidus −0,8 ; −0,4 ; 1 ; −0,6 ; 0,8, somme **2,8**. Plus court : $S_{yy} - 2 \cdot w \cdot S_{xy} + w^2 S_{xx}$, soit $10 - 16{,}2 + 8{,}1$ et $10 - 10{,}8 + 3{,}6$. Réponse : **[1,9 ; 2,8]**.
+d) **[0,3]** Avec $x' = 10 \cdot x$ : $\bar{x}' = 30$, $S_{x'x'} = 100 \cdot S_{xx} = 1\ 000$, $S_{x'y} = 10 \cdot S_{xy} = 90$. $w' = \frac{90}{1\ 005} \approx 0{,}08955$ et $b' = 4 - 30 \cdot w' \approx 1{,}3134$ ; pour $x' = 50$ : $1{,}3134 + 50 \times 0{,}08955 \approx$ **5,791** (0,15). Le modèle de b) prédit $2{,}2 + 0{,}6 \times 5 = 5{,}2$ pour ce même point, et la droite des moindres carrés 5,8 : dans la nouvelle unité, $\lambda = 5$ ne rétrécit presque plus rien (facteur $\frac{1\ 000}{1\ 005} \approx 0{,}995$, contre $\frac{10}{15} \approx 0{,}67$ avant). Le même $\lambda$ n'a pas la même force selon l'unité des features (0,1) : on **standardise** les features avant Ridge, avec la moyenne et l'écart-type de l'entraînement, pour que la pénalité traite toutes les features de la même façon (0,05).
 e) **[0,2]** Non. L'erreur d'entraînement est la plus petite pour $\lambda = 0$ (c : 1,9 < 2,8) : minimiser l'erreur d'entraînement choisirait toujours $\lambda = 0$, sans régularisation (0,1). $\lambda$ est un hyperparamètre : on le choisit sur une validation ou par validation croisée, en général sur une grille logarithmique, puis on évalue une fois sur le test (0,1).
 
 **Erreurs fréquentes** : dériver en oubliant le facteur 2 ou le signe ; garder $b = 1{,}3$ en b) alors que $b$ dépend de $w$ ; utiliser $\sum x_i y_i$ et $\sum x_i^2$ (non centrés) avec une ordonnée à l'origine ; ajouter la pénalité à la somme des carrés des résidus en c).
@@ -236,7 +236,7 @@ def incremental_estimates(rewards, step=None):
     return estimates
 ```
 
-Barème : le départ à 0 (0,05) ; le pas $1/n$ ou constant (0,1) ; la mise à jour $Q \leftarrow Q + a\,(R - Q)$ (0,1) ; une estimation par récompense (0,05).
+Barème : le départ à 0 (0,05) ; le pas $1/n$ ou constant (0,1) ; la mise à jour $Q \leftarrow Q + a \cdot (R - Q)$ (0,1) ; une estimation par récompense (0,05).
 
 c) **[0,2]** Estimations successives : 0,25 ; 0,1875 ; 0,1406 ; 0,3555 ; 0,5166 ; 0,6375 ; 0,4781 ; **0,6086**. La moyenne exacte vaut 0,625 : avec un pas constant, la dernière récompense pèse 0,25, la première seulement $0{,}25 \times 0{,}75^7 \approx 0{,}033$ (une moyenne à oubli exponentiel).
 
@@ -256,7 +256,7 @@ c) **[0,2]** Estimations successives : 0,25 ; 0,1875 ; 0,1406 ; 0,3555 ; 0,5166 
 
 a) **[0,3]** TP = 120 ; FP = 160 − 120 = 40 ; FN = 150 − 120 = 30 ; TN = 1 000 − 120 − 40 − 30 = 810 : **[120, 40, 30, 810]**.
 b) **[0,4]** precision $= \frac{120}{160} = 0{,}75$ ; recall $= \frac{120}{150} = 0{,}8$ ; $F_1 = \frac{2 \times 0{,}75 \times 0{,}8}{0{,}75 + 0{,}8} = \frac{1{,}2}{1{,}55} \approx 0{,}774$ : **[0,75 ; 0,8 ; 0,774]**.
-c) **[0,1]** $\frac{120 + 810}{1\,000} =$ **0,93**.
+c) **[0,1]** $\frac{120 + 810}{1\ 000} =$ **0,93**.
 d) **[0,5]** Taux de faux positifs : $\frac{40}{850} \approx 0{,}0471$ (0,1). $P(\text{signalé}) = 0{,}8 \times 0{,}4 + 0{,}0471 \times 0{,}6 = 0{,}32 + 0{,}0282 = 0{,}3482$ (0,2). $P(\text{spam} \mid \text{signalé}) = \frac{0{,}32}{0{,}3482} \approx$ **0,919** (0,2). Même filtre, même recall, même taux de faux positifs : la precision passe de 0,75 à 0,919 parce que les spams sont plus fréquents. La precision dépend de la prévalence.
 e) **[0,35]** $p = (0{,}75 ; 0{,}25)$ : $H = 0{,}75 \times 0{,}415 + 0{,}25 \times 2 \approx 0{,}311 + 0{,}5 =$ **0,811** bit.
 f) **[0,35]** $p = (0{,}5 ; 0{,}25 ; 0{,}25)$ : $H = 0{,}5 \times 1 + 0{,}25 \times 2 + 0{,}25 \times 2 =$ **1,5** bit (0,25). Le premier cluster est le plus pur : son entropie est la plus basse (0,1). Pour trois espèces, l'entropie ne dépasse jamais $\log_2 3 \approx 1{,}585$ bit.

@@ -166,7 +166,7 @@ Une moyenne pèse chaque requête ; le p95 est la valeur sous laquelle tombent 9
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\frac{900 \times 10 + 100 \times 200}{1\,000} = 29$ ms. Pour b), triées, quelle valeur occupe la position $0{,}95 \times 999$ ? Pour c), imagine un service où toutes les requêtes ont la même durée. Pour d), calcule $60 \times 0{,}150$. Pour e), calcule $64 / 0{,}4$. Pour f), que gagne-t-on et que paie-t-on en groupant ?
+a) $\frac{900 \times 10 + 100 \times 200}{1\ 000} = 29$ ms. Pour b), triées, quelle valeur occupe la position $0{,}95 \times 999$ ? Pour c), imagine un service où toutes les requêtes ont la même durée. Pour d), calcule $60 \times 0{,}150$. Pour e), calcule $64 / 0{,}4$. Pour f), que gagne-t-on et que paie-t-on en groupant ?
 
 </details>
 
@@ -277,12 +277,12 @@ Relis le rappel maths « précision réduite et taille d'un modèle » et « La 
 </details>
 <details><summary>Indice 2</summary>
 
-Taille $= N \times$ octets par paramètre : 4 en float32, 2 en bfloat16, 1 en int8. Mo : divise par $10^6$ ; Mio : par $2^{20} = 1\,048\,576$. La quantification dynamique ne touche que les matrices des couches listées. Au chargement naïf, deux copies des poids coexistent. Un `state_dict` contient les paramètres **et** les buffers, chacun avec la taille de son type.
+Taille $= N \times$ octets par paramètre : 4 en float32, 2 en bfloat16, 1 en int8. Mo : divise par $10^6$ ; Mio : par $2^{20} = 1\ 048\ 576$. La quantification dynamique ne touche que les matrices des couches listées. Au chargement naïf, deux copies des poids coexistent. Un `state_dict` contient les paramètres **et** les buffers, chacun avec la taille de son type.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $4 \times 28\,589\,128 = 114\,356\,512$ octets, soit **114,4** Mo. Pour b), divise les mêmes octets par $1\,048\,576$. Pour c) et d), refais a) avec 2 puis 1 octet. Pour e), calcule $26\,646\,528 \times 1 + (28\,589\,128 - 26\,646\,528) \times 4$. Pour f), divise a) par e). Pour g), deux copies de b). Pour h), compte $4 \times (72\,954 + 2 \times (16 + 16 + 32 + 32 + 64 + 64))$ puis ajoute $6 \times 8$. Pour i), retire h) de la taille du fichier. Pour j), calcule $100 \times 650 / 72\,954$.
+a) $4 \times 28\ 589\ 128 = 114\ 356\ 512$ octets, soit **114,4** Mo. Pour b), divise les mêmes octets par $1\ 048\ 576$. Pour c) et d), refais a) avec 2 puis 1 octet. Pour e), calcule $26\ 646\ 528 \times 1 + (28\ 589\ 128 - 26\ 646\ 528) \times 4$. Pour f), divise a) par e). Pour g), deux copies de b). Pour h), compte $4 \times (72\ 954 + 2 \times (16 + 16 + 32 + 32 + 64 + 64))$ puis ajoute $6 \times 8$. Pour i), retire h) de la taille du fichier. Pour j), calcule $100 \times 650 / 72\ 954$.
 
 </details>
 
@@ -318,7 +318,7 @@ Trie les vingt mesures, numérotées de 0 à 19. Le percentile $q$ est en positi
 </details>
 <details><summary>Indice 3</summary>
 
-a) La somme des vingt mesures vaut 455,8 ms, d'où une moyenne de $455{,}8/20 =$ **22,79** ms. Pour b), $h = 0{,}5 \times 19 = 9{,}5$ : la moitié du chemin entre les mesures triées de rangs 9 et 10. Pour c), $h = 0{,}95 \times 19 = 18{,}05$ : rangs 18 et 19. Pour d), compte les mesures au-dessus de a). Pour e), $1\,000 / \text{p50}$. Pour f), $32 \times 1\,000 / 118$. Pour g), f)/e). Pour h), $118/32$. Pour i), compare le p95 du batch de 32 à 100 ms. Pour j), $1 - 0{,}95^8$.
+a) La somme des vingt mesures vaut 455,8 ms, d'où une moyenne de $455{,}8/20 =$ **22,79** ms. Pour b), $h = 0{,}5 \times 19 = 9{,}5$ : la moitié du chemin entre les mesures triées de rangs 9 et 10. Pour c), $h = 0{,}95 \times 19 = 18{,}05$ : rangs 18 et 19. Pour d), compte les mesures au-dessus de a). Pour e), $1\ 000 / \text{p50}$. Pour f), $32 \times 1\ 000 / 118$. Pour g), f)/e). Pour h), $118/32$. Pour i), compare le p95 du batch de 32 à 100 ms. Pour j), $1 - 0{,}95^8$.
 
 </details>
 
@@ -331,7 +331,7 @@ Relis « L'indice de stabilité de population (PSI) », son exemple et « Les se
 </details>
 <details><summary>Indice 2</summary>
 
-Parts de la production : chaque compte divisé par 200. Contribution de $I_k$ : $(p_k - 0{,}25)\ln\frac{p_k}{0{,}25}$, positive ou nulle. Le PSI est leur somme ; il vaut aussi $D_{\text{KL}}(p\,\|\,q) + D_{\text{KL}}(q\,\|\,p)$. Pour la semaine 3, ajoute $\varepsilon$ à toutes les parts, $p_k$ comme $q_k$, avant de calculer.
+Parts de la production : chaque compte divisé par 200. Contribution de $I_k$ : $(p_k - 0{,}25)\ln\frac{p_k}{0{,}25}$, positive ou nulle. Le PSI est leur somme ; il vaut aussi $D_{\text{KL}}(p \parallel q) + D_{\text{KL}}(q \parallel p)$. Pour la semaine 3, ajoute $\varepsilon$ à toutes les parts, $p_k$ comme $q_k$, avant de calculer.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -349,12 +349,12 @@ Relis « En ligne ou par batches, et une API HTTP » et la loi de Little (§207.
 </details>
 <details><summary>Indice 2</summary>
 
-Cœurs occupés $=$ requêtes par seconde $\times$ temps de CPU par requête (en secondes) ; avec la règle des 60 %, divise par 0,6 et arrondis au-dessus. Requêtes en cours : $L = \lambda W$. En 10 ms, il arrive $\lambda \times 0{,}01$ requêtes. Avec un batch de $b$, le temps de CPU par requête vaut $\frac{2{,}7 + 1{,}33\,b}{b} + 3$ ms. Coût $=$ machines $\times$ prix horaire $\times$ 730.
+Cœurs occupés $=$ requêtes par seconde $\times$ temps de CPU par requête (en secondes) ; avec la règle des 60 %, divise par 0,6 et arrondis au-dessus. Requêtes en cours : $L = \lambda W$. En 10 ms, il arrive $\lambda \times 0{,}01$ requêtes. Avec un batch de $b$, le temps de CPU par requête vaut $\frac{2{,}7 + 1{,}33 \cdot b}{b} + 3$ ms. Coût $=$ machines $\times$ prix horaire $\times$ 730.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $4 + 3 = 7$ ms par requête ; à 100 requêtes par seconde, $100 \times 0{,}007 = 0{,}7$ cœur occupé ; divise par 0,6 et arrondis ; refais au pic. Pour 2, $100 \times 0{,}030$ et $300 \times 0{,}060$. Pour 3, $100 \times 0{,}01$ et $300 \times 0{,}01$ requêtes, puis le temps de CPU par requête avec ce $b$. Pour 4, divise les cœurs nécessaires par 4, ajoute une machine, multiplie par $0{,}15$ à $0{,}25 \times 730$. Pour 5, refais 1 et 3 avec $40 + 3$ ms et $\frac{27 + 13{,}3\,b}{b} + 3$, ajoute une machine de redondance à chaque flotte, puis compare $730 \times$ le prix horaire des deux solutions, et le nombre d'images qu'arrive à réunir un GPU en 10 ms. Pour 6, compare la part fixe de 3 ms à la part du modèle.
+1. $4 + 3 = 7$ ms par requête ; à 100 requêtes par seconde, $100 \times 0{,}007 = 0{,}7$ cœur occupé ; divise par 0,6 et arrondis ; refais au pic. Pour 2, $100 \times 0{,}030$ et $300 \times 0{,}060$. Pour 3, $100 \times 0{,}01$ et $300 \times 0{,}01$ requêtes, puis le temps de CPU par requête avec ce $b$. Pour 4, divise les cœurs nécessaires par 4, ajoute une machine, multiplie par $0{,}15$ à $0{,}25 \times 730$. Pour 5, refais 1 et 3 avec $40 + 3$ ms et $\frac{27 + 13{,}3 \cdot b}{b} + 3$, ajoute une machine de redondance à chaque flotte, puis compare $730 \times$ le prix horaire des deux solutions, et le nombre d'images qu'arrive à réunir un GPU en 10 ms. Pour 6, compare la part fixe de 3 ms à la part du modèle.
 
 </details>
 
@@ -711,7 +711,7 @@ Relis 207.5 : `new_run_id` et `log_run` y sont entiers. Le travail est dans `cli
 
 <details><summary>Indice 1</summary>
 
-Un bon test de ML est un cas où **tu sais la réponse sans le code** : une image toute blanche prétraitée vaut $(1 - \text{mean}_c)/\text{std}_c$ dans chaque canal ; le fichier de données a 2 000 images `uint8` ; aucune image de validation n'a l'empreinte d'une image d'entraînement ; `epochs=0` doit être refusé. Pour chaque famille de 207.6, écris d'abord la phrase « si le code est juste, alors… », puis l'`assert`.
+Un bon test de ML est un cas où **tu sais la réponse sans le code** : une image toute blanche prétraitée vaut $(1 - \text{mean}_ c)/\text{std}_ c$ dans chaque canal ; le fichier de données a 2 000 images `uint8` ; aucune image de validation n'a l'empreinte d'une image d'entraînement ; `epochs=0` doit être refusé. Pour chaque famille de 207.6, écris d'abord la phrase « si le code est juste, alors… », puis l'`assert`.
 
 </details>
 <details><summary>Indice 2</summary>

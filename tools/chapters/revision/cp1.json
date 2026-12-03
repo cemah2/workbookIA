@@ -263,8 +263,8 @@
    "section": "6.9",
    "source": "rappel:9.R2",
    "kind": "self",
-   "question": "Dans \\( \\mathrm{KL}(p \\,\\|\\, q) \\), qui est p et qui est q quand on entraîne un classifieur ? Pourquoi minimiser la cross-entropy revient-il à minimiser cette divergence ?",
-   "answer": "p : la distribution des données (la cible), q : celle du modèle. \\( H(p, q) = H(p) + \\mathrm{KL}(p \\,\\|\\, q) \\) et \\( H(p) \\) ne dépend pas du modèle : minimiser l'une, c'est minimiser l'autre."
+   "question": "Dans \\( \\mathrm{KL}(p \\parallel q) \\), qui est p et qui est q quand on entraîne un classifieur ? Pourquoi minimiser la cross-entropy revient-il à minimiser cette divergence ?",
+   "answer": "p : la distribution des données (la cible), q : celle du modèle. \\( H(p, q) = H(p) + \\mathrm{KL}(p \\parallel q) \\) et \\( H(p) \\) ne dépend pas du modèle : minimiser l'une, c'est minimiser l'autre."
   },
   {
    "id": "CP1.rev19",

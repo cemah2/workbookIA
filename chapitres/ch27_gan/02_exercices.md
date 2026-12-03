@@ -186,13 +186,13 @@ Dans ta copie : l'exemple du §27.4.4 (chaque coup donne à l'adversaire une mei
 **Objectif :** calculer à la main les losses d'un GAN pour un petit mini-batch, avec la loss minimax et la loss non saturante.
 **Prérequis :** fiche §27.4.3 (encadré 🧮) · ch. 6 (cross-entropy binaire) · **Parcours :** R, M
 
-Un mini-batch de deux vrais et de deux faux. Le discriminateur rend $D(\mathbf{x}_1) = 0{,}8$ et $D(\mathbf{x}_2) = 0{,}6$ sur les vrais, $D(G(\mathbf{z}_1)) = 0{,}3$ et $D(G(\mathbf{z}_2)) = 0{,}1$ sur les faux. Chaque terme est une **moyenne** sur son demi-batch, comme le fait `nn.BCELoss` ; la loss du discriminateur est la **somme** du terme des vrais et du terme des faux (comme dans le tutoriel DCGAN de PyTorch). Toutes les réponses à 3 décimales.
+Un mini-batch de deux vrais et de deux faux. Le discriminateur rend $D(\mathbf x_1) = 0{,}8$ et $D(\mathbf x_2) = 0{,}6$ sur les vrais, $D(G(\mathbf z_1)) = 0{,}3$ et $D(G(\mathbf z_2)) = 0{,}1$ sur les faux. Chaque terme est une **moyenne** sur son demi-batch, comme le fait `nn.BCELoss` ; la loss du discriminateur est la **somme** du terme des vrais et du terme des faux (comme dans le tutoriel DCGAN de PyTorch). Toutes les réponses à 3 décimales.
 
-a) Le terme des vrais, $-\frac{1}{2}\left[\ln D(\mathbf{x}_1) + \ln D(\mathbf{x}_2)\right]$.
-b) Le terme des faux, $-\frac{1}{2}\left[\ln(1 - D(G(\mathbf{z}_1))) + \ln(1 - D(G(\mathbf{z}_2)))\right]$.
+a) Le terme des vrais, $-\frac{1}{2}\left[\ln D(\mathbf x_1) + \ln D(\mathbf x_2)\right]$.
+b) Le terme des faux, $-\frac{1}{2}\left[\ln(1 - D(G(\mathbf z_1))) + \ln(1 - D(G(\mathbf z_2)))\right]$.
 c) La loss du discriminateur $L_D$.
-d) La loss **non saturante** du générateur, $-\frac{1}{2}\left[\ln D(G(\mathbf{z}_1)) + \ln D(G(\mathbf{z}_2))\right]$.
-e) La quantité que le générateur minimise dans la version **minimax**, $\frac{1}{2}\left[\ln(1 - D(G(\mathbf{z}_1))) + \ln(1 - D(G(\mathbf{z}_2)))\right]$.
+d) La loss **non saturante** du générateur, $-\frac{1}{2}\left[\ln D(G(\mathbf z_1)) + \ln D(G(\mathbf z_2))\right]$.
+e) La quantité que le générateur minimise dans la version **minimax**, $\frac{1}{2}\left[\ln(1 - D(G(\mathbf z_1))) + \ln(1 - D(G(\mathbf z_2)))\right]$.
 f) La part des quatre échantillons bien classés par le discriminateur, au seuil 0,5.
 
 Dans ta copie : lequel des deux faux pèse le plus dans d) ? Et dans e) ? Lequel des deux devrait pourtant faire le plus progresser le générateur ?
@@ -217,11 +217,11 @@ Dans ta copie : un discriminateur qui répondrait toujours $0{,}607$ aurait-il u
 
 On fixe le générateur, donc la densité $p_g$. Réponds dans ta copie.
 
-1. Écris $V(D, G)$ comme **une seule** intégrale sur $\mathbf{x}$, en remplaçant $\mathbb{E}_{\mathbf{z}}[\ln(1 - D(G(\mathbf{z})))]$ par une espérance sous $p_g$.
-2. Pour un $\mathbf{x}$ fixé, on pose $a = p_{\text{data}}(\mathbf{x}) > 0$, $b = p_g(\mathbf{x}) > 0$ et $y = D(\mathbf{x}) \in\, ]0, 1[$. Montre que $f(y) = a \ln y + b \ln(1 - y)$ atteint son maximum en $y^* = \frac{a}{a + b}$ (dérivée nulle, puis signe de la dérivée seconde).
-3. Déduis-en $D^*(\mathbf{x})$. Que vaut-il là où $p_g = p_{\text{data}}$ ? Vers quoi tend-il quand $p_g(\mathbf{x})$ tend vers 0 (le générateur ne produit presque rien autour de $\mathbf{x}$) ?
-4. Remplace $D$ par $D^*$ dans $V$, et montre que $V(D^*, G) = -\ln 4 + \mathrm{KL}\!\left(p_{\text{data}} \,\middle\|\, m\right) + \mathrm{KL}\!\left(p_g \,\middle\|\, m\right)$, où $m = \frac{p_{\text{data}} + p_g}{2}$ (fais apparaître $\frac{1}{2}$ au dénominateur de chaque logarithme).
-5. La somme des deux KL vaut $2\,\mathrm{JS}(p_{\text{data}} \,\|\, p_g)$, la **divergence de Jensen-Shannon** promise au ch. 6. Sachant qu'une KL est positive ou nulle, et nulle seulement entre deux distributions égales, quel est le minimum de $V(D^*, G)$ sur les générateurs, et pour quel $p_g$ ?
+1. Écris $V(D, G)$ comme **une seule** intégrale sur $\mathbf{x}$, en remplaçant $\mathbb E_{\mathbf{z}}[\ln(1 - D(G(\mathbf{z})))]$ par une espérance sous $p_g$.
+2. Pour un $\mathbf{x}$ fixé, on pose $a = p_{\text{data}}(\mathbf{x}) > 0$, $b = p_g(\mathbf{x}) > 0$ et $y = D(\mathbf{x}) \in\thinspace ]0, 1[$. Montre que $f(y) = a \ln y + b \ln(1 - y)$ atteint son maximum en $y^\ast = \frac{a}{a + b}$ (dérivée nulle, puis signe de la dérivée seconde).
+3. Déduis-en $D^\ast(\mathbf{x})$. Que vaut-il là où $p_g = p_{\text{data}}$ ? Vers quoi tend-il quand $p_g(\mathbf{x})$ tend vers 0 (le générateur ne produit presque rien autour de $\mathbf{x}$) ?
+4. Remplace $D$ par $D^\ast$ dans $V$, et montre que $V(D^\ast, G) = -\ln 4 + \mathrm{KL}\left(p_{\text{data}} \thinspace\middle\Vert \cdot m\right) + \mathrm{KL}\left(p_g \thinspace\middle\Vert \cdot m\right)$, où $m = \frac{p_{\text{data}} + p_g}{2}$ (fais apparaître $\frac{1}{2}$ au dénominateur de chaque logarithme).
+5. La somme des deux KL vaut $2\ \mathrm{JS}(p_{\text{data}} \parallel p_g)$, la **divergence de Jensen-Shannon** promise au ch. 6. Sachant qu'une KL est positive ou nulle, et nulle seulement entre deux distributions égales, quel est le minimum de $V(D^\ast, G)$ sur les générateurs, et pour quel $p_g$ ?
 6. Relie ce minimum aux valeurs de l'Ex 27.4.
 
 ### Ex 27.6 — Pourquoi log(1 − D(G(z))) sature et pas −log D(G(z)) ∂ ★★★ ⏱️ 30 min

@@ -22,7 +22,7 @@ Pour chaque transformation, demande-toi si l'on peut retrouver **exactement** l'
 </details>
 <details><summary>Indice 3</summary>
 
-a) Écrire un entier en binaire se défait sans erreur (A est sans perte) ; arrondir au degré efface les décimales (B est avec perte). Applique le même test à C, D, E et F. Pour b), relis la définition ; pour c), demande-toi si l'erreur est nulle ; pour d), calcule $2\,400\,000 / 300\,000$ ; pour e), il y a $2^n$ fichiers de $n$ bits et $2^n - 1$ fichiers de moins de $n$ bits (vide compris).
+a) Écrire un entier en binaire se défait sans erreur (A est sans perte) ; arrondir au degré efface les décimales (B est avec perte). Applique le même test à C, D, E et F. Pour b), relis la définition ; pour c), demande-toi si l'erreur est nulle ; pour d), calcule $2\ 400\ 000 / 300\ 000$ ; pour e), il y a $2^n$ fichiers de $n$ bits et $2^n - 1$ fichiers de moins de $n$ bits (vide compris).
 
 </details>
 
@@ -40,7 +40,7 @@ Demande-toi d'où vient chaque algorithme : de règles écrites à partir de la 
 </details>
 <details><summary>Indice 3</summary>
 
-a) JPEG n'est entraîné sur rien : (A) est faux. Cherche, parmi (B), (C) et (D), ce qui décrit des règles conçues d'après la vision humaine. Pour b), demande-toi sur quoi le code a été appris ; pour c), relis la fin du §25.1 (l'autoencodeur n'est pas un concurrent des formats de compression) ; pour d), relis les deux usages du §25.1 ; pour e), calcule $128\,000 \times 180 / 8$, puis exprime-le en millions.
+a) JPEG n'est entraîné sur rien : (A) est faux. Cherche, parmi (B), (C) et (D), ce qui décrit des règles conçues d'après la vision humaine. Pour b), demande-toi sur quoi le code a été appris ; pour c), relis la fin du §25.1 (l'autoencodeur n'est pas un concurrent des formats de compression) ; pour d), relis les deux usages du §25.1 ; pour e), calcule $128\ 000 \times 180 / 8$, puis exprime-le en millions.
 
 </details>
 
@@ -94,7 +94,7 @@ Une image de $64 \times 64$ a $64 \times 64$ pixels ; une couche dense de $n_{in
 </details>
 <details><summary>Indice 3</summary>
 
-a) L'encodeur a $4\,096 \times 10$ poids ; ajoute ceux du décodeur. Pour b), compte un biais par neurone de sortie ; pour c), avec une entrée nulle, seules les sommes de biais restent : relis ce qu'elles contiennent ; pour d), relis ce que la reconstruction parfaite du tigre cachait ; pour e), cherche l'expérience qui distingue un réseau qui mémorise d'un réseau qui comprime.
+a) L'encodeur a $4\ 096 \times 10$ poids ; ajoute ceux du décodeur. Pour b), compte un biais par neurone de sortie ; pour c), avec une entrée nulle, seules les sommes de biais restent : relis ce qu'elles contiennent ; pour d), relis ce que la reconstruction parfaite du tigre cachait ; pour e), cherche l'expérience qui distingue un réseau qui mémorise d'un réseau qui comprime.
 
 </details>
 
@@ -273,12 +273,12 @@ Relis la fiche du ch. 6 (divergence KL).
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathrm{KL}(P \,\|\, Q) = \sum_i p_i \log_2(p_i/q_i)$ en bits ; en nats, on prend le logarithme népérien, ce qui revient à multiplier la valeur en bits par $\ln 2$.
+$\mathrm{KL}(P \parallel Q) = \sum_i p_i \log_2(p_i/q_i)$ en bits ; en nats, on prend le logarithme népérien, ce qui revient à multiplier la valeur en bits par $\ln 2$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le premier terme vaut $0{,}5 \log_2(0{,}5/0{,}25) = 0{,}5$ ; calcule le second, $0{,}5\log_2(0{,}5/0{,}75)$, et additionne. Pour b), calcule $\mathrm{KL}(Q \,\|\, P)$ et compare ; pour c), que vaut $\log 1$ ? ; pour d), relis ce que le ch. 6 dit du signe de la KL ; pour e), multiplie a) par $\ln 2$.
+a) Le premier terme vaut $0{,}5 \log_2(0{,}5/0{,}25) = 0{,}5$ ; calcule le second, $0{,}5\log_2(0{,}5/0{,}75)$, et additionne. Pour b), calcule $\mathrm{KL}(Q \parallel P)$ et compare ; pour c), que vaut $\log 1$ ? ; pour d), relis ce que le ch. 6 dit du signe de la KL ; pour e), multiplie a) par $\ln 2$.
 
 </details>
 
@@ -295,12 +295,12 @@ Relis le comptage des paramètres d'une couche dense (ch. 16).
 </details>
 <details><summary>Indice 2</summary>
 
-Une couche dense de $n_{in}$ vers $n_{out}$ a $(n_{in} + 1)\,n_{out}$ paramètres. L'encodeur et le décodeur ont les mêmes poids en nombre, mais pas les mêmes biais : un biais par neurone de **sortie** de chaque couche.
+Une couche dense de $n_{in}$ vers $n_{out}$ a $(n_{in} + 1) \cdot n_{out}$ paramètres. L'encodeur et le décodeur ont les mêmes poids en nombre, mais pas les mêmes biais : un biais par neurone de **sortie** de chaque couche.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $(784 + 1) \times 20$. Pour b), $(20 + 1) \times 784$ ; pour c), additionne ; pour d), additionne les quatre couches 784 → 512 → 256 → 128 → 20 ; pour e), fais de même pour 20 → 128 → 256 → 512 → 784 et ajoute d) ; pour f), divise 784 par 20 ; pour g), $(10\,000 + 1) \times 20 + (20 + 1) \times 10\,000$.
+a) $(784 + 1) \times 20$. Pour b), $(20 + 1) \times 784$ ; pour c), additionne ; pour d), additionne les quatre couches 784 → 512 → 256 → 128 → 20 ; pour e), fais de même pour 20 → 128 → 256 → 512 → 784 et ajoute d) ; pour f), divise 784 par 20 ; pour g), $(10\ 000 + 1) \times 20 + (20 + 1) \times 10\ 000$.
 
 </details>
 
@@ -318,7 +318,7 @@ Le mélange paramétrique applique $(1 - t)\cdot\text{A} + t\cdot\text{B}$ à ch
 </details>
 <details><summary>Indice 3</summary>
 
-a) $0{,}75 \times (2, 2) + 0{,}25 \times (10, 6) = (1{,}5 + 2{,}5\,;\ 1{,}5 + 1{,}5) = $ `"(4, 3)"`. Pour b) et c), applique la même formule au rayon et à l'intensité ; pour d) et e), détermine d'abord dans quel(s) disque(s) se trouve chaque pixel ; pour f), demande-toi si les deux disques se recouvrent ; pour g), calcule le rayon à $t = 0{,}5$, puis $\pi r^2$ ; pour h), la moyenne de $\pi \times 1^2$ et $\pi \times 4^2$.
+a) $0{,}75 \times (2, 2) + 0{,}25 \times (10, 6) = (1{,}5 + 2{,}5\thinspace;\ 1{,}5 + 1{,}5) =$ `"(4, 3)"`. Pour b) et c), applique la même formule au rayon et à l'intensité ; pour d) et e), détermine d'abord dans quel(s) disque(s) se trouve chaque pixel ; pour f), demande-toi si les deux disques se recouvrent ; pour g), calcule le rayon à $t = 0{,}5$, puis $\pi r^2$ ; pour h), la moyenne de $\pi \times 1^2$ et $\pi \times 4^2$.
 
 </details>
 
@@ -349,7 +349,7 @@ Relis l'encadré 🧮 du §25.7 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-Applique $H_{out} = (H_{in} - 1)\,s - 2p + k + p_{out}$ à chaque convolution transposée, et $\lfloor (H_{in} + 2p - k)/s \rfloor + 1$ à la convolution de f). Pour h), les poids de `ConvTranspose2d(C_in, C_out, k)` ont la forme `(C_in, C_out, k, k)`, et il y a un biais par canal de sortie.
+Applique $H_{out} = (H_{in} - 1) \cdot s - 2p + k + p_{out}$ à chaque convolution transposée, et $\lfloor (H_{in} + 2p - k)/s \rfloor + 1$ à la convolution de f). Pour h), les poids de `ConvTranspose2d(C_in, C_out, k)` ont la forme `(C_in, C_out, k, k)`, et il y a un biais par canal de sortie.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -372,7 +372,7 @@ Dérive $z = \mu + \sigma\varepsilon$ comme une fonction ordinaire, avec $\varep
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\partial z/\partial \mu = 1$ ; fais de même pour $\sigma$, puis multiplie par $\partial\sigma/\partial s$. 2. Multiplie par $g$. 3. Calcule $\sigma = \sqrt{4}$, puis $z$, puis $L$, puis $g = z - y$, puis applique 2. 4. Demande-toi ce qu'est une dérivée quand deux appels avec le même $\mu$ donnent deux nombres différents. 5. $\mathbb{E}[z^2] = \mu^2 + 2\mu\sigma\,\mathbb{E}[\varepsilon] + \sigma^2\mathbb{E}[\varepsilon^2]$ ; puis dérive $(\mu + \sigma\varepsilon)^2$ par rapport à $\mu$ et prends l'espérance.
+1. $\partial z/\partial \mu = 1$ ; fais de même pour $\sigma$, puis multiplie par $\partial\sigma/\partial s$. 2. Multiplie par $g$. 3. Calcule $\sigma = \sqrt{4}$, puis $z$, puis $L$, puis $g = z - y$, puis applique 2. 4. Demande-toi ce qu'est une dérivée quand deux appels avec le même $\mu$ donnent deux nombres différents. 5. $\mathbb{E}[z^2] = \mu^2 + 2\mu\sigma \cdot \mathbb{E}[\varepsilon] + \sigma^2\mathbb{E}[\varepsilon^2]$ ; puis dérive $(\mu + \sigma\varepsilon)^2$ par rapport à $\mu$ et prends l'espérance.
 
 </details>
 
@@ -385,7 +385,7 @@ Relis l'encadré 🧮 sur la norme d'un tirage gaussien, au §25.5.3 de la fiche
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathbb{E}\lVert\mathbf{z}\rVert^2$ est la somme des $\mathbb{E}[z_j^2]$. En dimension 2, utilise $P(\lVert\mathbf{z}\rVert \le r) = 1 - e^{-r^2/2}$. Pour le milieu, la variance de $(a + b)/2$ pour $a$ et $b$ indépendants est $(\text{Var}\,a + \text{Var}\,b)/4$.
+$\mathbb{E}\lVert\mathbf{z}\rVert^2$ est la somme des $\mathbb{E}[z_j^2]$. En dimension 2, utilise $P(\lVert\mathbf{z}\rVert \le r) = 1 - e^{-r^2/2}$. Pour le milieu, la variance de $(a + b)/2$ pour $a$ et $b$ indépendants est $(\text{Var}\ a + \text{Var}\ b)/4$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -408,7 +408,7 @@ Relis l'encadré 🧮 sur la densité et l'espérance d'une gaussienne (§25.9.1
 </details>
 <details><summary>Indice 3</summary>
 
-1–3. $\mathbb{E}_q[\ln q(z)] = -\tfrac{1}{2}\ln(2\pi\sigma^2) - \tfrac{1}{2}$ ; calcule de même $\mathbb{E}_q[\ln p(z)]$ et soustrais. 4. Remplace $\sigma^2$ par $e^s$ et dérive. a) $\tfrac{1}{2}(2^2 + 1 - 1 - \ln 1)$. Pour b) à d) et f), remplace $\mu$ et $\sigma^2$ dans la formule (en c), $\sigma^2 = 0{,}01$) ; pour e), additionne les trois latents ; pour g), évalue la dérivée de 4 en $e^s = 5$ ; pour h), divise d) par $\ln 2$.
+1–3. $\mathbb E_q[\ln q(z)] = -\tfrac{1}{2}\ln(2\pi\sigma^2) - \tfrac{1}{2}$ ; calcule de même $\mathbb E_q[\ln p(z)]$ et soustrais. 4. Remplace $\sigma^2$ par $e^s$ et dérive. a) $\tfrac{1}{2}(2^2 + 1 - 1 - \ln 1)$. Pour b) à d) et f), remplace $\mu$ et $\sigma^2$ dans la formule (en c), $\sigma^2 = 0{,}01$) ; pour e), additionne les trois latents ; pour g), évalue la dérivée de 4 en $e^s = 5$ ; pour h), divise d) par $\ln 2$.
 
 </details>
 
@@ -421,12 +421,12 @@ Relis l'encadré 🧮 « projection orthogonale et ACP » du §25.6 de la fiche,
 </details>
 <details><summary>Indice 2</summary>
 
-Pour un $\mathbf{w}$ unitaire, $\mathbf{x} - (\mathbf{w}^\top\mathbf{x})\mathbf{w}$ est orthogonal à $\mathbf{w}$ : applique Pythagore. Une moyenne de $(\mathbf{w}^\top\mathbf{x}_i)^2$ s'écrit $\mathbf{w}^\top\mathbf{C}\,\mathbf{w}$. Pour 2, écris $\mathbf{w}$ dans la base orthonormée des vecteurs propres. Pour 3, les valeurs propres d'une matrice $2 \times 2$ vérifient $\lambda^2 - \operatorname{tr}\,\lambda + \det = 0$.
+Pour un $\mathbf{w}$ unitaire, $\mathbf{x} - (\mathbf{w}^\top\mathbf{x})\mathbf{w}$ est orthogonal à $\mathbf{w}$ : applique Pythagore. Une moyenne de $(\mathbf{w}^\top\mathbf x_i)^2$ s'écrit $\mathbf{w}^\top\mathbf{C}\mathbf{w}$. Pour 2, écris $\mathbf{w}$ dans la base orthonormée des vecteurs propres. Pour 3, les valeurs propres d'une matrice $2 \times 2$ vérifient $\lambda^2 - \operatorname{tr} \cdot \lambda + \det = 0$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\lVert\mathbf{x} - \hat{\mathbf{x}}\rVert^2 = \lVert\mathbf{x}\rVert^2 - (\mathbf{w}^\top\mathbf{x})^2$ ; prends la moyenne. 2. $\mathbf{w}^\top\mathbf{C}\,\mathbf{w} = \lambda_1 c_1^2 + \lambda_2 c_2^2$ avec $c_1^2 + c_2^2 = 1$ ; majore. 3. $\operatorname{tr} = 7$, $\det = 6$ ; résous, puis cherche un vecteur propre de la plus grande. 4. Calcule $((c\mathbf{a})^\top\mathbf{x})(\mathbf{b}/c)$ ; avec $d$ latents, remplace $c$ par une matrice inversible. 5. Pense à la moyenne pour les biais ; pour le cercle, calcule $\mathbf{C}$, puis pense à un code qui serait l'angle du point.
+1. $\lVert\mathbf{x} - \hat{\mathbf{x}}\rVert^2 = \lVert\mathbf{x}\rVert^2 - (\mathbf{w}^\top\mathbf{x})^2$ ; prends la moyenne. 2. $\mathbf{w}^\top\mathbf{C}\mathbf{w} = \lambda_1 c_1^2 + \lambda_2 c_2^2$ avec $c_1^2 + c_2^2 = 1$ ; majore. 3. $\operatorname{tr} = 7$, $\det = 6$ ; résous, puis cherche un vecteur propre de la plus grande. 4. Calcule $((c\mathbf{a})^\top\mathbf{x})(\mathbf{b}/c)$ ; avec $d$ latents, remplace $c$ par une matrice inversible. 5. Pense à la moyenne pour les biais ; pour le cercle, calcule $\mathbf{C}$, puis pense à un code qui serait l'angle du point.
 
 </details>
 
@@ -444,7 +444,7 @@ Compte en octets : un pixel MNIST en occupe un, un `float32` en occupe quatre. L
 </details>
 <details><summary>Indice 3</summary>
 
-1. $10\,000 \times 784$ octets. 2. $10\,000 \times 20 \times 4$ octets pour les codes, et le nombre de paramètres du décodeur fois 4. 3. Divise 1 par la somme de 2. 4. Résous $784\,N > 80\,N + 4 \times 16\,464$. 5. Pense à la qualité, au temps de calcul, à la dépendance au modèle et à la durée de vie d'une archive.
+1. $10\ 000 \times 784$ octets. 2. $10\ 000 \times 20 \times 4$ octets pour les codes, et le nombre de paramètres du décodeur fois 4. 3. Divise 1 par la somme de 2. 4. Résous $784 \cdot N > 80 \cdot N + 4 \times 16\ 464$. 5. Pense à la qualité, au temps de calcul, à la dépendance au modèle et à la durée de vie d'une archive.
 
 </details>
 
@@ -626,17 +626,17 @@ Commence par « la diffusion fait des dizaines de passes d'un gros réseau », p
 
 <details><summary>Indice 1</summary>
 
-Relis le §25.3 de la fiche, puis suis le chemin d'une entrée dans le réseau : $\mathbf{h} = \text{ReLU}(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1)$, puis $\hat{\mathbf{x}} = \sigma(\mathbf{W}_2\mathbf{h} + \mathbf{b}_2)$.
+Relis le §25.3 de la fiche, puis suis le chemin d'une entrée dans le réseau : $\mathbf{h} = \text{ReLU}(\mathbf W_1\mathbf{x} + \mathbf b_1)$, puis $\hat{\mathbf{x}} = \sigma(\mathbf W_2\mathbf{h} + \mathbf b_2)$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour a), écris $\mathbf{h}$ pour $\mathbf{x} = \mathbf{0}$ : de quels paramètres dépend-il ? Pour b), compare les signes des pixels du T-shirt et de la botte, et ce qu'ils deviennent à travers $\mathbf{W}_1$ et la ReLU. Pour c), pour un $\mathbf{h}$ fixé, quelles valeurs $\sigma(\mathbf{W}_2\mathbf{h})$ peut-il prendre ?
+Pour a), écris $\mathbf{h}$ pour $\mathbf{x} = \mathbf{0}$ : de quels paramètres dépend-il ? Pour b), compare les signes des pixels du T-shirt et de la botte, et ce qu'ils deviennent à travers $\mathbf W_1$ et la ReLU. Pour c), pour un $\mathbf{h}$ fixé, quelles valeurs $\sigma(\mathbf W_2\mathbf{h})$ peut-il prendre ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-L'entraînement a pu ranger l'image à deux endroits : dans les biais de sortie $\mathbf{b}_2$ (elle sortirait alors quelle que soit l'entrée, même noire), ou dans le produit $\mathbf{W}_2\mathbf{h}_{\text{botte}}$ (elle ne sortirait que pour des codes proches de celui de la botte). Écris pour chacune des trois questions ce que donnerait chaque hypothèse, choisis, puis lis la colonne « code nul → botte » : elle dit ce que portent les biais seuls.
+L'entraînement a pu ranger l'image à deux endroits : dans les biais de sortie $\mathbf b_2$ (elle sortirait alors quelle que soit l'entrée, même noire), ou dans le produit $\mathbf W_2\mathbf h_{\text{botte}}$ (elle ne sortirait que pour des codes proches de celui de la botte). Écris pour chacune des trois questions ce que donnerait chaque hypothèse, choisis, puis lis la colonne « code nul → botte » : elle dit ce que portent les biais seuls.
 
 </details>
 
@@ -769,7 +769,7 @@ def noise_mse_19(model, x, scales, seed=0, column=None):
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré slerp du §25.5.3 de la fiche. L'angle entre deux vecteurs vient du produit scalaire : $\cos\Omega = \frac{\mathbf{z}_0 \cdot \mathbf{z}_1}{\lVert\mathbf{z}_0\rVert\,\lVert\mathbf{z}_1\rVert}$.
+Relis l'encadré slerp du §25.5.3 de la fiche. L'angle entre deux vecteurs vient du produit scalaire : $\cos\Omega = \frac{\mathbf z_0 \cdot \mathbf z_1}{\lVert\mathbf z_0\rVert\thinspace\lVert\mathbf z_1\rVert}$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -798,7 +798,7 @@ Trois petites fonctions : un fondu (comme la ligne droite de 25.20, mais sur les
 </details>
 <details><summary>Indice 2</summary>
 
-`blend_pixels_21` : `t = np.linspace(0, 1, n_steps)[:, None]`, puis $(1 - t)\,\mathbf{x}_0 + t\,\mathbf{x}_1$. `blend_codes_21` : encode les deux images d'un coup (`np.stack([x0, x1])`), passe les deux codes à `mylearn.vae.interpolate_latents`, convertis le chemin en `float32` et décode. `off_manifold_21` : `reconstruct` puis `mse_per_image`.
+`blend_pixels_21` : `t = np.linspace(0, 1, n_steps)[:, None]`, puis $(1 - t) \cdot \mathbf x_0 + t \cdot \mathbf x_1$. `blend_codes_21` : encode les deux images d'un coup (`np.stack([x0, x1])`), passe les deux codes à `mylearn.vae.interpolate_latents`, convertis le chemin en `float32` et décode. `off_manifold_21` : `reconstruct` puis `mse_per_image`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -1057,7 +1057,7 @@ Rien n'a demandé aux codes de `AE_DEEP` de ressembler à $\mathcal{N}(\mathbf{0
 </details>
 <details><summary>Indice 2</summary>
 
-`repeat_32` : mode évaluation, `torch.inference_mode()`, `encode` sur l'image en une ligne `(1, 784)`, puis `torch.manual_seed(seed)` **juste avant** `torch.randn(k, n_latent)` ; `mu` `(1, d)` se diffuse sur les $k$ lignes. `relative_noise_32` : $u$ par `np.random.default_rng(seed).uniform(-1, 1, size=mu.shape)`, puis $\mu\,(1 + \text{frac}\cdot u)$ en `float32`.
+`repeat_32` : mode évaluation, `torch.inference_mode()`, `encode` sur l'image en une ligne `(1, 784)`, puis `torch.manual_seed(seed)` **juste avant** `torch.randn(k, n_latent)` ; `mu` `(1, d)` se diffuse sur les $k$ lignes. `relative_noise_32` : $u$ par `np.random.default_rng(seed).uniform(-1, 1, size=mu.shape)`, puis $\mu \cdot (1 + \text{frac}\cdot u)$ en `float32`.
 
 </details>
 <details><summary>Indice 3</summary>

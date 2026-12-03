@@ -58,7 +58,7 @@ Dessine chaque courbe à main levée. Peux-tu la tracer sans lever le crayon ? A
 </details>
 <details><summary>Indice 3</summary>
 
-1. La partie entière vaut 0 sur $[0 ; 1[$, puis 1 dès $x = 1$ : il faut lever le crayon, elle n'est **pas continue**. Applique les mêmes tests aux autres, un par un : 2. compare la pente juste à gauche et juste à droite de $x = 1$ ; 3. pour un $x$ de $]-2 ; 2[$, résous $x^2 + y^2 = 4$ en $y$ : combien de solutions ? 4. calcule la pente de la sécante symétrique en 0, $\frac{\sqrt[3]{h} - \sqrt[3]{-h}}{2h}$, pour $h = 0{,}001$ puis $h = 0{,}000\,001$ : que devient-elle quand $h$ diminue ? 5. $x^2$ et $\sin x$ ont-elles un saut, un coin, deux valeurs ou une pente infinie quelque part ? Et leur somme ? 6. Que doit connaître l'algorithme, en chaque point, pour faire son pas, et que lui arrive-t-il à un saut, à un coin ou devant une pente infinie ?
+1. La partie entière vaut 0 sur $[0 ; 1[$, puis 1 dès $x = 1$ : il faut lever le crayon, elle n'est **pas continue**. Applique les mêmes tests aux autres, un par un : 2. compare la pente juste à gauche et juste à droite de $x = 1$ ; 3. pour un $x$ de $]-2 ; 2[$, résous $x^2 + y^2 = 4$ en $y$ : combien de solutions ? 4. calcule la pente de la sécante symétrique en 0, $\frac{\sqrt[3]{h} - \sqrt[3]{-h}}{2h}$, pour $h = 0{,}001$ puis $h = 0{,}000\ 001$ : que devient-elle quand $h$ diminue ? 5. $x^2$ et $\sin x$ ont-elles un saut, un coin, deux valeurs ou une pente infinie quelque part ? Et leur somme ? 6. Que doit connaître l'algorithme, en chaque point, pour faire son pas, et que lui arrive-t-il à un saut, à un coin ou devant une pente infinie ?
 
 </details>
 
@@ -94,7 +94,7 @@ Une dérivée négative veut dire que la courbe descend vers la droite : de quel
 </details>
 <details><summary>Indice 3</summary>
 
-1. On monte dans le sens du **signe** de la dérivée : $\mathrm{sign}(-3) = -1$, il faut aller vers la **gauche**. Pour les autres : 2. même raisonnement, dans le sens opposé au signe ; 3. applique la définition de la fonction signe (fiche §5.3) à chacun des trois nombres, sans oublier le cas de 0 ; 4. place-toi à une demi-longueur de pas du sommet, et fais deux pas de la règle : où arrives-tu à chaque fois ? 5. écris la longueur d'un pas, $\eta\,|f'(x)|$ : que devient $f'(x)$ à l'approche du minimum ? 6. compare une droite qui monte de 3 par unité et une autre qui monte de 0,1 : laquelle est la plus raide, et laquelle a la plus grande dérivée ?
+1. On monte dans le sens du **signe** de la dérivée : $\mathrm{sign}(-3) = -1$, il faut aller vers la **gauche**. Pour les autres : 2. même raisonnement, dans le sens opposé au signe ; 3. applique la définition de la fonction signe (fiche §5.3) à chacun des trois nombres, sans oublier le cas de 0 ; 4. place-toi à une demi-longueur de pas du sommet, et fais deux pas de la règle : où arrives-tu à chaque fois ? 5. écris la longueur d'un pas, $\eta\thinspace|f'(x)|$ : que devient $f'(x)$ à l'approche du minimum ? 6. compare une droite qui monte de 3 par unité et une autre qui monte de 0,1 : laquelle est la plus raide, et laquelle a la plus grande dérivée ?
 
 </details>
 
@@ -184,7 +184,7 @@ Dans la mise à jour, quel signe faut-il pour **descendre** ? Pour la question 3
 </details>
 <details><summary>Indice 3</summary>
 
-1. Le point qui se déplace, c'est le réseau lui-même : ses coordonnées sont ses **poids** (et ses biais), son altitude est la **loss**. Pour les autres : 2. pars de la formule de la fiche, $\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$, et écris-la pour un seul poids $w$ ; 3. compte : combien d'évaluations de la loss par poids pour une différence centrée, combien de poids, donc combien d'évaluations par pas (🧮 5.9) ? 4. que devient un pas, $\eta\,\left|\frac{\partial L}{\partial w}\right|$, quand le gradient est presque nul ? Quels points de la fiche §5.4 ont un gradient nul sans être un minimum ? 5. relis « zones d'influence » (§5.3) : une descente sait-elle où est le point le plus bas ? 6. relis les liens 🔗 de la fiche : quel chapitre calcule le gradient, lequel compare les façons de descendre ?
+1. Le point qui se déplace, c'est le réseau lui-même : ses coordonnées sont ses **poids** (et ses biais), son altitude est la **loss**. Pour les autres : 2. pars de la formule de la fiche, $\mathbf{x} \leftarrow \mathbf{x} - \eta \cdot \nabla f(\mathbf{x})$, et écris-la pour un seul poids $w$ ; 3. compte : combien d'évaluations de la loss par poids pour une différence centrée, combien de poids, donc combien d'évaluations par pas (🧮 5.9) ? 4. que devient un pas, $\eta\thinspace\left|\frac{\partial L}{\partial w}\right|$, quand le gradient est presque nul ? Quels points de la fiche §5.4 ont un gradient nul sans être un minimum ? 5. relis « zones d'influence » (§5.3) : une descente sait-elle où est le point le plus bas ? 6. relis les liens 🔗 de la fiche : quel chapitre calcule le gradient, lequel compare les façons de descendre ?
 
 </details>
 
@@ -201,12 +201,12 @@ Les hypothèses sont les deux machines, l'observation « défectueuse ». Écris
 </details>
 <details><summary>Indice 2</summary>
 
-L'évidence additionne les deux façons d'obtenir une pièce défectueuse : $P(D) = P(D \mid A)\,P(A) + P(D \mid B)\,P(B)$. Le posterior de B est $\frac{P(D \mid B)\,P(B)}{P(D)}$.
+L'évidence additionne les deux façons d'obtenir une pièce défectueuse : $P(D) = P(D \mid A) \cdot P(A) + P(D \mid B) \cdot P(B)$. Le posterior de B est $\frac{P(D \mid B) \cdot P(B)}{P(D)}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $P(D) = 0{,}6 \times 0{,}02 + 0{,}4 \times 0{,}05 = 0{,}012 + 0{,}020 = 0{,}032$ : c'est l'**évidence**, le dénominateur de la règle de Bayes. Pour les autres : 2. divise le terme de B, $P(D \mid B)\,P(B)$, par cette évidence ; 3. refais les deux calculs avec 0,5 et 0,5, puis compare ; 4. relis ∂ 4.7 : que devient un prior nul ?
+1. $P(D) = 0{,}6 \times 0{,}02 + 0{,}4 \times 0{,}05 = 0{,}012 + 0{,}020 = 0{,}032$ : c'est l'**évidence**, le dénominateur de la règle de Bayes. Pour les autres : 2. divise le terme de B, $P(D \mid B) \cdot P(B)$, par cette évidence ; 3. refais les deux calculs avec 0,5 et 0,5, puis compare ; 4. relis ∂ 4.7 : que devient un prior nul ?
 
 </details>
 
@@ -214,7 +214,7 @@ L'évidence additionne les deux façons d'obtenir une pièce défectueuse : $P(D
 
 <details><summary>Indice 1</summary>
 
-La règle de la chaîne : la dérivée de $e^{u(x)}$ est $u'(x)\,e^{u(x)}$.
+La règle de la chaîne : la dérivée de $e^{u(x)}$ est $u'(x) \cdot e^{u(x)}$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -224,7 +224,7 @@ Ici $u(x) = -\frac{(x - \mu)^2}{2\sigma^2}$, donc $u'(x) = -\frac{x - \mu}{\sigm
 </details>
 <details><summary>Indice 3</summary>
 
-1. Avec $u(x) = -\frac{(x - \mu)^2}{2\sigma^2}$, la règle de la chaîne donne $f'(x) = \frac{1}{\sigma\sqrt{2\pi}}\,u'(x)\,e^{u(x)} = -\frac{x - \mu}{\sigma^2}\,f(x)$. Pour les autres : 2. $f(x) > 0$ partout, donc $f'(x)$ a le signe de $-(x - \mu)$ : étudie ce signe avant et après le point où il s'annule ; 3. remplace $x$ par $\mu$ dans $f$ (l'exponentielle vaut alors $e^0$), puis $\sigma$ par 2 ; 4. regarde où $\sigma$ apparaît dans la formule de 3 ; 5. dérive $f'(x) = -\frac{x - \mu}{\sigma^2}\,f(x)$ comme un produit, mets $f(x)$ en facteur, puis cherche où le facteur restant s'annule.
+1. Avec $u(x) = -\frac{(x - \mu)^2}{2\sigma^2}$, la règle de la chaîne donne $f'(x) = \frac{1}{\sigma\sqrt{2\pi}} \cdot u'(x) \cdot e^{u(x)} = -\frac{x - \mu}{\sigma^2} \cdot f(x)$. Pour les autres : 2. $f(x) > 0$ partout, donc $f'(x)$ a le signe de $-(x - \mu)$ : étudie ce signe avant et après le point où il s'annule ; 3. remplace $x$ par $\mu$ dans $f$ (l'exponentielle vaut alors $e^0$), puis $\sigma$ par 2 ; 4. regarde où $\sigma$ apparaît dans la formule de 3 ; 5. dérive $f'(x) = -\frac{x - \mu}{\sigma^2} \cdot f(x)$ comme un produit, mets $f(x)$ en facteur, puis cherche où le facteur restant s'annule.
 
 </details>
 
@@ -232,7 +232,7 @@ Ici $u(x) = -\frac{(x - \mu)^2}{2\sigma^2}$, donc $u'(x) = -\frac{x - \mu}{\sigm
 
 <details><summary>Indice 1</summary>
 
-La dérivée de $u(x)^2$ est $2\,u(x)\,u'(x)$. Un pas de descente retranche $\eta\,g'(x)$ ; un pas fixe retranche $0{,}5 \times \mathrm{sign}(g'(x))$, quelle que soit la taille de $g'(x)$.
+La dérivée de $u(x)^2$ est $2 \cdot u(x) \cdot u'(x)$. Un pas de descente retranche $\eta \cdot g'(x)$ ; un pas fixe retranche $0{,}5 \times \mathrm{sign}(g'(x))$, quelle que soit la taille de $g'(x)$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -242,7 +242,7 @@ Avec $u(x) = 3x + 1$, $u'(x) = 3$. Pour le facteur de la question 3, écris $x_{
 </details>
 <details><summary>Indice 3</summary>
 
-1. $g'(x) = 2\,(3x + 1) \times 3 = 18x + 6$, donc $g'(0) = 6$. Pour les autres : 2. résous $18x + 6 = 0$, calcule $g$ en ce point, et souviens-toi qu'un carré n'est jamais négatif ; 3. $x_1 = 0 - 0{,}05 \times g'(0)$, puis $x_2 = x_1 - 0{,}05 \times g'(x_1)$ ; le facteur est $1 - 18\eta$ ; 4. de $0$, $g' > 0$ : on va à gauche de $0{,}5$ ; recalcule le signe de $g'$ au nouveau point avant chaque pas, et compare les points visités à $-\frac{1}{3}$ ; 5. écris la longueur d'un pas de descente, $\eta\,|g'(x)|$, et regarde ce qu'elle devient quand $x$ approche du point où $g' = 0$.
+1. $g'(x) = 2 \cdot (3x + 1) \times 3 = 18x + 6$, donc $g'(0) = 6$. Pour les autres : 2. résous $18x + 6 = 0$, calcule $g$ en ce point, et souviens-toi qu'un carré n'est jamais négatif ; 3. $x_1 = 0 - 0{,}05 \times g'(0)$, puis $x_2 = x_1 - 0{,}05 \times g'(x_1)$ ; le facteur est $1 - 18\eta$ ; 4. de $0$, $g' > 0$ : on va à gauche de $0{,}5$ ; recalcule le signe de $g'$ au nouveau point avant chaque pas, et compare les points visités à $-\frac{1}{3}$ ; 5. écris la longueur d'un pas de descente, $\eta\thinspace|g'(x)|$, et regarde ce qu'elle devient quand $x$ approche du point où $g' = 0$.
 
 </details>
 
@@ -290,7 +290,7 @@ a) $f(1, -1) = 1^2 + 1 \times (-1) + 2 \times (-1)^2 = 1 - 1 + 2 = 2$. Pour les 
 
 <details><summary>Indice 1</summary>
 
-Applique la formule pas à pas : $x_1 = x_0 - \eta\,f'(x_0)$, puis recommence depuis $x_1$. Pour la montée, le signe change.
+Applique la formule pas à pas : $x_1 = x_0 - \eta \cdot f'(x_0)$, puis recommence depuis $x_1$. Pour la montée, le signe change.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -336,7 +336,7 @@ Pour c), développe $f(t\cos\theta, t\sin\theta)$ : c'est $t^2$ fois un nombre q
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\nabla f = (2x, -2y)$, qui vaut $(0, 0)$ en $(0, 0)$ : la liste est $[0, 0]$. Pour les autres : b) écris $f(t, 0)$ et $f(0, t)$ : ce sont des fonctions $a\,t^2$, dont la dérivée seconde vaut $2a$ ; c) et d) $f(t\cos\theta, t\sin\theta) = t^2(\cos^2\theta - \sin^2\theta)$ : une formule de trigonométrie de 0B réduit la parenthèse à un seul cosinus ; prends le double de ce coefficient en $\theta = 30°$, puis cherche l'angle qui l'annule ; e) un pas multiplie $x$ par $1 - 2\eta$ et $y$ par $1 + 2\eta$ (le signe de $\frac{\partial f}{\partial y} = -2y$ compte) : applique ces facteurs deux fois ; f) remplace dans $x^2 - y^2$, et compare à $f(0{,}5 ;\ 0{,}1)$ ; g) même méthode, trois pas depuis $(0{,}5 ;\ 0)$ : que devient un $y$ nul quand on le multiplie par un facteur ?
+a) $\nabla f = (2x, -2y)$, qui vaut $(0, 0)$ en $(0, 0)$ : la liste est $[0, 0]$. Pour les autres : b) écris $f(t, 0)$ et $f(0, t)$ : ce sont des fonctions $a \cdot t^2$, dont la dérivée seconde vaut $2a$ ; c) et d) $f(t\cos\theta, t\sin\theta) = t^2(\cos^2\theta - \sin^2\theta)$ : une formule de trigonométrie de 0B réduit la parenthèse à un seul cosinus ; prends le double de ce coefficient en $\theta = 30°$, puis cherche l'angle qui l'annule ; e) un pas multiplie $x$ par $1 - 2\eta$ et $y$ par $1 + 2\eta$ (le signe de $\frac{\partial f}{\partial y} = -2y$ compte) : applique ces facteurs deux fois ; f) remplace dans $x^2 - y^2$, et compare à $f(0{,}5 ;\ 0{,}1)$ ; g) même méthode, trois pas depuis $(0{,}5 ;\ 0)$ : que devient un $y$ nul quand on le multiplie par un facteur ?
 
 </details>
 
@@ -362,17 +362,17 @@ Dans $(a + h)^3 - (a - h)^3$, les termes de degré pair en $h$ s'annulent ; dans
 
 <details><summary>Indice 1</summary>
 
-Pour dériver $b\,(y - x^2)^2$ par rapport à $x$, la règle de la chaîne : $2b\,(y - x^2) \times (-2x)$.
+Pour dériver $b \cdot (y - x^2)^2$ par rapport à $x$, la règle de la chaîne : $2b \cdot (y - x^2) \times (-2x)$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-$\frac{\partial f}{\partial y} = 2b\,(y - x^2)$ s'annule seulement si $y = x^2$ ; reporte dans $\frac{\partial f}{\partial x}$. Pour la question 5, développe chaque fonction de $u$ (ou de $t$) jusqu'au terme en $u^2$ : sa dérivée seconde en 0 vaut deux fois le coefficient de $u^2$.
+$\frac{\partial f}{\partial y} = 2b \cdot (y - x^2)$ s'annule seulement si $y = x^2$ ; reporte dans $\frac{\partial f}{\partial x}$. Pour la question 5, développe chaque fonction de $u$ (ou de $t$) jusqu'au terme en $u^2$ : sa dérivée seconde en 0 vaut deux fois le coefficient de $u^2$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-$\frac{\partial f}{\partial x} = -2(a - x) - 4bx\,(y - x^2)$. En $(1 + u, 1)$, $y - x^2 = -2u - u^2$ ; en $(1 + t, 1 + 2t)$, $y - x^2 = -t^2$ : le second terme ne compte plus qu'à l'ordre 4. Pour la question 6, sur une parabole de dérivée seconde $c$, l'écart au minimum est multiplié à chaque pas par $1 - \eta c$ (✏️ 5.3).
+$\frac{\partial f}{\partial x} = -2(a - x) - 4bx \cdot (y - x^2)$. En $(1 + u, 1)$, $y - x^2 = -2u - u^2$ ; en $(1 + t, 1 + 2t)$, $y - x^2 = -t^2$ : le second terme ne compte plus qu'à l'ordre 4. Pour la question 6, sur une parabole de dérivée seconde $c$, l'écart au minimum est multiplié à chaque pas par $1 - \eta c$ (✏️ 5.3).
 
 </details>
 
@@ -741,7 +741,7 @@ Pour un $y$ minuscule, compare $y^3$ et $y$ : un pas fait-il grandir ou diminuer
 </details>
 <details><summary>Indice 3</summary>
 
-Près de l'axe, $|y|$ est petit et $y^3$ est négligeable devant $y$ : un pas fait $y \leftarrow y - \eta\,(y^3 - y) \approx (1 + \eta)\,y$. a) Que vaut le gradient en $(0, 0)$, donc le pas ? b) Une multiplication par un facteur positif peut-elle changer le signe de $y$ ? Vers lequel des deux minima mène alors le côté où l'on part ? c) Résous $(1 + \eta)^n = \frac{0{,}5}{10^{-6}}$, soit $n = \frac{\ln(5 \times 10^5)}{\ln 1{,}1}$, puis choisis l'ordre de grandeur le plus proche. d) Même calcul pour le facteur à gagner en plus : $n = \frac{\ln 10^6}{\ln 1{,}1}$, arrondi au plus proche.
+Près de l'axe, $|y|$ est petit et $y^3$ est négligeable devant $y$ : un pas fait $y \leftarrow y - \eta \cdot (y^3 - y) \approx (1 + \eta) \cdot y$. a) Que vaut le gradient en $(0, 0)$, donc le pas ? b) Une multiplication par un facteur positif peut-elle changer le signe de $y$ ? Vers lequel des deux minima mène alors le côté où l'on part ? c) Résous $(1 + \eta)^n = \frac{0{,}5}{10^{-6}}$, soit $n = \frac{\ln(5 \times 10^5)}{\ln 1{,}1}$, puis choisis l'ordre de grandeur le plus proche. d) Même calcul pour le facteur à gagner en plus : $n = \frac{\ln 10^6}{\ln 1{,}1}$, arrondi au plus proche.
 
 </details>
 
@@ -838,7 +838,7 @@ Trois étapes : contrôler `x` (une dimension, un point critique), construire la
 </details>
 <details><summary>Indice 2</summary>
 
-`np.eye(n)[i]` est $\mathbf{e}_i$ ; deux boucles `for i in range(n)` et `for j in range(i + 1, n)` ajoutent $\mathbf{e}_i + \mathbf{e}_j$ et $\mathbf{e}_i - \mathbf{e}_j$. Calcule $f(\mathbf{x})$ une seule fois. Puis `up = second > tol` et `down = second < -tol` (des tableaux de booléens) : selle si `up.any() and down.any()`, minimum si `up.all()`, maximum si `down.all()`, sinon plat. L'ordre des tests compte-t-il ?
+`np.eye(n)[i]` est $\mathbf e_i$ ; deux boucles `for i in range(n)` et `for j in range(i + 1, n)` ajoutent $\mathbf e_i + \mathbf e_j$ et $\mathbf e_i - \mathbf e_j$. Calcule $f(\mathbf{x})$ une seule fois. Puis `up = second > tol` et `down = second < -tol` (des tableaux de booléens) : selle si `up.any() and down.any()`, minimum si `up.all()`, maximum si `down.all()`, sinon plat. L'ordre des tests compte-t-il ?
 
 </details>
 <details><summary>Indice 3</summary>
@@ -880,6 +880,6 @@ def steps_to_reach(lr, max_steps=20_000):
     # the first index where the distance to TARGET_25 is < 1e-3 (np.flatnonzero), or None if there is none
 ```
 
-Au fond de la vallée, la courbure la plus forte vaut environ 1 000 : comme sur le bol de 5.19, au-delà de $\frac{2}{1\,000}$, la descente oscille en travers de la vallée sans s'amortir. Cherche donc, juste **en dessous** de cette limite, un learning rate qui arrive en moins de 10 000 pas, puis vérifie avec `grade_25` qu'il **reste** au fond. Un programme en deux phases, rapide puis prudent, marche aussi : c'est la dernière phase qui doit rester sous la limite.
+Au fond de la vallée, la courbure la plus forte vaut environ 1 000 : comme sur le bol de 5.19, au-delà de $\frac{2}{1\ 000}$, la descente oscille en travers de la vallée sans s'amortir. Cherche donc, juste **en dessous** de cette limite, un learning rate qui arrive en moins de 10 000 pas, puis vérifie avec `grade_25` qu'il **reste** au fond. Un programme en deux phases, rapide puis prudent, marche aussi : c'est la dernière phase qui doit rester sous la limite.
 
 </details>

@@ -1494,8 +1494,8 @@ DECODING_MD = ("### 🎛️ Manipulation : température, top-k et top-p sur les 
                "**bigrammes**). À gauche, la distribution des mots qui suivent « le », triés (les barres grises sont "
                "écartées par le top-k ou le top-p) ; à droite, cinq suites de huit mots tirées, à partir de « phileas », "
                "avec les mêmes réglages. Pour chaque mot, les logits sont les logarithmes des comptes.\n\n"
-               "*Regarde la colonne de droite quand $T$ descend vers 0 : les cinq suites reprennent les mots les plus "
-               "fréquents (« phileas fogg et le… ») et se ressemblent, le glouton n'est pas loin. Puis monte $T$ à 3 : "
+               "*Regarde la colonne de droite quand* $T$ *descend vers 0 : les cinq suites reprennent les mots les plus "
+               "fréquents (« phileas fogg et le… ») et se ressemblent, le glouton n'est pas loin. Puis monte* $T$ *à 3 : "
                "les barres s'aplatissent et des mots rares entrent. Enfin, pousse le top-p à 0,5 : compte les mots "
                "retenus, en haut à droite des barres.*")
 

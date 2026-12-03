@@ -53,14 +53,14 @@ f) Le nombre de paramètres de `nn.Conv2d(3, 8, kernel_size=3)`.
 
 Un réseau 2-2-1 : deux entrées, deux neurones cachés à ReLU, une sortie sans activation, avec
 
-$$\mathbf{W}^{(1)} = \begin{pmatrix} 1 & -0{,}5 \\ 0{,}5 & 1 \end{pmatrix}, \quad \mathbf{b}^{(1)} = (-0{,}5 ;\ 0), \quad \mathbf{W}^{(2)} = \begin{pmatrix} 0{,}75 \\ -1 \end{pmatrix}, \quad b^{(2)} = 0{,}5,$$
+$$\mathbf{W}^{(1)} = \begin{pmatrix} 1 & -0{,}5 \cr 0{,}5 & 1 \end{pmatrix}, \quad \mathbf{b}^{(1)} = (-0{,}5 ;\ 0), \quad \mathbf{W}^{(2)} = \begin{pmatrix} 0{,}75 \cr -1 \end{pmatrix}, \quad b^{(2)} = 0{,}5,$$
 
-dans la convention $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$ ($W^{(1)}_{jk}$ va de l'entrée $x_j$ au neurone caché $k$). Un seul exemple, $\mathbf{x} = (2 ;\ -1)$, de cible $y = 2$ ; la loss est $L = \frac{1}{2}(\hat y - y)^2$. On prend ReLU$'(0) = 0$.
+dans la convention $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$ ($W^{(1)}_ {jk}$ va de l'entrée $x_j$ au neurone caché $k$). Un seul exemple, $\mathbf{x} = (2 ;\ -1)$, de cible $y = 2$ ; la loss est $L = \frac{1}{2}(\hat y - y)^2$. On prend ReLU$'(0) = 0$.
 
 a) Les sommes pondérées de la couche cachée, $(z_1, z_2)$ (une liste). **[0,3]**
 b) La sortie et la loss, $[\hat y, L]$ (5 décimales). **[0,3]**
 c) Le delta de sortie $\delta = \partial L / \partial \hat y$. **[0,2]**
-d) Le gradient $\partial L / \partial \mathbf{W}^{(2)}$ (une liste de deux nombres) et $\partial L / \partial b^{(2)}$ : $[\partial L/\partial W^{(2)}_1,\ \partial L/\partial W^{(2)}_2,\ \partial L/\partial b^{(2)}]$ (4 décimales). **[0,3]**
+d) Le gradient $\partial L / \partial \mathbf{W}^{(2)}$ (une liste de deux nombres) et $\partial L / \partial b^{(2)}$ : $[\partial L/\partial W^{(2)}_ 1,\ \partial L/\partial W^{(2)}_ 2,\ \partial L/\partial b^{(2)}]$ (4 décimales). **[0,3]**
 e) Les deltas cachés $(\partial L / \partial z_1, \partial L / \partial z_2)$ (une liste, 4 décimales). **[0,3]**
 f) Le gradient $\partial L / \partial \mathbf{W}^{(1)}$, rangé comme $\mathbf{W}^{(1)}$ (une liste de deux lignes, 4 décimales). **[0,3]**
 g) Après un pas de SGD de learning rate $\eta = 0{,}1$ sur **tous** les paramètres, la nouvelle matrice $\mathbf{W}^{(1)}$ (une liste de deux lignes, 5 décimales). **[0,3]**
@@ -71,7 +71,7 @@ i) Pourquoi les poids qui arrivent au neurone caché 2 n'ont-ils pas bougé ? Qu
 
 Un seul poids, $w_0 = 1$, reçoit les gradients $g_1 = 2$ puis $g_2 = 1$ (donnés : on ne recalcule pas de loss).
 
-**Momentum, convention de `torch.optim.SGD`** : $b_t = \mu\,b_{t-1} + g_t$ avec $b_1 = g_1$, puis $w_t = w_{t-1} - \eta\,b_t$ ; $\mu = 0{,}9$, $\eta = 0{,}1$.
+**Momentum, convention de `torch.optim.SGD`** : $b_t = \mu \cdot b_{t-1} + g_t$ avec $b_1 = g_1$, puis $w_t = w_{t-1} - \eta \cdot b_t$ ; $\mu = 0{,}9$, $\eta = 0{,}1$.
 
 a) La vitesse $b_2$. **[0,2]**
 b) Le poids $w_2$. **[0,2]**
@@ -84,7 +84,7 @@ e) Le poids $w_2$ (5 décimales). **[0,3]**
 
 **Weight decay de 0,1**, premier pas seulement, mêmes réglages que c).
 
-f) Avec `AdamW` (weight decay découplé, $w \leftarrow w\,(1 - \eta\lambda)$ avant le pas d'Adam), le poids $w_1$ (5 décimales). **[0,3]**
+f) Avec `AdamW` (weight decay découplé, $w \leftarrow w \cdot (1 - \eta\lambda)$ avant le pas d'Adam), le poids $w_1$ (5 décimales). **[0,3]**
 g) Avec `Adam(weight_decay=0.1)` (couplé : $\lambda w$ s'ajoute au gradient), le poids $w_1$ (5 décimales). **[0,2]**
 h) Compare f) et g) : que fait la pénalité couplée au premier pas d'Adam, et pourquoi ? Qu'en conclus-tu sur le choix d'AdamW ? **[0,2]**
 
@@ -106,9 +106,9 @@ h) La valeur 7 est la moyenne du mini-batch : en entraînement, elle aurait donn
 
 ### CP4.5 — Pourquoi le gradient s'évanouit à travers des sigmoïdes empilées ∂ ★★ ⏱️ 7 min · 1 point
 
-Une chaîne de $L$ neurones à un seul neurone par couche : $a_0 = x$, puis $z_k = w_k\,a_{k-1} + b_k$ et $a_k = \sigma(z_k)$ pour $k = 1, \dots, L$, où $\sigma$ est la sigmoïde ; la loss ne dépend que de $a_L$.
+Une chaîne de $L$ neurones à un seul neurone par couche : $a_0 = x$, puis $z_k = w_k \cdot a_{k-1} + b_k$ et $a_k = \sigma(z_k)$ pour $k = 1, \dots, L$, où $\sigma$ est la sigmoïde ; la loss ne dépend que de $a_L$.
 
-a) Montre que $\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$, puis que $\sigma'(z) \le \frac{1}{4}$ pour tout $z$. **[0,3]**
+a) Montre que $\sigma'(z) = \sigma(z) \cdot (1 - \sigma(z))$, puis que $\sigma'(z) \le \frac{1}{4}$ pour tout $z$. **[0,3]**
 b) Écris $\dfrac{\partial L}{\partial a_0}$ en fonction de $\dfrac{\partial L}{\partial a_L}$, des $w_k$ et des $\sigma'(z_k)$ (règle de la chaîne). **[0,2]**
 c) On suppose $|w_k| \le 1$ pour tout $k$. Le plus petit nombre de couches $L$ pour lequel la borne qu'on en déduit sur $\left|\frac{\partial L}{\partial a_0}\right| \big/ \left|\frac{\partial L}{\partial a_L}\right|$ passe sous $10^{-6}$. **[0,2]**
 d) Avec une ReLU à la place de la sigmoïde, que devient le facteur $\sigma'(z_k)$ pour un neurone actif ? Cite un autre moyen, vu au ch. 20, de garder un gradient utile à travers des dizaines de couches, et dis en une phrase comment il agit sur le produit de b). **[0,3]**
@@ -166,7 +166,7 @@ a) Les courbes ①. b) Les courbes ②. c) Les courbes ③. d) Les courbes ④.
 **Dans le notebook de l'examen, partie A, avec NumPy seulement.** Une régression softmax (un réseau sans couche cachée, 784 → 10) sur 2 048 images de Fashion-MNIST : ses paramètres sont la liste `params = [W, b]`, de formes `(784, 10)` et `(10,)`. La fonction fournie `loss_and_grads(params, X, y)` rend la cross-entropy moyenne du mini-batch et la liste `[dW, db]` de ses gradients. Écris :
 
 a) `clip_by_global_norm(grads, max_norm)` : rend `(clipped, norm)`, où `norm` est la norme globale (la racine de la somme des carrés de **tous** les gradients) et `clipped` une liste de **nouveaux** tableaux, les gradients multipliés par $\min\left(1, \frac{\text{max\_norm}}{\text{norm} + 10^{-6}}\right)$ (le coefficient de `torch.nn.utils.clip_grad_norm_`). Elle ne modifie pas `grads`, à la différence de `clip_grad_norm` (ch. 19) et de `torch.nn.utils.clip_grad_norm_`, qui modifient les gradients sur place. **[0,5]**
-b) `adamw_step(params, grads, state, lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01)` : un pas d'AdamW **sur place** (les tableaux de `params` sont modifiés), avec les conventions de `torch.optim.AdamW` : $t \leftarrow t + 1$ ; $w \leftarrow w\,(1 - \eta\lambda)$ ; $m \leftarrow \beta_1 m + (1 - \beta_1)\,g$ ; $v \leftarrow \beta_2 v + (1 - \beta_2)\,g^2$ ; $w \leftarrow w - \eta\,\dfrac{m / (1 - \beta_1^t)}{\sqrt{v / (1 - \beta_2^t)} + \epsilon}$. `state` est un dictionnaire, vide au premier appel, où la fonction range ce dont elle a besoin d'un pas à l'autre. **[0,7]**
+b) `adamw_step(params, grads, state, lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01)` : un pas d'AdamW **sur place** (les tableaux de `params` sont modifiés), avec les conventions de `torch.optim.AdamW` : $t \leftarrow t + 1$ ; $w \leftarrow w \cdot (1 - \eta\lambda)$ ; $m \leftarrow \beta_1 m + (1 - \beta_1) \cdot g$ ; $v \leftarrow \beta_2 v + (1 - \beta_2) \cdot g^2$ ; $w \leftarrow w - \eta \cdot \dfrac{m / (1 - \beta_1^t)}{\sqrt{v / (1 - \beta_2^t)} + \epsilon}$. `state` est un dictionnaire, vide au premier appel, où la fonction range ce dont elle a besoin d'un pas à l'autre. **[0,7]**
 c) `train_epoch(params, X, y, state, lr, batch_size, max_norm, rng)` : une epoch : `order = rng.permutation(len(X))`, puis les mini-batches de `batch_size` exemples **dans cet ordre** (le dernier peut être plus petit) ; pour chacun, la loss et les gradients, le clipping, un pas d'AdamW (avec les autres réglages par défaut). Elle rend la loss moyenne de l'epoch **par exemple** (chaque loss de mini-batch pesée par son nombre d'exemples), un `float`. **[0,5]**
 d) Avec les réglages de la cellule d'essai, la loss moyenne que rend `train_epoch` (4 décimales) et l'accuracy des 2 048 images après l'epoch (3 décimales), sur ta feuille : $[\text{loss}, \text{accuracy}]$. **[0,3]**
 
@@ -186,7 +186,7 @@ a) La cross-entropy (log loss) de cette prédiction, en nats (3 décimales). **[
 b) La même, en bits (3 décimales). **[0,3]**
 c) Trois manchots reçoivent, pour leur vraie espèce, les probabilités 0,7 ; 0,5 et 0,9 : leur log loss moyenne, en nats (4 décimales). **[0,3]**
 
-**Ch. 9.** Une régression linéaire **sans ordonnée à l'origine**, $\hat y = w\,x$, sur trois points $x = (1, 2, 3)$, $y = (2, 3, 7)$, minimise $\sum_i (y_i - w\,x_i)^2 + \alpha\,w^2$.
+**Ch. 9.** Une régression linéaire **sans ordonnée à l'origine**, $\hat y = w \cdot x$, sur trois points $x = (1, 2, 3)$, $y = (2, 3, 7)$, minimise $\sum_i (y_i - w \cdot x_i)^2 + \alpha \cdot w^2$.
 
 d) Le poids $w$ pour $\alpha = 0$, puis pour $\alpha = 7$ : $[w_{\alpha=0}, w_{\alpha=7}]$ (3 décimales). **[0,5]**
 

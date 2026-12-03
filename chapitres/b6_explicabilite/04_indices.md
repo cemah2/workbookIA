@@ -53,12 +53,12 @@ Relis « La dépendance partielle », « Les courbes ICE » et le piège classiq
 </details>
 <details><summary>Indice 2</summary>
 
-$\operatorname{PD}_j(v) = \frac{1}{n}\sum_i f(v, \mathbf{x}_{i,\bar j})$ : on impose $v$ à **tous** les exemples, les autres features gardent leurs valeurs, puis on fait la moyenne des **prédictions**. Une courbe ICE est la même chose pour un seul exemple. `centered=True` retire à chaque courbe sa valeur au début de la grille.
+$\operatorname{PD}_ j(v) = \frac{1}{n}\sum_i f(v, \mathbf x_{i,\bar j})$ : on impose $v$ à **tous** les exemples, les autres features gardent leurs valeurs, puis on fait la moyenne des **prédictions**. Une courbe ICE est la même chose pour un seul exemple. `centered=True` retire à chaque courbe sa valeur au début de la grille.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **C** : $\operatorname{PD}_1(v) = \frac{1}{n}\sum_i v\,x_{i,2} = v \times (\text{moyenne de } x_2) = v \times 0$. Pour b), écris la courbe ICE d'un exemple où $x_2 = 1$, puis d'un exemple où $x_2 = -1$. Pour c), calcule $3 \times 2 + \frac{1}{3}(0^2 + 1^2 + 2^2)$. Pour d), que deviennent deux droites parallèles quand on retire à chacune sa valeur en un même point ? Pour e), relis la formule : touche-t-on au nombre de pièces de chaque logement ?
+a) **C** : $\operatorname{PD}_ 1(v) = \frac{1}{n}\sum_i v \cdot x_{i,2} = v \times (\text{moyenne de } x_2) = v \times 0$. Pour b), écris la courbe ICE d'un exemple où $x_2 = 1$, puis d'un exemple où $x_2 = -1$. Pour c), calcule $3 \times 2 + \frac{1}{3}(0^2 + 1^2 + 2^2)$. Pour d), que deviennent deux droites parallèles quand on retire à chacune sa valeur en un même point ? Pour e), relis la formule : touche-t-on au nombre de pièces de chaque logement ?
 
 </details>
 
@@ -125,12 +125,12 @@ Relis « Le problème de la saturation », « Les gradients intégrés » et « 
 </details>
 <details><summary>Indice 2</summary>
 
-$f(x) = \min(x, 1)$ a une pente de 1 sous 1 et de 0 au-delà. $\operatorname{IG}(x) = (x - x')\int_0^1 f'(x' + \alpha(x - x'))\,d\alpha$ : la moyenne de la pente le long du chemin, multipliée par le chemin parcouru. Par la complétude, la somme des attributions vaut $f(x) - f(x')$.
+$f(x) = \min(x, 1)$ a une pente de 1 sous 1 et de 0 au-delà. $\operatorname{IG}(x) = (x - x')\int_0^1 f'(x' + \alpha(x - x'))\thinspace d\alpha$ : la moyenne de la pente le long du chemin, multipliée par le chemin parcouru. Par la complétude, la somme des attributions vaut $f(x) - f(x')$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $x = 3$ est au-delà de 1, où $f$ est plate : $f'(3) = 0$. Pour b), le chemin de 0 à 3 passe un tiers de son parcours sous 1 : multiplie 3 par la pente moyenne, ou utilise la complétude. Pour c), sur quelle partie de $f$ se trouve le chemin de 2 à 3 ? Pour d), le gradient d'un modèle linéaire est-il le même en tout point du chemin ? Pour e), que vaut $x_i - x'_i$ pour un pixel du fond ?
+a) $x = 3$ est au-delà de 1, où $f$ est plate : $f'(3) = 0$. Pour b), le chemin de 0 à 3 passe un tiers de son parcours sous 1 : multiplie 3 par la pente moyenne, ou utilise la complétude. Pour c), sur quelle partie de $f$ se trouve le chemin de 2 à 3 ? Pour d), le gradient d'un modèle linéaire est-il le même en tout point du chemin ? Pour e), que vaut $x_i - x'_ i$ pour un pixel du fond ?
 
 </details>
 
@@ -237,12 +237,12 @@ Relis, au ch. 21, le rappel maths « le gradient par rapport à l'entrée » et 
 </details>
 <details><summary>Indice 2</summary>
 
-FGSM : $\mathbf{x}_{\text{adv}} = \mathbf{x} + \varepsilon\,\operatorname{sign}(\nabla_{\mathbf{x}} L)$, puis on ramène chaque pixel dans sa plage ; $\operatorname{sign}$ vaut $+1$, $0$ ou $-1$. Pour un score linéaire, la perturbation $\varepsilon\,\operatorname{sign}(\mathbf{w})$ change le score de $\varepsilon\sum_j \lvert w_j \rvert$. La maximisation d'activation est une **montée** de gradient sur l'image.
+FGSM : $\mathbf x_{\text{adv}} = \mathbf{x} + \varepsilon\ \operatorname{sign}(\nabla_{\mathbf{x}} L)$, puis on ramène chaque pixel dans sa plage ; $\operatorname{sign}$ vaut $+1$, $0$ ou $-1$. Pour un score linéaire, la perturbation $\varepsilon\ \operatorname{sign}(\mathbf{w})$ change le score de $\varepsilon\sum_j \lvert w_j \rvert$. La maximisation d'activation est une **montée** de gradient sur l'image.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $0{,}40 - 0{,}03 = 0{,}37$ ; $0{,}98 + 0{,}03 = 1{,}01$, ramené à $1{,}00$ ; $\operatorname{sign}(0) = 0$, donc $0{,}10$ ne bouge pas : **[0.37, 1.0, 0.1]**. Pour b), compare les deux calculs : quelle quantité dérive-t-on, par rapport à quoi, et que garde-t-on du gradient ? Pour c), qu'est-ce qui reste figé pendant la visualisation ? Pour d), calcule $0{,}01 \times 3\,072 \times 0{,}01$. Pour e), une **montée** cherche-t-elle un minimum ?
+a) $0{,}40 - 0{,}03 = 0{,}37$ ; $0{,}98 + 0{,}03 = 1{,}01$, ramené à $1{,}00$ ; $\operatorname{sign}(0) = 0$, donc $0{,}10$ ne bouge pas : **[0.37, 1.0, 0.1]**. Pour b), compare les deux calculs : quelle quantité dérive-t-on, par rapport à quoi, et que garde-t-on du gradient ? Pour c), qu'est-ce qui reste figé pendant la visualisation ? Pour d), calcule $0{,}01 \times 3\ 072 \times 0{,}01$. Pour e), une **montée** cherche-t-elle un minimum ?
 
 </details>
 
@@ -295,12 +295,12 @@ Relis « Les features comme joueurs », l'exemple à deux features et l'encadré
 </details>
 <details><summary>Indice 2</summary>
 
-Pour chaque masque $S$ (huit, de $\varnothing$ à $\{1, 2, 3\}$), construis les deux lignes : les features de $S$ prennent les valeurs du client, les autres celles de la ligne du fond ; calcule $f$ sur chacune, puis la **moyenne**. Avec $M = 3$, une coalition de taille 0 ou 2 pèse $\frac{1}{3}$, une coalition de taille 1 pèse $\frac{1}{6}$. $\phi_i$ est la somme pondérée des quatre contributions marginales $v(S \cup \{i\}) - v(S)$, pour les quatre $S$ sans $i$.
+Pour chaque masque $S$ (huit, de $\varnothing$ à $\lbrace 1, 2, 3\rbrace$), construis les deux lignes : les features de $S$ prennent les valeurs du client, les autres celles de la ligne du fond ; calcule $f$ sur chacune, puis la **moyenne**. Avec $M = 3$, une coalition de taille 0 ou 2 pèse $\frac{1}{3}$, une coalition de taille 1 pèse $\frac{1}{6}$. $\phi_i$ est la somme pondérée des quatre contributions marginales $v(S \cup \lbrace i\rbrace) - v(S)$, pour les quatre $S$ sans $i$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $v(\varnothing) = \frac{1}{2}\big[f(0, 2, 0) + f(2, 2, 2)\big] = \frac{1}{2}(2 + 10) = 6$. Pour b), les deux lignes sont $(2, 2, 0)$ et $(2, 2, 2)$. Pour c), $(2, 2, 3)$ deux fois. Pour d), applique $\frac{|S|!\,(M - |S| - 1)!}{M!}$ avec $|S| = 1$. Pour e) à g), pose pour chaque feature ses quatre contributions et leurs poids ($\frac13, \frac16, \frac16, \frac13$) ; contrôle par l'efficacité. Pour h), retire de $\phi_1$ la part du terme $2x_1$ (soit $2(x_1 - \bar b_1)$) et compare ce qui reste à $\phi_3$. Pour i), multiplie le nombre de coalitions par le nombre de lignes du fond. Pour j), refais les huit $v(S)$ avec la seule ligne $(1, 2, 1)$ (ou la formule de ∂ B6.2, question 8). Pour k), relis l'encadré 📐 de la fiche.
+a) $v(\varnothing) = \frac{1}{2}\big[f(0, 2, 0) + f(2, 2, 2)\big] = \frac{1}{2}(2 + 10) = 6$. Pour b), les deux lignes sont $(2, 2, 0)$ et $(2, 2, 2)$. Pour c), $(2, 2, 3)$ deux fois. Pour d), applique $\frac{|S|! \cdot (M - |S| - 1)!}{M!}$ avec $|S| = 1$. Pour e) à g), pose pour chaque feature ses quatre contributions et leurs poids ($\frac13, \frac16, \frac16, \frac13$) ; contrôle par l'efficacité. Pour h), retire de $\phi_1$ la part du terme $2x_1$ (soit $2(x_1 - \bar b_1)$) et compare ce qui reste à $\phi_3$. Pour i), multiplie le nombre de coalitions par le nombre de lignes du fond. Pour j), refais les huit $v(S)$ avec la seule ligne $(1, 2, 1)$ (ou la formule de ∂ B6.2, question 8). Pour k), relis l'encadré 📐 de la fiche.
 
 </details>
 
@@ -313,12 +313,12 @@ Relis « Les features comme joueurs » et « Le cas linéaire » (§206.3). Le c
 </details>
 <details><summary>Indice 2</summary>
 
-Pour une ligne $\mathbf{b}$ : $f(\mathbf{x}_S, \mathbf{b}_{\bar S}) = w_0 + \sum_{j \in S} w_j x_j + \sum_{j \notin S} w_j b_j$. La moyenne sur le fond ne touche que le dernier terme. La contribution marginale de $i$ remplace un terme $w_i \bar b_i$ par $w_i x_i$. Pour l'interaction, écris les quatre $v(S)$ avec une seule ligne et applique les poids $\frac12$.
+Pour une ligne $\mathbf{b}$ : $f(\mathbf x_S, \mathbf b_{\bar S}) = w_0 + \sum_{j \in S} w_j x_j + \sum_{j \notin S} w_j b_j$. La moyenne sur le fond ne touche que le dernier terme. La contribution marginale de $i$ remplace un terme $w_i \bar b_i$ par $w_i x_i$. Pour l'interaction, écris les quatre $v(S)$ avec une seule ligne et applique les poids $\frac12$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $v(S) = w_0 + \sum_{j \in S} w_j x_j + \sum_{j \notin S} w_j \bar b_j$. Pour 2, fais la différence avec $S \cup \{i\}$ : il ne reste qu'un terme, qui ne dépend pas de $S$. Pour 3, sors ce terme de la somme et applique (ii). Pour 4, prends $S = \varnothing$, puis additionne les $\phi_i$. Pour 5, calcule les moyennes des colonnes $(2, 1, 3)$ et applique la formule. Pour 6, de quoi la formule dépend-elle dans le fond ? Pour 7, sur quelle sortie $f$ est-il de la forme $w_0 + \mathbf{w}^\top\mathbf{x}$ ? Pour 8, $v(\varnothing) = b_1b_2$, $v(\{1\}) = x_1b_2$, $v(\{2\}) = b_1x_2$, $v(\{1, 2\}) = x_1x_2$ ; écris $\phi_1 = \frac12[(v(\{1\}) - v(\varnothing)) + (v(\{1, 2\}) - v(\{2\}))]$ et factorise.
+1. $v(S) = w_0 + \sum_{j \in S} w_j x_j + \sum_{j \notin S} w_j \bar b_j$. Pour 2, fais la différence avec $S \cup \lbrace i\rbrace$ : il ne reste qu'un terme, qui ne dépend pas de $S$. Pour 3, sors ce terme de la somme et applique (ii). Pour 4, prends $S = \varnothing$, puis additionne les $\phi_i$. Pour 5, calcule les moyennes des colonnes $(2, 1, 3)$ et applique la formule. Pour 6, de quoi la formule dépend-elle dans le fond ? Pour 7, sur quelle sortie $f$ est-il de la forme $w_0 + \mathbf{w}^\top\mathbf{x}$ ? Pour 8, $v(\varnothing) = b_1b_2$, $v(\lbrace 1\rbrace) = x_1b_2$, $v(\lbrace 2\rbrace) = b_1x_2$, $v(\lbrace 1, 2\rbrace) = x_1x_2$ ; écris $\phi_1 = \frac12[(v(\lbrace 1\rbrace) - v(\varnothing)) + (v(\lbrace 1, 2\rbrace) - v(\lbrace 2\rbrace))]$ et factorise.
 
 </details>
 
@@ -331,12 +331,12 @@ Relis « Les gradients intégrés », l'encadré 🧮 « approcher une intégral
 </details>
 <details><summary>Indice 2</summary>
 
-$\nabla f = (2x_1, 3)$. Le long du chemin depuis $\mathbf{0}$, au point $\alpha\mathbf{x}$, la première dérivée vaut $2\alpha x_1$ : c'est une fonction **linéaire** de $\alpha$, et $\operatorname{IG}_1 = x_1 \times \int_0^1 2\alpha x_1\,d\alpha$. La seconde dérivée est constante. Pour une règle, $\operatorname{IG}_1 = x_1 \times \sum_k (\text{poids}_k \times 2\alpha_k x_1)$. Depuis une autre référence, le point du chemin est $\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}')$. captum prend $N$ points et des poids $1/N$, divisés par deux aux extrémités.
+$\nabla f = (2x_1, 3)$. Le long du chemin depuis $\mathbf{0}$, au point $\alpha\mathbf{x}$, la première dérivée vaut $2\alpha x_1$ : c'est une fonction **linéaire** de $\alpha$, et $\operatorname{IG}_ 1 = x_1 \times \int_0^1 2\alpha x_1\thinspace d\alpha$. La seconde dérivée est constante. Pour une règle, $\operatorname{IG}_ 1 = x_1 \times \sum_k (\text{poids}_ k \times 2\alpha_k x_1)$. Depuis une autre référence, le point du chemin est $\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}')$. captum prend $N$ points et des poids $1/N$, divisés par deux aux extrémités.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\nabla f(2, -1) = (2 \times 2,\ 3) =$ **[4, 3]**. Pour b), multiplie chaque composante par $x_i$. Pour c), calcule $f(2, -1) - f(0, 0)$. Pour d), intègre $2\alpha x_1$ de 0 à 1, multiplie par $x_1$ ; la seconde vaut $3 \times x_2$. Pour e), les points $\alpha = 0 ;\ 0{,}2 ;\ 0{,}4 ;\ 0{,}6 ;\ 0{,}8$, la moyenne de $4\alpha$, multipliée par 2. Pour f), les points $0{,}2$ à $1$. Pour g), la moyenne de e) et de f) est-elle la règle des trapèzes ? Vérifie-le avec les poids. Pour h), écris l'erreur de la règle de gauche en fonction de $n$ et résous « erreur $\le 0{,}03$ ». Pour i), intègre $2(1 + \alpha)$ de 0 à 1, multiplie par $x_1 - x'_1$. Pour j), la complétude donne la somme. Pour k), six points $0, 0{,}2, \dots, 1$, poids $\frac16$ divisés par deux aux extrémités, puis multiplie par $x_1$. Pour l), `n_steps` compte des intervalles.
+a) $\nabla f(2, -1) = (2 \times 2,\ 3) =$ **[4, 3]**. Pour b), multiplie chaque composante par $x_i$. Pour c), calcule $f(2, -1) - f(0, 0)$. Pour d), intègre $2\alpha x_1$ de 0 à 1, multiplie par $x_1$ ; la seconde vaut $3 \times x_2$. Pour e), les points $\alpha = 0 ;\ 0{,}2 ;\ 0{,}4 ;\ 0{,}6 ;\ 0{,}8$, la moyenne de $4\alpha$, multipliée par 2. Pour f), les points $0{,}2$ à $1$. Pour g), la moyenne de e) et de f) est-elle la règle des trapèzes ? Vérifie-le avec les poids. Pour h), écris l'erreur de la règle de gauche en fonction de $n$ et résous « erreur $\le 0{,}03$ ». Pour i), intègre $2(1 + \alpha)$ de 0 à 1, multiplie par $x_1 - x'_ 1$. Pour j), la complétude donne la somme. Pour k), six points $0, 0{,}2, \dots, 1$, poids $\frac16$ divisés par deux aux extrémités, puis multiplie par $x_1$. Pour l), `n_steps` compte des intervalles.
 
 </details>
 
@@ -354,7 +354,7 @@ $\alpha_c$ est la **moyenne** des neuf gradients du canal $c$. La carte est $\al
 </details>
 <details><summary>Indice 3</summary>
 
-a) La somme des neuf gradients du canal 1 vaut $0 + 1 + 2 + 1 + 1 + 1 + 2 + 1 + 0 = 9$, donc $\alpha_1 = 9/9 = 1{,}0$. Pour b), fais de même avec le canal 2 (attention aux signes). Pour c), calcule $\alpha_1 \times 0 + \alpha_2 \times 2$. Pour d), écris la carte entière et compte ses cases négatives. Pour e), divise la case du centre par le maximum de la carte après ReLU. Pour f), compare les trois coins. Pour g), même calcul que c), divisé par la plus grande valeur absolue de la carte **sans** ReLU. Pour h), calcule $-0{,}5\,A^1 + A^2$ dans les trois coins. Pour i), les $\alpha_c$ ne lisent que les gradients : que deviennent-ils, puis la carte et son maximum ? Pour j), divise 72 par 3, puis par 2.
+a) La somme des neuf gradients du canal 1 vaut $0 + 1 + 2 + 1 + 1 + 1 + 2 + 1 + 0 = 9$, donc $\alpha_1 = 9/9 = 1{,}0$. Pour b), fais de même avec le canal 2 (attention aux signes). Pour c), calcule $\alpha_1 \times 0 + \alpha_2 \times 2$. Pour d), écris la carte entière et compte ses cases négatives. Pour e), divise la case du centre par le maximum de la carte après ReLU. Pour f), compare les trois coins. Pour g), même calcul que c), divisé par la plus grande valeur absolue de la carte **sans** ReLU. Pour h), calcule $-0{,}5 \cdot A^1 + A^2$ dans les trois coins. Pour i), les $\alpha_c$ ne lisent que les gradients : que deviennent-ils, puis la carte et son maximum ? Pour j), divise 72 par 3, puis par 2.
 
 </details>
 
@@ -385,12 +385,12 @@ Relis « L'impossibilité » (§206.9) et la règle de Bayes du ch. 4. Tout part
 </details>
 <details><summary>Indice 2</summary>
 
-Positifs réels : $pn$ ; négatifs réels : $(1 - p)n$. $TP = (1 - \operatorname{FNR})\,pn$. De $\operatorname{PPV} = \frac{TP}{TP + FP}$ on tire $FP = TP\,\frac{1 - \operatorname{PPV}}{\operatorname{PPV}}$. Par Bayes, $\operatorname{PPV} = \frac{\operatorname{TPR}\,p}{\operatorname{TPR}\,p + \operatorname{FPR}\,(1 - p)}$. Pour la question 7, écris la PPV avec le FPR et le FNR, et regarde-la comme une fonction de $p$.
+Positifs réels : $pn$ ; négatifs réels : $(1 - p)n$. $TP = (1 - \operatorname{FNR}) \cdot pn$. De $\operatorname{PPV} = \frac{TP}{TP + FP}$ on tire $FP = TP \cdot \frac{1 - \operatorname{PPV}}{\operatorname{PPV}}$. Par Bayes, $\operatorname{PPV} = \frac{\operatorname{TPR} \cdot p}{\operatorname{TPR} \cdot p + \operatorname{FPR}(1 - p)}$. Pour la question 7, écris la PPV avec le FPR et le FNR, et regarde-la comme une fonction de $p$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $pn$ positifs et $(1 - p)n$ négatifs ; $TP = (1 - \operatorname{FNR})\,pn$ et $FN = \operatorname{FNR}\,pn$. Pour 2, isole $FP$ dans la définition de la PPV. Pour 3, $\operatorname{FPR} = \frac{FP}{(1 - p)n}$ : remplace $FP$, puis $TP$. Pour 4, inverse l'expression de Bayes : $\frac{1}{\operatorname{PPV}} - 1 = \dots$ Pour 5, prends $p$, PPV et FNR dans tes réponses de ✏️ B6.5. Pour 6, écris le rapport des deux FPR : quels facteurs se simplifient ? Pour 7, divise numérateur et dénominateur de la PPV par $p$ : comment varie $\frac{1 - p}{p}$ ? Pour 8, examine le cas $p_A = p_B$, puis, si les cotes diffèrent, ce que la question 6 impose à deux FPR égaux, et ce que la relation de 3 en déduit pour la PPV. Pour 9, quel critère chacun mesurait-il, et que dit la question 6 quand les taux de base diffèrent ?
+1. $pn$ positifs et $(1 - p)n$ négatifs ; $TP = (1 - \operatorname{FNR}) \cdot pn$ et $FN = \operatorname{FNR} \cdot pn$. Pour 2, isole $FP$ dans la définition de la PPV. Pour 3, $\operatorname{FPR} = \frac{FP}{(1 - p)n}$ : remplace $FP$, puis $TP$. Pour 4, inverse l'expression de Bayes : $\frac{1}{\operatorname{PPV}} - 1 = \dots$ Pour 5, prends $p$, PPV et FNR dans tes réponses de ✏️ B6.5. Pour 6, écris le rapport des deux FPR : quels facteurs se simplifient ? Pour 7, divise numérateur et dénominateur de la PPV par $p$ : comment varie $\frac{1 - p}{p}$ ? Pour 8, examine le cas $p_A = p_B$, puis, si les cotes diffèrent, ce que la question 6 impose à deux FPR égaux, et ce que la relation de 3 en déduit pour la PPV. Pour 9, quel critère chacun mesurait-il, et que dit la question 6 quand les taux de base diffèrent ?
 
 </details>
 
@@ -403,12 +403,12 @@ Relis « Combien ça coûte » (§206.3) et la présentation de KernelSHAP et de
 </details>
 <details><summary>Indice 2</summary>
 
-Calcul exact : $2^M \times B$ prédictions par ligne. KernelSHAP : $\min(2M + 2\,048,\ 2^M - 2)$ coalitions, chacune sur $B$ lignes. TreeSHAP interventionnel : $T \times L \times B$ pas par ligne. Temps = nombre de prédictions / 150 000 par seconde. Une année compte environ $3{,}2 \times 10^7$ s. Pour les permutations, $M!$ ordres de 140 octets.
+Calcul exact : $2^M \times B$ prédictions par ligne. KernelSHAP : $\min(2M + 2\ 048,\ 2^M - 2)$ coalitions, chacune sur $B$ lignes. TreeSHAP interventionnel : $T \times L \times B$ pas par ligne. Temps = nombre de prédictions / 150 000 par seconde. Une année compte environ $3{,}2 \times 10^7$ s. Pour les permutations, $M!$ ordres de 140 octets.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $M = 10$ : $2^{10} \times 50 = 51\,200$ prédictions, soit environ 0,34 s ; refais le calcul pour 20 et 50, puis multiplie par 1 000 lignes. Pour 2, résous $2^M \times 50 / 150\,000 > 60$. Pour 3, calcule $2M + 2\,048$ et compare à $2^M - 2$ ; la part vue est le nombre de coalitions tirées divisé par $2^M$. Pour 4, calcule $100 \times 31 \times 50$ pas, multiplie par $10^{-8}$ s. Pour 5, $10!$ et $12!$, puis $12! \times 140$ octets. Pour 6, $20 \times 2^8 \times 50$ prédictions. Pour 7, pense au nombre de features, au type de modèle et au besoin d'exactitude.
+1. $M = 10$ : $2^{10} \times 50 = 51\ 200$ prédictions, soit environ 0,34 s ; refais le calcul pour 20 et 50, puis multiplie par 1 000 lignes. Pour 2, résous $2^M \times 50 / 150\ 000 > 60$. Pour 3, calcule $2M + 2\ 048$ et compare à $2^M - 2$ ; la part vue est le nombre de coalitions tirées divisé par $2^M$. Pour 4, calcule $100 \times 31 \times 50$ pas, multiplie par $10^{-8}$ s. Pour 5, $10!$ et $12!$, puis $12! \times 140$ octets. Pour 6, $20 \times 2^8 \times 50$ prédictions. Pour 7, pense au nombre de features, au type de modèle et au besoin d'exactitude.
 
 </details>
 
@@ -466,7 +466,7 @@ Une erreur totale est une moyenne des erreurs des sous-groupes, **pondérée par
 </details>
 <details><summary>Indice 3</summary>
 
-Pour 1 : $0{,}213 \times 20{,}8 + 0{,}250 \times 6{,}0 + 0{,}233 \times 1{,}7 + 0{,}303 \times 0{,}0$, en pour cent ; refais le calcul avec les nouvelles parts. Pour 2 : compare l'erreur la plus haute de chaque découpage à une seule dimension à celle des DF. Pour 3 : $200\,000 \times 0{,}10 \times 4\,\%$ faux rejets de DF ; compare les taux. Pour 4 : pour chaque option, qui gagne, qui perd, et est-ce permis. Pour 5 : relis la dernière phrase du point 1 a) de l'annexe III, puis l'article 9 du RGPD (données biométriques « aux fins d'identifier une personne physique de manière unique »). Pour 6 : une décision, une condition, une mesure de suivi par sous-groupe.
+Pour 1 : $0{,}213 \times 20{,}8 + 0{,}250 \times 6{,}0 + 0{,}233 \times 1{,}7 + 0{,}303 \times 0{,}0$, en pour cent ; refais le calcul avec les nouvelles parts. Pour 2 : compare l'erreur la plus haute de chaque découpage à une seule dimension à celle des DF. Pour 3 : $200\ 000 \times 0{,}10 \times 4$ % faux rejets de DF ; compare les taux. Pour 4 : pour chaque option, qui gagne, qui perd, et est-ce permis. Pour 5 : relis la dernière phrase du point 1 a) de l'annexe III, puis l'article 9 du RGPD (données biométriques « aux fins d'identifier une personne physique de manière unique »). Pour 6 : une décision, une condition, une mesure de suivi par sous-groupe.
 
 </details>
 
@@ -484,7 +484,7 @@ Repère dans l'article chaque notion de la fiche : définition 1 (explication ad
 </details>
 <details><summary>Indice 3</summary>
 
-1. La tension entre accuracy et interprétabilité : les modèles les plus précis (ensembles, réseaux) sont les plus durs à interpréter ; les deux composantes sont une nouvelle classe de mesures (les explications additives) et un résultat d'unicité. Pour 2, la coalition $\{1, 3\}$ s'écrit $z' = (1, 0, 1)$. Pour 3, cherche le mot « reference » ou « missing » dans chaque sous-section ; pour les modèles à réentraîner, compte les sous-ensembles de 10 features. Pour 6, applique $\pi = \frac{M - 1}{\binom{M}{|z'|}\,|z'|\,(M - |z'|)}$. Pour 8, applique la formule de Shapley à deux puis à trois joueurs, la coalition vide valant 0. Pour 9, lis les légendes des figures 3 et 5.
+1. La tension entre accuracy et interprétabilité : les modèles les plus précis (ensembles, réseaux) sont les plus durs à interpréter ; les deux composantes sont une nouvelle classe de mesures (les explications additives) et un résultat d'unicité. Pour 2, la coalition $\lbrace 1, 3\rbrace$ s'écrit $z' = (1, 0, 1)$. Pour 3, cherche le mot « reference » ou « missing » dans chaque sous-section ; pour les modèles à réentraîner, compte les sous-ensembles de 10 features. Pour 6, applique $\pi = \frac{M - 1}{\binom{M}{|z'|}\thinspace|z'| \cdot (M - |z'|)}$. Pour 8, applique la formule de Shapley à deux puis à trois joueurs, la coalition vide valant 0. Pour 9, lis les légendes des figures 3 et 5.
 
 </details>
 
@@ -645,7 +645,7 @@ Relis « Les features comme joueurs » et « Un exemple à deux features » (§2
 
 - Valide d'abord : `x = np.asarray(x, dtype=float)` 1-D, `background` 2-D à `len(x)` colonnes, `M <= max_features` ; `ValueError` sinon.
 - Énumère les coalitions par `itertools.product((False, True), repeat=M)` (ou les entiers de 0 à $2^M - 1$, bit $j$ = feature $j$) ; pour chacune, `rows = bg.copy()`, `rows[:, mask] = x[mask]`, `v[mask] = float(np.mean(f(rows)))`, dans un dictionnaire.
-- Pour chaque feature $i$ et chaque masque sans $i$ : le poids $\frac{|S|!\,(M - |S| - 1)!}{M!}$ (`math.factorial`, ou `1 / (M * math.comb(M - 1, k))`) fois $v(S \cup \{i\}) - v(S)$.
+- Pour chaque feature $i$ et chaque masque sans $i$ : le poids $\frac{|S|! \cdot (M - |S| - 1)!}{M!}$ (`math.factorial`, ou `1 / (M * math.comb(M - 1, k))`) fois $v(S \cup \lbrace i\rbrace) - v(S)$.
 - `base_value = v[(False,) * M]`, converti en `float` ; ne modifie jamais `x` ni `background` (travaille sur des copies).
 
 </details>
@@ -919,7 +919,7 @@ Relis « Des taux par groupe » (206.9) et refais de tête ✏️ B6.5 : chaque 
 </details>
 <details><summary>Indice 2</summary>
 
-- Convertis en tableaux, vérifie les longueurs, puis que labels et prédictions sont dans $\{0, 1\}$ (`np.isin`), avant de les passer en entiers.
+- Convertis en tableaux, vérifie les longueurs, puis que labels et prédictions sont dans $\lbrace 0, 1\rbrace$ (`np.isin`), avant de les passer en entiers.
 - Pour chaque groupe (`np.unique`) : le masque du groupe, `confusion_matrix(y[m], p[m], labels=[0, 1])`, dont les lignes sont la vérité : `(tn, fp), (fn, tp)` ; un petit `ratio(a, b)` qui rend `nan` quand `b` vaut 0.
 - Les deux écarts : refuse moins de deux groupes ; l'equalized odds vérifie qu'aucun TPR ni FPR n'est `nan`, puis prend le plus grand de `max − min` des TPR et de `max − min` des FPR.
 

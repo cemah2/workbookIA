@@ -92,14 +92,14 @@
   "diagramme pente-ordonnée, vraisemblance d'une droite, prior gaussien, posterior qui devient le prior suivant"
  ],
  "formulas": [
-  "$\\mathrm{MSE} = \\frac{1}{n}\\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2, \\qquad R^2 = 1 - \\frac{\\sum_i (y_i - \\hat{y}_i)^2}{\\sum_i (y_i - \\bar{y})^2}$",
-  "$a = \\frac{\\sum_i (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_i (x_i - \\bar{x})^2}, \\qquad b = \\bar{y} - a\\,\\bar{x}$",
-  "$\\mathbf{X}^\\top \\mathbf{X}\\,\\hat{\\mathbf{w}} = \\mathbf{X}^\\top \\mathbf{y}$ (équations normales)",
-  "$\\hat{\\mathbf{w}}_{\\text{ridge}} = (\\mathbf{X}^\\top \\mathbf{X} + \\lambda \\mathbf{I})^{-1} \\mathbf{X}^\\top \\mathbf{y}$ ; en 1D : $w^* = \\frac{\\sum_i x_i y_i}{\\sum_i x_i^2 + \\lambda}$",
+  "$\\mathrm{MSE} = \\frac{1}{n}\\sum_{i=1}^{n} (y_i - \\hat y_i)^2, \\qquad R^2 = 1 - \\frac{\\sum_i (y_i - \\hat y_i)^2}{\\sum_i (y_i - \\bar{y})^2}$",
+  "$a = \\frac{\\sum_i (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_i (x_i - \\bar{x})^2}, \\qquad b = \\bar{y} - a \\cdot \\bar{x}$",
+  "$\\mathbf{X}^\\top \\mathbf{X}\\hat{\\mathbf{w}} = \\mathbf{X}^\\top \\mathbf{y}$ (équations normales)",
+  "$\\hat{\\mathbf{w}}_ {\\text{ridge}} = (\\mathbf{X}^\\top \\mathbf{X} + \\lambda \\mathbf{I})^{-1} \\mathbf{X}^\\top \\mathbf{y}$ ; en 1D : $w^\\ast = \\frac{\\sum_i x_i y_i}{\\sum_i x_i^2 + \\lambda}$",
   "$\\min_{\\mathbf{w}} \\frac{1}{2n}\\lVert \\mathbf{y} - \\mathbf{X}\\mathbf{w} \\rVert^2 + \\alpha \\lVert \\mathbf{w} \\rVert_1$ ; $S(z, \\gamma) = \\operatorname{sign}(z)\\max(|z| - \\gamma, 0)$",
   "$\\mathbb{E}\\big[(y - \\hat{f}(x))^2\\big] = \\big(\\bar{f}(x) - f(x)\\big)^2 + \\mathbb{E}\\big[(\\hat{f}(x) - \\bar{f}(x))^2\\big] + \\sigma^2$",
   "$t^\\star = \\arg\\min_t E_{\\text{val}}(t)$, arrêt quand $E_{\\text{val}}$ ne s'améliore plus pendant $p$ epochs (patience)",
-  "$p(a, b \\mid \\mathcal{D}) \\propto p(a, b) \\prod_i \\exp\\!\\Big(-\\frac{(y_i - a x_i - b)^2}{2\\sigma^2}\\Big)$"
+  "$p(a, b \\mid \\mathcal{D}) \\propto p(a, b) \\prod_i \\exp\\Big(-\\frac{(y_i - a x_i - b)^2}{2\\sigma^2}\\Big)$"
  ],
  "examples": [
   "prénoms appris au mariage grâce à un seul détail (moustache de Walter, boucles d'oreilles d'Erin) (livre §9.2.1) → 🧠 9.Q2 et Ex 9.8",

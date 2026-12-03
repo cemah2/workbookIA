@@ -40,7 +40,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 <details>
 <summary>Lire les formules</summary>
 
-$x_j$ est la $j$-ième entrée d'un neurone, $w_j$ son poids, $b$ le biais ; en gras, les vecteurs $\mathbf{x} = (x_1, \dots, x_p)$ et $\mathbf{w}$ ($p$ entrées : les $p$ features d'un exemple, la lettre du ch. 9), avec le produit scalaire $\mathbf{w}\cdot\mathbf{x} = \sum_j w_j x_j$ (0B). $z = \mathbf{w}\cdot\mathbf{x} + b$ est la **somme pondérée** (on dit aussi pré-activation), $f$ la fonction d'activation, $a = f(z)$ la sortie. Les labels d'un perceptron valent $y_i \in \{-1, +1\}$ ; $\eta$ (« êta ») est le learning rate (*pas d'apprentissage*), `eta0` dans le code. $\lVert \mathbf{x} \rVert$ est la norme euclidienne, $R$ la plus grande norme des exemples et $\gamma$ (« gamma ») la marge. Pour une couche, $\mathbf{X}$ est la matrice d'un batch (une ligne par exemple) et $\mathbf{W}$ la matrice des poids.
+$x_j$ est la $j$-ième entrée d'un neurone, $w_j$ son poids, $b$ le biais ; en gras, les vecteurs $\mathbf{x} = (x_1, \dots, x_p)$ et $\mathbf{w}$ ($p$ entrées : les $p$ features d'un exemple, la lettre du ch. 9), avec le produit scalaire $\mathbf{w}\cdot\mathbf{x} = \sum_j w_j x_j$ (0B). $z = \mathbf{w}\cdot\mathbf{x} + b$ est la **somme pondérée** (on dit aussi pré-activation), $f$ la fonction d'activation, $a = f(z)$ la sortie. Les labels d'un perceptron valent $y_i \in \lbrace-1, +1\rbrace$ ; $\eta$ (« êta ») est le learning rate (*pas d'apprentissage*), `eta0` dans le code. $\lVert \mathbf{x} \rVert$ est la norme euclidienne, $R$ la plus grande norme des exemples et $\gamma$ (« gamma ») la marge. Pour une couche, $\mathbf{X}$ est la matrice d'un batch (une ligne par exemple) et $\mathbf{W}$ la matrice des poids.
 
 </details>
 
@@ -68,7 +68,7 @@ $x_j$ est la $j$-ième entrée d'un neurone, $w_j$ son poids, $b$ le biais ; en 
 3. 1943 : McCulloch et Pitts montrent que des réseaux de neurones formels peuvent réaliser des expressions logiques. 1957 : Rosenblatt propose le **perceptron**, dont les poids s'**apprennent** à partir d'exemples.
 4. Le perceptron calcule $z = \sum_j w_j x_j$ et sort $+1$ si $z > 0$, $-1$ sinon (ou 1 et 0, selon les versions).
 5. Géométriquement, il coupe l'espace des entrées par un hyperplan : il ne peut séparer que des classes **linéairement séparables**. AND l'est, **XOR** ne l'est pas.
-6. Sa règle d'apprentissage corrige les poids après chaque erreur : $\mathbf{w} \leftarrow \mathbf{w} + \eta\, y\, \mathbf{x}$. Sur des données séparables avec une marge $\gamma$, elle s'arrête après au plus $(R/\gamma)^2$ corrections ; sinon, elle ne s'arrête jamais.
+6. Sa règle d'apprentissage corrige les poids après chaque erreur : $\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y \cdot \mathbf{x}$. Sur des données séparables avec une marge $\gamma$, elle s'arrête après au plus $(R/\gamma)^2$ corrections ; sinon, elle ne s'arrête jamais.
 7. 1969 : Minsky et Papert démontrent les limites des perceptrons à une seule couche de poids appris ; l'intérêt et les crédits s'effondrent (l'histoire réelle est plus nuancée). 1986 : la **rétropropagation** entraîne des réseaux à plusieurs couches, qui calculent XOR sans peine.
 8. Le neurone moderne ajoute un **biais** $b$ (la frontière ne passe plus forcément par l'origine) et remplace le seuil par une **fonction d'activation** : $a = f(\mathbf{w}\cdot\mathbf{x} + b)$.
 9. **Astuce du biais** : avec $\tilde{\mathbf{x}} = (1, \mathbf{x})$ et $\tilde{\mathbf{w}} = (b, \mathbf{w})$, on a $z = \tilde{\mathbf{w}}\cdot\tilde{\mathbf{x}}$ : le biais devient le poids d'une entrée constante.
@@ -129,7 +129,7 @@ Le mot « neurone » entretient pourtant un malentendu : on passe vite de « ré
 >
 > </details>
 
-$$z = \sum_{j=1}^{p} w_j x_j = \mathbf{w}\cdot\mathbf{x}, \qquad \hat{y} = \begin{cases} +1 & \text{si } z > 0 \\ -1 & \text{sinon.} \end{cases}$$
+$$z = \sum_{j=1}^{p} w_j x_j = \mathbf{w}\cdot\mathbf{x}, \qquad \hat{y} = \begin{cases} +1 & \text{si } z > 0 \cr -1 & \text{sinon.} \end{cases}$$
 
 Attention à la convention : une somme **exactement nulle** donne $-1$. Certaines versions sortent 1 et 0 au lieu de $+1$ et $-1$ ; c'est la même décision, codée autrement. La fonction qui transforme $z$ en $\pm 1$ s'appelle ici `sign_step` (ce n'est pas `np.sign`, qui renvoie 0 en 0).
 
@@ -153,7 +153,7 @@ Attention à la convention : une somme **exactement nulle** donne $-1$. Certaine
 >
 > **L'idée.** Deux classes sont séparables par un neurone seul quand une droite (un hyperplan, en dimension plus grande) les laisse chacune d'un côté.
 >
-> **La formule.** Deux classes sont **linéairement séparables** s'il existe $\mathbf{w}$ et $b$ tels que $\mathbf{w}\cdot\mathbf{x}_i + b > 0$ pour toute une classe et $< 0$ pour toute l'autre. Un perceptron ne peut classer parfaitement que des données linéairement séparables.
+> **La formule.** Deux classes sont **linéairement séparables** s'il existe $\mathbf{w}$ et $b$ tels que $\mathbf{w}\cdot\mathbf x_i + b > 0$ pour toute une classe et $< 0$ pour toute l'autre. Un perceptron ne peut classer parfaitement que des données linéairement séparables.
 >
 > **Sur un exemple.** Les **portes logiques** à deux entrées 0 ou 1. AND est séparable (le ✋ ci-dessus) ; OR, NOT et NAND le sont aussi (✏️ 10.3). **XOR** (« ou exclusif » : 1 si exactement une entrée vaut 1) ne l'est pas : ses deux points de sortie 1, $(0, 1)$ et $(1, 0)$, sont aux coins opposés du carré, et aucune droite ne sépare deux diagonales qui se croisent. Tu le démontreras en ∂ 10.4, de deux façons.
 
@@ -177,8 +177,8 @@ Attention à la convention : une somme **exactement nulle** donne $-1$. Certaine
 >
 > **L'idée.** On ne touche aux poids que sur une erreur, et on les pousse du côté du label de l'exemple raté.
 >
-> **La formule.** Labels $y \in \{-1, +1\}$, départ $\mathbf{w} = \mathbf{0}$, $b = 0$, exemples parcourus un par un. Un exemple $(\mathbf{x}_i, y_i)$ est **mal classé** quand $y_i(\mathbf{w}\cdot\mathbf{x}_i + b) \le 0$, **somme nulle comprise** ; alors, et seulement alors :
-> $$\mathbf{w} \leftarrow \mathbf{w} + \eta\, y_i\, \mathbf{x}_i, \qquad b \leftarrow b + \eta\, y_i.$$
+> **La formule.** Labels $y \in \lbrace-1, +1\rbrace$, départ $\mathbf{w} = \mathbf{0}$, $b = 0$, exemples parcourus un par un. Un exemple $(\mathbf x_i, y_i)$ est **mal classé** quand $y_i(\mathbf{w}\cdot\mathbf x_i + b) \le 0$, **somme nulle comprise** ; alors, et seulement alors :
+> $$\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y_i \cdot \mathbf x_i, \qquad b \leftarrow b + \eta \cdot y_i.$$
 > Un passage complet sur les exemples est une **epoch** (ch. 8). On s'arrête après une epoch sans aucune correction, ou après un nombre maximal d'epochs.
 >
 > **Sur un exemple.** C'est le ✋ qui précède : sur l'exemple corrigé, $y z$ passe de 0 à 6, soit $0 + \eta(\lVert \mathbf{x} \rVert^2 + 1)$. C'est général : une correction augmente toujours $y_i z_i$ sur l'exemple corrigé (sans garantie pour les autres). Dans `mylearn`, c'est ta classe `Perceptron` (10.21) ; c'est aussi une descente de sous-gradient stochastique (ch. 5) sur la loss $\max(0, -y z)$, que scikit-learn implémente ainsi (`Perceptron` équivaut à `SGDClassifier(loss="perceptron", eta0=1, learning_rate="constant", penalty=None)`).
@@ -226,14 +226,14 @@ La suite tient en trois temps. D'abord, la plupart des problèmes intéressants 
 >
 > **L'idée.** Une marge large garantit une convergence rapide ; sans marge, aucune garantie.
 >
-> **La formule.** Si $\lVert \mathbf{x}_i \rVert \le R$ pour tout $i$ et qu'un vecteur $\mathbf{u}$ de norme 1 sépare les classes avec une marge $\gamma > 0$ ($y_i\, \mathbf{u}\cdot\mathbf{x}_i \ge \gamma$ pour tout $i$), la règle sans biais, partie de $\mathbf{w} = \mathbf{0}$, fait **au plus $(R/\gamma)^2$ corrections**, quels que soient l'ordre des exemples, $\eta$, le nombre d'exemples et la dimension. Avec un biais, on applique le théorème aux vecteurs $(1, \mathbf{x}_i)$ de l'astuce du biais.
+> **La formule.** Si $\lVert \mathbf x_i \rVert \le R$ pour tout $i$ et qu'un vecteur $\mathbf{u}$ de norme 1 sépare les classes avec une marge $\gamma > 0$ ($y_i \cdot \mathbf{u}\cdot\mathbf x_i \ge \gamma$ pour tout $i$), la règle sans biais, partie de $\mathbf{w} = \mathbf{0}$, fait **au plus $(R/\gamma)^2$ corrections**, quels que soient l'ordre des exemples, $\eta$, le nombre d'exemples et la dimension. Avec un biais, on applique le théorème aux vecteurs $(1, \mathbf x_i)$ de l'astuce du biais.
 >
 > **Sur un exemple.** C'est le ✋ qui précède. La borne décrit le **pire** cas : des données tirées au hasard en demandent bien moins (🔬 10.23). La preuve tient en trois lignes, repliée ci-dessous (∂ 10.7, facultatif, la refait pas à pas).
 
 <details>
 <summary>📚 Pour aller plus loin — la preuve de convergence en trois lignes (≈ 2 min)</summary>
 
-Avec $\eta = 1$ : chaque correction fait croître $\mathbf{u}\cdot\mathbf{w}$ d'au moins $\gamma$, donc $\mathbf{u}\cdot\mathbf{w}_k \ge k\gamma$ après $k$ corrections ; elle fait croître $\lVert \mathbf{w} \rVert^2$ d'au plus $R^2$ (le terme croisé $2y\,\mathbf{w}\cdot\mathbf{x}$ est $\le 0$ puisque l'exemple était mal classé), donc $\lVert \mathbf{w}_k \rVert \le \sqrt{k}\,R$. Or $\mathbf{u}\cdot\mathbf{w}_k \le \lVert \mathbf{w}_k \rVert$ (Cauchy-Schwarz, $\mathbf{u}$ étant de norme 1) : $k\gamma \le \sqrt{k}\,R$, soit $k \le (R/\gamma)^2$. Un pas $\eta$ quelconque multiplie tous les poids par $\eta$ et ne change pas la borne.
+Avec $\eta = 1$ : chaque correction fait croître $\mathbf{u}\cdot\mathbf{w}$ d'au moins $\gamma$, donc $\mathbf{u}\cdot\mathbf w_k \ge k\gamma$ après $k$ corrections ; elle fait croître $\lVert \mathbf{w} \rVert^2$ d'au plus $R^2$ (le terme croisé $2y \cdot \mathbf{w}\cdot\mathbf{x}$ est $\le 0$ puisque l'exemple était mal classé), donc $\lVert \mathbf w_k \rVert \le \sqrt{k} \cdot R$. Or $\mathbf{u}\cdot\mathbf w_k \le \lVert \mathbf w_k \rVert$ (Cauchy-Schwarz, $\mathbf{u}$ étant de norme 1) : $k\gamma \le \sqrt{k} \cdot R$, soit $k \le (R/\gamma)^2$. Un pas $\eta$ quelconque multiplie tous les poids par $\eta$ et ne change pas la borne.
 
 </details>
 

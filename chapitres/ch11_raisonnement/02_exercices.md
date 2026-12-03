@@ -25,7 +25,7 @@ a) Associe chaque élément à la composante de l'apprentissage qu'il réalise :
 5. la vraisemblance des données sous le modèle (ch. 4) ;
 6. un arbre de décision de profondeur au plus 3.
 
-b) Dans l'apprentissage d'un perceptron (ch. 10), quel morceau joue le rôle de l'évaluation ? (A) le test « l'exemple est-il mal classé ? », $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$ ; (B) la mise à jour $\mathbf{w} \leftarrow \mathbf{w} + \eta\, y\, \mathbf{x}$ ; (C) l'hyperplan $\mathbf{w}\cdot\mathbf{x} + b = 0$ ; (D) le pas $\eta$.
+b) Dans l'apprentissage d'un perceptron (ch. 10), quel morceau joue le rôle de l'évaluation ? (A) le test « l'exemple est-il mal classé ? », $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$ ; (B) la mise à jour $\mathbf{w} \leftarrow \mathbf{w} + \eta \cdot y \cdot \mathbf{x}$ ; (C) l'hyperplan $\mathbf{w}\cdot\mathbf{x} + b = 0$ ; (D) le pas $\eta$.
 
 ### 11.Q2 — Puissance de représentation : ce qu'un perceptron ne peut pas « savoir » 🧠 ⏱️ 3 min
 *Fiche §11.2.1 · ch. 10 · parcours R*
@@ -158,7 +158,7 @@ Des questions sur les chapitres précédents, pour ne pas oublier.
 ### 11.R1 — Ch. 10 : la règle du perceptron et le cas XOR 🔁 ★ ⏱️ 5 min
 *Ch. 10 (fiche §10.3.1, encadré 🧮 sur la règle d'apprentissage) · parcours R*
 
-Un perceptron a les poids $\mathbf{w} = (1, -1)$, le biais $b = 0$ et le pas $\eta = 1$ ; il sort $+1$ si $z = \mathbf{w}\cdot\mathbf{x} + b > 0$, $-1$ sinon, et corrige ses poids quand $y\,z \le 0$ (règle de la fiche du ch. 10).
+Un perceptron a les poids $\mathbf{w} = (1, -1)$, le biais $b = 0$ et le pas $\eta = 1$ ; il sort $+1$ si $z = \mathbf{w}\cdot\mathbf{x} + b > 0$, $-1$ sinon, et corrige ses poids quand $y \cdot z \le 0$ (règle de la fiche du ch. 10).
 
 a) Il reçoit $\mathbf{x} = (2, 1)$, de label $y = +1$. Vrai ou faux : les poids changent.
 b) Il reçoit ensuite $\mathbf{x} = (1, 2)$, de label $+1$. Les poids $[w_1, w_2]$ après ce pas.
@@ -327,7 +327,7 @@ Dans ta copie : ce point de vue classe l'entraînement du perceptron en b). Es-t
 **Objectif :** dérouler à la main un agent ε-greedy, ses estimations incrémentales et son regret.
 **Prérequis :** Ex 11.2 · fiche §11.7 (encadré 🧮 sur les bandits) · **Fil rouge :** bandit · **Parcours :** R, M
 
-Un bandit a trois bras de Bernoulli, numérotés 0, 1 et 2 comme en Python, de vraies moyennes $q_*(0) = 0{,}3$, $q_*(1) = 0{,}5$ et $q_*(2) = 0{,}8$ (inconnues de l'agent). L'agent est ε-greedy avec $\varepsilon = 0{,}2$ ; ses estimations partent de 0 et sont des moyennes exactes. À chaque pas $t$, il tire un nombre $u_t$ uniforme entre 0 et 1 : si $u_t < \varepsilon$, il explore et joue le « bras au hasard » du tableau ; sinon, il joue le bras de plus grande estimation, et en cas d'égalité, **le plus petit numéro**. Le tableau donne aussi la récompense obtenue à chaque pas, quel que soit le bras joué.
+Un bandit a trois bras de Bernoulli, numérotés 0, 1 et 2 comme en Python, de vraies moyennes $q_\ast(0) = 0{,}3$, $q_\ast(1) = 0{,}5$ et $q_\ast(2) = 0{,}8$ (inconnues de l'agent). L'agent est ε-greedy avec $\varepsilon = 0{,}2$ ; ses estimations partent de 0 et sont des moyennes exactes. À chaque pas $t$, il tire un nombre $u_t$ uniforme entre 0 et 1 : si $u_t < \varepsilon$, il explore et joue le « bras au hasard » du tableau ; sinon, il joue le bras de plus grande estimation, et en cas d'égalité, **le plus petit numéro**. Le tableau donne aussi la récompense obtenue à chaque pas, quel que soit le bras joué.
 
 | Pas $t$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
@@ -340,8 +340,8 @@ b) Les trois estimations $[Q(0), Q(1), Q(2)]$ après le pas 4 (3 décimales).
 c) Le bras joué au pas 6.
 d) Les trois estimations après le pas 8 (3 décimales).
 e) Le nombre de tirages de chaque bras après le pas 8.
-f) Le pseudo-regret cumulé après le pas 8, $\sum_t \big(q_* - q_*(A_t)\big)$ (1 décimale).
-g) Le regret « réalisé » après le pas 8 : $8 \times q_*$ moins la somme des récompenses obtenues (1 décimale).
+f) Le pseudo-regret cumulé après le pas 8, $\sum_t \big(q_\ast - q_\ast(A_t)\big)$ (1 décimale).
+g) Le regret « réalisé » après le pas 8 : $8 \times q_\ast$ moins la somme des récompenses obtenues (1 décimale).
 h) Une fois les estimations justes, la probabilité que cet agent joue le meilleur bras à un pas donné (3 décimales).
 i) Toujours avec des estimations justes, le pseudo-regret moyen **par pas** de cet agent (3 décimales).
 j) Vrai ou faux : avec $\varepsilon = 0$ (et les mêmes règles : estimations nulles au départ, égalités au plus petit numéro), l'agent aurait joué le bras 0 à chaque pas, quelles que soient les récompenses.
@@ -367,7 +367,7 @@ Enregistre-toi ou écris ta réponse, puis compare avec la réponse modèle de `
 **Objectif :** lire sur des courbes moyennes le compromis entre exploration et exploitation, et le relier aux formules.
 **Prérequis :** Ex 11.8 · fiche §11.7 (encadré 🧮) · **Fil rouge :** bandit · **Parcours :** R
 
-La figure montre trois agents ε-greedy (moyennes exactes, estimations initiales nulles, ex aequo tirés au sort) sur 2 000 bandits gaussiens à 10 bras : les moyennes des bras sont tirées de la loi normale $\mathcal{N}(0, 1)$, et chaque récompense est tirée de $\mathcal{N}(q_*(a), 1)$. En haut, la récompense moyenne à chaque pas (sur les 2 000 parties) ; en bas, la part des parties où l'agent a choisi le meilleur bras. La ligne en tirets est la valeur moyenne du meilleur bras.
+La figure montre trois agents ε-greedy (moyennes exactes, estimations initiales nulles, ex aequo tirés au sort) sur 2 000 bandits gaussiens à 10 bras : les moyennes des bras sont tirées de la loi normale $\mathcal{N}(0, 1)$, et chaque récompense est tirée de $\mathcal{N}(q_\ast(a), 1)$. En haut, la récompense moyenne à chaque pas (sur les 2 000 parties) ; en bas, la part des parties où l'agent a choisi le meilleur bras. La ligne en tirets est la valeur moyenne du meilleur bras.
 
 ![Courbes de trois agents ε-greedy](figures/bandit_epsilon.png)
 

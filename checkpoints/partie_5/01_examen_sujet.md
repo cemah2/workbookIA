@@ -74,13 +74,13 @@ g) Pourquoi `AdaptiveAvgPool2d(1)` plutôt que `Flatten()` directement après la
 
 Un LSTM à une entrée et un seul neurone (`hidden_size = 1`), dans l'ordre des portes de PyTorch : entrée $i$, oubli $f$, proposition $g$, sortie $o$. Ses poids d'entrée valent $(0{,}5 ;\ 1 ;\ 0{,}25 ;\ -0{,}5)$ et ses biais (déjà additionnés) $(-1 ;\ 0 ;\ 0 ;\ 1)$, dans cet ordre ; l'état de départ est $h_0 = 0$ (ses poids récurrents ne servent donc pas ici) et la cellule de départ $c_0 = 0{,}5$. Il reçoit $x_1 = 2$.
 
-$$i = \sigma(\cdot),\quad f = \sigma(\cdot),\quad g = \tanh(\cdot),\quad o = \sigma(\cdot),\qquad c_1 = f\,c_0 + i\,g,\qquad h_1 = o\,\tanh(c_1)$$
+$$i = \sigma(\cdot),\quad f = \sigma(\cdot),\quad g = \tanh(\cdot),\quad o = \sigma(\cdot),\qquad c_1 = f \cdot c_0 + i \cdot g,\qquad h_1 = o \cdot \tanh(c_1)$$
 
 a) Les quatre valeurs $[i, f, g, o]$ (4 décimales). **[0,6]**
 b) La cellule $c_1$ (4 décimales). **[0,4]**
 c) L'état $h_1$ (4 décimales). **[0,4]**
 d) Le nombre de paramètres de `nn.LSTM(10, 20)` (une couche). **[0,3]**
-e) Pourquoi la mise à jour **additive** $c_t = f\,c_{t-1} + i\,g$ aide-t-elle le gradient à traverser de longues séquences, là où un RNN simple le perd ? Une ou deux phrases. **[0,3]**
+e) Pourquoi la mise à jour **additive** $c_t = f \cdot c_{t-1} + i \cdot g$ aide-t-elle le gradient à traverser de longues séquences, là où un RNN simple le perd ? Une ou deux phrases. **[0,3]**
 
 ### CP5.4 — Formes et `batch_first` : quatre bugs de CNN et de RNN (sur papier) 🐛 ★★ ⏱️ 10 min · 2 points
 
@@ -160,7 +160,7 @@ c) On lance ensuite `GridSearchCV(pipe, {"svc__C": [0.1, 1, 10, 100]}, cv=3)`, a
 
 **Ch. 18.** Une couche dense $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$ reçoit un mini-batch de deux exemples à deux features ; la rétropropagation lui apporte $\partial L / \partial \mathbf{Z}$ :
 
-$$\mathbf{X} = \begin{pmatrix} 1 & 2 \\ 0 & -1 \end{pmatrix}, \quad \mathbf{W} = \begin{pmatrix} 1 & 0 & -1 \\ 2 & 1 & 0 \end{pmatrix}, \quad \frac{\partial L}{\partial \mathbf{Z}} = \begin{pmatrix} 0{,}5 & -1 & 0 \\ 1 & 0 & 2 \end{pmatrix}.$$
+$$\mathbf{X} = \begin{pmatrix} 1 & 2 \cr 0 & -1 \end{pmatrix}, \quad \mathbf{W} = \begin{pmatrix} 1 & 0 & -1 \cr 2 & 1 & 0 \end{pmatrix}, \quad \frac{\partial L}{\partial \mathbf{Z}} = \begin{pmatrix} 0{,}5 & -1 & 0 \cr 1 & 0 & 2 \end{pmatrix}.$$
 
 d) $\partial L / \partial \mathbf{W}$ (une liste de deux lignes). **[0,4]**
 e) $\partial L / \partial \mathbf{b}$ (une liste). **[0,3]**
@@ -179,10 +179,10 @@ d) Le nombre de paramètres de `nn.Embedding(5000, 64)`.
 
 Une convolution 1D à un canal, comme `nn.Conv1d(1, 1, kernel_size=2)` (une corrélation croisée, sans padding, stride 1), de noyau $(w_1, w_2)$ et de biais $b$, sur une entrée $\mathbf{x} = (x_1, x_2, x_3, x_4)$ :
 
-$$y_t = w_1\,x_t + w_2\,x_{t+1} + b, \qquad t = 1, 2, 3, \qquad L = \frac{1}{2}\sum_{t=1}^{3} y_t^2.$$
+$$y_t = w_1 \cdot x_t + w_2 \cdot x_{t+1} + b, \qquad t = 1, 2, 3, \qquad L = \frac{1}{2}\sum_{t=1}^{3} y_t^2.$$
 
 a) Avec $\mathbf{x} = (1 ;\ 2 ;\ -1 ;\ 3)$, $(w_1, w_2) = (1, -1)$ et $b = 0$ : la sortie $(y_1, y_2, y_3)$ (une liste). **[0,2]**
-b) Montre que $\dfrac{\partial L}{\partial w_1} = \sum_t y_t\,x_t$, puis écris de même $\dfrac{\partial L}{\partial w_2}$ et $\dfrac{\partial L}{\partial b}$. D'où vient la somme sur $t$ ? **[0,3]**
+b) Montre que $\dfrac{\partial L}{\partial w_1} = \sum_t y_t \cdot x_t$, puis écris de même $\dfrac{\partial L}{\partial w_2}$ et $\dfrac{\partial L}{\partial b}$. D'où vient la somme sur $t$ ? **[0,3]**
 c) Les valeurs $\left[\dfrac{\partial L}{\partial w_1}, \dfrac{\partial L}{\partial w_2}, \dfrac{\partial L}{\partial b}\right]$ pour les nombres de a). **[0,3]**
 d) Le gradient par rapport à l'entrée, $\left(\dfrac{\partial L}{\partial x_1}, \dots, \dfrac{\partial L}{\partial x_4}\right)$ (une liste). **[0,2]**
 

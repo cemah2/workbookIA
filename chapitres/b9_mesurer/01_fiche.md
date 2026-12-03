@@ -119,9 +119,9 @@ Une accuracy est une **moyenne** : chaque exemple vaut 1 si le modèle a raison,
 
 *Regarde le nuage bleu se resserrer et les points orange suivre la courbe tiretée : quatre fois plus d'exemples, un intervalle deux fois plus étroit. — [version fixe](figures/anim_intervalle.png) · [pas à pas](figures/anim_intervalle_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
-$$\operatorname{SE}(\hat p) = \sqrt{\frac{\hat p\,(1 - \hat p)}{n}}$$
+$$\operatorname{SE}(\hat p) = \sqrt{\frac{\hat p(1 - \hat p)}{n}}$$
 
-On l'estime en remplaçant $p$ par la valeur mesurée $\hat p$. Comme $\hat p$ suit à peu près une loi normale quand $n$ est grand (le théorème central limite du ch. 2), l'intervalle approché à 95 % est $\hat p \pm 1{,}96\,\operatorname{SE}$, soit « plus ou moins deux erreurs standard ».
+On l'estime en remplaçant $p$ par la valeur mesurée $\hat p$. Comme $\hat p$ suit à peu près une loi normale quand $n$ est grand (le théorème central limite du ch. 2), l'intervalle approché à 95 % est $\hat p \pm 1{,}96\ \operatorname{SE}$, soit « plus ou moins deux erreurs standard ».
 
 > ✋ **Arrête-toi — de tête** — Une accuracy de 80 % mesurée sur 100 exemples : quelle est son erreur standard, en points ?
 > Écris ta réponse avant de lire la suite.
@@ -134,15 +134,15 @@ On l'estime en remplaçant $p$ par la valeur mesurée $\hat p$. Comme $\hat p$ s
 
 Quelques ordres de grandeur, à garder en tête :
 
-| Accuracy | $n = 200$ | $n = 1\,000$ | $n = 5\,000$ | $n = 20\,000$ |
+| Accuracy | $n = 200$ | $n = 1\ 000$ | $n = 5\ 000$ | $n = 20\ 000$ |
 |---|---|---|---|---|
 | 70 % | 3,2 points | 1,4 | 0,65 | 0,32 |
 | 90 % | 2,1 points | 0,95 | 0,42 | 0,21 |
 | 99 % | 0,70 point | 0,31 | 0,14 | 0,07 |
 
-L'erreur standard est la plus grande à $p = 0{,}5$ et diminue près de 0 ou de 1. Mais près des bords, la loi normale devient une mauvaise approximation : avec 199 réussites sur 200, $\hat p \pm 2\,\operatorname{SE}$ dépasserait presque 100 %. Le bootstrap de 209.2, ou un intervalle de Wilson, s'en sortent mieux.
+L'erreur standard est la plus grande à $p = 0{,}5$ et diminue près de 0 ou de 1. Mais près des bords, la loi normale devient une mauvaise approximation : avec 199 réussites sur 200, $\hat p \pm 2\ \operatorname{SE}$ dépasserait presque 100 %. Le bootstrap de 209.2, ou un intervalle de Wilson, s'en sortent mieux.
 
-> 🧮 **Rappel maths — pourquoi $\sqrt n$** — La variance d'une somme de $n$ tirages indépendants est la somme de leurs variances : $n\,p(1-p)$. La moyenne divise la somme par $n$, donc sa variance par $n^2$ : $p(1-p)/n$. L'écart-type est la racine : $\sqrt{p(1-p)/n}$. D'où la règle : **pour diviser l'incertitude par deux, il faut quatre fois plus d'exemples**, et pour la diviser par dix, cent fois plus.
+> 🧮 **Rappel maths — pourquoi $\sqrt n$** — La variance d'une somme de $n$ tirages indépendants est la somme de leurs variances : $n \cdot p(1-p)$. La moyenne divise la somme par $n$, donc sa variance par $n^2$ : $p(1-p)/n$. L'écart-type est la racine : $\sqrt{p(1-p)/n}$. D'où la règle : **pour diviser l'incertitude par deux, il faut quatre fois plus d'exemples**, et pour la diviser par dix, cent fois plus.
 
 ### Ce que vaut un gain de 0,5 point
 
@@ -243,7 +243,7 @@ Sous $H_0$, sur un exemple donné, la prédiction de A aurait pu être celle de 
 
 $$p = \frac{C + 1}{n_{\text{perm}} + 1}$$
 
-où $C$ compte les permutations telles que $|d^*| \ge |d|$ (le $+1$ compte les données observées, l'une des permutations possibles : la p-valeur n'est jamais nulle). L'avantage du test par permutation : il marche pour **toute** métrique, AUC et F1 compris.
+où $C$ compte les permutations telles que $|d^\ast| \ge |d|$ (le $+1$ compte les données observées, l'une des permutations possibles : la p-valeur n'est jamais nulle). L'avantage du test par permutation : il marche pour **toute** métrique, AUC et F1 compris.
 
 ### McNemar
 
@@ -260,7 +260,7 @@ Pour l'accuracy de deux classifieurs, seuls comptent les **désaccords** : un ex
 
 Sous $H_0$, chacun des $b + c$ désaccords est gagné par A ou par B à pile ou face : $b$ suit une loi binomiale $\operatorname{Bin}(b + c, \frac12)$. Deux versions :
 
-- le **test exact**, pour peu de désaccords (moins de 25, par convention) : $p = \min\big(1,\ 2\,P(\operatorname{Bin}(b+c, \tfrac12) \le \min(b, c))\big)$ ;
+- le **test exact**, pour peu de désaccords (moins de 25, par convention) : $p = \min\big(1,\ 2 \cdot P(\operatorname{Bin}(b+c, \tfrac12) \le \min(b, c))\big)$ ;
 - le **test du χ² corrigé**, pour beaucoup de désaccords :
 
 $$\chi^2 = \frac{(|b - c| - 1)^2}{b + c}$$
@@ -329,7 +329,7 @@ Pour comparer deux proportions $p_1$ et $p_2 = p_1 + \text{écart}$ mesurées su
 
 $$n = \frac{\left(z_{1-\alpha/2}\sqrt{2\bar p\bar q} + z_{1-\beta}\sqrt{p_1q_1 + p_2q_2}\right)^2}{(p_2 - p_1)^2}, \quad \bar p = \frac{p_1 + p_2}{2},\ q = 1 - p$$
 
-arrondi à l'entier supérieur, **par groupe**. La règle de pouce qui en sort, pour 5 % et 80 % : $n \approx 16\,p(1-p)/\text{écart}^2$.
+arrondi à l'entier supérieur, **par groupe**. La règle de pouce qui en sort, pour 5 % et 80 % : $n \approx 16 \cdot p(1-p)/\text{écart}^2$.
 
 > ✋ **Arrête-toi — un écart deux fois plus petit** — Il te faut 1 500 exemples par groupe pour voir 4 points d'écart. Combien en faut-il, à peu près, pour 2 points ?
 > Écris ta réponse avant de lire la suite.
@@ -340,7 +340,7 @@ arrondi à l'entier supérieur, **par groupe**. La règle de pouce qui en sort, 
 >
 > </details>
 
-Pour deux modèles notés sur le **même** test, la formule est trop pessimiste : la comparaison appariée ne paie que pour les désaccords. Si les deux modèles sont en désaccord sur une part $r$ des exemples, l'erreur standard de la différence vaut à peu près $\sqrt{r/n}$, et l'on voit un écart $\delta$ avec 80 % de chances quand $n \approx 7{,}85\,r/\delta^2$ (le calcul est dans 🧮 B9.7). Avec 5 % de désaccords, un point d'écart demande environ 4 000 exemples ; deux groupes indépendants à 90 % d'accuracy en demanderaient près de 15 000 chacun.
+Pour deux modèles notés sur le **même** test, la formule est trop pessimiste : la comparaison appariée ne paie que pour les désaccords. Si les deux modèles sont en désaccord sur une part $r$ des exemples, l'erreur standard de la différence vaut à peu près $\sqrt{r/n}$, et l'on voit un écart $\delta$ avec 80 % de chances quand $n \approx 7{,}85 \cdot r/\delta^2$ (le calcul est dans 🧮 B9.7). Avec 5 % de désaccords, un point d'écart demande environ 4 000 exemples ; deux groupes indépendants à 90 % d'accuracy en demanderaient près de 15 000 chacun.
 
 ---
 

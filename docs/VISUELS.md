@@ -22,6 +22,10 @@ Le style vient de `wb.plot.set_style()` (appelé par `wb.setup()`, par `wb.anim.
 matplotlib (DejaVu Sans, présente partout : Colab, Linux, Windows, macOS, donc rendu identique), titres en gras
 12 pt, étiquettes 10,5 pt, graduations 9,5 pt, traits de 2 pt.
 
+Les formules des titres, étiquettes et légendes (mathtext de matplotlib) suivent la règle de la BIBLE §6 : la
+multiplication y est explicite (`$(1 - \beta) \cdot \beta^k$`, `$3 \times 4$`), mais les formes « sûres pour
+GitHub » des fiches (`\mathbf x_i`, `\cr`, `\thinspace`) n'y servent pas : mathtext garde `\mathbf{x}_i` et `\,`.
+
 **Palette catégorielle** `wb.plot.CATEGORICAL`, toujours dans cet ordre :
 
 | Rang | Couleur | Hex | Rôle conseillé |

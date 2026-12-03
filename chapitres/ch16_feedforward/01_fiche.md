@@ -72,7 +72,7 @@ Un réseau dense a $L$ couches de neurones, numérotées $\ell = 1, \dots, L$ ; 
 6. Une couche dense calcule $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$ sur tout un mini-batch : $\mathbf{X}$ $(n, n_{in})$, $\mathbf{W}$ $(n_{in}, n_{out})$, $\mathbf{b}$ $(n_{out},)$ ajouté à chaque ligne ; un MLP enchaîne $\mathbf{A}^{(\ell)} = f(\mathbf{A}^{(\ell-1)}\mathbf{W}^{(\ell)} + \mathbf{b}^{(\ell)})$.
 7. Un réseau dense a $P = \sum_\ell (n_{\ell-1} n_\ell + n_\ell)$ paramètres ; en `float32`, chacun occupe 4 octets, et une passe avant coûte environ une multiplication par poids et par exemple.
 8. Des poids **tous égaux** rendent les neurones d'une couche **jumeaux** : ils calculent la même chose et reçoivent les mêmes corrections, pour toujours. On tire donc les poids **au hasard**, avec des biais nuls.
-9. Une somme de $n_{in}$ produits a une variance $n_{in}\,\mathrm{Var}(w)\,\mathbb{E}[x^2]$ : pour la garder constante d'une couche à l'autre, il faut $\mathrm{Var}(w) = 1/n_{in}$ (**LeCun**), $2/(n_{in} + n_{out})$ (**Glorot**, pour tanh et la sigmoïde) ou $2/n_{in}$ (**He**, pour ReLU).
+9. Une somme de $n_{in}$ produits a une variance $n_{in}\ \mathrm{Var}(w) \cdot \mathbb{E}[x^2]$ : pour la garder constante d'une couche à l'autre, il faut $\mathrm{Var}(w) = 1/n_{in}$ (**LeCun**), $2/(n_{in} + n_{out})$ (**Glorot**, pour tanh et la sigmoïde) ou $2/n_{in}$ (**He**, pour ReLU).
 10. Avec une mauvaise échelle, l'écart-type des activations est multiplié par le même facteur à chaque couche : il **s'évanouit** ou **explose** exponentiellement avec la profondeur, ce qui se voit en mesurant l'écart-type de chaque couche avant d'entraîner.
 
 ## 16.1 · Pourquoi ce chapitre ? ⏩
@@ -83,7 +83,7 @@ L'architecture de ce chapitre est la plus courante : l'information ne circule qu
 
 > 💼 **En entreprise** — « Combien de paramètres a ce modèle ? », « Pourquoi ne pas initialiser à zéro ? », « He ou Glorot ? » : ces trois questions reviennent dans presque tous les entretiens qui touchent au deep learning, même pour un poste de data scientist qui utilisera surtout PyTorch. Elles vérifient que tu sais ce qu'il y a dans une couche `nn.Linear`, au-delà de l'appel. Les questions d'entretien 💼 16.E1 à 16.E4 portent sur ces réflexes.
 
-> 🕰️ **Mise à jour (2026) — le mot « feed-forward »** — **En 2018 :** un réseau feed-forward est un réseau dont les données ne vont que vers l'avant. · **Aujourd'hui :** même sens, et un second emploi : chaque couche d'un Transformer contient un **bloc feed-forward** (*FFN*), un MLP à deux couches appliqué à chaque position, $\max(0,\ x W_1 + b_1)\,W_2 + b_2$ avec $d_{ff} = 4d$ : les deux tiers des paramètres de la couche. · **Faut-il quand même l'apprendre ?** Oui : le MLP de ce chapitre est la brique répétée dans GPT-2 (bonus B3). · *Source :* [A. Vaswani et coll., « Attention Is All You Need », NeurIPS 2017, §3.3](https://arxiv.org/abs/1706.03762).
+> 🕰️ **Mise à jour (2026) — le mot « feed-forward »** — **En 2018 :** un réseau feed-forward est un réseau dont les données ne vont que vers l'avant. · **Aujourd'hui :** même sens, et un second emploi : chaque couche d'un Transformer contient un **bloc feed-forward** (*FFN*), un MLP à deux couches appliqué à chaque position, $\max(0,\ x W_1 + b_1) \cdot W_2 + b_2$ avec $d_{ff} = 4d$ : les deux tiers des paramètres de la couche. · **Faut-il quand même l'apprendre ?** Oui : le MLP de ce chapitre est la brique répétée dans GPT-2 (bonus B3). · *Source :* [A. Vaswani et coll., « Attention Is All You Need », NeurIPS 2017, §3.3](https://arxiv.org/abs/1706.03762).
 
 ## 16.2 · Les graphes de réseaux de neurones ⏩
 
@@ -171,11 +171,11 @@ Une seule ligne de code calcule toutes les sommes pondérées du batch :
 
 $$\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}, \qquad \mathbf{X} \in \mathbb{R}^{n \times n_{in}},\quad \mathbf{W} \in \mathbb{R}^{n_{in} \times n_{out}},\quad \mathbf{b} \in \mathbb{R}^{n_{out}},\quad \mathbf{Z} \in \mathbb{R}^{n \times n_{out}}.$$
 
-$Z_{ik} = \sum_j X_{ij} W_{jk} + b_k$ est la somme pondérée du neurone $k$ pour l'exemple $i$. Le produit $\mathbf{X}\mathbf{W}$ n'est possible que si le nombre de colonnes de $\mathbf{X}$ égale le nombre de lignes de $\mathbf{W}$ (0B) ; le vecteur $\mathbf{b}$, de forme $(n_{out},)$, est **ajouté à chaque ligne** par *broadcasting* (0A) : NumPy aligne les formes par la droite, $(n, n_{out})$ et $(n_{out},)$, et recopie $\mathbf{b}$ sur les $n$ lignes. Chaque ligne de $\mathbf{Z}$ ne dépend que de la ligne correspondante de $\mathbf{X}$ : calculer un batch ou ses exemples un par un donne le même résultat. *Mini-exemple :* deux exemples $(1, 0)$ et $(0, 2)$, deux neurones de poids $\mathbf{W} = \begin{pmatrix} 1 & -1 \\ 3 & 0{,}5 \end{pmatrix}$ et de biais $(0{,}5 ;\ 0)$ : la première ligne de $\mathbf{Z}$ vaut $(1 + 0{,}5 ;\ -1 + 0) = (1{,}5 ;\ -1)$, la seconde $(6 + 0{,}5 ;\ 1 + 0) = (6{,}5 ;\ 1)$.
+$Z_{ik} = \sum_j X_{ij} W_{jk} + b_k$ est la somme pondérée du neurone $k$ pour l'exemple $i$. Le produit $\mathbf{X}\mathbf{W}$ n'est possible que si le nombre de colonnes de $\mathbf{X}$ égale le nombre de lignes de $\mathbf{W}$ (0B) ; le vecteur $\mathbf{b}$, de forme $(n_{out},)$, est **ajouté à chaque ligne** par *broadcasting* (0A) : NumPy aligne les formes par la droite, $(n, n_{out})$ et $(n_{out},)$, et recopie $\mathbf{b}$ sur les $n$ lignes. Chaque ligne de $\mathbf{Z}$ ne dépend que de la ligne correspondante de $\mathbf{X}$ : calculer un batch ou ses exemples un par un donne le même résultat. *Mini-exemple :* deux exemples $(1, 0)$ et $(0, 2)$, deux neurones de poids $\mathbf{W} = \begin{pmatrix} 1 & -1 \cr 3 & 0{,}5 \end{pmatrix}$ et de biais $(0{,}5 ;\ 0)$ : la première ligne de $\mathbf{Z}$ vaut $(1 + 0{,}5 ;\ -1 + 0) = (1{,}5 ;\ -1)$, la seconde $(6 + 0{,}5 ;\ 1 + 0) = (6{,}5 ;\ 1)$.
 
 ![La passe avant d'une couche dense : X de forme (n, n_in) multiplié par W de forme (n_in, n_out), plus le biais de forme (n_out,) recopié sur chaque ligne, donne Z de forme (n, n_out)](figures/passe_avant.png)
 
-*À regarder : la dimension intérieure $n_{in}$ disparaît dans le produit ; $n$ vient de X, $n_{out}$ de W.*
+*À regarder : la dimension intérieure* $n_{in}$ *disparaît dans le produit ;* $n$ *vient de X,* $n_{out}$ *de W.*
 
 > ⚠️ **Piège classique — un biais mal diffusé, une matrice transposée** — Deux erreurs de forme passent inaperçues quand les dimensions coïncident. (1) Écrire le biais en colonne, `b.reshape(-1, 1)`, de forme $(n_{out}, 1)$ : NumPy l'aligne alors sur les **exemples** et non sur les neurones ; la somme lève une erreur… sauf si le batch a justement $n_{out}$ exemples, et le biais du neurone $k$ s'ajoute alors à l'exemple $k$. (2) Copier des poids de PyTorch, qui range `weight` en $(n_{out}, n_{in})$ (ch. 10), sans les transposer : `X @ W` lève une erreur… sauf si la couche est carrée, et le réseau calcule alors autre chose sans rien dire. Une couche carrée et un batch de la même taille masquent les deux erreurs : c'est pourquoi les tests de ta librairie utilisent des formes toutes différentes, et vérifient qu'un exemple donne le même résultat seul ou dans un batch (🐛 16.20).
 
@@ -196,13 +196,13 @@ mlp_forward(X, params, f, f_out):
     return a  (and the cache)
 ```
 
-> 🧮 **Rappel maths — une non-linéarité utilisée comme une boîte noire** — Les fonctions d'activation sont le sujet du ch. 17 ; ce chapitre-ci n'en utilise que deux, comme un « pliage » appliqué à chaque valeur : la **tangente hyperbolique** `np.tanh(z)`, qui écrase toute valeur dans $]-1, 1[$, vaut à peu près $z$ près de 0 et sature (tend vers $\pm 1$) quand $|z|$ grandit ; et **ReLU**, `np.maximum(0, z)`, qui garde les valeurs positives et remplace les négatives par 0. Elles s'appliquent **élément par élément**. Pourquoi en faut-il une ? Sans activation, deux couches se réduisent à une : $(\mathbf{X}\mathbf{W}_1 + \mathbf{b}_1)\mathbf{W}_2 + \mathbf{b}_2 = \mathbf{X}(\mathbf{W}_1\mathbf{W}_2) + (\mathbf{b}_1\mathbf{W}_2 + \mathbf{b}_2)$, et un réseau de cent couches linéaires ne trace toujours que des frontières droites (ch. 10). *Mini-exemple :* `np.maximum(0, np.array([-2.0, 0.5]))` rend `[0, 0.5]` ; `np.tanh(0.1)` vaut environ 0,0997 et `np.tanh(3)` environ 0,995. Ta `mlp_forward` reçoit l'activation en argument (`activation=np.tanh`, ou `lambda z: np.maximum(0, z)`) : tes fonctions du ch. 17 s'y brancheront sans rien changer.
+> 🧮 **Rappel maths — une non-linéarité utilisée comme une boîte noire** — Les fonctions d'activation sont le sujet du ch. 17 ; ce chapitre-ci n'en utilise que deux, comme un « pliage » appliqué à chaque valeur : la **tangente hyperbolique** `np.tanh(z)`, qui écrase toute valeur dans $]-1, 1[$, vaut à peu près $z$ près de 0 et sature (tend vers $\pm 1$) quand $|z|$ grandit ; et **ReLU**, `np.maximum(0, z)`, qui garde les valeurs positives et remplace les négatives par 0. Elles s'appliquent **élément par élément**. Pourquoi en faut-il une ? Sans activation, deux couches se réduisent à une : $(\mathbf{X}\mathbf W_1 + \mathbf b_1)\mathbf W_2 + \mathbf b_2 = \mathbf{X}(\mathbf W_1\mathbf W_2) + (\mathbf b_1\mathbf W_2 + \mathbf b_2)$, et un réseau de cent couches linéaires ne trace toujours que des frontières droites (ch. 10). *Mini-exemple :* `np.maximum(0, np.array([-2.0, 0.5]))` rend `[0, 0.5]` ; `np.tanh(0.1)` vaut environ 0,0997 et `np.tanh(3)` environ 0,995. Ta `mlp_forward` reçoit l'activation en argument (`activation=np.tanh`, ou `lambda z: np.maximum(0, z)`) : tes fonctions du ch. 17 s'y brancheront sans rien changer.
 
 **Compter les paramètres.** Une couche de $n_{in}$ entrées et $n_{out}$ neurones a $n_{in} n_{out}$ poids (une arête de chaque entrée vers chaque neurone) et $n_{out}$ biais. Pour tout le réseau :
 
-$$P = \sum_{\ell=1}^{L} \big(n_{\ell-1}\, n_\ell + n_\ell\big).$$
+$$P = \sum_{\ell=1}^{L} \big(n_{\ell-1} \cdot n_\ell + n_\ell\big).$$
 
-*Mini-exemple :* le MLP 3-4-4-2 de la figure du §16.2 a $(3 \times 4 + 4) + (4 \times 4 + 4) + (4 \times 2 + 2) = 16 + 20 + 10 = 46$ paramètres. De tête, on garde surtout les grands produits : un MLP 3072-1024-1024-10 pour de petites images en couleur (32 × 32 pixels × 3 couleurs) a environ $3\,072 \times 1\,024 \approx 3{,}1$ millions de poids dans sa première couche, $1\,024^2 \approx 1{,}05$ million dans la deuxième, et dix mille dans la dernière : environ 4,2 millions de paramètres, dont les trois quarts dans la première couche. La première couche domine dès que l'entrée est grande : c'est l'une des raisons des couches convolutives (ch. 21), qui partagent leurs poids.
+*Mini-exemple :* le MLP 3-4-4-2 de la figure du §16.2 a $(3 \times 4 + 4) + (4 \times 4 + 4) + (4 \times 2 + 2) = 16 + 20 + 10 = 46$ paramètres. De tête, on garde surtout les grands produits : un MLP 3072-1024-1024-10 pour de petites images en couleur (32 × 32 pixels × 3 couleurs) a environ $3\ 072 \times 1\ 024 \approx 3{,}1$ millions de poids dans sa première couche, $1\ 024^2 \approx 1{,}05$ million dans la deuxième, et dix mille dans la dernière : environ 4,2 millions de paramètres, dont les trois quarts dans la première couche. La première couche domine dès que l'entrée est grande : c'est l'une des raisons des couches convolutives (ch. 21), qui partagent leurs poids.
 
 **Mémoire et calcul.** Chaque paramètre en `float32` occupe **4 octets** (8 en `float64`, le défaut de NumPy) : un million de paramètres font 4 Mo. Une passe avant coûte environ **une multiplication et une addition par poids et par exemple** : pour un batch de $n$ exemples, $n \sum_\ell n_{\ell-1} n_\ell$ multiplications. L'entraînement coûte environ **trois fois** la passe avant (la passe arrière en demande à peu près deux). Il faut aussi garder en mémoire le cache de la passe avant, qui grandit avec la taille du batch, et, pendant l'entraînement, les gradients et l'état de l'optimiseur (ch. 19 ; 🕰️ du §16.5 pour les formats sur 2 octets). 🧮 16.8 te fait estimer ces ordres de grandeur pour MNIST.
 
@@ -227,30 +227,30 @@ $$P = \sum_{\ell=1}^{L} \big(n_{\ell-1}\, n_\ell + n_\ell\big).$$
 >
 > <details><summary>Réponse</summary>
 >
-> Inversement proportionnelle à $n_{in}$ : $\mathrm{Var}(w) = 1/n_{in}$. L'expérience montre une variance de $z$ proportionnelle à $n_{in}\,\mathrm{Var}(w)$ (100 fois $0{,}1^2/3$ donne 0,333, soit l'écart-type 0,58) ; il faut donc que ce produit vaille 1.
+> Inversement proportionnelle à $n_{in}$ : $\mathrm{Var}(w) = 1/n_{in}$. L'expérience montre une variance de $z$ proportionnelle à $n_{in}\ \mathrm{Var}(w)$ (100 fois $0{,}1^2/3$ donne 0,333, soit l'écart-type 0,58) ; il faut donc que ce produit vaille 1.
 >
 > </details>
 
 ![La somme pondérée z de n_in entrées de variance 1, pour 10, 100 et 1 000 entrées : à gauche, avec des poids de U(−0,1 ; 0,1), les courbes s'élargissent (écarts-types 0,18, 0,60 et 1,80) ; à droite, avec des poids de variance 1/n_in, elles se superposent (écart-type ≈ 1)](figures/variance_fan_in.png)
 
-*À regarder : à gauche, chaque largeur a sa propre échelle ; à droite, la règle en $1/n_{in}$ les ramène toutes à la même.*
+*À regarder : à gauche, chaque largeur a sa propre échelle ; à droite, la règle en* $1/n_{in}$ *les ramène toutes à la même.*
 
 La formule qui sort de l'expérience, pour des poids centrés indépendants des entrées, et un biais nul :
 
-$$\mathrm{Var}(z) = n_{in}\,\mathrm{Var}(w)\,\mathbb{E}[x^2].$$
+$$\mathrm{Var}(z) = n_{in}\ \mathrm{Var}(w) \cdot \mathbb{E}[x^2].$$
 
-Quand les entrées sont elles-mêmes centrées, $\mathbb{E}[x^2] = \mathrm{Var}(x)$, et la couche **multiplie** la variance par $n_{in}\,\mathrm{Var}(w)$. ∂ 16.7 te fait refaire ce calcul et en tirer les trois règles ci-dessous.
+Quand les entrées sont elles-mêmes centrées, $\mathbb{E}[x^2] = \mathrm{Var}(x)$, et la couche **multiplie** la variance par $n_{in}\ \mathrm{Var}(w)$. ∂ 16.7 te fait refaire ce calcul et en tirer les trois règles ci-dessous.
 
 <details>
 <summary>La démonstration, en trois propriétés de la variance (≈ 2 min)</summary>
 
-Trois propriétés de la variance, pour des variables aléatoires (ch. 2). (1) $\mathrm{Var}(aX) = a^2\,\mathrm{Var}(X)$ pour une constante $a$ : multiplier les poids par 2 multiplie leur variance par 4. (2) La variance d'une somme de variables **décorrélées** (deux à deux de covariance nulle, ce qui est le cas de variables indépendantes) est la somme de leurs variances. (3) Pour deux variables indépendantes, $\mathbb{E}[XY] = \mathbb{E}[X]\,\mathbb{E}[Y]$ ; et $\mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$.
+Trois propriétés de la variance, pour des variables aléatoires (ch. 2). (1) $\mathrm{Var}(aX) = a^2\ \mathrm{Var}(X)$ pour une constante $a$ : multiplier les poids par 2 multiplie leur variance par 4. (2) La variance d'une somme de variables **décorrélées** (deux à deux de covariance nulle, ce qui est le cas de variables indépendantes) est la somme de leurs variances. (3) Pour deux variables indépendantes, $\mathbb{E}[XY] = \mathbb{E}[X] \cdot \mathbb{E}[Y]$ ; et $\mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$.
 
-Applique-les à $z = \sum_{j=1}^{n_{in}} w_j x_j$ (biais nul), avec des poids indépendants entre eux et du vecteur des entrées, **centrés** ($\mathbb{E}[w] = 0$), de même variance $\mathrm{Var}(w)$ ; les entrées ont toutes le même $\mathbb{E}[x^2]$. Chaque produit a une moyenne nulle, $\mathbb{E}[w_j x_j] = \mathbb{E}[w_j]\,\mathbb{E}[x_j] = 0$, et une variance $\mathbb{E}[w_j^2 x_j^2] = \mathbb{E}[w_j^2]\,\mathbb{E}[x_j^2] = \mathrm{Var}(w)\,\mathbb{E}[x_j^2]$ ; deux produits différents sont décorrélés, car $\mathbb{E}[w_j x_j\, w_k x_k] = \mathbb{E}[w_j]\,\mathbb{E}[w_k]\,\mathbb{E}[x_j x_k] = 0$ (même si les entrées sont corrélées entre elles). La somme des $n_{in}$ variances donne $\mathrm{Var}(z) = n_{in}\,\mathrm{Var}(w)\,\mathbb{E}[x^2]$. Pour l'expérience : $\mathcal{U}(-0{,}1 ;\ 0{,}1)$ a la variance $0{,}1^2/3 \approx 0{,}00333$, donc $\mathrm{Var}(z) \approx 100 \times 0{,}00333 = 0{,}333$ pour 100 entrées (écart-type 0,58), et 3,33 pour 1 000 (écart-type 1,83).
+Applique-les à $z = \sum_{j=1}^{n_{in}} w_j x_j$ (biais nul), avec des poids indépendants entre eux et du vecteur des entrées, **centrés** ($\mathbb{E}[w] = 0$), de même variance $\mathrm{Var}(w)$ ; les entrées ont toutes le même $\mathbb{E}[x^2]$. Chaque produit a une moyenne nulle, $\mathbb{E}[w_j x_j] = \mathbb{E}[w_j] \cdot \mathbb{E}[x_j] = 0$, et une variance $\mathbb{E}[w_j^2 x_j^2] = \mathbb{E}[w_j^2] \cdot \mathbb{E}[x_j^2] = \mathrm{Var}(w) \cdot \mathbb{E}[x_j^2]$ ; deux produits différents sont décorrélés, car $\mathbb{E}[w_j x_j \cdot w_k x_k] = \mathbb{E}[w_j] \cdot \mathbb{E}[w_k] \cdot \mathbb{E}[x_j x_k] = 0$ (même si les entrées sont corrélées entre elles). La somme des $n_{in}$ variances donne $\mathrm{Var}(z) = n_{in}\ \mathrm{Var}(w) \cdot \mathbb{E}[x^2]$. Pour l'expérience : $\mathcal{U}(-0{,}1 ;\ 0{,}1)$ a la variance $0{,}1^2/3 \approx 0{,}00333$, donc $\mathrm{Var}(z) \approx 100 \times 0{,}00333 = 0{,}333$ pour 100 entrées (écart-type 0,58), et 3,33 pour 1 000 (écart-type 1,83).
 
 </details>
 
-**Les trois règles.** Pour que la variance ne change pas d'une couche à l'autre, il faut $n_{in}\,\mathrm{Var}(w) = 1$ dans une couche sans activation, ou avec une activation qui ressemble à l'identité près de 0, comme tanh : c'est la règle de **LeCun** (LeCun, Bottou, Orr et Müller, 1998), qui recommandait aussi des entrées normalisées. **Glorot** et Bengio (2010, Xavier étant le prénom de Glorot) regardent aussi la passe arrière (ch. 18) : les gradients traversent chaque couche dans l'autre sens, en additionnant $n_{out}$ produits, et leur variance est multipliée par $n_{out}\,\mathrm{Var}(w)$. On ne peut pas avoir à la fois $n_{in}\,\mathrm{Var}(w) = 1$ et $n_{out}\,\mathrm{Var}(w) = 1$ quand $n_{in} \ne n_{out}$ ; ils prennent la **moyenne des deux fans**, $(n_{in} + n_{out})/2$ : c'est la règle de tanh (et, approximativement, de la sigmoïde). **He**, Zhang, Ren et Sun (2015) traitent ReLU : elle met à zéro la moitié des valeurs (les négatives), et pour une somme pondérée $z$ symétrique autour de 0, $\mathbb{E}[\mathrm{ReLU}(z)^2] = \mathrm{Var}(z)/2$ ; pour compenser ce facteur $1/2$, ils doublent la variance des poids :
+**Les trois règles.** Pour que la variance ne change pas d'une couche à l'autre, il faut $n_{in}\ \mathrm{Var}(w) = 1$ dans une couche sans activation, ou avec une activation qui ressemble à l'identité près de 0, comme tanh : c'est la règle de **LeCun** (LeCun, Bottou, Orr et Müller, 1998), qui recommandait aussi des entrées normalisées. **Glorot** et Bengio (2010, Xavier étant le prénom de Glorot) regardent aussi la passe arrière (ch. 18) : les gradients traversent chaque couche dans l'autre sens, en additionnant $n_{out}$ produits, et leur variance est multipliée par $n_{out}\ \mathrm{Var}(w)$. On ne peut pas avoir à la fois $n_{in}\ \mathrm{Var}(w) = 1$ et $n_{out}\ \mathrm{Var}(w) = 1$ quand $n_{in} \ne n_{out}$ ; ils prennent la **moyenne des deux fans**, $(n_{in} + n_{out})/2$ : c'est la règle de tanh (et, approximativement, de la sigmoïde). **He**, Zhang, Ren et Sun (2015) traitent ReLU : elle met à zéro la moitié des valeurs (les négatives), et pour une somme pondérée $z$ symétrique autour de 0, $\mathbb{E}[\mathrm{ReLU}(z)^2] = \mathrm{Var}(z)/2$ ; pour compenser ce facteur $1/2$, ils doublent la variance des poids :
 
 $$\text{LeCun : } \mathrm{Var}(w) = \frac{1}{n_{in}}, \qquad \text{Glorot (Xavier) : } \mathrm{Var}(w) = \frac{2}{n_{in} + n_{out}}, \qquad \text{He (Kaiming) : } \mathrm{Var}(w) = \frac{2}{n_{in}}.$$
 
@@ -261,7 +261,7 @@ Chaque règle se décline en deux lois de **même variance** : la version **norm
 >
 > <details><summary>Réponse</summary>
 >
-> $a = \sqrt{3}\,\sigma \approx 0{,}173$ : l'uniforme a la variance $a^2/3$, qu'on égale à $\sigma^2$. La borne est toujours $\sqrt{3} \approx 1{,}73$ fois l'écart-type.
+> $a = \sqrt{3} \cdot \sigma \approx 0{,}173$ : l'uniforme a la variance $a^2/3$, qu'on égale à $\sigma^2$. La borne est toujours $\sqrt{3} \approx 1{,}73$ fois l'écart-type.
 >
 > </details>
 
@@ -288,7 +288,7 @@ Les versions normales de **Keras** (`GlorotNormal`, `HeNormal`, `LecunNormal`) t
 
 ## 16.5 · Diagnostiquer l'évanouissement et l'explosion des activations
 
-**Une multiplication par couche.** Sans activation, chaque couche multiplie la variance de ses entrées par $g = n_{in}\,\mathrm{Var}(w)$, le **gain** de la couche. Après $L$ couches de même gain, la variance a été multipliée par $g^L$, et l'écart-type par $g^{L/2}$.
+**Une multiplication par couche.** Sans activation, chaque couche multiplie la variance de ses entrées par $g = n_{in}\ \mathrm{Var}(w)$, le **gain** de la couche. Après $L$ couches de même gain, la variance a été multipliée par $g^L$, et l'écart-type par $g^{L/2}$.
 
 > ✋ **Arrête-toi — trente couches de gain 1,25** — Un réseau linéaire de 30 couches a un gain $g = 1{,}25$ à chaque couche, à peine plus que 1. L'écart-type de sa sortie est-il environ 1,25 fois, 30 fois ou 1 000 fois celui de son entrée ?
 > Écris ta réponse avant de lire la suite.
@@ -303,7 +303,7 @@ Avec ReLU, le facteur $1/2$ s'ajoute à chaque couche : une initialisation de Le
 
 ![Écart-type des sorties de chaque couche d'un réseau linéaire de 30 couches de largeur 200, pour Var(w) = 0,8/n_in, 1/n_in et 1,25/n_in : les mesures suivent la formule √g^ℓ, et s'éloignent de 1 exponentiellement avec la profondeur, sauf pour g = 1](figures/variance_profondeur.png)
 
-*À regarder : sur une échelle logarithmique, une exponentielle est une droite ; seule $g = 1$ reste à plat.*
+*À regarder : sur une échelle logarithmique, une exponentielle est une droite ; seule* $g = 1$ *reste à plat.*
 
 **Les symptômes.** Une échelle trop petite fait **s'évanouir** les activations : les couches profondes ne sortent presque plus que des 0, la sortie du réseau ne dépend presque plus de l'entrée, et les gradients de la passe arrière, qui traversent les mêmes poids, s'évanouissent aussi : les premières couches n'apprennent rien. Une échelle trop grande les fait **exploser** : les valeurs grandissent sans fin dans un réseau ReLU (jusqu'à `inf` et `nan`), ou **saturent** dans un réseau tanh, où presque toutes les sorties valent $\pm 1$ ; sur ce plateau, la pente de tanh est presque nulle, et les gradients s'évanouissent à leur tour. Avec ReLU, un neurone dont la somme pondérée est négative pour **tous** les exemples sort toujours 0 : c'est un **neurone mort**, qui ne reçoit plus aucun gradient (ch. 17 et 18).
 

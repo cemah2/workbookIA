@@ -3,7 +3,7 @@
 > Écris tes réponses dans **ta copie** `mon_travail/ch18_backprop/06_mes_reponses.md` (créée par `python tools/start_chapter.py 18`), jamais dans ce fichier : il est mis à jour par Claude.
 > Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ 18.1 à 18.5 et 18.30 et de l'estimation 🧮 18.9 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les preuves ∂ 18.6 à 18.8, la réflexion (🗣️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"BD"`), une suite de lettres dans l'ordre demandé (`"CADB"`), une liste pour plusieurs nombres (`[2, 5]`), `+1` ou `-1` pour un sens (monter ou baisser).
-> Convention du chapitre : le **delta** d'un neurone est $\delta = \partial L / \partial z$, la dérivée de la loss par rapport à sa pré-activation (sans activation, c'est aussi la dérivée par rapport à sa sortie), et l'on met à jour un poids par $w \leftarrow w - \eta\,\partial L / \partial w$.
+> Convention du chapitre : le **delta** d'un neurone est $\delta = \partial L / \partial z$, la dérivée de la loss par rapport à sa pré-activation (sans activation, c'est aussi la dérivée par rapport à sa sortie), et l'on met à jour un poids par $w \leftarrow w - \eta \cdot \partial L / \partial w$.
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ 🧮 Papier-crayon](#papier) · [🗣️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
 
@@ -61,7 +61,7 @@ e) Le label one-hot d'un exemple de la classe d'indice 2, pour quatre classes d'
 ### 18.Q6 — Delta de sortie, delta caché, mise à jour d'un poids 🧠 ⏱️ 3 min
 *Fiche §18.7, §18.8 · parcours R*
 
-a) Sans activation, un poids part d'un neurone dont la sortie vaut $a$ et arrive à un neurone de delta $\delta$. Son gradient $\partial L / \partial w$ vaut : (A) $a\,\delta$ ; (B) $a + \delta$ ; (C) $\delta / a$ ; (D) $w\,\delta$.
+a) Sans activation, un poids part d'un neurone dont la sortie vaut $a$ et arrive à un neurone de delta $\delta$. Son gradient $\partial L / \partial w$ vaut : (A) $a \cdot \delta$ ; (B) $a + \delta$ ; (C) $\delta / a$ ; (D) $w \cdot \delta$.
 b) Avec $a = 2$, $\delta = -0{,}5$, $\eta = 0{,}1$ et un poids qui vaut 1, le poids après la mise à jour.
 c) Un neurone caché, sans activation, alimente deux neurones par des poids $0{,}5$ et $-1$ ; leurs deltas valent 2 et 3. Son delta.
 d) Vrai ou faux : pour calculer les deltas d'une couche cachée, il suffit des deltas de la couche suivante et des poids qui y mènent.
@@ -158,7 +158,7 @@ d) Vrai ou faux : $\mathbf{b}$ est ajouté à chaque ligne de $\mathbf{X}\mathbf
 
 ## ✏️ ∂ 🧮 Papier-crayon
 
-Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.md`, puis reporte les résultats dans la partie 0 du notebook. Garde les valeurs exactes pendant tes calculs et **n'arrondis qu'à la fin**. Sauf mention contraire, la loss est l'erreur quadratique $L = \frac12 \sum_k (\hat{y}_k - y_k)^2$.
+Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.md`, puis reporte les résultats dans la partie 0 du notebook. Garde les valeurs exactes pendant tes calculs et **n'arrondis qu'à la fin**. Sauf mention contraire, la loss est l'erreur quadratique $L = \frac12 \sum_k (\hat y_k - y_k)^2$.
 
 ### Ex 18.1 — Le delta, amplificateur de changement ✏️ ★ ⏱️ 10 min
 **Objectif :** prévoir le changement de l'erreur à partir du delta d'un neurone, et mesurer ce que vaut cette prévision.
@@ -181,20 +181,20 @@ Dans ta copie : d'où vient l'écart entre e) et f) ? Que deviendrait-il pour un
 Un réseau sans activation de sortie rend $\hat{\mathbf{y}} = (0{,}6 ;\ -0{,}2)$ pour un exemple de label one-hot $\mathbf{y} = (0 ;\ 1)$.
 
 a) La loss $L$.
-b) Le delta $\delta_1 = \partial L / \partial \hat{y}_1$.
+b) Le delta $\delta_1 = \partial L / \partial \hat y_1$.
 c) Le delta $\delta_2$.
-d) Si $\hat{y}_2$ augmente de $0{,}01$, le changement de $L$ prévu par $\delta_2$.
-e) On déplace directement les deux sorties d'un pas $\hat{\mathbf{y}} \leftarrow \hat{\mathbf{y}} - 0{,}5\,\boldsymbol{\delta}$. La nouvelle loss (valeur exacte).
-f) Même pas, mais avec la convention « cible moins sortie » qu'on lit parfois, $\boldsymbol{\delta}' = \mathbf{y} - \hat{\mathbf{y}}$ : $\hat{\mathbf{y}} \leftarrow \hat{\mathbf{y}} - 0{,}5\,\boldsymbol{\delta}'$. La nouvelle loss (valeur exacte).
-g) Sans le $\frac12$ : pour $E = \sum_k (\hat{y}_k - y_k)^2$, la valeur de $\partial E / \partial \hat{y}_1$.
+d) Si $\hat y_2$ augmente de $0{,}01$, le changement de $L$ prévu par $\delta_2$.
+e) On déplace directement les deux sorties d'un pas $\hat{\mathbf{y}} \leftarrow \hat{\mathbf{y}} - 0{,}5 \cdot \boldsymbol{\delta}$. La nouvelle loss (valeur exacte).
+f) Même pas, mais avec la convention « cible moins sortie » qu'on lit parfois, $\boldsymbol{\delta}' = \mathbf{y} - \hat{\mathbf{y}}$ : $\hat{\mathbf{y}} \leftarrow \hat{\mathbf{y}} - 0{,}5 \cdot \boldsymbol{\delta}'$. La nouvelle loss (valeur exacte).
+g) Sans le $\frac12$ : pour $E = \sum_k (\hat y_k - y_k)^2$, la valeur de $\partial E / \partial \hat y_1$.
 
-Dans ta copie : un même dessin montre la tangente de la loss en $\hat{y}_2$, de pente négative, et annonce un delta « cible moins sortie » positif. Comment les deux peuvent-ils décrire la même situation, et lequel est le delta ?
+Dans ta copie : un même dessin montre la tangente de la loss en $\hat y_2$, de pente négative, et annonce un delta « cible moins sortie » positif. Comment les deux peuvent-ils décrire la même situation, et lequel est le delta ?
 
 ### Ex 18.3 — Descente sur une parabole : quel learning rate ? ✏️ ★★ ⏱️ 15 min
 **Objectif :** relier le learning rate à la courbure de la loss, et trouver les seuils de convergence.
 **Prérequis :** ch. 5 (descente de gradient) · fiche §18.11 (encadré sur la descente sur une parabole) · **Parcours :** R, M
 
-On minimise $L(w) = 2\,(w - 1)^2$ (c'est $\frac{a}{2}(w - w^\star)^2$ avec $a = 4$ et $w^\star = 1$) par $w_{t+1} = w_t - \eta\,L'(w_t)$, en partant de $w_0 = 3$.
+On minimise $L(w) = 2 \cdot (w - 1)^2$ (c'est $\frac{a}{2}(w - w^\star)^2$ avec $a = 4$ et $w^\star = 1$) par $w_{t+1} = w_t - \eta \cdot L'(w_t)$, en partant de $w_0 = 3$.
 
 a) Avec $\eta = 0{,}1$, le facteur par lequel l'écart $w_t - w^\star$ est multiplié à chaque pas.
 b) La valeur de $w_1$.
@@ -202,7 +202,7 @@ c) La valeur de $w_3$ (3 décimales).
 d) Le learning rate qui atteint $w^\star$ en un seul pas.
 e) La valeur limite du learning rate : au-dessus, la descente diverge (au-dessous, elle converge).
 f) Avec $\eta = 0{,}4$, la valeur de $w_2$.
-g) Pour une loss beaucoup plus plate, $L(w) = 0{,}05\,(w - 1)^2$ (soit $a = 0{,}1$), la même valeur limite qu'en e).
+g) Pour une loss beaucoup plus plate, $L(w) = 0{,}05 \cdot (w - 1)^2$ (soit $a = 0{,}1$), la même valeur limite qu'en e).
 h) Avec $\eta = 0{,}1$ et la loss de départ, le nombre de pas nécessaires pour que $|w_t - w^\star| < 0{,}01$.
 
 Dans ta copie : que dit g) de l'idée, qu'on lit parfois, que le learning rate est « un nombre entre 0 et 1 » ?
@@ -226,15 +226,15 @@ Dans ta copie : dessine le réseau et écris chaque delta sous son neurone, comm
 
 Le réseau minuscule de la fiche (§18.5), $X, Y \to A, B \to C, D$, sans biais et sans activation, reçoit l'exemple $(X ;\ Y) = (1 ;\ 2)$ de label $(1 ;\ 0)$. Ses poids, rangés comme au ch. 16 (une ligne par neurone de départ) :
 
-$$\mathbf{W}_1 = \begin{pmatrix} XA & XB \\ YA & YB \end{pmatrix} = \begin{pmatrix} 0{,}5 & 1 \\ -0{,}5 & 0{,}25 \end{pmatrix}, \qquad \mathbf{W}_2 = \begin{pmatrix} AC & AD \\ BC & BD \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ 0{,}5 & 0{,}5 \end{pmatrix}.$$
+$$\mathbf W_1 = \begin{pmatrix} XA & XB \cr YA & YB \end{pmatrix} = \begin{pmatrix} 0{,}5 & 1 \cr -0{,}5 & 0{,}25 \end{pmatrix}, \qquad \mathbf W_2 = \begin{pmatrix} AC & AD \cr BC & BD \end{pmatrix} = \begin{pmatrix} 1 & -1 \cr 0{,}5 & 0{,}5 \end{pmatrix}.$$
 
 a) Les sorties $[A_o, B_o]$ des neurones cachés (une liste).
 b) Les sorties $[C_o, D_o]$ du réseau.
 c) La loss (valeur exacte).
 d) Les deltas de sortie $[\delta_C, \delta_D]$.
 e) Les deltas cachés $[\delta_A, \delta_B]$.
-f) Les gradients des poids de la seconde couche, dans l'ordre de $\mathbf{W}_2$ ligne par ligne : $[\partial L/\partial AC,\ \partial L/\partial AD,\ \partial L/\partial BC,\ \partial L/\partial BD]$.
-g) Les gradients des poids de la première couche, dans l'ordre de $\mathbf{W}_1$ ligne par ligne : $[\partial L/\partial XA,\ \partial L/\partial XB,\ \partial L/\partial YA,\ \partial L/\partial YB]$.
+f) Les gradients des poids de la seconde couche, dans l'ordre de $\mathbf W_2$ ligne par ligne : $[\partial L/\partial AC,\ \partial L/\partial AD,\ \partial L/\partial BC,\ \partial L/\partial BD]$.
+g) Les gradients des poids de la première couche, dans l'ordre de $\mathbf W_1$ ligne par ligne : $[\partial L/\partial XA,\ \partial L/\partial XB,\ \partial L/\partial YA,\ \partial L/\partial YB]$.
 h) Le changement de loss prévu par le gradient pour un pas $\eta = 0{,}1$ sur les huit poids : $-\eta \sum_w (\partial L/\partial w)^2$.
 i) La vraie loss après ce pas (4 décimales).
 
@@ -261,14 +261,14 @@ Dans ta copie : compare $\delta_A$ ici et dans l'exercice 18.4. D'où vient l'é
 **Objectif :** démontrer les formules de la rétropropagation pour un neurone avec la règle de la chaîne.
 **Prérequis :** 0B (règle de la chaîne, y compris à plusieurs chemins) · Ex 18.4 · fiche §18.7, §18.8, §18.10 · **Parcours :** M
 
-Un neurone $j$ a la pré-activation $z_j = \sum_i a_i\,w_{ij} + b_j$ et la sortie $a_j = f(z_j)$ ; ses entrées $a_i$ sont les sorties de la couche d'avant, et il alimente les neurones $k$ de la couche suivante. On note $\delta_j = \partial L / \partial z_j$. Réponds dans ta copie.
+Un neurone $j$ a la pré-activation $z_j = \sum_i a_i \cdot w_{ij} + b_j$ et la sortie $a_j = f(z_j)$ ; ses entrées $a_i$ sont les sorties de la couche d'avant, et il alimente les neurones $k$ de la couche suivante. On note $\delta_j = \partial L / \partial z_j$. Réponds dans ta copie.
 
-1. Montre que $\partial L / \partial w_{ij} = a_i\,\delta_j$ et que $\partial L / \partial b_j = \delta_j$.
-2. Avec la règle de la chaîne à plusieurs chemins, montre que $\delta_j = f'(z_j) \sum_k w_{jk}\,\delta_k$. D'où vient la somme ?
-3. Pour un neurone de sortie et $L = \frac12 \sum_k (a_k - y_k)^2$, montre que $\delta_k = (a_k - y_k)\,f'(z_k)$. Que devient-il sans activation ?
+1. Montre que $\partial L / \partial w_{ij} = a_i \cdot \delta_j$ et que $\partial L / \partial b_j = \delta_j$.
+2. Avec la règle de la chaîne à plusieurs chemins, montre que $\delta_j = f'(z_j) \sum_k w_{jk} \cdot \delta_k$. D'où vient la somme ?
+3. Pour un neurone de sortie et $L = \frac12 \sum_k (a_k - y_k)^2$, montre que $\delta_k = (a_k - y_k) \cdot f'(z_k)$. Que devient-il sans activation ?
 4. Certains textes appellent « delta » la dérivée $\partial L / \partial a_j$ par rapport à la sortie. Exprime-la avec $\delta_j$. Pourquoi les deux coïncident-elles sans activation ?
-5. Une couche de $m$ neurones reçoit $n$ entrées. Compte les multiplications pour calculer ses $m$ pré-activations à partir des $n$ entrées, puis les $n$ sommes $\sum_k w_{jk}\,\delta_k$ de la couche d'avant à partir des $m$ deltas. Que retrouves-tu (la carte du chapitre) ?
-6. On change un seul poids $w_{ij}$ de $\Delta w$. Montre que $\Delta L \approx a_i\,\delta_j\,\Delta w$, et que le pas $\Delta w = -\eta\,a_i\,\delta_j$ fait baisser $L$ d'environ $\eta\,(a_i\,\delta_j)^2$. On lit parfois qu'en retirant $a_i\,\delta_j$ au poids, on fait baisser l'erreur de 1 : est-ce vrai ? Quel changement fait baisser l'erreur de 1, au premier ordre ?
+5. Une couche de $m$ neurones reçoit $n$ entrées. Compte les multiplications pour calculer ses $m$ pré-activations à partir des $n$ entrées, puis les $n$ sommes $\sum_k w_{jk} \cdot \delta_k$ de la couche d'avant à partir des $m$ deltas. Que retrouves-tu (la carte du chapitre) ?
+6. On change un seul poids $w_{ij}$ de $\Delta w$. Montre que $\Delta L \approx a_i \cdot \delta_j \cdot \Delta w$, et que le pas $\Delta w = -\eta \cdot a_i \cdot \delta_j$ fait baisser $L$ d'environ $\eta \cdot (a_i \cdot \delta_j)^2$. On lit parfois qu'en retirant $a_i \cdot \delta_j$ au poids, on fait baisser l'erreur de 1 : est-ce vrai ? Quel changement fait baisser l'erreur de 1, au premier ordre ?
 
 ### Ex 18.7 — Forme matricielle : XᵀΔ, ΔWᵀ et somme des lignes ∂ ★★★ ⏱️ 35 min
 **Objectif :** établir les gradients d'une couche dense pour un mini-batch, et en tirer le coût de la passe arrière.
@@ -276,11 +276,11 @@ Un neurone $j$ a la pré-activation $z_j = \sum_i a_i\,w_{ij} + b_j$ et la sorti
 
 Une couche dense reçoit un batch $\mathbf{X}$ de forme $(n, n_{in})$ et calcule $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{1}\mathbf{b}^\top$ (le biais ajouté à chaque ligne), avec $\mathbf{W}$ de forme $(n_{in}, n_{out})$. La loss $L$ est un nombre, et l'on note $\boldsymbol{\Delta}$ la matrice $(n, n_{out})$ des $\Delta_{ik} = \partial L / \partial Z_{ik}$. Réponds dans ta copie.
 
-1. Montre que $\partial L / \partial W_{jk} = \sum_i X_{ij}\,\Delta_{ik}$, c'est-à-dire $\partial L / \partial \mathbf{W} = \mathbf{X}^\top\boldsymbol{\Delta}$, et vérifie les formes.
+1. Montre que $\partial L / \partial W_{jk} = \sum_i X_{ij} \cdot \Delta_{ik}$, c'est-à-dire $\partial L / \partial \mathbf{W} = \mathbf{X}^\top\boldsymbol{\Delta}$, et vérifie les formes.
 2. Montre que $\partial L / \partial \mathbf{X} = \boldsymbol{\Delta}\mathbf{W}^\top$ et que $\partial L / \partial \mathbf{b}$ est la somme des lignes de $\boldsymbol{\Delta}$.
 3. La couche est suivie d'une activation $\mathbf{A} = f(\mathbf{Z})$, case par case. On connaît $\mathbf{G} = \partial L / \partial \mathbf{A}$. Montre que $\boldsymbol{\Delta} = \mathbf{G} \odot f'(\mathbf{Z})$.
 4. La loss du batch est la moyenne $L = \frac{1}{n}\sum_i \ell_i$ des losses des exemples. Où se trouve le facteur $\frac{1}{n}$ dans ces formules ? Montre que $\partial L / \partial \mathbf{W}$ est la moyenne des gradients de chaque exemple.
-5. Une recette qu'on lit parfois : moyenner les deltas d'un mini-batch, puis mettre à jour les poids avec ces moyennes (§18.12.5). Pour un poids $w_{jk}$, compare $\frac{1}{n}\sum_i X_{ij}\,\Delta_{ik}$ et $\big(\frac{1}{n}\sum_i X_{ij}\big)\big(\frac{1}{n}\sum_i \Delta_{ik}\big)$. Donne un contre-exemple avec $n = 2$, et un cas où les deux coïncident.
+5. Une recette qu'on lit parfois : moyenner les deltas d'un mini-batch, puis mettre à jour les poids avec ces moyennes (§18.12.5). Pour un poids $w_{jk}$, compare $\frac{1}{n}\sum_i X_{ij} \cdot \Delta_{ik}$ et $\big(\frac{1}{n}\sum_i X_{ij}\big)\big(\frac{1}{n}\sum_i \Delta_{ik}\big)$. Donne un contre-exemple avec $n = 2$, et un cas où les deux coïncident.
 6. Compte les multiplications de la passe avant ($\mathbf{X}\mathbf{W}$) et de la passe arrière ($\boldsymbol{\Delta}\mathbf{W}^\top$ et $\mathbf{X}^\top\boldsymbol{\Delta}$). Quel rapport ? Que penser de « la passe arrière prend à peu près le temps d'une passe avant » (§18.12.7) ?
 
 ### Ex 18.8 — Softmax et cross-entropy : le gradient vaut p − y ∂ ★★★ ⏱️ 35 min
@@ -292,8 +292,8 @@ Réponds dans ta copie.
 1. Pour un exemple de logits $\mathbf{z}$ et de **probabilités cibles** $\mathbf{q}$ (positives, de somme 1), $\ell = -\sum_k q_k \log p_k$ avec $\mathbf{p} = \mathrm{softmax}(\mathbf{z})$. Montre que $\partial \ell / \partial z_j = p_j - q_j$. Où sers-toi de $\sum_k q_k = 1$ ? (∂ 17.7 l'a fait pour un one-hot.)
 2. Pour un batch de $n$ exemples et la loss moyenne, montre que $\partial L / \partial \mathbf{Z} = (\mathbf{P} - \mathbf{Q})/n$, ligne par ligne.
 3. Cas binaire : $a = \sigma(z)$ et $\ell = -[y \log a + (1 - y)\log(1 - a)]$. Montre que $\partial \ell / \partial z = \sigma(z) - y$. Retrouve ce résultat à partir de 1. avec deux logits $(z, 0)$.
-4. Avec l'erreur quadratique sur la sortie sigmoïde, $\ell = \frac12(\sigma(z) - y)^2$, montre que $\partial \ell / \partial z = (\sigma(z) - y)\,\sigma(z)\,(1 - \sigma(z))$. Calcule les deux gradients, celui de 3. et celui-ci, pour $y = 0$ et $z = 5$ (une sortie sûre d'elle et fausse). Conclusion pour l'apprentissage ?
-5. Montre que $-[y \log \sigma(z) + (1 - y)\log(1 - \sigma(z))] = \max(z, 0) - y\,z + \log(1 + e^{-|z|})$. Pourquoi cette forme ne déborde-t-elle jamais ? Sa valeur pour $z = 1000$ et $y = 0$ ?
+4. Avec l'erreur quadratique sur la sortie sigmoïde, $\ell = \frac12(\sigma(z) - y)^2$, montre que $\partial \ell / \partial z = (\sigma(z) - y) \cdot \sigma(z) \cdot (1 - \sigma(z))$. Calcule les deux gradients, celui de 3. et celui-ci, pour $y = 0$ et $z = 5$ (une sortie sûre d'elle et fausse). Conclusion pour l'apprentissage ?
+5. Montre que $-[y \log \sigma(z) + (1 - y)\log(1 - \sigma(z))] = \max(z, 0) - y \cdot z + \log(1 + e^{-|z|})$. Pourquoi cette forme ne déborde-t-elle jamais ? Sa valeur pour $z = 1000$ et $y = 0$ ?
 6. Le ch. 6 mesurait la cross-entropy en bits ; ici, en nats. Quel facteur relie les deux ? Que change-t-il au gradient, et à l'entraînement ?
 
 ### Ex 18.9 — Fermi : rétropropagation contre force brute 🧮 ★★ ⏱️ 20 min
@@ -329,7 +329,7 @@ Lis D. Rumelhart, G. Hinton et R. Williams, « Learning representations by back-
 
 1. La mesure d'erreur totale $E$ (équation 3) : écris-la. Compare-la à la loss de la fiche.
 2. Les poids sont-ils changés après chaque cas, ou après avoir accumulé $\partial E / \partial w$ sur tous les cas ? Laquelle des deux variantes ressemble aux mini-batches d'aujourd'hui ?
-3. L'équation 9 ajoute à $-\varepsilon\,\partial E / \partial w$ un terme $\alpha\,\Delta w(t - 1)$. Quel nom porte cette idée aujourd'hui (ch. 19) ? Quelles valeurs de $\varepsilon$ et $\alpha$ les auteurs prennent-ils pour la détection de symétrie ?
+3. L'équation 9 ajoute à $-\varepsilon \cdot \partial E / \partial w$ un terme $\alpha \cdot \Delta w(t - 1)$. Quel nom porte cette idée aujourd'hui (ch. 19) ? Quelles valeurs de $\varepsilon$ et $\alpha$ les auteurs prennent-ils pour la détection de symétrie ?
 4. La détection de symétrie (figure 1) : combien d'entrées, de neurones cachés, de balayages ? Explique pourquoi des poids dans le rapport $1 : 2 : 4$ de chaque côté du milieu permettent de distinguer un vecteur symétrique.
 5. Les arbres généalogiques (figures 2 à 4) : combien de personnes, de relations, de triplets ? Combien servent à l'entraînement, combien au test ? Que représentent certains neurones cachés ?
 6. Pourquoi les poids de départ sont-ils aléatoires et petits ? Relie cette remarque aux neurones jumeaux du ch. 16.

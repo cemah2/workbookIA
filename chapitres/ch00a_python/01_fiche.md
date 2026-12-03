@@ -243,7 +243,7 @@ Les priorités sont celles des maths : `**` d'abord, puis `* / // %`, puis `+ -`
 <details>
 <summary>🧮 Rappel maths — division euclidienne et nombre de batches</summary>
 
-> 🧮 **Rappel maths — division euclidienne** — Diviser $a$ par $b$ donne un quotient $q$ et un reste $r$ tels que $a = b \times q + r$, avec $0 \le r < b$ ; en Python, $a = b \times (a \,//\, b) + (a \,\%\, b)$. Pour 344 manchots rangés par batches de 32 : $344 = 32 \times 10 + 24$, soit 10 batches pleins et un dernier batch de 24 ; l'arrondi supérieur `math.ceil(344 / 32)` vaut 11, le nombre de batches en comptant l'incomplet. Avec un nombre négatif, `//` arrondit **vers le bas** : `-7 // 2` vaut `-4`, et le reste reste positif (`-7 % 2` vaut `1`).
+> 🧮 **Rappel maths — division euclidienne** — Diviser $a$ par $b$ donne un quotient $q$ et un reste $r$ tels que $a = b \times q + r$, avec $0 \le r < b$ ; en Python, `a == b * (a // b) + (a % b)` vaut `True`. Pour 344 manchots rangés par batches de 32 : $344 = 32 \times 10 + 24$, soit 10 batches pleins et un dernier batch de 24 ; l'arrondi supérieur `math.ceil(344 / 32)` vaut 11, le nombre de batches en comptant l'incomplet. Avec un nombre négatif, `//` arrondit **vers le bas** : `-7 // 2` vaut `-4`, et le reste reste positif (`-7 % 2` vaut `1`).
 
 </details>
 

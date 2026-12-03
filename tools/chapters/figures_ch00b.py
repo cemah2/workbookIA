@@ -423,7 +423,7 @@ def anim_matmul() -> anim.GifInfo:
         else:
             ax.text(0.5, 6.15, "(2, 3) × (3, 2) → (2, 2) : les dimensions intérieures (3) s'annulent",
                     fontsize=11, fontweight="bold", va="center", color=INK)
-            ax.text(0.5, -0.15, r"$(\mathbf{A}\mathbf{B})_{ij} = \sum_{k} A_{ik}\,B_{kj}$   :  ligne i de A · colonne j de B",
+            ax.text(0.5, -0.15, r"$(\mathbf{A}\mathbf{B})_{ij} = \sum_{k} A_{ik} \cdot B_{kj}$   :  ligne i de A · colonne j de B",
                     fontsize=12, color=INK, va="center")
         ax.text(9.8, 0.5, f"{int(done.sum())}/4", fontsize=10, family="monospace", color=MUTED, va="center",
                 ha="right")

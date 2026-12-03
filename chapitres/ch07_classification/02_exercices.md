@@ -291,11 +291,11 @@ h) Montre que $V_d < V_{d-2}$ dès que $d \ge 7$, puis explique pourquoi $V_d$ t
 **Objectif :** démontrer que les frontières du centroïde le plus proche sont des médiatrices, et en voir les limites.
 **Prérequis :** 0B · rappel 7.R3 · fiche §7.5 (encadré 🧮 sur le centroïde le plus proche) · **Parcours :** M
 
-Deux classes ont pour centroïdes $\boldsymbol{\mu}_0$ et $\boldsymbol{\mu}_1$, distincts. On cherche l'ensemble des points $\mathbf{x}$ à égale distance des deux.
+Deux classes ont pour centroïdes $\boldsymbol\mu_0$ et $\boldsymbol\mu_1$, distincts. On cherche l'ensemble des points $\mathbf{x}$ à égale distance des deux.
 
-1. Avec l'identité du rappel 7.R3, montre que $\lVert \mathbf{x} - \boldsymbol{\mu}_0 \rVert^2 = \lVert \mathbf{x} - \boldsymbol{\mu}_1 \rVert^2$ équivaut à $2(\boldsymbol{\mu}_1 - \boldsymbol{\mu}_0) \cdot \mathbf{x} + \lVert \boldsymbol{\mu}_0 \rVert^2 - \lVert \boldsymbol{\mu}_1 \rVert^2 = 0$.
-2. Explique pourquoi cet ensemble est une droite en 2D (un hyperplan en dimension $d$), perpendiculaire au segment $[\boldsymbol{\mu}_0, \boldsymbol{\mu}_1]$ et passant par son milieu.
-3. Application : $\boldsymbol{\mu}_0 = (1, 2)$ et $\boldsymbol{\mu}_1 = (5, 4)$. Écris l'équation de la frontière sous la forme $ax + by = c$ avec des entiers, vérifie que le milieu du segment la satisfait, et dis dans quelle classe tombe le point $(4, 0)$.
+1. Avec l'identité du rappel 7.R3, montre que $\lVert \mathbf{x} - \boldsymbol\mu_0 \rVert^2 = \lVert \mathbf{x} - \boldsymbol\mu_1 \rVert^2$ équivaut à $2(\boldsymbol\mu_1 - \boldsymbol\mu_0) \cdot \mathbf{x} + \lVert \boldsymbol\mu_0 \rVert^2 - \lVert \boldsymbol\mu_1 \rVert^2 = 0$.
+2. Explique pourquoi cet ensemble est une droite en 2D (un hyperplan en dimension $d$), perpendiculaire au segment $[\boldsymbol\mu_0, \boldsymbol\mu_1]$ et passant par son milieu.
+3. Application : $\boldsymbol\mu_0 = (1, 2)$ et $\boldsymbol\mu_1 = (5, 4)$. Écris l'équation de la frontière sous la forme $ax + by = c$ avec des entiers, vérifie que le milieu du segment la satisfait, et dis dans quelle classe tombe le point $(4, 0)$.
 4. Avec trois centroïdes non alignés, montre que les trois médiatrices se coupent en un même point. Que représente ce point ?
 5. Imagine deux classes de mêmes centroïdes que dans 3, mais la classe 0 très étalée et la classe 1 très serrée. Où le centroïde le plus proche place-t-il la frontière, et où faudrait-il la placer ? Qu'est-ce que ce classifieur ignore ?
 

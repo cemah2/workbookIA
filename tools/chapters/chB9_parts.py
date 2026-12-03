@@ -130,7 +130,7 @@ PART_B = Part("B", "Intervalles par bootstrap",
 
 **Contrat** de `bootstrap_ci(metric_fn, y_true, y_pred, n_boot=1000, seed=0, alpha=0.05)`, qui rend `(estimate, low, high)` :
 - `rng = np.random.default_rng(seed)` ; pour chacun des `n_boot` rééchantillons, **dans l'ordre**, `index = rng.integers(0, n, size=n)` (un appel par rééchantillon) et `metric_fn(y_true[index], y_pred[index])` ;
-- `estimate` = `metric_fn(y_true, y_pred)` sur **tous** les exemples (pas la moyenne des rééchantillons) ; `low`, `high` = `np.percentile` des valeurs à $100\,\alpha/2$ et $100(1 - \alpha/2)$ ;
+- `estimate` = `metric_fn(y_true, y_pred)` sur **tous** les exemples (pas la moyenne des rééchantillons) ; `low`, `high` = `np.percentile` des valeurs à $100 \cdot \alpha/2$ et $100(1 - \alpha/2)$ ;
 - `y_pred` peut être `(n,)` ou `(n, k)` (des probabilités) : on rééchantillonne des **lignes** ; listes acceptées, entrées jamais modifiées ;
 - `ValueError` si `y_pred` n'a pas une ligne par exemple, s'il y a moins de 2 exemples, si `n_boot < 1` ou si `alpha` n'est pas dans $]0, 1[$.
 
@@ -201,13 +201,13 @@ PART_C = Part("C", "Tests : McNemar, permutation, t apparié sur des folds",
 
 **Contrat** de `mcnemar_test(y_true, pred_a, pred_b, exact=None)`, qui rend `(b, c, p_value)` :
 - `b` = exemples où A a raison et B tort, `c` = où A a tort et B raison (une prédiction a raison quand elle égale `y_true` : des 0/1, des chaînes…), des entiers ;
-- test exact : $p = \min\big(1,\ 2\,P(\operatorname{Bin}(b + c, \tfrac12) \le \min(b, c))\big)$ ; test du χ² corrigé : $\chi^2 = (|b - c| - 1)^2/(b + c)$ appliquée telle quelle, même si $b = c$, et $p = \operatorname{erfc}(\sqrt{\chi^2/2})$ ; aucun désaccord : `p = 1.0` ;
+- test exact : $p = \min\big(1,\ 2 \cdot P(\operatorname{Bin}(b + c, \tfrac12) \le \min(b, c))\big)$ ; test du χ² corrigé : $\chi^2 = (|b - c| - 1)^2/(b + c)$ appliquée telle quelle, même si $b = c$, et $p = \operatorname{erfc}(\sqrt{\chi^2/2})$ ; aucun désaccord : `p = 1.0` ;
 - `exact=None` choisit le test exact quand $b + c < 25$, le χ² sinon ;
 - `ValueError` si les trois entrées ne sont pas 1-D de même longueur, ou vides.
 
 **Contrat** de `permutation_test(metric_fn, y_true, pred_a, pred_b, n_perm=1000, seed=0)`, qui rend `(diff, p_value)` :
 - `diff` = `metric_fn(y, a) - metric_fn(y, b)` ; `rng = np.random.default_rng(seed)` ; pour chaque permutation, **dans l'ordre**, `swap = rng.random(n) < 0.5` (un appel par permutation) : là où `swap` est vrai, l'exemple échange les prédictions de A et de B (une **ligne** entière si les prédictions sont `(n, k)`) ;
-- $C$ compte les permutations où $|d^*| \ge |d| - 10^{-12}$ ; `p_value` $= (C + 1)/(n_{\text{perm}} + 1)$, jamais 0 ;
+- $C$ compte les permutations où $|d^\ast| \ge |d| - 10^{-12}$ ; `p_value` $= (C + 1)/(n_{\text{perm}} + 1)$, jamais 0 ;
 - `ValueError` si les prédictions n'ont pas une ligne par exemple ou pas la même forme, s'il y a moins de 2 exemples ou si `n_perm < 1`.
 
 La première cellule de vérification essaie tes fonctions sur la docstring, compare `mcnemar_test` à `scipy.stats.binomtest` et `scipy.stats.chi2` sur A contre B, `permutation_test` à une transcription des tirages, et vérifie deux cas limites et deux refus. La seconde lance les tests de l'exercice (`-k "test_mcnemar_test_ or test_permutation_test_"` ; avec statsmodels, préinstallé sur Colab, quatre tests de plus le comparent à `statsmodels.stats.contingency_tables.mcnemar`).
@@ -295,7 +295,7 @@ Dans tes notes : combien d'exemples par groupe pour voir 2 points à 80 %, et po
 
 **Contrat** de `simulated_power_21(p, gap, n, n_sims=4000, seed=0)` : `rng = np.random.default_rng(seed)` ; `x_a = rng.binomial(n, p, n_sims)` **puis** `x_b = rng.binomial(n, p + gap, n_sims)` (les succès de chaque groupe, pour `n_sims` A/B tests simulés) ; $\hat p = (x_a + x_b)/(2n)$, $z = (x_b/n - x_a/n)/\sqrt{2\hat p(1-\hat p)/n}$ ; le test voit l'écart quand $|z| > 1{,}959964$ ; la fonction rend la part des A/B tests simulés qui le voient, un `float`.
 
-La cellule de vérification compare ta fonction à une référence sur deux cas, puis la lance pour 80 % de base et 2 points d'écart, avec $n_{80} = 6\,039$ exemples par groupe (la docstring de B9.20), $n_{80}/4$, $n_{80}/2$ et $2n_{80}$, à côté de la puissance de la formule ; elle vérifie la puissance simulée à $n_{80}$ (`wb.check`, rien à taper).
+La cellule de vérification compare ta fonction à une référence sur deux cas, puis la lance pour 80 % de base et 2 points d'écart, avec $n_{80} = 6\ 039$ exemples par groupe (la docstring de B9.20), $n_{80}/4$, $n_{80}/2$ et $2n_{80}$, à côté de la puissance de la formule ; elle vérifie la puissance simulée à $n_{80}$ (`wb.check`, rien à taper).
 
 Dans tes notes : avec $n_{80}/4$ exemples par groupe, combien de fois sur dix ce A/B test aurait-il conclu « pas de différence » alors qu'il y en avait une ? Pourquoi « p > 0,05 » ne veut-il pas dire « les deux versions se valent » ? Que faudrait-il rapporter à la place (l'intervalle) ?""",
        todo=C.TODO_21, check=C.CHECK_21, solution=C.SOLUTION_21 + "\n\n\n" + C.CHECK_21, record=C.RECORD_21),

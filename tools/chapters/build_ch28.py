@@ -299,8 +299,8 @@ def objectives_cell() -> list:
                "- Écrire la matrice de Gram en PyTorch, et manipuler les trois réglages du décodage d'un texte.\n"
                "- Dans l'atelier : faire rêver un réseau sur une photo, écrire un transfert de style complet sous "
                "budget CPU et documenter sa galerie, générer du texte mot à mot sur Verne.\n\n"
-               "**Rappel express.** Montée de gradient : $\\mathbf{x} \\leftarrow \\mathbf{x} + \\eta\\, "
-               "\\nabla_{\\mathbf{x}}\\, a(\\mathbf{x})$, poids gelés. Gram : $G = \\frac{1}{CHW} F F^\\top$. "
+               "**Rappel express.** Montée de gradient : $\\mathbf{x} \\leftarrow \\mathbf{x} + \\eta \\cdot "
+               "\\nabla_{\\mathbf{x}} a(\\mathbf{x})$, poids gelés. Gram : $G = \\frac{1}{CHW} F F^\\top$. "
                "Transfert de style : $L = \\alpha \\lVert F(\\mathbf{x}) - F(\\mathbf{c}) \\rVert^2 + \\beta \\sum_\\ell "
                "w_\\ell \\lVert G^\\ell(\\mathbf{x}) - G^\\ell(\\mathbf{s}) \\rVert_F^2 + \\lambda L_{TV}$. "
                "Température : $p_i \\propto e^{z_i / T}$.")]

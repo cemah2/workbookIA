@@ -95,10 +95,10 @@
  "formulas": [
   "mémoire des poids $\\approx N \\times$ octets par paramètre (4 en float32, 2 en bfloat16, ≈ 0,5 en int4)",
   "$\\operatorname{idf}(t) = \\ln\\left(1 + \\frac{N - n_t + 0{,}5}{n_t + 0{,}5}\\right)$",
-  "$\\operatorname{BM25}(d, q) = \\sum_{t \\in q} \\operatorname{idf}(t)\\,\\frac{f_{t,d}\\,(k_1 + 1)}{f_{t,d} + k_1\\left(1 - b + b\\,\\frac{|d|}{\\overline{|d|}}\\right)}$",
-  "$\\operatorname{RRF}(d) = \\sum_r \\frac{1}{k + \\operatorname{rang}_r(d)}$",
-  "$\\operatorname{recall@}k = \\frac{|\\text{top-}k \\cap \\text{pertinents}|}{|\\text{pertinents}|}$, $\\operatorname{MRR} = \\frac{1}{|Q|}\\sum_q \\frac{1}{\\operatorname{rang}_q}$",
-  "$\\mathbf{W}' = \\mathbf{W} + \\frac{\\alpha}{r}\\,\\mathbf{B}\\mathbf{A}$, $\\mathbf{B} \\in \\mathbb{R}^{d \\times r}$, $\\mathbf{A} \\in \\mathbb{R}^{r \\times k}$, $\\mathbf{B}_0 = 0$",
+  "$\\operatorname{BM25}(d, q) = \\sum_{t \\in q} \\operatorname{idf}(t) \\cdot \\frac{f_{t,d} \\cdot (k_1 + 1)}{f_{t,d} + k_1\\left(1 - b + b \\cdot \\frac{|d|}{\\overline{|d|}}\\right)}$",
+  "$\\operatorname{RRF}(d) = \\sum_r \\frac{1}{k + \\operatorname{rang}_ r(d)}$",
+  "$\\operatorname{recall@}k = \\frac{|\\text{top-}k \\cap \\text{pertinents}|}{|\\text{pertinents}|}$, $\\operatorname{MRR} = \\frac{1}{|Q|}\\sum_q \\frac{1}{\\operatorname{rang}_ q}$",
+  "$\\mathbf{W}' = \\mathbf{W} + \\frac{\\alpha}{r} \\cdot \\mathbf{B}\\mathbf{A}$, $\\mathbf{B} \\in \\mathbb{R}^{d \\times r}$, $\\mathbf{A} \\in \\mathbb{R}^{r \\times k}$, $\\mathbf B_0 = 0$",
   "paramètres LoRA d'une couche $d \\times k$ : $r(d + k)$ au lieu de $dk$"
  ],
  "examples": [

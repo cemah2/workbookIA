@@ -57,7 +57,7 @@ j) Vrai ou faux : un dataset sous licence CC BY peut servir à entraîner un pro
 L'encodeur d'un VAE à deux latents rend, pour une image, $\boldsymbol{\mu} = (0{,}5 ;\ -1)$ et $\log\boldsymbol{\sigma}^2 = (0 ;\ \ln 0{,}25)$. On tire $\boldsymbol{\varepsilon} = (1{,}2 ;\ -0{,}4)$.
 
 a) Le code $\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\varepsilon}$, $[z_1, z_2]$ (4 décimales). **[0,4]**
-b) La divergence KL de chaque latent contre $\mathcal{N}(0, 1)$, $[\mathrm{KL}_1, \mathrm{KL}_2]$ (4 décimales). **[0,6]**
+b) La divergence KL de chaque latent contre $\mathcal{N}(0, 1)$, $[\mathrm{KL}_ 1, \mathrm{KL}_ 2]$ (4 décimales). **[0,6]**
 c) La dérivée $\partial z_2 / \partial (\log\sigma_2^2)$ pour ces nombres (4 décimales). **[0,4]**
 d) La KL d'un latent pour lequel l'encodeur rend $\mu = 0$ et $\log\sigma^2 = -10$ (4 décimales). **[0,3]**
 e) Pourquoi tire-t-on $\boldsymbol{\varepsilon}$ au lieu de tirer directement $\mathbf{z}$ dans $\mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\sigma}^2)$ ? Et que dit d) de ce que la KL empêche ? Deux ou trois phrases. **[0,3]**
@@ -82,11 +82,11 @@ e) Pourquoi dit-on que SARSA apprend la valeur de la politique qu'il suit (*on-p
 
 ### CP6.4 — Discriminateur optimal et losses à l'équilibre ∂ ★★ ⏱️ 12 min · 2 points
 
-Pour un générateur fixé, le discriminateur maximise $V(D) = \mathbb{E}_{\mathbf{x} \sim p_{\text{data}}}[\ln D(\mathbf{x})] + \mathbb{E}_{\mathbf{x} \sim p_g}[\ln(1 - D(\mathbf{x}))]$, où $p_g$ est la loi des exemples générés.
+Pour un générateur fixé, le discriminateur maximise $V(D) = \mathbb E_{\mathbf{x} \sim p_{\text{data}}}[\ln D(\mathbf{x})] + \mathbb E_{\mathbf{x} \sim p_g}[\ln(1 - D(\mathbf{x}))]$, où $p_g$ est la loi des exemples générés.
 
-a) Montre que le discriminateur optimal est $D^*(\mathbf{x}) = \dfrac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x})}$ (indice : en chaque $\mathbf{x}$, maximise $a \ln y + b \ln(1 - y)$ sur $y \in\ ]0, 1[$). **[0,7]**
+a) Montre que le discriminateur optimal est $D^\ast(\mathbf{x}) = \dfrac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x})}$ (indice : en chaque $\mathbf{x}$, maximise $a \ln y + b \ln(1 - y)$ sur $y \in\ ]0, 1[$). **[0,7]**
 b) À l'équilibre, $p_g = p_{\text{data}}$. Donne alors $[\text{loss de } D, \text{loss de } G]$ (3 décimales), avec les conventions de l'énoncé (loss de $D$ = somme des deux BCE ; loss de $G$ non saturante). **[0,4]**
-c) En un point où $p_{\text{data}}(\mathbf{x}) = 0{,}3$ et $p_g(\mathbf{x}) = 0{,}1$, la valeur de $D^*(\mathbf{x})$ (4 décimales). **[0,3]**
+c) En un point où $p_{\text{data}}(\mathbf{x}) = 0{,}3$ et $p_g(\mathbf{x}) = 0{,}1$, la valeur de $D^\ast(\mathbf{x})$ (4 décimales). **[0,3]**
 d) Au début de l'entraînement, $D(G(\mathbf{z})) \approx 0$. Pourquoi minimiser $\ln(1 - D(G(\mathbf{z})))$ donne-t-il alors un gradient presque nul au générateur, et que fait la loss non saturante ? **[0,3]**
 e) Un collègue arrête l'entraînement « parce que la loss de $D$ a atteint 0,5, la valeur idéale ». Qu'en penses-tu ? Comment juger un GAN pendant son entraînement ? **[0,3]**
 
@@ -94,12 +94,12 @@ e) Un collègue arrête l'entraînement « parce que la loss de $D$ a atteint 0,
 
 On reprend le planning jouet de la fiche du bonus B5 : $T = 5$ pas, $\beta$ linéaire de 0,02 à 0,10, soit $\beta = (0{,}02 ;\ 0{,}04 ;\ 0{,}06 ;\ 0{,}08 ;\ 0{,}10)$, et $\bar\alpha_2 = 0{,}9408$, $\bar\alpha_3 = 0{,}884352$. Pendant l'échantillonnage, on est au pas $t = 3$ avec un pixel $x_3 = 0{,}5$ ; le réseau prédit le bruit $\varepsilon_\theta = 0{,}3$ et le tirage de l'échantillonneur donne $z = -0{,}5$. Le pas DDPM (algorithme 2 de Ho et coll.) s'écrit
 
-$$x_{t-1} = \mu_\theta + \sigma_t z, \qquad \mu_\theta = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\varepsilon_\theta\right).$$
+$$x_{t-1} = \mu_\theta + \sigma_t z, \qquad \mu_\theta = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}} \cdot \varepsilon_\theta\right).$$
 
-a) L'estimation du pixel propre $\hat{x}_0$ que le réseau en déduit, en inversant la forme fermée $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\varepsilon$ (4 décimales). **[0,25]**
+a) L'estimation du pixel propre $\hat x_0$ que le réseau en déduit, en inversant la forme fermée $x_t = \sqrt{\bar\alpha_t} \cdot x_0 + \sqrt{1 - \bar\alpha_t} \cdot \varepsilon$ (4 décimales). **[0,25]**
 b) La moyenne $\mu_\theta$ du pas (4 décimales). **[0,3]**
-c) Avec la variance du posterior, $\sigma_3^2 = \tilde\beta_3 = \dfrac{1 - \bar\alpha_2}{1 - \bar\alpha_3}\,\beta_3$ : $[\tilde\beta_3, x_2]$ (4 décimales). **[0,25]**
-d) Pourquoi le dernier pas ($t = 1$) n'ajoute-t-il pas de bruit ? Combien de passes du réseau faut-il pour générer une image avec $T = 1\,000$ pas DDPM, et combien pour un GAN ? Deux phrases. **[0,2]**
+c) Avec la variance du posterior, $\sigma_3^2 = \tilde\beta_3 = \dfrac{1 - \bar\alpha_2}{1 - \bar\alpha_3} \cdot \beta_3$ : $[\tilde\beta_3, x_2]$ (4 décimales). **[0,25]**
+d) Pourquoi le dernier pas ($t = 1$) n'ajoute-t-il pas de bruit ? Combien de passes du réseau faut-il pour générer une image avec $T = 1\ 000$ pas DDPM, et combien pour un GAN ? Deux phrases. **[0,2]**
 
 ### CP6.6 — Prédire : γ → 0 puis ε = 0 pour un agent Q-learning sur Flippers 🔮 ★ ⏱️ 7 min · 1 point
 
@@ -184,7 +184,7 @@ f) Pourquoi le premier pas d'Adam vaut-il presque exactement $\eta$, quelle que 
 
 ### CP6.14 — RL moderne : le ratio clippé de PPO, valeur et gradient d'un terme ✏️ ★ ⏱️ 6 min · 1 point
 
-PPO fait plusieurs epochs sur un rollout tiré avec l'ancienne politique $\pi_{\text{old}}$. Pour une transition $(s, a)$ de ce rollout, $\log \pi_{\text{old}}(a \mid s) = -1{,}0$ et, après quelques pas d'Adam, $\log \pi_\theta(a \mid s) = -0{,}7$. La largeur du clip est $\varepsilon = 0{,}2$, et le terme de l'objectif, à **maximiser**, est $\min\big(\rho\,\hat A,\ \operatorname{clip}(\rho, 1 - \varepsilon, 1 + \varepsilon)\,\hat A\big)$.
+PPO fait plusieurs epochs sur un rollout tiré avec l'ancienne politique $\pi_{\text{old}}$. Pour une transition $(s, a)$ de ce rollout, $\log \pi_{\text{old}}(a \mid s) = -1{,}0$ et, après quelques pas d'Adam, $\log \pi_\theta(a \mid s) = -0{,}7$. La largeur du clip est $\varepsilon = 0{,}2$, et le terme de l'objectif, à **maximiser**, est $\min\big(\rho \cdot \hat A,\ \operatorname{clip}(\rho, 1 - \varepsilon, 1 + \varepsilon) \cdot \hat A\big)$.
 
 a) Le ratio $\rho = \pi_\theta(a \mid s) / \pi_{\text{old}}(a \mid s)$ (4 décimales). **[0,2]**
 b) Avec un avantage $\hat A = +1{,}5$ : [la valeur du terme, sa dérivée par rapport à $\rho$] (4 décimales). **[0,25]**

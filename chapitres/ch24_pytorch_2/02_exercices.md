@@ -27,7 +27,7 @@ e) Ce que conseille la fiche pour améliorer un modèle : (A) viser tous les obj
 ### 24.Q2 — Taille de batch : bruit, overfitting et temps 🧠 ★★ ⏱️ 3 min
 *Fiche §24.2.2 · parcours R*
 
-On entraîne sur $N = 50\,000$ images, sans `drop_last`.
+On entraîne sur $N = 50\ 000$ images, sans `drop_last`.
 
 a) Le nombre de mises à jour des poids par epoch avec des mini-batches de 64.
 b) Le même nombre avec des mini-batches de 256.
@@ -220,7 +220,7 @@ Dans ta copie : on justifie parfois ces trois couches denses en disant qu'il ne 
 **Objectif :** comparer le coût de calcul d'un CNN à pooling et de sa version à stride, et le confronter aux durées mesurées en 2017.
 **Prérequis :** Ex 24.2 · fiche §24.4.3, §24.4.4 · **Fil rouge :** MNIST · **Parcours :** M
 
-On compte les multiplications-additions (MAC) d'**une** image, avec $\text{MAC}_{\text{conv}} = H_{out} W_{out} C_{out} C_{in} k_h k_w$ et $\text{MAC}_{\text{dense}} = n_{in}\, n_{out}$ (on néglige les biais, les ReLU et le dropout). La version à pooling est le CNN de l'Ex 24.2 ; la version à stride (fig. 24.33) n'a pas de pooling, et ses deux convolutions ont un stride de 2 : `Conv2d(1, 30, 5, stride=2, padding=2)` puis `Conv2d(30, 16, 3, stride=2, padding=1)`, suivies des mêmes couches denses.
+On compte les multiplications-additions (MAC) d'**une** image, avec $\text{MAC}_ {\text{conv}} = H_{out} W_{out} C_{out} C_{in} k_h k_w$ et $\text{MAC}_ {\text{dense}} = n_{in} \cdot n_{out}$ (on néglige les biais, les ReLU et le dropout). La version à pooling est le CNN de l'Ex 24.2 ; la version à stride (fig. 24.33) n'a pas de pooling, et ses deux convolutions ont un stride de 2 : `Conv2d(1, 30, 5, stride=2, padding=2)` puis `Conv2d(30, 16, 3, stride=2, padding=1)`, suivies des mêmes couches denses.
 
 a) Les MAC de la première convolution de la version à pooling.
 b) Ceux de la seconde convolution de la version à pooling.
@@ -269,15 +269,15 @@ Dans ta copie : laquelle des deux durées te semble la bonne, et pourquoi ? Quel
 **Objectif :** démontrer que le dropout inversé garde l'espérance des activations, mesurer le bruit qu'il ajoute, et justifier la formule de la max-norm.
 **Prérequis :** ch. 20 (dropout inversé) · 0B (espérance, variance) · fiche §24.2.6 · **Parcours :** M
 
-Une activation $h$ (un nombre fixé) passe par un dropout inversé de taux $p$ ($0 < p < 1$) : $\tilde{h} = m\,h/(1 - p)$, avec $m = 1$ avec la probabilité $1 - p$ et $m = 0$ sinon. Réponds dans ta copie, avec la démarche.
+Une activation $h$ (un nombre fixé) passe par un dropout inversé de taux $p$ ($0 < p < 1$) : $\tilde{h} = m \cdot h/(1 - p)$, avec $m = 1$ avec la probabilité $1 - p$ et $m = 0$ sinon. Réponds dans ta copie, avec la démarche.
 
 1. Montre que $\mathbb{E}[\tilde{h}] = h$.
 2. Calcule $\text{Var}(\tilde{h})$ en fonction de $h$ et $p$. Que vaut-elle pour $p = 0{,}5$ ? Comment varie-t-elle quand $p$ approche de 1 ?
 3. La version d'origine du dropout ne divisait pas par $1 - p$ à l'entraînement, et multipliait les activations par $1 - p$ en évaluation. Montre qu'elle donne, en évaluation, une activation égale à l'espérance de son activation d'entraînement. Pourquoi PyTorch préfère-t-il la version inversée ?
-4. Un neurone de la couche suivante calcule $z = w_1 \tilde{h}_1 + w_2 \tilde{h}_2$, avec des masques indépendants. Montre que $\mathbb{E}[z]$ est la valeur de $z$ en évaluation. Puis prends $h_1 = 1$, $h_2 = -1$, $w_1 = w_2 = 1$ et $p = 0{,}5$ : calcule $\mathbb{E}[\text{ReLU}(z)]$ et compare-la à $\text{ReLU}$ de la valeur d'évaluation. Qu'en conclus-tu sur ce que calcule le réseau en évaluation ?
+4. Un neurone de la couche suivante calcule $z = w_1 \tilde h_1 + w_2 \tilde h_2$, avec des masques indépendants. Montre que $\mathbb{E}[z]$ est la valeur de $z$ en évaluation. Puis prends $h_1 = 1$, $h_2 = -1$, $w_1 = w_2 = 1$ et $p = 0{,}5$ : calcule $\mathbb{E}[\text{ReLU}(z)]$ et compare-la à $\text{ReLU}$ de la valeur d'évaluation. Qu'en conclus-tu sur ce que calcule le réseau en évaluation ?
 *Les questions 5 et 6 (la max-norm, repliée dans la fiche) sont facultatives : 10 minutes de plus, pour lire les articles de 2014 à 2016.*
 
-5. La max-norm remplace $\mathbf{w}$ par $\mathbf{w}' = \mathbf{w} \cdot \min(1, c/\lVert\mathbf{w}\rVert)$. Montre que $\mathbf{w}'$ est le point de la boule $\{\mathbf{v} : \lVert\mathbf{v}\rVert \le c\}$ le plus proche de $\mathbf{w}$ (indice : pour $\lVert\mathbf{w}\rVert > c$ et un $\mathbf{v}$ de la boule, minore $\lVert\mathbf{w} - \mathbf{v}\rVert$ par l'inégalité triangulaire).
+5. La max-norm remplace $\mathbf{w}$ par $\mathbf{w}' = \mathbf{w} \cdot \min(1, c/\lVert\mathbf{w}\rVert)$. Montre que $\mathbf{w}'$ est le point de la boule $\lbrace\mathbf{v} : \lVert\mathbf{v}\rVert \le c\rbrace$ le plus proche de $\mathbf{w}$ (indice : pour $\lVert\mathbf{w}\rVert > c$ et un $\mathbf{v}$ de la boule, minore $\lVert\mathbf{w} - \mathbf{v}\rVert$ par l'inégalité triangulaire).
 6. Prends $\mathbf{w} = (3, 4, 12)$ et $c = 3$ : calcule $\mathbf{w}'$ et la distance $\lVert\mathbf{w} - \mathbf{w}'\rVert$, et vérifie qu'elle vaut $\lVert\mathbf{w}\rVert - c$. Puis : le poids d'un `nn.Conv2d(C_in, C_out, k)` a la forme `(C_out, C_in, k, k)`. Quels poids « arrivent » sur un même canal de sortie ? Sur quelle dimension `torch.renorm` doit-il travailler pour leur appliquer la max-norm, et pourquoi le fait-on sous `torch.no_grad()` ?
 
 ### Ex 24.7 — Fermi : le budget d'une recherche d'hyperparamètres sur CPU, sur GPU et en précision mixte 🧮 ★★ ⏱️ 20 min

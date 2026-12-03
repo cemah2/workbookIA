@@ -130,7 +130,7 @@ Pour b), la loss sur les données est la plus basse possible quand $\lambda = 0$
 </details>
 <details><summary>Indice 3</summary>
 
-a) Quand $\lambda$ pèse plus lourd dans la loss régularisée, la minimisation a intérêt à rendre la pénalité plus petite : la taille des poids, mesurée par la pénalité elle-même, diminue. C'est C (la pénalité ne rend pas pour autant les poids égaux). b) Prends $\lambda_1 < \lambda_2$ et leurs solutions $\mathbf{w}_1$ et $\mathbf{w}_2$. Écris que chacune est la meilleure pour son propre $\lambda$ (deux inégalités) et additionne-les : tu obtiens le sens de variation de la pénalité. Reporte-le dans l'une des deux inégalités pour comparer les losses sur les données. c) Si l'on cherchait $\lambda$ en minimisant la loss d'entraînement, quelle valeur trouverait-on toujours ? Un tel réglage servirait-il à quelque chose ? d) Relis l'encadré 💼 de la fiche §9.5 : `C` joue le rôle de quelle fonction de la force de régularisation ? e) Avec des poids écrasés vers 0, que reste-t-il de la prédiction, sachant que l'ordonnée à l'origine n'est pas pénalisée ?
+a) Quand $\lambda$ pèse plus lourd dans la loss régularisée, la minimisation a intérêt à rendre la pénalité plus petite : la taille des poids, mesurée par la pénalité elle-même, diminue. C'est C (la pénalité ne rend pas pour autant les poids égaux). b) Prends $\lambda_1 < \lambda_2$ et leurs solutions $\mathbf w_1$ et $\mathbf w_2$. Écris que chacune est la meilleure pour son propre $\lambda$ (deux inégalités) et additionne-les : tu obtiens le sens de variation de la pénalité. Reporte-le dans l'une des deux inégalités pour comparer les losses sur les données. c) Si l'on cherchait $\lambda$ en minimisant la loss d'entraînement, quelle valeur trouverait-on toujours ? Un tel réglage servirait-il à quelque chose ? d) Relis l'encadré 💼 de la fiche §9.5 : `C` joue le rôle de quelle fonction de la force de régularisation ? e) Avec des poids écrasés vers 0, que reste-t-il de la prédiction, sachant que l'ordonnée à l'origine n'est pas pénalisée ?
 
 </details>
 
@@ -272,7 +272,7 @@ a) La moyenne vaut $(3 + 5 + 6 + 10)/4 = 6$ ; les écarts −3, −1, 0 et 4 ont
 
 <details><summary>Indice 1</summary>
 
-Commence par écrire les cinq résidus $y_i - \hat{y}_i$ dans une ligne du tableau : tout le reste en découle.
+Commence par écrire les cinq résidus $y_i - \hat y_i$ dans une ligne du tableau : tout le reste en découle.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -295,12 +295,12 @@ $L$ est une somme de carrés : dérive chaque terme $(y_i - a x_i - b)^2$ par ra
 </details>
 <details><summary>Indice 2</summary>
 
-La condition sur $b$ donne $\sum_i y_i = a\sum_i x_i + n\,b$. Dans la condition sur $a$, remplace $b$ et utilise le fait que $\sum_i (y_i - \bar{y}) = 0$ et $\sum_i (x_i - \bar{x}) = 0$ pour faire apparaître des écarts à la moyenne.
+La condition sur $b$ donne $\sum_i y_i = a\sum_i x_i + n \cdot b$. Dans la condition sur $a$, remplace $b$ et utilise le fait que $\sum_i (y_i - \bar{y}) = 0$ et $\sum_i (x_i - \bar{x}) = 0$ pour faire apparaître des écarts à la moyenne.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\frac{\partial L}{\partial b} = -2\sum_i (y_i - a\,x_i - b)$ ; l'annuler donne $\sum_i y_i - a\sum_i x_i - n\,b = 0$, et en divisant par $n$ : $b = \bar{y} - a\,\bar{x}$. 2. Même méthode pour $a$, avec les deux sommes nulles de l'indice 2. 3. La condition sur $b$ dit déjà quelque chose de la somme des résidus ; pour le point moyen, calcule $a\,\bar{x} + b$ avec l'expression de $b$. Application, sans arrondir : a) $\bar{x} = 2$ et $\bar{y} = 3{,}6$ ; écarts en $x$ : −2, −1, 0, 1, 2 ; en $y$ : −2,6 ; −0,6 ; −1,6 ; 1,4 ; 3,4. Multiplie-les deux à deux et additionne, puis divise par $\sum_i (x_i - \bar{x})^2$. b) $b = \bar{y} - a\,\bar{x}$, avec ton $a$. c) et d) Calcule les cinq prédictions $a\,x_i + b$ et les résidus, puis leur somme (compare-la à la démonstration 3) et la somme de leurs carrés. e) $a \times 6 + b$. f) $\det\begin{pmatrix} p & q \\ q & r \end{pmatrix} = pr - q^2$, avec $p = n$, $q = \sum_i x_i$ et $r = \sum_i x_i^2$. 4. Compare ce déterminant à $n \sum_i (x_i - \bar{x})^2$.
+1. $\frac{\partial L}{\partial b} = -2\sum_i (y_i - a \cdot x_i - b)$ ; l'annuler donne $\sum_i y_i - a\sum_i x_i - n \cdot b = 0$, et en divisant par $n$ : $b = \bar{y} - a \cdot \bar{x}$. 2. Même méthode pour $a$, avec les deux sommes nulles de l'indice 2. 3. La condition sur $b$ dit déjà quelque chose de la somme des résidus ; pour le point moyen, calcule $a \cdot \bar{x} + b$ avec l'expression de $b$. Application, sans arrondir : a) $\bar{x} = 2$ et $\bar{y} = 3{,}6$ ; écarts en $x$ : −2, −1, 0, 1, 2 ; en $y$ : −2,6 ; −0,6 ; −1,6 ; 1,4 ; 3,4. Multiplie-les deux à deux et additionne, puis divise par $\sum_i (x_i - \bar{x})^2$. b) $b = \bar{y} - a \cdot \bar{x}$, avec ton $a$. c) et d) Calcule les cinq prédictions $a \cdot x_i + b$ et les résidus, puis leur somme (compare-la à la démonstration 3) et la somme de leurs carrés. e) $a \times 6 + b$. f) $\det\begin{pmatrix} p & q \cr q & r \end{pmatrix} = pr - q^2$, avec $p = n$, $q = \sum_i x_i$ et $r = \sum_i x_i^2$. 4. Compare ce déterminant à $n \sum_i (x_i - \bar{x})^2$.
 
 </details>
 
@@ -318,7 +318,7 @@ $L'(w) = -2\sum_i x_i (y_i - w x_i) + 2\lambda w$ ; regroupe les termes en $w$. 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $L'(w) = -2\sum_i x_i y_i + 2w\big(\sum_i x_i^2 + \lambda\big)$ s'annule en $w^* = \frac{\sum_i x_i y_i}{\sum_i x_i^2 + \lambda}$, et $L''(w) = 2\big(\sum_i x_i^2 + \lambda\big) > 0$ : c'est un minimum. 2. Dans cette fraction, qu'est-ce qui dépend de $\lambda$ : le numérateur, ou le dénominateur ? Que devient-elle quand $\lambda \to \infty$, et peut-elle valoir 0 pour un $\lambda$ fini ? Applications : calcule une fois pour toutes $\sum x_i y_i$ et $\sum x_i^2$, puis la fraction pour $\lambda = 0$ ; 2,5 et 5 (a, b et c). d) Écris l'équation « $w^*(\lambda) = w^*(0)/2$ » et résous-la en $\lambda$. e) Calcule les cinq résidus $y_i - w^* x_i$ avec le $w^*$ de cette valeur de $\lambda$, puis la somme de leurs carrés, sans ajouter la pénalité. f) Regarde la somme des carrés comme une parabole en $w$ : où est son minimum, et dans quel sens $w^*$ s'en éloigne-t-il quand $\lambda$ augmente ?
+1. $L'(w) = -2\sum_i x_i y_i + 2w\big(\sum_i x_i^2 + \lambda\big)$ s'annule en $w^\ast = \frac{\sum_i x_i y_i}{\sum_i x_i^2 + \lambda}$, et $L''(w) = 2\big(\sum_i x_i^2 + \lambda\big) > 0$ : c'est un minimum. 2. Dans cette fraction, qu'est-ce qui dépend de $\lambda$ : le numérateur, ou le dénominateur ? Que devient-elle quand $\lambda \to \infty$, et peut-elle valoir 0 pour un $\lambda$ fini ? Applications : calcule une fois pour toutes $\sum x_i y_i$ et $\sum x_i^2$, puis la fraction pour $\lambda = 0$ ; 2,5 et 5 (a, b et c). d) Écris l'équation « $w^\ast(\lambda) = w^\ast(0)/2$ » et résous-la en $\lambda$. e) Calcule les cinq résidus $y_i - w^\ast x_i$ avec le $w^\ast$ de cette valeur de $\lambda$, puis la somme de leurs carrés, sans ajouter la pénalité. f) Regarde la somme des carrés comme une parabole en $w$ : où est son minimum, et dans quel sens $w^\ast$ s'en éloigne-t-il quand $\lambda$ augmente ?
 
 </details>
 
@@ -367,12 +367,12 @@ Sur $w > 0$, $|w| = w$ ; sur $w < 0$, $|w| = -w$ : sur chaque demi-droite, $g$ e
 </details>
 <details><summary>Indice 2</summary>
 
-Pour 2, minore $-wz$ par $-|w|\,|z|$. Pour 3, développe la somme des carrés et fais apparaître $\frac{z}{2}\,(w - \rho/z)^2$ plus une constante (mise sous forme canonique).
+Pour 2, minore $-wz$ par $-|w|\thinspace|z|$. Pour 3, développe la somme des carrés et fais apparaître $\frac{z}{2} \cdot (w - \rho/z)^2$ plus une constante (mise sous forme canonique).
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $|2{,}5| > 1$ : on rapproche 2,5 de 0 de $\gamma = 1$, et $S(2{,}5 ;\ 1) = 1{,}5$. b) et c) Même règle : compare d'abord $|z|$ à $\gamma$ ; si $|z| \leq \gamma$, le résultat vaut exactement 0, sinon $z$ se rapproche de 0 de $\gamma$, en gardant son signe. d) $\rho = \frac{1}{n}\sum_i x_i y_i$, avec les données de 9.3 ($n = 5$). e) et f) $w^* = S(\rho, \alpha)/z$, avec $z = \frac{1}{n}\sum_i x_i^2$ : seuille d'abord $\rho$, puis divise par $z$. g) $w^* = 0$ exactement quand $|\rho| \leq \alpha$ : quelle est la plus petite valeur de $\alpha$ qui vérifie cette condition ? h) Relis la démonstration 2 de 9.3 : le numérateur de $w^*$ change-t-il avec $\lambda$ ? 4. Pense à ce qu'une feature doit apporter pour « payer » sa pénalité, puis à deux colonnes presque identiques, dont chacune coûte la même pénalité.
+a) $|2{,}5| > 1$ : on rapproche 2,5 de 0 de $\gamma = 1$, et $S(2{,}5 ;\ 1) = 1{,}5$. b) et c) Même règle : compare d'abord $|z|$ à $\gamma$ ; si $|z| \leq \gamma$, le résultat vaut exactement 0, sinon $z$ se rapproche de 0 de $\gamma$, en gardant son signe. d) $\rho = \frac{1}{n}\sum_i x_i y_i$, avec les données de 9.3 ($n = 5$). e) et f) $w^\ast = S(\rho, \alpha)/z$, avec $z = \frac{1}{n}\sum_i x_i^2$ : seuille d'abord $\rho$, puis divise par $z$. g) $w^\ast = 0$ exactement quand $|\rho| \leq \alpha$ : quelle est la plus petite valeur de $\alpha$ qui vérifie cette condition ? h) Relis la démonstration 2 de 9.3 : le numérateur de $w^\ast$ change-t-il avec $\lambda$ ? 4. Pense à ce qu'une feature doit apporter pour « payer » sa pénalité, puis à deux colonnes presque identiques, dont chacune coûte la même pénalité.
 
 </details>
 
@@ -782,7 +782,7 @@ a) et b) Sans pénalité, des colonnes semblables se partagent le travail, souve
 </details>
 <details><summary>Indice 3</summary>
 
-a) La fiche parle de la **norme** des poids. Une norme qui baisse oblige-t-elle chacune de ses coordonnées à baisser ? Pense à deux colonnes presque identiques, dont les coefficients se compensent sans pénalité : que devient leur partage quand la pénalité les force à rétrécir ensemble ? b) Un coefficient qui, sans pénalité, sert surtout à corriger ses voisins (avec un signe opposé au leur) peut changer de signe quand ceux-ci rétrécissent. Estime combien des six coefficients jouent ce rôle de correcteurs dans un polynôme qui suit une journée lisse. c) Relis le seuil $\alpha_{\max} = \max_j |\mathbf{x}_j^\top \mathbf{y}_c| / n$ de la fiche : sur des colonnes standardisées, c'est la colonne la plus corrélée à la cible qui résiste le plus longtemps. Laquelle des six colonnes ressemble le plus à la forme de la journée (regarde les courbes de 9.12) ? d) Quand un coefficient du Lasso s'annule, les autres se réajustent pour reprendre son travail : ce réajustement peut-il redonner un rôle, le temps que la pénalité grandisse encore, à un coefficient déjà nul ?
+a) La fiche parle de la **norme** des poids. Une norme qui baisse oblige-t-elle chacune de ses coordonnées à baisser ? Pense à deux colonnes presque identiques, dont les coefficients se compensent sans pénalité : que devient leur partage quand la pénalité les force à rétrécir ensemble ? b) Un coefficient qui, sans pénalité, sert surtout à corriger ses voisins (avec un signe opposé au leur) peut changer de signe quand ceux-ci rétrécissent. Estime combien des six coefficients jouent ce rôle de correcteurs dans un polynôme qui suit une journée lisse. c) Relis le seuil $\alpha_{\max} = \max_j |\mathbf x_j^\top \mathbf y_c| / n$ de la fiche : sur des colonnes standardisées, c'est la colonne la plus corrélée à la cible qui résiste le plus longtemps. Laquelle des six colonnes ressemble le plus à la forme de la journée (regarde les courbes de 9.12) ? d) Quand un coefficient du Lasso s'annule, les autres se réajustent pour reprendre son travail : ce réajustement peut-il redonner un rôle, le temps que la pénalité grandisse encore, à un coefficient déjà nul ?
 
 </details>
 

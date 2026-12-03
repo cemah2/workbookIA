@@ -40,7 +40,7 @@ a) Une mise à jour par exemple, et chaque epoch présente tous les exemples. b)
 </details>
 <details><summary>Indice 3</summary>
 
-a) Une mise à jour par exemple, 1 200 exemples par epoch, 5 epochs : $1\,200 \times 5 = 6\,000$ mises à jour. b) Fais la division euclidienne de 1 200 par 64 : combien de mini-batches pleins, et combien d'exemples restent ? Ce reste forme un dernier mini-batch, plus petit : déclenche-t-il lui aussi une mise à jour ? c) Compare l'affirmation, mot à mot, à la définition de l'epoch dans la fiche (§8.2). d) Pour chaque proposition, demande-toi si le mélange y change vraiment quelque chose : le nombre d'exemples, le jeu de test, le fonctionnement de l'algorithme de mise à jour, ou ce que le modèle peut apprendre de l'ordre des exemples.
+a) Une mise à jour par exemple, 1 200 exemples par epoch, 5 epochs : $1\ 200 \times 5 = 6\ 000$ mises à jour. b) Fais la division euclidienne de 1 200 par 64 : combien de mini-batches pleins, et combien d'exemples restent ? Ce reste forme un dernier mini-batch, plus petit : déclenche-t-il lui aussi une mise à jour ? c) Compare l'affirmation, mot à mot, à la définition de l'epoch dans la fiche (§8.2). d) Pour chaque proposition, demande-toi si le mélange y change vraiment quelque chose : le nombre d'exemples, le jeu de test, le fonctionnement de l'algorithme de mise à jour, ou ce que le modèle peut apprendre de l'ordre des exemples.
 
 </details>
 
@@ -179,7 +179,7 @@ Relis le §8.5.1 de la fiche, et le paragraphe « Quand $n$ n'est pas un multipl
 </details>
 <details><summary>Indice 2</summary>
 
-Écris $1\,003 = 5 \times q + r$. Les $r$ premiers folds ont $q + 1$ exemples, les autres $q$. Le fold 5 est-il parmi les premiers ?
+Écris $1\ 003 = 5 \times q + r$. Les $r$ premiers folds ont $q + 1$ exemples, les autres $q$. Le fold 5 est-il parmi les premiers ?
 
 </details>
 <details><summary>Indice 3</summary>
@@ -260,7 +260,7 @@ a) Le seuil compare le coût d'un faux positif à la somme des deux coûts. b) Q
 </details>
 <details><summary>Indice 3</summary>
 
-a) $t^* = C_{FP} / (C_{FP} + C_{FN})$, avec $C_{FP} = 2$ (bloquer une transaction honnête) et $C_{FN} = 8$ (laisser passer une fraude) : fais le calcul, en vérifiant que le coût du faux positif est au numérateur. b) Le recall est la part des fraudes détectées : écris-le comme « fraudes au-dessus du seuil / toutes les fraudes », et regarde comment le numérateur change quand le seuil descend. c) Applique le critère de la section 8.4 de la fiche : un choix entre plusieurs valeurs se fait sur le jeu qui sert à choisir, ni sur celui qui sert à apprendre, ni sur celui qui sert à estimer. d) Relis « Pourquoi ne pas annoncer le score de validation du gagnant ? » en remplaçant les réglages par des seuils.
+a) $t^\ast = C_{FP} / (C_{FP} + C_{FN})$, avec $C_{FP} = 2$ (bloquer une transaction honnête) et $C_{FN} = 8$ (laisser passer une fraude) : fais le calcul, en vérifiant que le coût du faux positif est au numérateur. b) Le recall est la part des fraudes détectées : écris-le comme « fraudes au-dessus du seuil / toutes les fraudes », et regarde comment le numérateur change quand le seuil descend. c) Applique le critère de la section 8.4 de la fiche : un choix entre plusieurs valeurs se fait sur le jeu qui sert à choisir, ni sur celui qui sert à apprendre, ni sur celui qui sert à estimer. d) Relis « Pourquoi ne pas annoncer le score de validation du gagnant ? » en remplaçant les réglages par des seuils.
 
 </details>
 
@@ -331,7 +331,7 @@ Relis l'encadré 🧮 sur l'erreur type d'une accuracy (§8.3 de la fiche).
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathrm{SE} = \sqrt{0{,}92 \times 0{,}08 / 250}$, et la demi-largeur vaut $1{,}96\,\mathrm{SE}$. d) Écris $1{,}96 \sqrt{0{,}92 \times 0{,}08 / n} \le 0{,}01$ et isole $n$. e) $n$ est sous une racine.
+$\mathrm{SE} = \sqrt{0{,}92 \times 0{,}08 / 250}$, et la demi-largeur vaut $1{,}96\ \mathrm{SE}$. d) Écris $1{,}96 \sqrt{0{,}92 \times 0{,}08 / n} \le 0{,}01$ et isole $n$. e) $n$ est sous une racine.
 
 </details>
 <details><summary>Indice 3</summary>

@@ -159,7 +159,7 @@ Un perceptron à deux entrées, de poids $\mathbf{w} = (1, 1)$ et de biais $b = 
 a) Sa sortie pour $(1, 1)$.
 b) Sa sortie pour $(0, 1)$.
 c) Quelle porte logique réalise-t-il sur les entrées 0 et 1 ? (A) ET ; (B) OU ; (C) OU exclusif ; (D) NON-ET.
-d) Sa frontière est la droite $x_2 = a\,x_1 + c$. La pente $a$.
+d) Sa frontière est la droite $x_2 = a \cdot x_1 + c$. La pente $a$.
 e) L'ordonnée à l'origine $c$.
 f) La distance du point $(1, 1)$ à cette frontière, avec la formule de la fiche §13.4 (3 décimales).
 g) Vrai ou faux : la frontière d'une régression logistique de mêmes $\mathbf{w}$ et $b$ (là où $\hat p = 0{,}5$) est la même droite.
@@ -258,12 +258,12 @@ Dans ta copie : les gains de c) et d) sont proches. Lequel des deux seuils chois
 **Objectif :** vérifier à la main une solution de SVM : distances, contraintes, vecteurs de support, largeur de la bande.
 **Prérequis :** 0B (produit scalaire, norme) · ch. 10 (frontière $\mathbf{w} \cdot \mathbf{x} + b = 0$) · fiche §13.4 · **Fil rouge :** synthétique · **Parcours :** M
 
-Six exemples, numérotés de 0 à 5 : de classe $y = +1$, les points 0 $(3, 3)$, 1 $(5, 4)$ et 2 $(4, 5)$ ; de classe $y = -1$, les points 3 $(1, 1)$, 4 $(0, 1)$ et 5 $(2, 0)$. Un SVM à marge dure donne $\mathbf{w} = (0{,}5 ;\ 0{,}5)$ et $b = -2$, soit $f(\mathbf{x}) = 0{,}5\,x_1 + 0{,}5\,x_2 - 2$.
+Six exemples, numérotés de 0 à 5 : de classe $y = +1$, les points 0 $(3, 3)$, 1 $(5, 4)$ et 2 $(4, 5)$ ; de classe $y = -1$, les points 3 $(1, 1)$, 4 $(0, 1)$ et 5 $(2, 0)$. Un SVM à marge dure donne $\mathbf{w} = (0{,}5 ;\ 0{,}5)$ et $b = -2$, soit $f(\mathbf{x}) = 0{,}5 \cdot x_1 + 0{,}5 \cdot x_2 - 2$.
 
 a) $\lVert \mathbf{w} \rVert$ (4 décimales).
 b) $f$ au point 1.
 c) La distance du point 1 à la frontière (3 décimales).
-d) La plus petite valeur de $y_i\, f(\mathbf{x}_i)$ sur les six exemples.
+d) La plus petite valeur de $y_i \cdot f(\mathbf x_i)$ sur les six exemples.
 e) Les numéros des vecteurs de support, dans l'ordre croissant (une liste).
 f) La largeur de la bande entre les deux hyperplans $f = \pm 1$, soit $2/\lVert \mathbf{w} \rVert$ (3 décimales).
 g) Un nouveau point $(2, 3)$ : la classe prédite ($+1$ ou $-1$).
@@ -275,7 +275,7 @@ j) On retire le point 1 et l'on réentraîne. Vrai ou faux : la solution reste l
 **Objectif :** vérifier sur un exemple qu'un noyau calcule un produit scalaire dans un espace relevé, et calculer un noyau RBF.
 **Prérequis :** Ex 13.4 · 0B (produit scalaire, exponentielle) · fiche §13.4 · **Parcours :** M
 
-On prend $\varphi(\mathbf{x}) = (x_1^2,\ \sqrt 2\, x_1 x_2,\ x_2^2)$ et les points $\mathbf{x} = (1, 2)$ et $\mathbf{z} = (3, 1)$.
+On prend $\varphi(\mathbf{x}) = (x_1^2,\ \sqrt 2 \cdot x_1 x_2,\ x_2^2)$ et les points $\mathbf{x} = (1, 2)$ et $\mathbf{z} = (3, 1)$.
 
 a) $\mathbf{x} \cdot \mathbf{z}$.
 b) Le noyau polynomial $K(\mathbf{x}, \mathbf{z}) = (\mathbf{x} \cdot \mathbf{z})^2$.
@@ -283,8 +283,8 @@ c) La deuxième coordonnée de $\varphi(\mathbf{x})$ (3 décimales).
 d) $\varphi(\mathbf{x}) \cdot \varphi(\mathbf{z})$, calculé coordonnée par coordonnée.
 e) $\lVert \varphi(\mathbf{x}) - \varphi(\mathbf{z}) \rVert^2$, la distance au carré dans l'espace relevé, calculée avec le seul noyau.
 f) Le noyau RBF $e^{-\gamma \lVert \mathbf{x} - \mathbf{z} \rVert^2}$ avec $\gamma = 0{,}5$ (4 décimales).
-g) Le même noyau avec $\gamma = 1{,}5$, multiplié par $100\,000$ (2 décimales).
-h) Pour $p = 1\,000$ features, le nombre de coordonnées de la transformation $\varphi$ du noyau polynomial homogène de degré 2 (les $x_j^2$ et les $\sqrt 2\, x_j x_l$ pour $j < l$).
+g) Le même noyau avec $\gamma = 1{,}5$, multiplié par $100\ 000$ (2 décimales).
+h) Pour $p = 1\ 000$ features, le nombre de coordonnées de la transformation $\varphi$ du noyau polynomial homogène de degré 2 (les $x_j^2$ et les $\sqrt 2 \cdot x_j x_l$ pour $j < l$).
 
 Dans ta copie : combien de multiplications faut-il pour calculer $K(\mathbf{x}, \mathbf{z})$ en dimension 1 000, et combien pour $\varphi(\mathbf{x}) \cdot \varphi(\mathbf{z})$ une fois $\varphi$ calculée ?
 
@@ -350,16 +350,16 @@ Dans ta copie : pourquoi la nageoire seule, à 205 mm, à peu près entre les de
 **Objectif :** démontrer le gradient de la régression logistique, sa convexité, et pourquoi elle a besoin d'une pénalité sur des données séparables.
 **Prérequis :** 0B (règle de la chaîne, exponentielle, logarithme) · ch. 5 (descente de gradient) · ch. 6 (log-loss) · fiche §13.2.1 · **Parcours :** M
 
-On note $\sigma(z) = 1/(1 + e^{-z})$ et, pour un exemple $(\mathbf{x}, y)$ avec $y \in \{0, 1\}$, $z = \mathbf{w} \cdot \mathbf{x} + b$, $\hat p = \sigma(z)$ et $\ell = -\big[y \log \hat p + (1 - y) \log(1 - \hat p)\big]$.
+On note $\sigma(z) = 1/(1 + e^{-z})$ et, pour un exemple $(\mathbf{x}, y)$ avec $y \in \lbrace 0, 1\rbrace$, $z = \mathbf{w} \cdot \mathbf{x} + b$, $\hat p = \sigma(z)$ et $\ell = -\big[y \log \hat p + (1 - y) \log(1 - \hat p)\big]$.
 
-1. Montre que $\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$, puis que $1 - \sigma(z) = \sigma(-z)$.
+1. Montre que $\sigma'(z) = \sigma(z) \cdot (1 - \sigma(z))$, puis que $1 - \sigma(z) = \sigma(-z)$.
 2. Montre que $\dfrac{d\ell}{dz} = \hat p - y$. Interprète le signe pour un exemple de label 1 mal prédit.
 3. Par la règle de la chaîne, déduis-en $\partial \ell / \partial w_j$ et $\partial \ell / \partial b$.
 4. Pour $n$ exemples et $L = \frac1n \sum_i \ell_i$, montre que $\nabla_{\mathbf{w}} L = \frac1n \mathbf{X}^\top (\hat{\mathbf{p}} - \mathbf{y})$, où $\mathbf{X}$ a les exemples en lignes.
 5. On ajoute la pénalité $\frac{\alpha}{2} \lVert \mathbf{w} \rVert^2$. Que devient le gradient par rapport à $\mathbf{w}$ ? Et par rapport à $b$ ?
-6. Montre que $\dfrac{d^2 \ell}{dz^2} = \hat p\,(1 - \hat p) \ge 0$ : $\ell$ est convexe en $z$. (On admet qu'une fonction convexe de $z$, composée avec une fonction linéaire de $(\mathbf{w}, b)$, est convexe en $(\mathbf{w}, b)$, et qu'une somme de fonctions convexes est convexe.) Pourquoi est-ce une bonne nouvelle pour la descente de gradient ?
-7. Les données sont séparables : il existe $(\mathbf{w}_0, b_0)$ avec $y_i = 1 \Leftrightarrow \mathbf{w}_0 \cdot \mathbf{x}_i + b_0 > 0$, et aucun point sur la frontière. Que devient $L(t\,\mathbf{w}_0, t\,b_0)$ quand $t \to +\infty$ ? Conclus : $L$ a-t-elle un minimum ? Que fait la pénalité de la question 5 ?
-8. Compare la mise à jour d'un pas de descente de gradient stochastique sur un seul exemple, $\mathbf{w} \leftarrow \mathbf{w} - \eta\,(\hat p - y)\,\mathbf{x}$, à la règle du perceptron du ch. 10. Qu'est-ce qui change pour un exemple déjà bien classé ?
+6. Montre que $\dfrac{d^2 \ell}{dz^2} = \hat p(1 - \hat p) \ge 0$ : $\ell$ est convexe en $z$. (On admet qu'une fonction convexe de $z$, composée avec une fonction linéaire de $(\mathbf{w}, b)$, est convexe en $(\mathbf{w}, b)$, et qu'une somme de fonctions convexes est convexe.) Pourquoi est-ce une bonne nouvelle pour la descente de gradient ?
+7. Les données sont séparables : il existe $(\mathbf w_0, b_0)$ avec $y_i = 1 \Leftrightarrow \mathbf w_0 \cdot \mathbf x_i + b_0 > 0$, et aucun point sur la frontière. Que devient $L(t \cdot \mathbf w_0, t \cdot b_0)$ quand $t \to +\infty$ ? Conclus : $L$ a-t-elle un minimum ? Que fait la pénalité de la question 5 ?
+8. Compare la mise à jour d'un pas de descente de gradient stochastique sur un seul exemple, $\mathbf{w} \leftarrow \mathbf{w} - \eta \cdot (\hat p - y) \cdot \mathbf{x}$, à la règle du perceptron du ch. 10. Qu'est-ce qui change pour un exemple déjà bien classé ?
 
 ### Ex 13.9 — Mémoire et temps d'un kNN sur MNIST complet 🧮 ★★ ⏱️ 15 min
 **Objectif :** estimer la mémoire et le temps de calcul d'un kNN en force brute, et les comparer à un modèle paramétrique.

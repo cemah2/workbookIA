@@ -66,7 +66,7 @@ a) La dérivée vaut $-2$ : augmenter le poids fait baisser l'erreur, donc `+1`.
 
 <details><summary>Indice 1</summary>
 
-Relis le §18.4.1 de la fiche : $\Delta L \approx \delta\,\Delta a$.
+Relis le §18.4.1 de la fiche : $\Delta L \approx \delta \cdot \Delta a$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -76,7 +76,7 @@ Le signe d'un produit dit si l'erreur monte ou baisse. Pour d), calcule d'abord 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Deux nombres de même signe ont un produit positif : l'erreur **monte**, réponse A. b) Quel signe doit avoir $\Delta a$ pour que $\delta\,\Delta a$ soit négatif ? c) De 7 à 7,5 ou de 700 à 700,5 : l'effet change-t-il ? d) $\Delta a = 1\,000{,}4 - 1\,000$, puis $\delta \times \Delta a$. e) Relis le début du §18.4 : combien d'étapes ?
+a) Deux nombres de même signe ont un produit positif : l'erreur **monte**, réponse A. b) Quel signe doit avoir $\Delta a$ pour que $\delta \cdot \Delta a$ soit négatif ? c) De 7 à 7,5 ou de 700 à 700,5 : l'effet change-t-il ? d) $\Delta a = 1 \times 000{,}4 - 1\ 000$, puis $\delta \times \Delta a$. e) Relis le début du §18.4 : combien d'étapes ?
 
 </details>
 
@@ -107,12 +107,12 @@ Relis les §18.7 et §18.8 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-Un changement de poids $\Delta w$ change ce qui arrive au neurone de $a\,\Delta w$. Mise à jour : $w \leftarrow w - \eta\,a\,\delta$. Delta caché : la somme des deltas suivants, chacun multiplié par le poids de son fil.
+Un changement de poids $\Delta w$ change ce qui arrive au neurone de $a \cdot \Delta w$. Mise à jour : $w \leftarrow w - \eta \cdot a \cdot \delta$. Delta caché : la somme des deltas suivants, chacun multiplié par le poids de son fil.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\Delta L \approx \delta \times (a\,\Delta w)$, donc la dérivée par rapport à $w$ est $a\,\delta$ : réponse A. b) Calcule $a\,\delta$, puis $1 - 0{,}1 \times a\,\delta$, en gardant le signe. c) $0{,}5 \times 2 + (-1) \times 3$ : fais le calcul. d) Les couches plus lointaines sont-elles déjà « contenues » dans les deltas de la couche suivante ?
+a) $\Delta L \approx \delta \times (a \cdot \Delta w)$, donc la dérivée par rapport à $w$ est $a \cdot \delta$ : réponse A. b) Calcule $a \cdot \delta$, puis $1 - 0{,}1 \times a \cdot \delta$, en gardant le signe. c) $0{,}5 \times 2 + (-1) \times 3$ : fais le calcul. d) Les couches plus lointaines sont-elles déjà « contenues » dans les deltas de la couche suivante ?
 
 </details>
 
@@ -130,7 +130,7 @@ Les deltas partent de la couche dont l'erreur est connue directement, puis recul
 </details>
 <details><summary>Indice 3</summary>
 
-a) Seule la couche de sortie a ses deltas directement à partir de la loss : réponse D. b) Quelle couche vient juste avant la sortie dans 2 → 2 → 4 → 3 → 2 ? c) Une pente forte amplifie un changement : par quoi multiplie-t-on ? d) Calcule $\sigma(0)\,(1 - \sigma(0))$. e) Que vaut la dérivée de l'identité ?
+a) Seule la couche de sortie a ses deltas directement à partir de la loss : réponse D. b) Quelle couche vient juste avant la sortie dans 2 → 2 → 4 → 3 → 2 ? c) Une pente forte amplifie un changement : par quoi multiplie-t-on ? d) Calcule $\sigma(0) \cdot (1 - \sigma(0))$. e) Que vaut la dérivée de l'identité ?
 
 </details>
 
@@ -148,7 +148,7 @@ De trop grands pas sautent par-dessus le minimum ; de trop petits avancent peu. 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Des poids qui sautent d'un bord à l'autre et une loss qui ne baisse jamais : des pas trop **grands**, réponse A. b) Une baisse régulière mais lente : des pas trop grands ou trop petits ? c) Deux classes équilibrées, une seule réponse : quelle accuracy ? d) D'après Dauphin et coll., minimum local ou point selle ? e) Que vaut $\eta\,g$ pour $\eta = 0$ ?
+a) Des poids qui sautent d'un bord à l'autre et une loss qui ne baisse jamais : des pas trop **grands**, réponse A. b) Une baisse régulière mais lente : des pas trop grands ou trop petits ? c) Deux classes équilibrées, une seule réponse : quelle accuracy ? d) D'après Dauphin et coll., minimum local ou point selle ? e) Que vaut $\eta \cdot g$ pour $\eta = 0$ ?
 
 </details>
 
@@ -179,7 +179,7 @@ Relis le §18.12.4 de la fiche, et la figure des neurones ReLU.
 </details>
 <details><summary>Indice 2</summary>
 
-$\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$, et $1 - \sigma(z) \approx e^{-z}$ pour un grand $z$. ReLU a une pente de 0 à gauche et de 1 à droite. Pour c), demande-toi si chaque geste rapproche les pré-activations de 0 ou supprime un plateau.
+$\sigma'(z) = \sigma(z) \cdot (1 - \sigma(z))$, et $1 - \sigma(z) \approx e^{-z}$ pour un grand $z$. ReLU a une pente de 0 à gauche et de 1 à droite. Pour c), demande-toi si chaque geste rapproche les pré-activations de 0 ou supprime un plateau.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -202,7 +202,7 @@ Une mise à jour par mini-batch. La passe arrière calcule deux choses par couch
 </details>
 <details><summary>Indice 3</summary>
 
-a) $6\,400 / 32 = 200$ mini-batches, donc 200 mises à jour. b) Quand se fait la mise à jour avec des mini-batches ? c) Combien de produits matriciels de la taille de la passe avant la passe arrière fait-elle par couche ? d) De quoi dépend la mise à jour d'un poids ?
+a) $6\ 400 / 32 = 200$ mini-batches, donc 200 mises à jour. b) Quand se fait la mise à jour avec des mini-batches ? c) Combien de produits matriciels de la taille de la passe avant la passe arrière fait-elle par couche ? d) De quoi dépend la mise à jour d'un poids ?
 
 </details>
 
@@ -290,7 +290,7 @@ a) Une ligne par entrée, une colonne par neurone : $[784, 128]$. b) Combien de 
 
 <details><summary>Indice 1</summary>
 
-$\Delta E \approx \delta\,\Delta o$ : le delta multiplie le **changement** de la sortie.
+$\Delta E \approx \delta \cdot \Delta o$ : le delta multiplie le **changement** de la sortie.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -313,12 +313,12 @@ Relis le §18.6 de la fiche et l'encadré sur le signe du delta de sortie.
 </details>
 <details><summary>Indice 2</summary>
 
-Avec $L = \frac12\sum (\hat{y}_k - y_k)^2$, $\delta_k = \hat{y}_k - y_k$. Pour e) et f), calcule les nouvelles sorties, puis la nouvelle loss avec le $\frac12$.
+Avec $L = \frac12\sum (\hat y_k - y_k)^2$, $\delta_k = \hat y_k - y_k$. Pour e) et f), calcule les nouvelles sorties, puis la nouvelle loss avec le $\frac12$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\frac12\big((0{,}6 - 0)^2 + (-0{,}2 - 1)^2\big) = \frac12(0{,}36 + 1{,}44) = 0{,}9$. b) et c) $\hat{y}_k - y_k$ pour chaque sortie. d) $\delta_2 \times 0{,}01$. e) $\hat{\mathbf{y}} - 0{,}5\,\boldsymbol{\delta}$, puis la loss. f) Même chose avec $\boldsymbol{\delta}' = \mathbf{y} - \hat{\mathbf{y}}$. g) Dérive $(\hat{y}_1 - y_1)^2$ sans le $\frac12$.
+a) $\frac12\big((0{,}6 - 0)^2 + (-0{,}2 - 1)^2\big) = \frac12(0{,}36 + 1{,}44) = 0{,}9$. b) et c) $\hat y_k - y_k$ pour chaque sortie. d) $\delta_2 \times 0{,}01$. e) $\hat{\mathbf{y}} - 0{,}5 \cdot \boldsymbol{\delta}$, puis la loss. f) Même chose avec $\boldsymbol{\delta}' = \mathbf{y} - \hat{\mathbf{y}}$. g) Dérive $(\hat y_1 - y_1)^2$ sans le $\frac12$.
 
 </details>
 
@@ -331,7 +331,7 @@ Relis l'encadré « la descente sur une parabole » du §18.11 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-$w_{t+1} - w^\star = (1 - \eta a)(w_t - w^\star)$, donc $w_t = w^\star + (1 - \eta a)^t\,(w_0 - w^\star)$. Convergence si $|1 - \eta a| < 1$.
+$w_{t+1} - w^\star = (1 - \eta a)(w_t - w^\star)$, donc $w_t = w^\star + (1 - \eta a)^t \cdot (w_0 - w^\star)$. Convergence si $|1 - \eta a| < 1$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -354,7 +354,7 @@ Delta de sortie : prédiction moins cible. Delta caché : la somme, sur les fils
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\delta_C = C_o - 0 = 1{,}625$, et $\delta_D = D_o - 1$. b) $\delta_A = AC\,\delta_C + AD\,\delta_D$, $\delta_B = BC\,\delta_C + BD\,\delta_D$. c) $A_o \times \delta_C$. d) Le fil $XB$ part de $X$ et arrive en $B$ : quelle sortie, quel delta ?
+a) $\delta_C = C_o - 0 = 1{,}625$, et $\delta_D = D_o - 1$. b) $\delta_A = AC \cdot \delta_C + AD \cdot \delta_D$, $\delta_B = BC \cdot \delta_C + BD \cdot \delta_D$. c) $A_o \times \delta_C$. d) Le fil $XB$ part de $X$ et arrive en $B$ : quelle sortie, quel delta ?
 
 </details>
 
@@ -367,12 +367,12 @@ Relis les §18.6 à §18.9 de la fiche : passe avant, deltas de sortie, deltas c
 </details>
 <details><summary>Indice 2</summary>
 
-Une colonne de $\mathbf{W}_1$ par neurone caché : $A_o = X \cdot XA + Y \cdot YA$. Deltas de sortie : $\hat{y} - y$. Delta caché : $\delta_A = AC\,\delta_C + AD\,\delta_D$ (les fils qui **partent** de $A$). Gradient d'un poids : sortie de départ × delta d'arrivée. Pour i), refais toute la passe avant avec les nouveaux poids.
+Une colonne de $\mathbf W_1$ par neurone caché : $A_o = X \cdot XA + Y \cdot YA$. Deltas de sortie : $\hat{y} - y$. Delta caché : $\delta_A = AC \cdot \delta_C + AD \cdot \delta_D$ (les fils qui **partent** de $A$). Gradient d'un poids : sortie de départ × delta d'arrivée. Pour i), refais toute la passe avant avec les nouveaux poids.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $A_o = 1 \times 0{,}5 + 2 \times (-0{,}5) = -0{,}5$ et $B_o = 1 \times 1 + 2 \times 0{,}25 = 1{,}5$. b) $C_o = A_o\,AC + B_o\,BC$, $D_o = A_o\,AD + B_o\,BD$. c) $\frac12\big((C_o - 1)^2 + (D_o - 0)^2\big)$. d) $C_o - 1$ et $D_o - 0$. e) $\delta_A = AC\,\delta_C + AD\,\delta_D$, $\delta_B = BC\,\delta_C + BD\,\delta_D$. f) $A_o\,\delta_C$, $A_o\,\delta_D$, $B_o\,\delta_C$, $B_o\,\delta_D$. g) $X\,\delta_A$, $X\,\delta_B$, $Y\,\delta_A$, $Y\,\delta_B$. h) Additionne les carrés des huit gradients, multiplie par $-0{,}1$. i) Nouveaux poids $w - 0{,}1\,g$, puis a), b), c) à nouveau.
+a) $A_o = 1 \times 0{,}5 + 2 \times (-0{,}5) = -0{,}5$ et $B_o = 1 \times 1 + 2 \times 0{,}25 = 1{,}5$. b) $C_o = A_o \cdot AC + B_o \cdot BC$, $D_o = A_o \cdot AD + B_o \cdot BD$. c) $\frac12\big((C_o - 1)^2 + (D_o - 0)^2\big)$. d) $C_o - 1$ et $D_o - 0$. e) $\delta_A = AC \cdot \delta_C + AD \cdot \delta_D$, $\delta_B = BC \cdot \delta_C + BD \cdot \delta_D$. f) $A_o \cdot \delta_C$, $A_o \cdot \delta_D$, $B_o \cdot \delta_C$, $B_o \cdot \delta_D$. g) $X \cdot \delta_A$, $X \cdot \delta_B$, $Y \cdot \delta_A$, $Y \cdot \delta_B$. h) Additionne les carrés des huit gradients, multiplie par $-0{,}1$. i) Nouveaux poids $w - 0{,}1 \cdot g$, puis a), b), c) à nouveau.
 
 </details>
 
@@ -385,12 +385,12 @@ Relis le §18.10 de la fiche : on multiplie par $f'(z)$, évaluée au $z$ de la 
 </details>
 <details><summary>Indice 2</summary>
 
-Les pré-activations cachées $z_A$ et $z_B$ sont celles de 18.4 a) ; les sorties cachées deviennent $\sigma(z_A)$ et $\sigma(z_B)$ ; les sorties $C$, $D$ restent linéaires. $\delta_A = \sigma'(z_A)\,(AC\,\delta_C + AD\,\delta_D)$.
+Les pré-activations cachées $z_A$ et $z_B$ sont celles de 18.4 a) ; les sorties cachées deviennent $\sigma(z_A)$ et $\sigma(z_B)$ ; les sorties $C$, $D$ restent linéaires. $\delta_A = \sigma'(z_A) \cdot (AC \cdot \delta_C + AD \cdot \delta_D)$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $z_A = -0{,}5$, donc $A_o = \sigma(-0{,}5) = 1/(1 + e^{0{,}5}) \approx 0{,}3775$. b) $\sigma(z_B)$. c) $A_o\,AC + B_o\,BC$ avec les nouvelles sorties cachées. d) $C_o - 1$. e) $\sigma(z_A)\,(1 - \sigma(z_A))$. f) $\sigma'(z_A) \times (AC\,\delta_C + AD\,\delta_D)$ ; il te faut aussi $\delta_D = D_o$. g) Même chose pour $B$. h) $Y \times \delta_A$. Garde 5 ou 6 décimales jusqu'au bout.
+a) $z_A = -0{,}5$, donc $A_o = \sigma(-0{,}5) = 1/(1 + e^{0{,}5}) \approx 0{,}3775$. b) $\sigma(z_B)$. c) $A_o \cdot AC + B_o \cdot BC$ avec les nouvelles sorties cachées. d) $C_o - 1$. e) $\sigma(z_A) \cdot (1 - \sigma(z_A))$. f) $\sigma'(z_A) \times (AC \cdot \delta_C + AD \cdot \delta_D)$ ; il te faut aussi $\delta_D = D_o$. g) Même chose pour $B$. h) $Y \times \delta_A$. Garde 5 ou 6 décimales jusqu'au bout.
 
 </details>
 
@@ -408,7 +408,7 @@ Pour 1., $L$ ne dépend de $w_{ij}$ que par $z_j$. Pour 2., $z_j$ agit sur $L$ p
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\frac{\partial L}{\partial w_{ij}} = \frac{\partial L}{\partial z_j}\cdot\frac{\partial z_j}{\partial w_{ij}}$, et $\frac{\partial z_j}{\partial w_{ij}} = a_i$, d'où $a_i\,\delta_j$ ; fais de même pour $b_j$. 2. Écris $\frac{\partial L}{\partial z_j} = \sum_k \frac{\partial L}{\partial z_k}\frac{\partial z_k}{\partial a_j}\frac{\partial a_j}{\partial z_j}$ et calcule chaque facteur. 3. Dérive $\frac12(a_k - y_k)^2$ par rapport à $a_k$, puis $a_k$ par rapport à $z_k$. 4. Compare $\partial L / \partial a_j$ et $\partial L / \partial z_j$ : quel facteur les sépare ? 5. Combien de multiplications pour une somme de $n$ produits, et combien de sommes ? 6. $\Delta L \approx \frac{\partial L}{\partial w}\,\Delta w$ : remplace $\Delta w$ par $-\eta\,a_i\delta_j$, puis cherche le $\Delta w$ qui donne $\Delta L = -1$.
+1. $\frac{\partial L}{\partial w_{ij}} = \frac{\partial L}{\partial z_j}\cdot\frac{\partial z_j}{\partial w_{ij}}$, et $\frac{\partial z_j}{\partial w_{ij}} = a_i$, d'où $a_i \cdot \delta_j$ ; fais de même pour $b_j$. 2. Écris $\frac{\partial L}{\partial z_j} = \sum_k \frac{\partial L}{\partial z_k}\frac{\partial z_k}{\partial a_j}\frac{\partial a_j}{\partial z_j}$ et calcule chaque facteur. 3. Dérive $\frac12(a_k - y_k)^2$ par rapport à $a_k$, puis $a_k$ par rapport à $z_k$. 4. Compare $\partial L / \partial a_j$ et $\partial L / \partial z_j$ : quel facteur les sépare ? 5. Combien de multiplications pour une somme de $n$ produits, et combien de sommes ? 6. $\Delta L \approx \frac{\partial L}{\partial w} \cdot \Delta w$ : remplace $\Delta w$ par $-\eta \cdot a_i\delta_j$, puis cherche le $\Delta w$ qui donne $\Delta L = -1$.
 
 </details>
 
@@ -457,12 +457,12 @@ Relis le §18.12.7 de la fiche, et le décompte des paramètres du ch. 16.
 </details>
 <details><summary>Indice 2</summary>
 
-Paramètres : $\sum (n_{\ell-1}\,n_\ell + n_\ell)$. Multiplications d'une passe avant : $\sum n_{\ell-1}\,n_\ell$ (sans les biais). Différences centrées : deux passes avant par paramètre. Rétropropagation : une passe avant plus une passe arrière qui en vaut deux.
+Paramètres : $\sum (n_{\ell-1} \cdot n_\ell + n_\ell)$. Multiplications d'une passe avant : $\sum n_{\ell-1} \cdot n_\ell$ (sans les biais). Différences centrées : deux passes avant par paramètre. Rétropropagation : une passe avant plus une passe arrière qui en vaut deux.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $784 \times 256 + 256 + 256 \times 128 + 128 + 128 \times 10 + 10 = 235\,146$. b) Les mêmes produits sans les biais, en milliers. c) $2 \times P$. d) $2P$ passes contre 3, en milliers. e) $3 \times$ (multiplications d'une passe) $\times 60\,000 / 10^{12}$ secondes, en millisecondes. f) $2P \times$ (multiplications d'une passe) $\times 60\,000 / 10^{12}$ secondes, en heures.
+a) $784 \times 256 + 256 + 256 \times 128 + 128 + 128 \times 10 + 10 = 235\ 146$. b) Les mêmes produits sans les biais, en milliers. c) $2 \times P$. d) $2P$ passes contre 3, en milliers. e) $3 \times$ (multiplications d'une passe) $\times 60\ 000 / 10^{12}$ secondes, en millisecondes. f) $2P \times$ (multiplications d'une passe) $\times 60\ 000 / 10^{12}$ secondes, en heures.
 
 </details>
 
@@ -502,7 +502,7 @@ Les équations numérotées donnent 1. et 3. ; la phrase qui suit l'équation 8 
 </details>
 <details><summary>Indice 3</summary>
 
-1. Cherche l'équation 3 : une double somme, sur les cas et sur les sorties. 2. Que fait-on de $\partial E / \partial w$ avant de changer les poids ? 3. Le terme $\alpha\,\Delta w(t - 1)$ garde une partie du pas précédent : quel optimiseur du ch. 19 fait cela ? 4. Pour le rapport $1 : 2 : 4$, écris la somme pondérée d'une moitié du vecteur et vérifie que les 8 configurations donnent 8 sommes différentes. 5. Les légendes des figures 2 à 4. 6. Que se passerait-il avec des poids tous égaux (ch. 16) ? 7. Que disent les auteurs des réseaux qui ont « tout juste assez » de connexions ? 8. Un pas de temps devient une couche : que faut-il garder, et quels poids doivent rester égaux ? 9. Relis la dernière phrase.
+1. Cherche l'équation 3 : une double somme, sur les cas et sur les sorties. 2. Que fait-on de $\partial E / \partial w$ avant de changer les poids ? 3. Le terme $\alpha \cdot \Delta w(t - 1)$ garde une partie du pas précédent : quel optimiseur du ch. 19 fait cela ? 4. Pour le rapport $1 : 2 : 4$, écris la somme pondérée d'une moitié du vecteur et vérifie que les 8 configurations donnent 8 sommes différentes. 5. Les légendes des figures 2 à 4. 6. Que se passerait-il avec des poids tous égaux (ch. 16) ? 7. Que disent les auteurs des réseaux qui ont « tout juste assez » de connexions ? 8. Un pas de temps devient une couche : que faut-il garder, et quels poids doivent rester égaux ? 9. Relis la dernière phrase.
 
 </details>
 
@@ -613,7 +613,7 @@ Trois étapes : convertir les deux entrées en **nouveaux** tableaux `float64`, 
 </details>
 <details><summary>Indice 2</summary>
 
-`np.array(values, dtype=float)` copie toujours. Compare `a.shape != b.shape` **avant** toute soustraction (sinon NumPy diffuse). La moyenne porte sur `d.size` cases ; le gradient de $\frac{1}{m}\sum d^2$ par rapport à chaque case est $\frac{2}{m}\,d$. Convertis la loss avec `float(...)`.
+`np.array(values, dtype=float)` copie toujours. Compare `a.shape != b.shape` **avant** toute soustraction (sinon NumPy diffuse). La moyenne porte sur `d.size` cases ; le gradient de $\frac{1}{m}\sum d^2$ par rapport à chaque case est $\frac{2}{m} \cdot d$. Convertis la loss avec `float(...)`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -655,7 +655,7 @@ Relis la section de la fiche sur les losses calculées sur les logits : une form
 </details>
 <details><summary>Indice 2</summary>
 
-Binaire : vérifie les formes, puis que toutes les cibles sont dans $[0, 1]$ ; loss par exemple $\max(z, 0) - y\,z + \log(1 + e^{-|z|})$ (`np.maximum`, `np.log1p`, `np.exp(-np.abs(z))`), puis la moyenne ; gradient $(\sigma(z) - y)/n$, avec la sigmoïde stable du ch. 17. Softmax : si `y_true` est à une dimension, vérifie que ce sont des entiers entre 0 et $K - 1$ (`np.any(y < 0)`, `y >= K`, `y != np.round(y)`), puis fabrique le one-hot (`np.eye(K)[labels]`) ; sinon, exige la forme $(n, K)$ exacte. Loss : $-\frac1n \sum \mathbf{Y} \odot \log \mathbf{P}$ avec `log_softmax(logits, axis=1)` ; gradient $(\mathbf{P} - \mathbf{Y})/n$ avec $\mathbf{P} = e^{\log \mathbf{P}}$.
+Binaire : vérifie les formes, puis que toutes les cibles sont dans $[0, 1]$ ; loss par exemple $\max(z, 0) - y \cdot z + \log(1 + e^{-|z|})$ (`np.maximum`, `np.log1p`, `np.exp(-np.abs(z))`), puis la moyenne ; gradient $(\sigma(z) - y)/n$, avec la sigmoïde stable du ch. 17. Softmax : si `y_true` est à une dimension, vérifie que ce sont des entiers entre 0 et $K - 1$ (`np.any(y < 0)`, `y >= K`, `y != np.round(y)`), puis fabrique le one-hot (`np.eye(K)[labels]`) ; sinon, exige la forme $(n, K)$ exacte. Loss : $-\frac1n \sum \mathbf{Y} \odot \log \mathbf{P}$ avec `log_softmax(logits, axis=1)` ; gradient $(\mathbf{P} - \mathbf{Y})/n$ avec $\mathbf{P} = e^{\log \mathbf{P}}$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -711,7 +711,7 @@ Relis la section de la fiche sur la vérification d'un gradient : la différence
 </details>
 <details><summary>Indice 2</summary>
 
-Vérifie `param` (`isinstance(param, np.ndarray)` et `param.dtype.kind == "f"`) et la forme de `analytic_grad`. Choisis les indices : tous (`range(param.size)`), ou `np.random.default_rng(rng).choice(param.size, size=min(n_checks, param.size), replace=False)`. Travaille sur `flat = param.reshape(-1)` (une vue : la modifier modifie `param`). Pour chaque indice, garde `old = flat[i]`, calcule $f$ à `old + eps` puis à `old - eps`, et remets `old` dans un `finally`. Garde la plus grande erreur relative, et rends-la en `float`. Pour tes notes : écris $a = k\,n$ et simplifie par $|n|$.
+Vérifie `param` (`isinstance(param, np.ndarray)` et `param.dtype.kind == "f"`) et la forme de `analytic_grad`. Choisis les indices : tous (`range(param.size)`), ou `np.random.default_rng(rng).choice(param.size, size=min(n_checks, param.size), replace=False)`. Travaille sur `flat = param.reshape(-1)` (une vue : la modifier modifie `param`). Pour chaque indice, garde `old = flat[i]`, calcule $f$ à `old + eps` puis à `old - eps`, et remets `old` dans un `finally`. Garde la plus grande erreur relative, et rends-la en `float`. Pour tes notes : écris $a = k \cdot n$ et simplifie par $|n|$.
 
 </details>
 <details><summary>Indice 3</summary>

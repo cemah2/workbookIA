@@ -198,7 +198,7 @@ def fig_ema() -> None:
     for beta, color, off in [(0.8, C[0], -0.2), (0.95, C[1], 0.2)]:
         ax.bar(k + off, (1 - beta) * beta**k, width=0.4, color=color, label=f"$\\beta$ = {fr(beta, 2)}")
     ax.set_xlabel("âge $k$ de la valeur (0 : la plus récente)")
-    ax.set_ylabel("poids $(1 - \\beta)\\,\\beta^k$")
+    ax.set_ylabel("poids $(1 - \\beta) \\cdot \\beta^k$")
     ax.set_title("Le poids de chaque valeur passée décroît géométriquement", fontsize=10)
     ax.legend(fontsize=8)
     fig.tight_layout()

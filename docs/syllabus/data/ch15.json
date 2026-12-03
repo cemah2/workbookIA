@@ -141,7 +141,7 @@
   "$P(\\text{au moins un essai dans le top } q) = 1 - (1 - q)^n$",
   "nombre de monômes de degré $\\le d$ en $p$ variables : $\\binom{p + d}{d}$",
   "$\\text{predict\\_proba} = \\sigma(\\text{decision\\_function})$ pour une régression logistique binaire",
-  "$\\text{inertie} = \\sum_i \\lVert \\mathbf{x}_i - \\boldsymbol{\\mu}_{c(i)} \\rVert^2$ ; silhouette $s_i = \\frac{b_i - a_i}{\\max(a_i, b_i)}$"
+  "$\\text{inertie} = \\sum_i \\lVert \\mathbf x_i - \\boldsymbol\\mu_{c(i)} \\rVert^2$ ; silhouette $s_i = \\frac{b_i - a_i}{\\max(a_i, b_i)}$"
  ],
  "examples": [
   "droite de Ridge ajustée à un sinus bruité (livre §15.4) → 📦 15.9",

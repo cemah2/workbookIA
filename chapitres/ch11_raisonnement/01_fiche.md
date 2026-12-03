@@ -41,7 +41,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 <details>
 <summary>Lire les formules</summary>
 
-Pour les bandits, $K$ est le nombre de bras (d'actions), numérotés de 0 à $K - 1$ comme les indices d'un tableau NumPy ; $q_*(a)$ la vraie valeur du bras $a$, c'est-à-dire l'espérance de sa récompense (0B), inconnue de l'agent ; $q_* = \max_a q_*(a)$ celle du meilleur bras ; $A_t$ le bras joué au pas $t$ et $R_t$ la récompense reçue ; $Q_t(a)$ l'estimation de $q_*(a)$ avant le pas $t$ et $N_t(a)$ le nombre de fois que $a$ a été joué avant le pas $t$ ; $\varepsilon$ (« epsilon ») la probabilité d'explorer et $c$ la force de l'exploration d'UCB. $\ln$ est le logarithme népérien. En logique (annexe repliée), $S$, $M$ et $P$ désignent le **sujet** de la conclusion, le **moyen terme** (qui relie les deux prémisses) et le **prédicat** de la conclusion.
+Pour les bandits, $K$ est le nombre de bras (d'actions), numérotés de 0 à $K - 1$ comme les indices d'un tableau NumPy ; $q_\ast(a)$ la vraie valeur du bras $a$, c'est-à-dire l'espérance de sa récompense (0B), inconnue de l'agent ; $q_\ast = \max_a q_\ast(a)$ celle du meilleur bras ; $A_t$ le bras joué au pas $t$ et $R_t$ la récompense reçue ; $Q_t(a)$ l'estimation de $q_\ast(a)$ avant le pas $t$ et $N_t(a)$ le nombre de fois que $a$ a été joué avant le pas $t$ ; $\varepsilon$ (« epsilon ») la probabilité d'explorer et $c$ la force de l'exploration d'UCB. $\ln$ est le logarithme népérien. En logique (annexe repliée), $S$, $M$ et $P$ désignent le **sujet** de la conclusion, le **moyen terme** (qui relie les deux prémisses) et le **prédicat** de la conclusion.
 
 </details>
 
@@ -117,7 +117,7 @@ On range ce qu'un système peut apprendre en boîtes emboîtées : ce qui est **
 >
 > **La formule.** Avec $n$ bits, on écrit $2^n$ valeurs : de 0 à $2^n - 1$ sans signe, de $-2^{n-1}$ à $2^{n-1} - 1$ en **complément à deux** (la convention des processeurs pour les entiers signés). Une **fonction booléenne** de $n$ entrées binaires choisit 0 ou 1 pour chacune des $2^n$ combinaisons d'entrées : il y en a $2^{2^n}$.
 >
-> **Sur un exemple.** 16 bits donnent 65 536 valeurs, de 0 à 65 535, ou de $-32\,768$ à $32\,767$. Pour deux entrées, il y a $2^{2^2} = 16$ fonctions booléennes ; un perceptron n'en représente que 14, les fonctions **à seuil** : toutes sauf XOR et sa négation (ch. 10, ✏️ 11.1).
+> **Sur un exemple.** 16 bits donnent 65 536 valeurs, de 0 à 65 535, ou de $-32\ 768$ à $32\ 767$. Pour deux entrées, il y a $2^{2^2} = 16$ fonctions booléennes ; un perceptron n'en représente que 14, les fonctions **à seuil** : toutes sauf XOR et sa négation (ch. 10, ✏️ 11.1).
 
 > ⚠️ **Piège classique — « On ne peut jamais savoir si un programme s'arrête »** — Le théorème de Turing (1936) ne dit pas cela. Pour un programme **précis** et une entrée **précise**, la réponse existe (oui ou non), et on sait souvent la démontrer : `while True: pass` ne s'arrête jamais, un programme sans boucle s'arrête toujours. Ce qui est impossible, c'est un **algorithme unique** qui répondrait juste, en un temps fini, pour **tous** les couples (programme, entrée). La fonction « ce programme s'arrête-t-il sur cette entrée ? » est donc représentable (chaque réponse tient en un bit), mais aucun système ne l'apprendra exactement. Et regarder un programme tourner ne prouve jamais qu'il ne s'arrêtera pas.
 
@@ -185,7 +185,7 @@ On présente parfois l'entraînement d'un perceptron comme une **punition positi
 
 ### Le bandit manchot
 
-Un **bandit manchot** (*multi-armed bandit*) est une rangée de machines à sous. Chaque **bras** $a$ donne, quand on le tire, une récompense aléatoire de moyenne $q_*(a)$, que l'agent ne connaît pas. À chaque pas $t$, l'agent choisit un bras $A_t$ et reçoit une récompense $R_t$ ; son but est d'accumuler le plus de récompenses possible en $T$ pas. C'est le dilemme de toute décision sous incertitude, celui de la mise en bouche : **exploiter** le bras qui semble le meilleur, ou **explorer** un bras mal connu qui est peut-être meilleur ? Un agent qui n'explore jamais peut rester bloqué sur un bras médiocre (🔮 11.13) ; un agent qui explore trop gaspille ses tirages.
+Un **bandit manchot** (*multi-armed bandit*) est une rangée de machines à sous. Chaque **bras** $a$ donne, quand on le tire, une récompense aléatoire de moyenne $q_\ast(a)$, que l'agent ne connaît pas. À chaque pas $t$, l'agent choisit un bras $A_t$ et reçoit une récompense $R_t$ ; son but est d'accumuler le plus de récompenses possible en $T$ pas. C'est le dilemme de toute décision sous incertitude, celui de la mise en bouche : **exploiter** le bras qui semble le meilleur, ou **explorer** un bras mal connu qui est peut-être meilleur ? Un agent qui n'explore jamais peut rester bloqué sur un bras médiocre (🔮 11.13) ; un agent qui explore trop gaspille ses tirages.
 
 > ✋ **Arrête-toi — une moyenne sans mémoire** — Un bras a donné une moyenne $Q = 0{,}5$ sur ses 4 premiers tirages. Le 5ᵉ rapporte 1. Que vaut la nouvelle moyenne, et as-tu besoin des 4 premières récompenses pour la calculer ?
 > Écris ta réponse avant de lire la suite.
@@ -217,7 +217,7 @@ Un **bandit manchot** (*multi-armed bandit*) est une rangée de machines à sous
 >
 > **L'idée.** ε-greedy explore **au hasard** une petite fraction du temps, pour toujours ; UCB explore **là où l'incertitude est grande** : il ajoute à chaque estimation un bonus qui diminue à mesure que le bras est tiré (l'*optimisme face à l'incertitude*).
 >
-> **La formule.** ε-greedy : avec la probabilité $1 - \varepsilon$, le bras d'estimation maximale (ex aequo tirés au sort), sinon un bras uniforme parmi les $K$ ; le meilleur bras est joué avec la probabilité $1 - \varepsilon + \varepsilon/K$, et le regret croît **linéairement**. UCB (*upper confidence bound*) : chaque bras jamais tiré d'abord, puis $\arg\max_a \left[Q_t(a) + c\sqrt{\ln t \,/\, N_t(a)}\right]$. La variante UCB1 (Auer et coll., 2002), pour des récompenses entre 0 et 1, prend $c = \sqrt{2}$ et garantit un regret qui ne croît que comme $\ln T$.
+> **La formule.** ε-greedy : avec la probabilité $1 - \varepsilon$, le bras d'estimation maximale (ex aequo tirés au sort), sinon un bras uniforme parmi les $K$ ; le meilleur bras est joué avec la probabilité $1 - \varepsilon + \varepsilon/K$, et le regret croît **linéairement**. UCB (*upper confidence bound*) : chaque bras jamais tiré d'abord, puis $\arg\max_a \left[Q_t(a) + c\sqrt{\ln t \thinspace/\thinspace N_t(a)}\right]$. La variante UCB1 (Auer et coll., 2002), pour des récompenses entre 0 et 1, prend $c = \sqrt{2}$ et garantit un regret qui ne croît que comme $\ln T$.
 >
 > **Sur un exemple** ($c = 2$, $t = 25$). Le bras 0 a $Q = 0{,}60$ après 20 tirages, le bras 1 $Q = 0{,}50$ après 4 ; $\ln 25 \approx 3{,}22$ ; bonus $2\sqrt{3{,}22/20} \approx 0{,}80$ et $2\sqrt{3{,}22/4} \approx 1{,}79$ ; scores $1{,}40$ et $2{,}29$ : UCB joue le bras 1, que le glouton ($c = 0$) aurait délaissé.
 
@@ -252,7 +252,7 @@ Une troisième idée évite de régler un $\varepsilon$ ou un $c$ : tenir, pour 
 >
 > **L'idée.** Le regret est le manque à gagner : ce qu'on a perdu, en espérance, à ne pas jouer toujours le meilleur bras. Il ne décroît jamais ; une bonne stratégie le fait croître de moins en moins vite.
 >
-> **La formule.** Le regret (ici le *pseudo-regret*) après $T$ pas : $\sum_{t=1}^{T} \big(q_* - q_*(A_t)\big)$. Il se calcule avec les **moyennes** des bras, pas avec les récompenses tirées : il juge les décisions, pas la chance.
+> **La formule.** Le regret (ici le *pseudo-regret*) après $T$ pas : $\sum_{t=1}^{T} \big(q_\ast - q_\ast(A_t)\big)$. Il se calcule avec les **moyennes** des bras, pas avec les récompenses tirées : il juge les décisions, pas la chance.
 >
 > **Sur un exemple.** Bras de moyennes $0{,}1$, $0{,}4$ et $0{,}7$ ; jouer les bras 0, 2, 2 puis 1 coûte $0{,}6 + 0 + 0 + 0{,}3 = 0{,}9$.
 
@@ -336,7 +336,7 @@ On sous-entend d'ordinaire « probablement » ou « environ » dans la conclusio
 >
 > **L'idée.** Une proportion mesurée sur un échantillon aléatoire varie d'un tirage à l'autre ; l'erreur type mesure cette variation. Elle mesure le hasard du tirage, pas les défauts de la collecte.
 >
-> **La formule.** Une proportion $\hat{p}$ mesurée sur $n$ individus tirés au hasard a une **erreur type** $\mathrm{SE} = \sqrt{\hat{p}(1-\hat{p})/n}$ (ch. 8) ; la vraie proportion est très probablement à moins de $2\,\mathrm{SE}$. Pour la prédiction, la **règle de succession** de Laplace (ch. 4) donne $(h+1)/(n+2)$ après $h$ cas positifs sur $n$, avec un prior uniforme.
+> **La formule.** Une proportion $\hat{p}$ mesurée sur $n$ individus tirés au hasard a une **erreur type** $\mathrm{SE} = \sqrt{\hat{p}(1-\hat{p})/n}$ (ch. 8) ; la vraie proportion est très probablement à moins de $2\ \mathrm{SE}$. Pour la prédiction, la **règle de succession** de Laplace (ch. 4) donne $(h+1)/(n+2)$ après $h$ cas positifs sur $n$, avec un prior uniforme.
 >
 > **Sur un exemple.** 48 spams sur 400 : $\mathrm{SE} = \sqrt{0{,}12 \times 0{,}88 / 400} \approx 0{,}016$, soit environ 9 % à 15 % ; la règle de succession donne $49/402 \approx 0{,}122$. Aucune de ces formules ne corrige un échantillon **biaisé**.
 
@@ -449,7 +449,7 @@ Certaines maximes de Holmes sont bien déductives : « quand on a éliminé l'im
 | ε-greedy avec `np.argmax` et des estimations à 0 | « au début, peu importe le bras choisi » | `np.argmax` prend toujours le premier ex aequo : tirer au sort parmi les ex aequo (`argmax_random_tie`) |
 | UCB sur un bras jamais tiré | « le bonus est juste très grand » | $N = 0$ divise par zéro : jouer d'abord chaque bras jamais tiré |
 | Thompson avec $\mathrm{Beta}(s, f)$ | « le posterior a pour paramètres les succès et les échecs » | avec le prior uniforme, c'est $\mathrm{Beta}(1 + s, 1 + f)$ ; $\mathrm{Beta}(0, \cdot)$ n'existe même pas |
-| mesurer le regret avec les récompenses tirées | « regret = récompense max observée − récompense reçue » | le pseudo-regret compare les **moyennes** $q_*$ et $q_*(A_t)$ ; il ne décroît jamais |
+| mesurer le regret avec les récompenses tirées | « regret = récompense max observée − récompense reçue » | le pseudo-regret compare les **moyennes** $q_\ast$ et $q_\ast(A_t)$ ; il ne décroît jamais |
 | confondre validité et vérité | « la conclusion est vraie, donc le raisonnement est bon » | la validité tient à la forme ; un raisonnement valide à prémisse fausse peut conclure faux |
 | affirmer le conséquent | « si les labels sont bruités, l'accuracy baisse ; l'accuracy baisse, donc les labels sont bruités » | chercher les autres causes possibles avant de conclure |
 | croire qu'une induction prouve | « 1 000 cas confirment la règle : elle est démontrée » | elle est probable ; un contre-exemple la réfute |
@@ -460,7 +460,7 @@ Certaines maximes de Holmes sont bien déductives : « quand on a éliminé l'im
 ## Liens avec les autres chapitres 🔗
 
 - **0A** : `json` et `subprocess` (🛠️ 11.25) ; ensembles, `itertools` et `re` pour les exercices facultatifs de logique.
-- **0B** : puissances de 2, logarithme népérien (le bonus d'UCB), espérance (la valeur $q_*(a)$ d'un bras).
+- **0B** : puissances de 2, logarithme népérien (le bonus d'UCB), espérance (la valeur $q_\ast(a)$ d'un bras).
 - **Ch. 2** : échantillonnage aléatoire, proportion, loi de Bernoulli (les bandits de Bernoulli).
 - **Ch. 3** : accuracy, precision et recall (§11.2.2).
 - **Ch. 4** : la règle de Bayes comme formalisation de l'induction ; le posterior Beta d'une pièce, qui fait l'échantillonnage de Thompson ; la règle de succession de Laplace (rappel R3).

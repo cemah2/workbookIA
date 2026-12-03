@@ -156,14 +156,14 @@
   "graphe de calcul, micro-autograd"
  ],
  "formulas": [
-  "$\\Delta L \\approx \\delta_j\\, \\Delta z_j$ avec $\\delta_j = \\frac{\\partial L}{\\partial z_j}$",
-  "$\\delta_j = f'(z_j)\\sum_k w_{jk}\\,\\delta_k$",
-  "$\\frac{\\partial L}{\\partial w_{ij}} = a_i\\,\\delta_j$, $\\frac{\\partial L}{\\partial b_j} = \\delta_j$",
-  "$w \\leftarrow w - \\eta\\,\\frac{\\partial L}{\\partial w}$",
+  "$\\Delta L \\approx \\delta_j \\cdot \\Delta z_j$ avec $\\delta_j = \\frac{\\partial L}{\\partial z_j}$",
+  "$\\delta_j = f'(z_j)\\sum_k w_{jk} \\cdot \\delta_k$",
+  "$\\frac{\\partial L}{\\partial w_{ij}} = a_i \\cdot \\delta_j$, $\\frac{\\partial L}{\\partial b_j} = \\delta_j$",
+  "$w \\leftarrow w - \\eta \\cdot \\frac{\\partial L}{\\partial w}$",
   "$L = \\frac{1}{2}\\sum_k (\\hat y_k - y_k)^2 \\Rightarrow \\frac{\\partial L}{\\partial \\hat y_k} = \\hat y_k - y_k$",
   "$\\mathrm{MSE} = \\frac{1}{n}\\sum_i (\\hat y_i - y_i)^2$, $\\nabla = \\frac{2}{n}(\\hat{\\mathbf{y}} - \\mathbf{y})$",
   "softmax + cross-entropy : $\\frac{\\partial L}{\\partial \\mathbf{z}} = \\frac{1}{N}(\\mathbf{p} - \\mathbf{y})$ ; sigmoïde + BCE : $\\frac{1}{N}(\\sigma(z) - y)$",
-  "$d\\mathbf{W} = \\mathbf{X}^\\top \\boldsymbol{\\Delta}$, $d\\mathbf{X} = \\boldsymbol{\\Delta}\\mathbf{W}^\\top$, $d\\mathbf{b} = \\sum_i \\boldsymbol{\\Delta}_{i,:}$",
+  "$d\\mathbf{W} = \\mathbf{X}^\\top \\boldsymbol{\\Delta}$, $d\\mathbf{X} = \\boldsymbol{\\Delta}\\mathbf{W}^\\top$, $d\\mathbf{b} = \\sum_i \\boldsymbol\\Delta_{i,:}$",
   "$\\frac{L(w+\\varepsilon) - L(w-\\varepsilon)}{2\\varepsilon}$ ; erreur relative $\\frac{|g_a - g_n|}{\\max(|g_a| + |g_n|, 10^{-12})}$",
   "$w_{t+1} - w^\\star = (1 - \\eta a)(w_t - w^\\star)$ pour $L = \\frac{a}{2}(w - w^\\star)^2$"
  ],

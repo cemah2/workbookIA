@@ -131,7 +131,7 @@ a) L'erreur standard de l'accuracy de A, en points, à 2 décimales.
 b) La demi-largeur de l'intervalle normal à 95 % de A ($1{,}96$ erreur standard), en points, à 2 décimales.
 c) La borne basse de cet intervalle, en %, à 2 décimales.
 d) Vrai ou faux : le gain de 0,5 point est plus grand que l'erreur standard de A.
-e) Si les deux accuracies avaient été mesurées sur **deux** tests différents de 2 000 exemples, l'erreur standard de leur différence serait $\sqrt{\operatorname{SE}_A^2 + \operatorname{SE}_B^2}$. Sa valeur, en points, à 2 décimales.
+e) Si les deux accuracies avaient été mesurées sur **deux** tests différents de 2 000 exemples, l'erreur standard de leur différence serait $\sqrt{\operatorname{SE}_ A^2 + \operatorname{SE}_ B^2}$. Sa valeur, en points, à 2 décimales.
 f) Le rapport $z$ = 0,5 point divisé par cette erreur standard de la différence, à 2 décimales.
 g) Combien d'exemples de test faudrait-il pour que l'erreur standard d'**une** accuracy de 87 % vaille 0,25 point ? (un nombre entier, arrondi au-dessus)
 
@@ -167,7 +167,7 @@ d) La statistique corrigée $(|b - c| - 1)^2/(b + c)$, à 3 décimales.
 e) La p-valeur du χ² corrigé, à 4 décimales.
 f) Vrai ou faux : la différence est significative au niveau 5 %.
 g) La statistique **sans** correction de continuité, $(b - c)^2/(b + c)$, à 3 décimales.
-h) Un autre cas : $b = 6$, $c = 1$. La p-valeur du test **exact**, $\min\big(1, 2\,P(\operatorname{Bin}(7, \tfrac12) \le 1)\big)$, à 3 décimales.
+h) Un autre cas : $b = 6$, $c = 1$. La p-valeur du test **exact**, $\min\big(1, 2 \cdot P(\operatorname{Bin}(7, \tfrac12) \le 1)\big)$, à 3 décimales.
 i) Vrai ou faux : dans le cas h), le test du χ² serait aussi valable.
 
 Dans ta copie : pourquoi les 1 128 exemples d'accord ne comptent-ils pas ? Écris la phrase de rapport pour a) à f).
@@ -182,7 +182,7 @@ a) La moyenne $\bar d$, à 1 décimale.
 b) L'écart-type corrigé $s$ (divisé par $k - 1$), à 3 décimales.
 c) Le t naïf $\bar d/(s/\sqrt{10})$, à 2 décimales.
 d) Vrai ou faux : $|t|$ dépasse 2,262 (le t naïf conclut à un écart au niveau 5 %).
-e) Le t corrigé $\bar d/\sqrt{(\frac{1}{10} + \frac{1}{9})\,s^2}$, à 2 décimales.
+e) Le t corrigé $\bar d/\sqrt{(\frac{1}{10} + \frac{1}{9}) \cdot s^2}$, à 2 décimales.
 f) Vrai ou faux : le t corrigé dépasse 2,262.
 g) Le facteur par lequel la correction multiplie la variance de la moyenne, $(\frac{1}{10} + \frac19)/\frac{1}{10}$, à 2 décimales.
 
@@ -201,7 +201,7 @@ d) Un site marchand convertit 3,0 % de ses visiteurs ; on veut voir une hausse �
 e) Le site reçoit 12 000 visiteurs par jour, répartis à parts égales entre A et B. Combien de jours faut-il (un jour entamé compte) ?
 f) Arrondi à un nombre entier de semaines : combien de jours dure le test ?
 
-Dans ta copie : comparer a) et c) : quelle loi retrouves-tu ? Pourquoi arrondir la durée à des semaines entières ? Que vaut la règle de pouce $16\,p(1-p)/\text{écart}^2$ pour a), et pourquoi s'écarte-t-elle un peu ?
+Dans ta copie : comparer a) et c) : quelle loi retrouves-tu ? Pourquoi arrondir la durée à des semaines entières ? Que vaut la règle de pouce $16 \cdot p(1-p)/\text{écart}^2$ pour a), et pourquoi s'écarte-t-elle un peu ?
 
 ### Ex B9.6 — Le meilleur de m modèles identiques : le biais du maximum et la borne de Bonferroni ∂ ★★★ ⏱️ 30 min
 **Objectif :** démontrer pourquoi le gagnant d'une sélection est optimiste, et ce que garantit Bonferroni.
@@ -210,7 +210,7 @@ Dans ta copie : comparer a) et c) : quelle loi retrouves-tu ? Pourquoi arrondir 
 $m$ modèles ont la **même** accuracy vraie $p$ ; leurs accuracies de validation $\hat p_1, \dots, \hat p_m$ sont des variables aléatoires d'espérance $p$. On garde $\hat p_{\max} = \max_j \hat p_j$.
 
 1. Montre que $\mathbb{E}[\hat p_{\max}] \ge p$, et que l'inégalité est stricte dès que deux $\hat p_j$ peuvent différer. (Indication : $\hat p_{\max} \ge \hat p_1$.)
-2. Si les $\hat p_j$ étaient indépendantes et de loi normale $\mathcal{N}(p, \sigma^2)$, $\mathbb{E}[\hat p_{\max}] \approx p + c_m\,\sigma$ avec $c_{20} \approx 1{,}87$. Avec $p = 0{,}60$ et 300 exemples de validation, de combien le gagnant de vingt paraît-il meilleur, en points ? Pourquoi le vrai biais est-il plus petit quand les modèles se trompent sur les mêmes exemples ?
+2. Si les $\hat p_j$ étaient indépendantes et de loi normale $\mathcal{N}(p, \sigma^2)$, $\mathbb{E}[\hat p_{\max}] \approx p + c_m \cdot \sigma$ avec $c_{20} \approx 1{,}87$. Avec $p = 0{,}60$ et 300 exemples de validation, de combien le gagnant de vingt paraît-il meilleur, en points ? Pourquoi le vrai biais est-il plus petit quand les modèles se trompent sur les mêmes exemples ?
 3. Le gagnant est réévalué sur un test **indépendant** de la validation. Montre que l'espérance de son score de test vaut $p$ : le test à part supprime le biais.
 4. $m$ tests au niveau $\alpha$, sous l'hypothèse nulle. Montre que la probabilité d'au moins un faux positif vaut $1 - (1 - \alpha)^m$ s'ils sont indépendants, et qu'elle reste toujours inférieure ou égale à $m\alpha$, même s'ils ne le sont pas. (Indication : la probabilité d'une réunion est au plus la somme des probabilités.)
 5. En déduis que le seuil $\alpha/m$ (Bonferroni) garantit une probabilité d'au moins un faux positif inférieure ou égale à $\alpha$. Que coûte cette garantie ?
@@ -222,7 +222,7 @@ $m$ modèles ont la **même** accuracy vraie $p$ ; leurs accuracies de validatio
 Ton équipe compare deux classifieurs de tickets de support, autour de 90 % d'accuracy ; elle veut savoir si le nouveau gagne **un point**. Il n'y a pas de test annoté : il faut le faire annoter. Estime, en donnant chaque hypothèse :
 
 1. le nombre de tickets à annoter si l'on comparait les deux modèles sur deux échantillons **différents** (règle de pouce de 209.4) ;
-2. le même nombre pour une comparaison **appariée** sur les mêmes tickets, si les deux modèles sont en désaccord sur 6 % des tickets ($n \approx 7{,}85\,r/\delta^2$, fiche 209.4) ;
+2. le même nombre pour une comparaison **appariée** sur les mêmes tickets, si les deux modèles sont en désaccord sur 6 % des tickets ($n \approx 7{,}85 \cdot r/\delta^2$, fiche 209.4) ;
 3. le temps d'annotation (30 secondes par ticket, deux annotateurs par ticket pour vérifier l'accord) et le coût à 25 € de l'heure ;
 4. ce que tu proposerais si le budget ne permet que 1 500 tickets : quel écart pourrait-on voir, et que faudrait-il écrire dans le rapport ?
 

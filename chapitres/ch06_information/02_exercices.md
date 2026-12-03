@@ -107,9 +107,9 @@ Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_soluti
 ### 6.Q11 — KL : positive, asymétrique, nulle quand… ? 🧠 ⏱️ 3 min
 *Fiche §6.9 · parcours R, M*
 
-1. Écris $\mathrm{KL}(p \,\|\, q)$ comme la différence de deux quantités du chapitre. Que mesure-t-elle ?
-2. Vrai ou faux : $\mathrm{KL}(p \,\|\, q) \ge 0$. Quand vaut-elle 0 ?
-3. Vrai ou faux : $\mathrm{KL}(p \,\|\, q) = \mathrm{KL}(q \,\|\, p)$. Donne l'intuition avec deux livres.
+1. Écris $\mathrm{KL}(p \parallel q)$ comme la différence de deux quantités du chapitre. Que mesure-t-elle ?
+2. Vrai ou faux : $\mathrm{KL}(p \parallel q) \ge 0$. Quand vaut-elle 0 ?
+3. Vrai ou faux : $\mathrm{KL}(p \parallel q) = \mathrm{KL}(q \parallel p)$. Donne l'intuition avec deux livres.
 4. Pourquoi parle-t-on de « divergence » et pas de « distance » ?
 5. Un texte note « KL(Treasure Island‖Huckleberry Finn) » l'envoi de *Treasure Island* avec le code de *Huckleberry Finn*, puis décrit ce même envoi une seconde fois en écrivant « KL(Huckleberry Finn‖Treasure Island) ». Laquelle des deux notations est la bonne pour cet envoi ? À quel envoi correspond l'autre ? Qui est en premier : la distribution des données envoyées, ou celle du code ?
 6. Cite une divergence symétrique et toujours finie.
@@ -242,12 +242,12 @@ Une pièce tombe sur pile avec la probabilité 0,8 : $p = [0{,}8 ; 0{,}2]$. On l
 
 a) $H(p)$ (3 décimales).
 b) $H(p, q) = -\sum_i p_i \log_2 q_i$.
-c) $\mathrm{KL}(p \,\|\, q)$ (3 décimales).
+c) $\mathrm{KL}(p \parallel q)$ (3 décimales).
 d) Dans l'autre sens : $H(q, p)$ (3 décimales).
-e) $\mathrm{KL}(q \,\|\, p)$ (3 décimales).
-f) A-t-on $\mathrm{KL}(p \,\|\, q) < \mathrm{KL}(q \,\|\, p)$ ? (`True` ou `False`)
+e) $\mathrm{KL}(q \parallel p)$ (3 décimales).
+f) A-t-on $\mathrm{KL}(p \parallel q) < \mathrm{KL}(q \parallel p)$ ? (`True` ou `False`)
 g) Un modèle sûr de lui annonce $r = [1 ; 0]$ : pile à coup sûr. $H(p, r)$ est-elle finie ? (`True` ou `False`)
-h) Vérifie sur a) à c) la relation $H(p, q) = H(p) + \mathrm{KL}(p \,\|\, q)$, et explique g) avec la formule. (réponds dans ta copie)
+h) Vérifie sur a) à c) la relation $H(p, q) = H(p) + \mathrm{KL}(p \parallel q)$, et explique g) avec la formule. (réponds dans ta copie)
 
 ### Ex 6.6 — Un code de Huffman à la main ✏️ ★★ ⏱️ 25 min
 **Objectif :** construire un code de Huffman, calculer sa longueur moyenne et la comparer à l'entropie et au code fixe.
@@ -273,24 +273,24 @@ h) Écris un code possible (des 0 et des 1), vérifie qu'aucun mot n'est le déb
 **Prérequis :** Ex 6.5 · fiche §6.8, §6.9 · **Parcours :** M
 
 On note $S$ l'ensemble des issues où $p_i > 0$, et l'on suppose $q_i > 0$ sur $S$.
-1. Écris les définitions de $H(p)$, $H(p, q)$ et $\mathrm{KL}(p \,\|\, q) = \sum_{i \in S} p_i \log_2 \frac{p_i}{q_i}$, en sommant sur $S$.
-2. Démontre que $H(p, q) = H(p) + \mathrm{KL}(p \,\|\, q)$.
-3. Déduis-en que $\mathrm{KL}(p \,\|\, p) = 0$ et $H(p, p) = H(p)$.
-4. À l'entraînement, $p$ (la distribution des données) est fixée et l'on fait varier le modèle $q$. Montre que minimiser $H(p, q)$ revient à minimiser $\mathrm{KL}(p \,\|\, q)$. Pourquoi est-ce rassurant ?
-5. (★) On admet que $\ln x \le x - 1$ pour tout $x > 0$, avec égalité seulement en $x = 1$. Montre que $\mathrm{KL}(p \,\|\, q) \ge 0$ (applique l'inégalité à $x = \frac{q_i}{p_i}$). Quand y a-t-il égalité ?
+1. Écris les définitions de $H(p)$, $H(p, q)$ et $\mathrm{KL}(p \parallel q) = \sum_{i \in S} p_i \log_2 \frac{p_i}{q_i}$, en sommant sur $S$.
+2. Démontre que $H(p, q) = H(p) + \mathrm{KL}(p \parallel q)$.
+3. Déduis-en que $\mathrm{KL}(p \parallel p) = 0$ et $H(p, p) = H(p)$.
+4. À l'entraînement, $p$ (la distribution des données) est fixée et l'on fait varier le modèle $q$. Montre que minimiser $H(p, q)$ revient à minimiser $\mathrm{KL}(p \parallel q)$. Pourquoi est-ce rassurant ?
+5. (★) On admet que $\ln x \le x - 1$ pour tout $x > 0$, avec égalité seulement en $x = 1$. Montre que $\mathrm{KL}(p \parallel q) \ge 0$ (applique l'inégalité à $x = \frac{q_i}{p_i}$). Quand y a-t-il égalité ?
 6. Que devient $H(p, q)$ si $q_i = 0$ pour une issue de $S$ ?
 
 ### Ex 6.8 — L'entropie d'une pièce est maximale à p = 1/2 ∂ ★★★ ⏱️ 30 min
 **Objectif :** étudier l'entropie d'une pièce comme une fonction de $p$, et montrer que la loi uniforme maximise l'entropie.
 **Prérequis :** Ex 6.3 · ∂ 6.7 (pour la question 6) · ch. 5 (dérivée, maximum) · fiche §6.7, §6.9 · **Parcours :** M
 
-Pour une pièce qui tombe sur pile avec la probabilité $p \in \,]0 ; 1[$, l'entropie vaut $h(p) = -p \log_2 p - (1 - p) \log_2 (1 - p)$.
+Pour une pièce qui tombe sur pile avec la probabilité $p \in \thinspace]0 ; 1[$, l'entropie vaut $h(p) = -p \log_2 p - (1 - p) \log_2 (1 - p)$.
 1. Montre que $h(1 - p) = h(p)$. Que signifie cette symétrie ?
 2. Sachant que la dérivée de $x \log_2 x$ est $\log_2 x + \frac{1}{\ln 2}$, montre que $h'(p) = \log_2 \frac{1 - p}{p}$.
 3. Étudie le signe de $h'$ sur $]0 ; \frac{1}{2}[$ et sur $]\frac{1}{2} ; 1[$. Conclus : où $h$ est-elle maximale, et que vaut son maximum ?
 4. On admet que $x \ln x$ tend vers 0 quand $x$ tend vers 0. Vers quoi tend $h(p)$ quand $p$ tend vers 0 ? vers 1 ? Pourquoi la convention $0 \log_2 0 = 0$ est-elle naturelle ?
 5. Calcule $h''(p)$ et montre que $h''(p) < 0$. Qu'en déduis-tu sur la forme de la courbe ?
-6. Généralisation : pour $n$ issues, $u$ désigne la distribution uniforme. Montre que $\mathrm{KL}(p \,\|\, u) = \log_2 n - H(p)$, puis, avec ∂ 6.7, que $H(p) \le \log_2 n$.
+6. Généralisation : pour $n$ issues, $u$ désigne la distribution uniforme. Montre que $\mathrm{KL}(p \parallel u) = \log_2 n - H(p)$, puis, avec ∂ 6.7, que $H(p) \le \log_2 n$.
 
 <a id="reflexion"></a>
 

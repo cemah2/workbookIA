@@ -136,17 +136,17 @@
  ],
  "formulas": [
   "$\\mathbf{z} = f_\\theta(\\mathbf{x}),\\quad \\hat{\\mathbf{x}} = g_\\phi(\\mathbf{z})$",
-  "$L_{\\text{rec}} = \\frac{1}{n}\\sum_{i=1}^{n} \\lVert \\mathbf{x}_i - \\hat{\\mathbf{x}}_i \\rVert^2$",
-  "$L_{\\text{BCE}} = -\\sum_j \\left[x_j \\ln \\hat{x}_j + (1 - x_j) \\ln (1 - \\hat{x}_j)\\right]$",
+  "$L_{\\text{rec}} = \\frac{1}{n}\\sum_{i=1}^{n} \\lVert \\mathbf x_i - \\hat{\\mathbf{x}}_ i \\rVert^2$",
+  "$L_{\\text{BCE}} = -\\sum_j \\left[x_j \\ln \\hat x_j + (1 - x_j) \\ln (1 - \\hat x_j)\\right]$",
   "$\\min_{\\mathbf{W}} \\lVert \\mathbf{X} - \\mathbf{X}\\mathbf{W}\\mathbf{W}^\\top \\rVert_F^2$ atteint quand les colonnes de $\\mathbf{W}$ engendrent le sous-espace des $k$ premières composantes principales",
-  "$H_{\\text{out}} = (H_{\\text{in}} - 1)\\,s - 2p + k + p_{\\text{out}}$ (convolution transposée)",
+  "$H_{\\text{out}} = (H_{\\text{in}} - 1) \\cdot s - 2p + k + p_{\\text{out}}$ (convolution transposée)",
   "$\\text{PSNR} = 10 \\log_{10} \\frac{1}{\\text{MSE}}$ (pixels dans $[0, 1]$)",
   "$\\mathbf{z} = \\boldsymbol{\\mu} + \\boldsymbol{\\sigma} \\odot \\boldsymbol{\\varepsilon},\\quad \\boldsymbol{\\varepsilon} \\sim \\mathcal{N}(\\mathbf{0}, \\mathbf{I}),\\quad \\boldsymbol{\\sigma} = e^{\\frac{1}{2}\\log \\boldsymbol{\\sigma}^2}$",
   "$\\frac{\\partial z}{\\partial \\mu} = 1,\\quad \\frac{\\partial z}{\\partial \\log\\sigma^2} = \\frac{1}{2}\\sigma\\varepsilon$",
-  "$D_{KL}\\left(\\mathcal{N}(\\mu, \\sigma^2)\\,\\|\\,\\mathcal{N}(0, 1)\\right) = \\frac{1}{2}\\left(\\mu^2 + \\sigma^2 - 1 - \\ln \\sigma^2\\right)$",
-  "$L_{\\text{VAE}} = \\mathbb{E}_{q(\\mathbf{z}|\\mathbf{x})}\\left[-\\ln p(\\mathbf{x}|\\mathbf{z})\\right] + \\beta\\, D_{KL}\\left(q(\\mathbf{z}|\\mathbf{x})\\,\\|\\,\\mathcal{N}(\\mathbf{0}, \\mathbf{I})\\right)$",
-  "$\\mathbb{E}\\lVert \\mathbf{z} \\rVert^2 = d$ pour $\\mathbf{z} \\sim \\mathcal{N}(\\mathbf{0}, \\mathbf{I}_d)$ ; en 2D, $P(\\lVert\\mathbf{z}\\rVert \\le r) = 1 - e^{-r^2/2}$",
-  "$\\text{slerp}(\\mathbf{z}_0, \\mathbf{z}_1; t) = \\frac{\\sin((1-t)\\Omega)}{\\sin \\Omega}\\mathbf{z}_0 + \\frac{\\sin(t\\Omega)}{\\sin \\Omega}\\mathbf{z}_1,\\quad \\cos \\Omega = \\frac{\\mathbf{z}_0 \\cdot \\mathbf{z}_1}{\\lVert \\mathbf{z}_0 \\rVert \\lVert \\mathbf{z}_1 \\rVert}$"
+  "$D_{KL}\\left(\\mathcal{N}(\\mu, \\sigma^2) \\parallel \\mathcal{N}(0, 1)\\right) = \\frac{1}{2}\\left(\\mu^2 + \\sigma^2 - 1 - \\ln \\sigma^2\\right)$",
+  "$L_{\\text{VAE}} = \\mathbb E_{q(\\mathbf{z}|\\mathbf{x})}\\left[-\\ln p(\\mathbf{x}|\\mathbf{z})\\right] + \\beta \\cdot D_{KL}\\left(q(\\mathbf{z}|\\mathbf{x}) \\parallel \\mathcal{N}(\\mathbf{0}, \\mathbf{I})\\right)$",
+  "$\\mathbb{E}\\lVert \\mathbf{z} \\rVert^2 = d$ pour $\\mathbf{z} \\sim \\mathcal{N}(\\mathbf{0}, \\mathbf I_d)$ ; en 2D, $P(\\lVert\\mathbf{z}\\rVert \\le r) = 1 - e^{-r^2/2}$",
+  "$\\text{slerp}(\\mathbf z_0, \\mathbf z_1; t) = \\frac{\\sin((1-t)\\Omega)}{\\sin \\Omega}\\mathbf z_0 + \\frac{\\sin(t\\Omega)}{\\sin \\Omega}\\mathbf z_1,\\quad \\cos \\Omega = \\frac{\\mathbf z_0 \\cdot \\mathbf z_1}{\\lVert \\mathbf z_0 \\rVert \\lVert \\mathbf z_1 \\rVert}$"
  ],
  "examples": [
   "message sans voyelles envoyé au miroir (livre §25.2.1) → quiz 25.Q1",

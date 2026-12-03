@@ -161,15 +161,15 @@
   "discrétisation d'un état continu"
  ],
  "formulas": [
-  "$G_t = \\sum_{k=0}^{T-t} \\gamma^k\\, r_{t+k}$ (TFR : $\\gamma = 1$)",
-  "$G_t = r_t + \\gamma\\, G_{t+1}$",
+  "$G_t = \\sum_{k=0}^{T-t} \\gamma^k \\cdot r_{t+k}$ (TFR : $\\gamma = 1$)",
+  "$G_t = r_t + \\gamma \\cdot G_{t+1}$",
   "$\\sum_{k \\ge 0} \\gamma^k = \\frac{1}{1-\\gamma}$ (horizon effectif $\\approx \\frac{1}{1-\\gamma}$)",
-  "$Q(s,a) \\leftarrow (1-\\alpha)\\,Q(s,a) + \\alpha\\left[r + \\gamma \\max_{a'} Q(s',a')\\right]$",
-  "$\\delta = r + \\gamma \\max_{a'} Q(s',a') - Q(s,a),\\quad Q(s,a) \\leftarrow Q(s,a) + \\alpha\\,\\delta$ ; cible $= r$ si $s'$ est terminal",
-  "$Q(s,a) \\leftarrow Q(s,a) + \\alpha\\left[r + \\gamma\\, Q(s',a') - Q(s,a)\\right]$ (SARSA, $a'$ choisie par la politique)",
+  "$Q(s,a) \\leftarrow (1-\\alpha) \\cdot Q(s,a) + \\alpha\\left[r + \\gamma \\max_{a'} Q(s',a')\\right]$",
+  "$\\delta = r + \\gamma \\max_{a'} Q(s',a') - Q(s,a),\\quad Q(s,a) \\leftarrow Q(s,a) + \\alpha \\cdot \\delta$ ; cible $= r$ si $s'$ est terminal",
+  "$Q(s,a) \\leftarrow Q(s,a) + \\alpha\\left[r + \\gamma \\cdot Q(s',a') - Q(s,a)\\right]$ (SARSA, $a'$ choisie par la politique)",
   "$\\pi(a\\mid s) = 1 - \\varepsilon + \\frac{\\varepsilon}{|\\mathcal{A}|}$ pour l'action gloutonne, $\\frac{\\varepsilon}{|\\mathcal{A}|}$ sinon",
   "$\\pi(a\\mid s) = \\frac{e^{Q(s,a)/\\tau}}{\\sum_b e^{Q(s,b)/\\tau}}$",
-  "$Q^*(s,a) = \\sum_{s'} P(s'\\mid s,a)\\left[r(s,a,s') + \\gamma \\max_{a'} Q^*(s',a')\\right]$"
+  "$Q^\\ast(s,a) = \\sum_{s'} P(s'\\mid s,a)\\left[r(s,a,s') + \\gamma \\max_{a'} Q^\\ast(s',a')\\right]$"
  ],
  "examples": [
   "apprendre le morpion à une amie sans lui dire que c'est un jeu (livre §26.2.1) → quiz 26.Q2, Ex 26.35",

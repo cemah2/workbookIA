@@ -228,7 +228,7 @@ Mémoire $= N \times H \times W \times C \times$ (octets par valeur). Compte bie
 </details>
 <details><summary>Indice 3</summary>
 
-a) $70\,000 \times 28 \times 28 \times 1 \times 1 = 54\,880\,000$ octets, soit **54,88 Mo**. Pour b), quatre octets par valeur ; pour c) et d), $32 \times 32 \times 3$ valeurs par image (d en Go : divise par $10^9$). Pour e), divise $10^9$ par la taille d'une image en `float32`, et garde la partie entière.
+a) $70\ 000 \times 28 \times 28 \times 1 \times 1 = 54\ 880\ 000$ octets, soit **54,88 Mo**. Pour b), quatre octets par valeur ; pour c) et d), $32 \times 32 \times 3$ valeurs par image (d en Go : divise par $10^9$). Pour e), divise $10^9$ par la taille d'une image en `float32`, et garde la partie entière.
 
 </details>
 
@@ -246,7 +246,7 @@ Stratifier, c'est appliquer les pourcentages (70, 15, 15) **à chaque classe** s
 </details>
 <details><summary>Indice 3</summary>
 
-a) $0{,}70 \times 200 = $ **140** exemples de C dans l'entraînement. Pour b), même calcul avec 15 %. Pour c), quelle part du total représente la classe la plus nombreuse ? Pour d), au mieux, le modèle a juste sur tout ce qui n'est pas C. Pour e), le recall de C compte les C trouvés parmi les vrais C.
+a) $0{,}70 \times 200 =$ **140** exemples de C dans l'entraînement. Pour b), même calcul avec 15 %. Pour c), quelle part du total représente la classe la plus nombreuse ? Pour d), au mieux, le modèle a juste sur tout ce qui n'est pas C. Pour e), le recall de C compte les C trouvés parmi les vrais C.
 
 </details>
 
@@ -264,7 +264,7 @@ a) $0{,}70 \times 200 = $ **140** exemples de C dans l'entraînement. Pour b), m
 </details>
 <details><summary>Indice 3</summary>
 
-1. $9 \times 10^6 \times 3 \times 10^5 = 2{,}7 \times 10^{12}$ octets, soit **2,7 To**. Pour 2 et 3, divise cette taille par le débit en octets par seconde, puis convertis en jours ou en heures. Pour 4, même produit avec 5,85 milliards et $10^5$ octets. Pour 5, $9 \times 10^6 \times 1\,024 \times 768 \times 3$ octets, puis le même produit en 224 × 224 × 3 ; compare au total en JPEG, et demande-toi ce qu'on perd à ne garder qu'une version réduite.
+1. $9 \times 10^6 \times 3 \times 10^5 = 2{,}7 \times 10^{12}$ octets, soit **2,7 To**. Pour 2 et 3, divise cette taille par le débit en octets par seconde, puis convertis en jours ou en heures. Pour 4, même produit avec 5,85 milliards et $10^5$ octets. Pour 5, $9 \times 10^6 \times 1\ 024 \times 768 \times 3$ octets, puis le même produit en 224 × 224 × 3 ; compare au total en JPEG, et demande-toi ce qu'on perd à ne garder qu'une version réduite.
 
 </details>
 

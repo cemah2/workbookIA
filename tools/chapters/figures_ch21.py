@@ -200,7 +200,7 @@ def fig_canaux() -> None:
                                      arrowstyle="-|>", mutation_scale=12, color=C[f % len(C)], lw=1.4))
     ax.add_patch(FancyArrowPatch((4.6, 1.6), (5.1, 1.6), arrowstyle="-|>", mutation_scale=12, color=INK))
     ax.set_title("Chaque filtre fait la somme sur TOUS les canaux d'entrée : "
-                 "$\\#\\mathrm{param} = C_{out}\\,(C_{in}\\,k^2 + 1) = 3 \\times (5k^2 + 1)$", fontsize=10)
+                 "$\\#\\mathrm{param} = C_{out} \\cdot (C_{in} \\cdot k^2 + 1) = 3 \\times (5k^2 + 1)$", fontsize=10)
     ax.set_xlim(-0.5, 14.5)
     ax.set_ylim(-2.6, 4.2)
     ax.set_aspect("equal")

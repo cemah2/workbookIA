@@ -94,7 +94,7 @@ Somme nulle : additionne les gains des joueurs pour chaque issue. Nash : imagine
 </details>
 <details><summary>Indice 3</summary>
 
-a) La formule $\min_G \max_D V(D, G)$ : $D$ cherche le maximum de $V$, $G$ le minimum, sur la même fonction (vrai). Pour b), applique la définition de l'encadré 🧮 ; pour c), suis un euro misé au poker ; pour d), relis la définition de Nash ; pour e), relis le §27.4.4 : là où $p_g = p_{\text{data}}$, que vaut $D^*$ ?
+a) La formule $\min_G \max_D V(D, G)$ : $D$ cherche le maximum de $V$, $G$ le minimum, sur la même fonction (vrai). Pour b), applique la définition de l'encadré 🧮 ; pour c), suis un euro misé au poker ; pour d), relis la définition de Nash ; pour e), relis le §27.4.4 : là où $p_g = p_{\text{data}}$, que vaut $D^\ast$ ?
 
 </details>
 
@@ -130,7 +130,7 @@ Un pas par mini-batch, le dernier compris ; une division arrondie au-dessus. Pou
 </details>
 <details><summary>Indice 3</summary>
 
-a) $10\,000 / 32 = 312{,}5$ : 312 mini-batches pleins et un incomplet. Pour b), compte les entrées d'un tel discriminateur ; pour c), relis le paragraphe du §27.5 sur le mini-batch ; pour d), calcule $1 - e^{-1/2}$ ; pour e), compte pour chaque couche (entrées + 1) × sorties, puis additionne.
+a) $10\ 000 / 32 = 312{,}5$ : 312 mini-batches pleins et un incomplet. Pour b), compte les entrées d'un tel discriminateur ; pour c), relis le paragraphe du §27.5 sur le mini-batch ; pour d), calcule $1 - e^{-1/2}$ ; pour e), compte pour chaque couche (entrées + 1) × sorties, puis additionne.
 
 </details>
 
@@ -166,7 +166,7 @@ Une photo couleur a trois canaux. Pour la croissance, écris la suite des côté
 </details>
 <details><summary>Indice 3</summary>
 
-a) $1\,000 \times 1\,000$ pixels, et trois nombres par pixel. Pour b), relis le premier paragraphe du §27.7.1 ; pour c), par où commence-t-on ? Pour d), relis l'encadré 🕰️ : comment les nouvelles couches entrent-elles ? Pour e), compte les termes de la suite $4, 8, 16, \dots, 1\,024$.
+a) $1\ 000 \times 1\ 000$ pixels, et trois nombres par pixel. Pour b), relis le premier paragraphe du §27.7.1 ; pour c), par où commence-t-on ? Pour d), relis l'encadré 🕰️ : comment les nouvelles couches entrent-elles ? Pour e), compte les termes de la suite $4, 8, 16, \dots, 1\ 024$.
 
 </details>
 
@@ -264,7 +264,7 @@ Une couche dense de $n_{\text{in}}$ vers $n_{\text{out}}$ a $n_{\text{in}} n_{\t
 </details>
 <details><summary>Indice 3</summary>
 
-a) $7 \times 7 \times 128 = 6\,272$ neurones. Pour b), $1\,024 \times 6\,272$ poids plus un biais par neurone de sortie. Pour c), $\lfloor (28 + 2 - 4)/2 \rfloor + 1$ ; d) la même formule appliquée au résultat de c). Pour e), $(7 - 1) \times 2 - 2 + 4$. Pour f), $64 \times 128 \times 4^2$, sans biais ; pour g), $64 \times 128 \times 5^2 + 64$.
+a) $7 \times 7 \times 128 = 6\ 272$ neurones. Pour b), $1\ 024 \times 6\ 272$ poids plus un biais par neurone de sortie. Pour c), $\lfloor (28 + 2 - 4)/2 \rfloor + 1$ ; d) la même formule appliquée au résultat de c). Pour e), $(7 - 1) \times 2 - 2 + 4$. Pour f), $64 \times 128 \times 4^2$, sans biais ; pour g), $64 \times 128 \times 5^2 + 64$.
 
 </details>
 
@@ -331,12 +331,12 @@ Relis le §27.4.4 de la fiche (le discriminateur optimal, Jensen-Shannon) et la 
 </details>
 <details><summary>Indice 2</summary>
 
-1. $\mathbb{E}_{\mathbf{z}}[f(G(\mathbf{z}))] = \mathbb{E}_{\mathbf{x} \sim p_g}[f(\mathbf{x})]$ : les deux espérances deviennent des intégrales sur $\mathbf{x}$, qu'on regroupe. 2. Maximiser l'intégrale revient à maximiser l'intégrande en chaque $\mathbf{x}$. 4. Écris $\frac{p_{\text{data}}}{p_{\text{data}} + p_g} = \frac{1}{2} \cdot \frac{p_{\text{data}}}{m}$, et de même pour l'autre terme.
+1. $\mathbb E_{\mathbf{z}}[f(G(\mathbf{z}))] = \mathbb E_{\mathbf{x} \sim p_g}[f(\mathbf{x})]$ : les deux espérances deviennent des intégrales sur $\mathbf{x}$, qu'on regroupe. 2. Maximiser l'intégrale revient à maximiser l'intégrande en chaque $\mathbf{x}$. 4. Écris $\frac{p_{\text{data}}}{p_{\text{data}} + p_g} = \frac{1}{2} \cdot \frac{p_{\text{data}}}{m}$, et de même pour l'autre terme.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $V = \int \bigl[p_{\text{data}}(\mathbf{x}) \ln D(\mathbf{x}) + p_g(\mathbf{x}) \ln(1 - D(\mathbf{x}))\bigr] d\mathbf{x}$. 2. $f'(y) = \frac{a}{y} - \frac{b}{1 - y}$ ; annule-la et résous ; calcule $f''(y)$ et regarde son signe. 4. $\ln D^* = \ln \frac{p_{\text{data}}}{m} + \ln \frac{1}{2}$ et $\ln(1 - D^*) = \ln \frac{p_g}{m} + \ln \frac{1}{2}$ : remplace dans $V$, et reconnais les deux KL et les deux $\ln \frac{1}{2}$. 5. Que vaut une somme de deux KL au minimum, et quand ?
+1. $V = \int \bigl[p_{\text{data}}(\mathbf{x}) \ln D(\mathbf{x}) + p_g(\mathbf{x}) \ln(1 - D(\mathbf{x}))\bigr] d\mathbf{x}$. 2. $f'(y) = \frac{a}{y} - \frac{b}{1 - y}$ ; annule-la et résous ; calcule $f''(y)$ et regarde son signe. 4. $\ln D^\ast = \ln \frac{p_{\text{data}}}{m} + \ln \frac{1}{2}$ et $\ln(1 - D^\ast) = \ln \frac{p_g}{m} + \ln \frac{1}{2}$ : remplace dans $V$, et reconnais les deux KL et les deux $\ln \frac{1}{2}$. 5. Que vaut une somme de deux KL au minimum, et quand ?
 
 </details>
 
@@ -372,7 +372,7 @@ Les côtés sont $4 \times 2^k$ pour $k = 0, \dots, 8$ ; les nombres de pixels $
 </details>
 <details><summary>Indice 3</summary>
 
-1. $4^2 = 16$, $8^2 = 64$, …, $1\,024^2 = 1\,048\,576$ ; la somme vaut $16 \frac{4^9 - 1}{4 - 1}$. 2. La part de la dernière étape : $\frac{1\,048\,576}{\text{somme}}$ ; pour les quatre premières, additionne $16 + 64 + 256 + 1\,024$. 3. Entraîner à pleine résolution sur $9N$ images coûte $9N \times 1\,048\,576$ : divise par le coût progressif. 5. $16 \times 3 \times 1\,024^2 \times 4$ octets.
+1. $4^2 = 16$, $8^2 = 64$, …, $1\ 024^2 = 1\ 048\ 576$ ; la somme vaut $16 \frac{4^9 - 1}{4 - 1}$. 2. La part de la dernière étape : $\frac{1\ 048\ 576}{\text{somme}}$ ; pour les quatre premières, additionne $16 + 64 + 256 + 1\ 024$. 3. Entraîner à pleine résolution sur $9N$ images coûte $9N \times 1\ 048\ 576$ : divise par le coût progressif. 5. $16 \times 3 \times 1\ 024^2 \times 4$ octets.
 
 </details>
 
@@ -430,7 +430,7 @@ L'article utilise $\log$ (népérien) et les mêmes notations que la fiche. L'al
 </details>
 <details><summary>Indice 3</summary>
 
-1. L'équation (1) de l'article. 2. Cherche « k = 1 » dans le texte de l'algorithme. 3. Le paragraphe qui suit l'équation (1). 4. La proposition 1 donne $D^*$ ; le théorème 1 relie $C(G)$ à la divergence de Jensen-Shannon et donne la valeur au minimum. 5. La légende de la figure 1 nomme les trois courbes. 6. Cherche « Helvetica ». 7. La section 5 parle des fenêtres de Parzen et de leur variance.
+1. L'équation (1) de l'article. 2. Cherche « k = 1 » dans le texte de l'algorithme. 3. Le paragraphe qui suit l'équation (1). 4. La proposition 1 donne $D^\ast$ ; le théorème 1 relie $C(G)$ à la divergence de Jensen-Shannon et donne la valeur au minimum. 5. La légende de la figure 1 nomme les trois courbes. 6. Cherche « Helvetica ». 7. La section 5 parle des fenêtres de Parzen et de leur variance.
 
 </details>
 
@@ -687,7 +687,7 @@ Deux questions : avec la loss non saturante, quel gradient reçoit le générate
 </details>
 <details><summary>Indice 3</summary>
 
-Pour a), situe $D(G(\mathbf{z}))$ entre deux extrêmes : 0 (tous les faux repérés à coup sûr) et $\frac{1}{2}$ (l'équilibre). Pour b), demande-toi si le générateur reçoit encore un gradient qui le fait avancer. Pour c), un discriminateur proche de $D^*$ réagit-il plus vite ou plus lentement à un écart de forme du nuage généré ?
+Pour a), situe $D(G(\mathbf{z}))$ entre deux extrêmes : 0 (tous les faux repérés à coup sûr) et $\frac{1}{2}$ (l'équilibre). Pour b), demande-toi si le générateur reçoit encore un gradient qui le fait avancer. Pour c), un discriminateur proche de $D^\ast$ réagit-il plus vite ou plus lentement à un écart de forme du nuage généré ?
 
 </details>
 
@@ -908,7 +908,7 @@ Relis `interpolate_latents` dans ta librairie `vae.py` (ch. 25), et la question 
 </details>
 <details><summary>Indice 2</summary>
 
-`latent_path_26` : convertis $\mathbf{z}_0$ et $\mathbf{z}_1$ en tableaux NumPy de flottants, appelle `mylearn.vae.interpolate_latents`, puis `generate`. `path_report_26` : `predict`, puis les différences entre images voisines (`np.diff` sur l'axe 0, après avoir aplati chaque image), la moyenne des carrés par image, la racine.
+`latent_path_26` : convertis $\mathbf z_0$ et $\mathbf z_1$ en tableaux NumPy de flottants, appelle `mylearn.vae.interpolate_latents`, puis `generate`. `path_report_26` : `predict`, puis les différences entre images voisines (`np.diff` sur l'axe 0, après avoir aplati chaque image), la moyenne des carrés par image, la racine.
 
 </details>
 <details><summary>Indice 3</summary>

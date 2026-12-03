@@ -2957,8 +2957,8 @@ def objectives_cell() -> list:
                "pré-entraîné, et programmer un meilleur checkpoint, un planning de learning rate et un early "
                "stopping.\n\n"
                "**Rappel express.** Indice plat d'un élément $(i, j, k)$ de forme $(D_1, D_2, D_3)$ : "
-               "$i\\,D_2 D_3 + j\\,D_3 + k$. Normalisation : $x' = (x/255 - \\mu_{\\text{train}})/"
-               "\\sigma_{\\text{train}}$. Couche dense : $(n_{in} + 1)\\,n_{out}$ paramètres. Cross-entropy sur des "
+               "$i \\cdot D_2 D_3 + j \\cdot D_3 + k$. Normalisation : $x' = (x/255 - \\mu_{\\text{train}})/"
+               "\\sigma_{\\text{train}}$. Couche dense : $(n_{in} + 1) \\cdot n_{out}$ paramètres. Cross-entropy sur des "
                "logits : $L = -z_y + \\ln \\sum_j e^{z_j}$. Mini-batches par epoch : $\\lceil N/B \\rceil$. "
                "`LambdaLR` : $\\eta_e = \\eta_0 \\cdot \\lambda(e)$. Coût d'une epoch : $\\approx 6PN$ opérations.")]
 

@@ -154,6 +154,11 @@ def mathtext(cell: str) -> str:
 
     def fix(match: re.Match) -> str:
         math = match.group(1)
+        # the GitHub-safe forms of the syntheses (BIBLE §6), back to what mathtext reads
+        math = re.sub(r"\\(mathbf|boldsymbol|hat|bar|tilde|vec|mathcal|mathbb|widehat|dot|ddot) ?(\\[A-Za-z]+|\w)",
+                      r"\\\1{\2}", math)
+        for word, short in ((r"\thinspace", r"\,"), (r"\lbrace", r"\{"), (r"\rbrace", r"\}"), (r"\ast", "*")):
+            math = re.sub(re.escape(word) + r"(?![A-Za-z]) ?", lambda _m, short=short: short, math)
         math = re.sub(r"(\\mathbf\{\w\}|\b\w) \\mathrel\{\+\}=", r"\1 \\leftarrow \1 +", math)   # w += … → w ← w + …
         for old, new in MATHTEXT:
             if old in (r"\ge", r"\le"):

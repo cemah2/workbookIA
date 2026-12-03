@@ -167,8 +167,8 @@ D'abord un seul neurone, aux arêtes pondérées (fiche §16.4) : trois valeurs 
 a) La somme pondérée de ce neurone.
 
 Ensuite un réseau 2-2-1 : deux entrées $(x_1, x_2)$, deux neurones cachés $h_1$ et $h_2$, un neurone de sortie, avec
-$$\mathbf{W}^{(1)} = \begin{pmatrix} 0{,}5 & -1 \\ 1 & 0{,}5 \end{pmatrix}, \quad \mathbf{b}^{(1)} = (0 ;\ 1), \quad \mathbf{W}^{(2)} = \begin{pmatrix} 1{,}5 \\ -2 \end{pmatrix}, \quad b^{(2)} = -0{,}5,$$
-dans la convention de la fiche : $W^{(1)}_{jk}$ est le poids de l'entrée $x_j$ vers le neurone $h_k$, et $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$. L'exemple est $\mathbf{x} = (2 ;\ 1)$, la sortie n'a pas d'activation.
+$$\mathbf{W}^{(1)} = \begin{pmatrix} 0{,}5 & -1 \cr 1 & 0{,}5 \end{pmatrix}, \quad \mathbf{b}^{(1)} = (0 ;\ 1), \quad \mathbf{W}^{(2)} = \begin{pmatrix} 1{,}5 \cr -2 \end{pmatrix}, \quad b^{(2)} = -0{,}5,$$
+dans la convention de la fiche : $W^{(1)}_ {jk}$ est le poids de l'entrée $x_j$ vers le neurone $h_k$, et $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$. L'exemple est $\mathbf{x} = (2 ;\ 1)$, la sortie n'a pas d'activation.
 
 b) Les deux sommes pondérées $(z_1, z_2)$ de la couche cachée (une liste).
 c) Avec ReLU dans la couche cachée, la sortie du réseau.
@@ -236,12 +236,12 @@ Dans ta copie : la sortie de la règle naïve à $t = 9$ est-elle l'une des sort
 **Objectif :** démontrer que deux neurones qui partent identiques reçoivent les mêmes corrections, et en déduire ce que vaut une couche initialisée par une constante.
 **Prérequis :** 0B (dérivée d'une composée) · ch. 5 (dérivées partielles, descente de gradient) · fiche §16.4.1 · **Parcours :** M
 
-Un réseau a $p$ entrées, une couche cachée de $m$ neurones d'activation $f$ (dérivable) et un neurone de sortie sans activation. Le neurone caché $k$ a un vecteur de poids entrants $\mathbf{w}_k$ (la colonne $k$ de $\mathbf{W}^{(1)}$), un biais $b_k$ et un poids sortant $v_k$ :
-$$h_k = f(\mathbf{x}\cdot\mathbf{w}_k + b_k), \qquad \hat y = \sum_{k=1}^{m} v_k h_k + c.$$
-La loss $\mathcal{L}$ de l'entraînement est une fonction dérivable des prédictions $\hat y$ des exemples (la MSE, par exemple). On suppose qu'au départ, les neurones 1 et 2 sont **jumeaux** : $\mathbf{w}_1 = \mathbf{w}_2$, $b_1 = b_2$ et $v_1 = v_2$. Réponds dans ta copie.
+Un réseau a $p$ entrées, une couche cachée de $m$ neurones d'activation $f$ (dérivable) et un neurone de sortie sans activation. Le neurone caché $k$ a un vecteur de poids entrants $\mathbf w_k$ (la colonne $k$ de $\mathbf{W}^{(1)}$), un biais $b_k$ et un poids sortant $v_k$ :
+$$h_k = f(\mathbf{x}\cdot\mathbf w_k + b_k), \qquad \hat y = \sum_{k=1}^{m} v_k h_k + c.$$
+La loss $\mathcal{L}$ de l'entraînement est une fonction dérivable des prédictions $\hat y$ des exemples (la MSE, par exemple). On suppose qu'au départ, les neurones 1 et 2 sont **jumeaux** : $\mathbf w_1 = \mathbf w_2$, $b_1 = b_2$ et $v_1 = v_2$. Réponds dans ta copie.
 
 1. Montre que $h_1 = h_2$ pour **tout** exemple $\mathbf{x}$.
-2. On échange les paramètres des neurones 1 et 2, $(\mathbf{w}_1, b_1, v_1) \leftrightarrow (\mathbf{w}_2, b_2, v_2)$, sans toucher aux autres. Montre que les prédictions, donc la loss, ne changent pas, quels que soient les paramètres.
+2. On échange les paramètres des neurones 1 et 2, $(\mathbf w_1, b_1, v_1) \leftrightarrow (\mathbf w_2, b_2, v_2)$, sans toucher aux autres. Montre que les prédictions, donc la loss, ne changent pas, quels que soient les paramètres.
 3. Déduis-en, à partir de la définition d'une dérivée partielle comme limite d'un taux d'accroissement (ch. 5), qu'en un point où les neurones 1 et 2 sont jumeaux, $\partial \mathcal{L} / \partial v_1 = \partial \mathcal{L} / \partial v_2$, $\partial \mathcal{L} / \partial b_1 = \partial \mathcal{L} / \partial b_2$, et $\partial \mathcal{L} / \partial w_{j1} = \partial \mathcal{L} / \partial w_{j2}$ pour chaque entrée $j$.
 4. Montre qu'après un pas de descente de gradient de learning rate $\eta$, les neurones 1 et 2 sont encore jumeaux, puis, par récurrence, après n'importe quel nombre de pas.
 5. Les poids entrants, les biais et les poids sortants $v_k$ de tous les neurones cachés valent la même constante $\gamma \ne 0$. Montre que le réseau calcule, pendant tout l'entraînement, la même fonction qu'un réseau à **un seul** neurone caché, et donne le poids sortant de ce neurone en fonction de $m$ et de $v_1$.
@@ -254,10 +254,10 @@ La loss $\mathcal{L}$ de l'entraînement est une fonction dérivable des prédic
 
 Un neurone reçoit $n$ entrées $x_1, \dots, x_n$ et calcule $z = \sum_{j=1}^{n} w_j x_j$ (biais nul). Les poids sont indépendants entre eux et du vecteur des entrées, de moyenne 0 et de même variance $\mathrm{Var}(w)$ ; les entrées ont toutes le même moment d'ordre 2, $\mathbb{E}[x^2]$ (elles peuvent être corrélées entre elles). Réponds dans ta copie.
 
-1. Montre que $\mathbb{E}[z] = 0$ et que $\mathrm{Var}(z) = n\,\mathrm{Var}(w)\,\mathbb{E}[x^2]$ (montre d'abord que deux produits $w_j x_j$ et $w_k x_k$ différents sont décorrélés). Quelles hypothèses utilises-tu, et où ?
+1. Montre que $\mathbb{E}[z] = 0$ et que $\mathrm{Var}(z) = n\ \mathrm{Var}(w) \cdot \mathbb{E}[x^2]$ (montre d'abord que deux produits $w_j x_j$ et $w_k x_k$ différents sont décorrélés). Quelles hypothèses utilises-tu, et où ?
 2. Les entrées sont centrées et de variance 1. Quelle variance des poids garde $\mathrm{Var}(z) = 1$ ? C'est la règle de LeCun.
 3. Si $z$ suit une loi symétrique autour de 0 (par exemple normale), montre que $\mathbb{E}[\mathrm{ReLU}(z)^2] = \frac12 \mathrm{Var}(z)$. Déduis-en la règle de He pour une couche dont les entrées sont les sorties ReLU de la couche précédente.
-4. Pendant la passe arrière (ch. 18), un gradient traverse la couche dans l'autre sens en additionnant $n_{out}$ produits ; admets que sa variance est alors multipliée par $n_{out}\,\mathrm{Var}(w)$. Pourquoi ne peut-on pas conserver à la fois la variance des activations et celle des gradients quand $n_{in} \ne n_{out}$ ? Quel compromis donne la règle de Glorot ?
+4. Pendant la passe arrière (ch. 18), un gradient traverse la couche dans l'autre sens en additionnant $n_{out}$ produits ; admets que sa variance est alors multipliée par $n_{out}\ \mathrm{Var}(w)$. Pourquoi ne peut-on pas conserver à la fois la variance des activations et celle des gradients quand $n_{in} \ne n_{out}$ ? Quel compromis donne la règle de Glorot ?
 5. Montre que $\mathcal{U}(-a, a)$ a la variance $a^2/3$, et déduis-en la borne de la version uniforme de chaque règle.
 
 Vérifications numériques :
@@ -267,7 +267,7 @@ b) La variance des poids de LeCun pour une couche de 16 entrées (4 décimales).
 c) $z$ suit la loi normale $\mathcal{N}(0, 4)$ (variance 4) : la valeur de $\mathbb{E}[\mathrm{ReLU}(z)^2]$.
 d) La variance des poids de He pour une couche de 32 entrées (4 décimales).
 e) La borne $a$ de Glorot uniforme pour une couche de 200 entrées et 200 neurones (3 décimales).
-f) Un réseau **linéaire** de 10 couches dont chaque couche multiplie la variance par $n_{in}\,\mathrm{Var}(w) = 1{,}5$. Des entrées centrées de variance 1 : la variance des sorties de la dernière couche (1 décimale).
+f) Un réseau **linéaire** de 10 couches dont chaque couche multiplie la variance par $n_{in}\ \mathrm{Var}(w) = 1{,}5$. Des entrées centrées de variance 1 : la variance des sorties de la dernière couche (1 décimale).
 g) Un réseau de 10 couches **ReLU**, initialisé en LeCun ($\mathrm{Var}(w) = 1/n_{in}$), dont la première somme pondérée a une variance 1. La variance des sommes pondérées de la dixième couche, avec le résultat de 3 (6 décimales).
 
 ### Ex 16.8 — Fermi : taille, mémoire et coût d'un MLP pour MNIST 🧮 ★★ ⏱️ 15 min
