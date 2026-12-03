@@ -668,7 +668,11 @@ On ne veut pas savoir si $c$ est **souvent** près de $w$, mais s'il y est **plu
 >
 > <details><summary>Un exemple chiffré : chien, chat, os</summary>
 >
-> *Exemple.* Trois mots, « chien », « chat », « os », et la matrice de comptes (lignes et colonnes dans cet ordre) $\begin{pmatrix} 0 & 4 & 1 \cr 4 & 0 & 1 \cr 1 & 1 & 2 \end{pmatrix}$, de total $N = 14$. Les sommes des lignes valent 5, 5 et 4. $\operatorname{PMI}(\text{chien}, \text{chat}) = \log \frac{4/14}{(5/14)(5/14)} = \log \frac{4 \times 14}{25} = \log 2{,}24 \approx 0{,}807$ ; $\operatorname{PMI}(\text{chien}, \text{os}) = \log \frac{1 \times 14}{5 \times 4} = \log 0{,}7 \approx -0{,}357$, donc PPMI $= 0$ ; $\operatorname{PMI}(\text{os}, \text{os}) = \log \frac{2 \times 14}{16} \approx 0{,}560$.
+> *Exemple.* Trois mots, « chien », « chat », « os », et la matrice de comptes (lignes et colonnes dans cet ordre) :
+>
+> $$\begin{pmatrix} 0 & 4 & 1 \cr 4 & 0 & 1 \cr 1 & 1 & 2 \end{pmatrix}.$$
+>
+> Son total vaut $N = 14$. Les sommes des lignes valent 5, 5 et 4. $\operatorname{PMI}(\text{chien}, \text{chat}) = \log \frac{4/14}{(5/14)(5/14)} = \log \frac{4 \times 14}{25} = \log 2{,}24 \approx 0{,}807$ ; $\operatorname{PMI}(\text{chien}, \text{os}) = \log \frac{1 \times 14}{5 \times 4} = \log 0{,}7 \approx -0{,}357$, donc PPMI $= 0$ ; $\operatorname{PMI}(\text{os}, \text{os}) = \log \frac{2 \times 14}{16} \approx 0{,}560$.
 >
 > </details>
 

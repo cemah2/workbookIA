@@ -79,7 +79,11 @@ a) **0** : $z = 0{,}3$ est sur un palier. b) **Faux** : la règle du perceptron 
 
 ### Ex 17.1 — Effondrer un réseau linéaire en un seul neurone ✏️
 **Réponses** : a) **[14, −7, −7]** ; b) **3,5** ; c) **10,5** ; d) **−3,5** ; e) **17** ; f) **4**.
-**Démarche** : $\mathbf W_1\mathbf W_2 = \begin{pmatrix} 4 & -5 \cr -1 & 3 \cr 5 & 6 \end{pmatrix}$ (ligne 1 : $(1 \times 2 + (-2)(-1) ;\ 1 \times 1 + (-2) \times 3)$), puis $\mathbf W_1\mathbf W_2\mathbf W_3 = (4 + 10 ;\ -1 - 6 ;\ 5 - 12) = (14 ;\ -7 ;\ -7)$. Le biais : $\mathbf b_1\mathbf W_2 = (1 \times 2 + (-1)(-1) ;\ 1 \times 1 + (-1) \times 3) = (3 ;\ -2)$ ; plus $\mathbf b_2$, $(3 ;\ 0)$ ; fois $\mathbf W_3$, $3$ ; plus $b_3$ : $3{,}5$. Pour $\mathbf{x} = (1 ;\ 2 ;\ -1)$ : $14 - 14 + 7 + 3{,}5 = 10{,}5$. Couche par couche : $\mathbf z_1 = (1 + 0 - 3 + 1 ;\ -2 + 2 - 1 - 1) = (-1 ;\ -2)$, $\mathbf z_2 = (-2 + 2 + 0 ;\ -1 - 6 + 2) = (0 ;\ -5)$, sortie $0 + 10 + 0{,}5 = 10{,}5$. Avec ReLU, $\mathbf z_1 = (-1 ;\ -2)$ devient $(0 ;\ 0)$ ; la deuxième couche ne voit plus que son biais, $(0 ;\ 2)$, que ReLU garde ; sortie $0 \times 1 + 2 \times (-2) + 0{,}5 = -3{,}5$. Paramètres : $(3 \times 2 + 2) + (2 \times 2 + 2) + (2 \times 1 + 1) = 17$, contre $3 + 1 = 4$.
+**Démarche** :
+
+$$\mathbf W_1\mathbf W_2 = \begin{pmatrix} 4 & -5 \cr -1 & 3 \cr 5 & 6 \end{pmatrix}.$$
+
+Sa ligne 1 vaut $(1 \times 2 + (-2)(-1) ;\ 1 \times 1 + (-2) \times 3)$. Puis $\mathbf W_1\mathbf W_2\mathbf W_3 = (4 + 10 ;\ -1 - 6 ;\ 5 - 12) = (14 ;\ -7 ;\ -7)$. Le biais : $\mathbf b_1\mathbf W_2 = (1 \times 2 + (-1)(-1) ;\ 1 \times 1 + (-1) \times 3) = (3 ;\ -2)$ ; plus $\mathbf b_2$, $(3 ;\ 0)$ ; fois $\mathbf W_3$, $3$ ; plus $b_3$ : $3{,}5$. Pour $\mathbf{x} = (1 ;\ 2 ;\ -1)$ : $14 - 14 + 7 + 3{,}5 = 10{,}5$. Couche par couche : $\mathbf z_1 = (1 + 0 - 3 + 1 ;\ -2 + 2 - 1 - 1) = (-1 ;\ -2)$, $\mathbf z_2 = (-2 + 2 + 0 ;\ -1 - 6 + 2) = (0 ;\ -5)$, sortie $0 + 10 + 0{,}5 = 10{,}5$. Avec ReLU, $\mathbf z_1 = (-1 ;\ -2)$ devient $(0 ;\ 0)$ ; la deuxième couche ne voit plus que son biais, $(0 ;\ 2)$, que ReLU garde ; sortie $0 \times 1 + 2 \times (-2) + 0{,}5 = -3{,}5$. Paramètres : $(3 \times 2 + 2) + (2 \times 2 + 2) + (2 \times 1 + 1) = 17$, contre $3 + 1 = 4$.
 **Dans ta copie** : avec ReLU, la sortie est égale à celle du neurone équivalent pour les exemples dont **toutes** les pré-activations cachées sont positives ou nulles : ReLU y agit comme l'identité. Ailleurs, elle coupe, et le réseau calcule autre chose.
 **Erreurs fréquentes** : multiplier les matrices dans le désordre ($\mathbf W_3$ avant $\mathbf W_2$, ou $\mathbf W_2$ transposée) ; additionner les biais tels quels (2,5) au lieu de les faire passer par les matrices qui les suivent ; oublier $\mathbf b_1$ dans le biais équivalent ($-3{,}5$ : un hasard malheureux, la même valeur que d)) ; appliquer ReLU à la sortie.
 **Variante** : pour $\mathbf{x} = (0 ;\ 1 ;\ 0)$, la sortie vaut $-7 + 3{,}5 =$ **−3,5** avec ou sans ReLU : les pré-activations cachées, $(1 ;\ 0)$ puis $(2 ;\ 3)$, sont toutes positives ou nulles, et ReLU n'y change rien.
@@ -131,10 +135,18 @@ a) **0** : $z = 0{,}3$ est sur un palier. b) **Faux** : la règle du perceptron 
 2. $J_{ij} = p_i\delta_{ij} - p_i p_j$, soit $\mathrm{diag}(\mathbf{p}) - \mathbf{p}^\top\mathbf{p}$ ; $p_i p_j = p_j p_i$ et la diagonale est symétrique : $\mathbf{J}$ l'est. Une ligne somme à $p_i - p_i\sum_j p_j = p_i - p_i = 0$, donc $\mathbf{J}\mathbf{1} = \mathbf{0}$ : augmenter tous les logits de $\varepsilon$ ne change pas $\mathbf{p}$ au premier ordre, ce qui traduit l'invariance par décalage. Si $\mathbf{J}^{-1}$ existait, on aurait $\mathbf{1} = \mathbf{J}^{-1}\mathbf{J}\mathbf{1} = \mathbf{J}^{-1}\mathbf{0} = \mathbf{0}$, ce qui est absurde : $\mathbf{J}$ n'est **pas** inversible.
 3. $p_1 = \frac{e^{z_1}}{e^{z_1} + e^{z_2}} = \frac{1}{1 + e^{-(z_1 - z_2)}} = \sigma(z_1 - z_2)$, et $J_{11} = p_1(1 - p_1) = \sigma'(z_1 - z_2)$.
 4. Avec la chaîne : $\partial \mathcal{L} / \partial p_i = -\mathbb{1}[i = y]/p_y$, donc $\partial \mathcal{L} / \partial z_j = \sum_i \frac{\partial \mathcal{L}}{\partial p_i} J_{ij} = -\frac{1}{p_y} p_y(\delta_{yj} - p_j) = p_j - \mathbb{1}[j = y]$. Directement : $\mathcal{L} = -z_y + \log S$, et $\partial \mathcal{L} / \partial z_j = -\mathbb{1}[j = y] + e^{z_j}/S = p_j - \mathbb{1}[j = y]$. Sous forme vectorielle, $\mathbf{p} - \mathbf{y}$.
-5. $e^{\mathbf{z}} = (1, 2, 3)$, $S = 6$, $\mathbf{p} = (\frac16, \frac13, \frac12)$, et $\mathbf{J} = \frac{1}{36}\begin{pmatrix} 5 & -2 & -3 \cr -2 & 8 & -6 \cr -3 & -6 & 9 \end{pmatrix}$ ; chaque ligne somme à 0.
+5. $e^{\mathbf{z}} = (1, 2, 3)$, $S = 6$, $\mathbf{p} = (\frac16, \frac13, \frac12)$, et
+
+   $$\mathbf{J} = \frac{1}{36}\begin{pmatrix} 5 & -2 & -3 \cr -2 & 8 & -6 \cr -3 & -6 & 9 \end{pmatrix}.$$
+
+   Chaque ligne somme à 0.
 6. $K^2 = 2{,}5 \times 10^9$ cases par exemple. Or $\mathbf{g}\mathbf{J} = \mathbf{g}\ \mathrm{diag}(\mathbf{p}) - (\mathbf{g}\cdot\mathbf{p})\mathbf{p} = \mathbf{p} \odot (\mathbf{g} - (\mathbf{g}\cdot\mathbf{p}))$ : un produit scalaire ($2K$ opérations), une soustraction et un produit case par case ($2K$) : environ $4K = 2 \times 10^5$ opérations, sans jamais former $\mathbf{J}$.
 **Erreurs fréquentes** : oublier le cas $j \ne i$, ou y mettre un signe $+$ ; écrire $\mathbf{p}\mathbf{p}^\top$ avec $\mathbf{p}$ en ligne (un nombre, pas une matrice) ; conclure que $\mathbf{J}$ est inversible parce qu'elle est symétrique ; dans 4, oublier que seul le terme $i = y$ de la somme survit.
-**Variante** : pour $K = 2$ et $\mathbf{z} = (0 ;\ \ln 3)$, $\mathbf{p} = (\frac14, \frac34)$ et $\mathbf{J} =$ **$\frac{3}{16}\begin{pmatrix} 1 & -1 \cr -1 & 1 \end{pmatrix}$**, avec $\frac{3}{16} = \sigma'(\ln 3)$, comme le prévoit 3.
+**Variante** : pour $K = 2$ et $\mathbf{z} = (0 ;\ \ln 3)$, $\mathbf{p} = (\frac14, \frac34)$ et
+
+$$\mathbf{J} = \frac{3}{16}\begin{pmatrix} 1 & -1 \cr -1 & 1 \end{pmatrix}.$$
+
+Le facteur $\frac{3}{16}$ vaut $\sigma'(\ln 3)$, comme le prévoit 3.
 
 ### Ex 17.8 — Fermi : une activation coûte-t-elle cher face au produit matriciel ? 🧮
 **Réponses** : a) **268** ; b) **262** ; c) **1024** ; d) **1,4** ; e) **2,1** ; f) **1,0** ; g) **10,7**.

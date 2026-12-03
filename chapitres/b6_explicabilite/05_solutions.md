@@ -118,9 +118,21 @@ Avec $M = 3$, les poids valent $\frac{0! \cdot 2!}{3!} = \frac13$ (taille 0 ou 2
 
 ### Ex B6.4 — Grad-CAM à la main : deux cartes 3×3 et leurs gradients ✏️
 **Réponse** : a) **1,0** ; b) **−0,5** ; c) **−1,0** ; d) **3** ; e) **0,33** ; f) **B** ; g) **−0,33** ; h) **C** ; i) **Faux** ; j) **12**.
-**Démarche** : a) Les gradients du canal 1 somment à 9, sur 9 cases : $\alpha_1 = 1$. b) Ceux du canal 2 somment à $-3 - 1{,}5 = -4{,}5$ : $\alpha_2 = -0{,}5$. La somme pondérée $A^1 - 0{,}5 \cdot A^2$ vaut $\begin{pmatrix} 1 & -0{,}5 & -1 \cr 2 & 1 & -0{,}5 \cr 3 & 2 & 1 \end{pmatrix}$. c) En haut à droite, $1 \times 0 - 0{,}5 \times 2 = -1$. d) Trois cases négatives, mises à 0 par le ReLU. e) Le maximum après ReLU vaut 3 (en bas à gauche, d'où f) ; le centre vaut $1/3 \approx 0{,}33$. g) Sans ReLU, la plus grande valeur absolue est encore 3, et $-1/3 \approx -0{,}33$. h) $-0{,}5 \cdot A^1 + A^2 = \begin{pmatrix} -0{,}5 & 1 & 2 \cr -1 & -0{,}5 & 1 \cr -1{,}5 & -1 & -0{,}5 \end{pmatrix}$ : le maximum est en haut à droite ; une autre classe éclaire une autre région de la même couche. i) Les $\alpha_c$ ne lisent que les gradients : ils ne changent pas, et la somme pondérée, donc toute la carte, est multipliée par 10 (le ReLU garde les mêmes cases) ; la division par le maximum l'annule. Il en irait de même en multipliant les gradients par 10. j) Une case couvre $72 / 3 = 24$ pixels de l'image ; un demi-pixel de la couche en vaut 12. Dans ta copie : le canal 2 a un poids négatif, il « vote contre » la classe $k$ et éteint le coin en haut à droite. Pour ta `grad_cam`, `A` a la forme `(1, 2, 3, 3)` : une image, deux canaux, $3 \times 3$.
+**Démarche** : a) Les gradients du canal 1 somment à 9, sur 9 cases : $\alpha_1 = 1$. b) Ceux du canal 2 somment à $-3 - 1{,}5 = -4{,}5$ : $\alpha_2 = -0{,}5$. La somme pondérée vaut
+
+$$A^1 - 0{,}5 \cdot A^2 = \begin{pmatrix} 1 & -0{,}5 & -1 \cr 2 & 1 & -0{,}5 \cr 3 & 2 & 1 \end{pmatrix}.$$
+
+c) En haut à droite, $1 \times 0 - 0{,}5 \times 2 = -1$. d) Trois cases négatives, mises à 0 par le ReLU. e) Le maximum après ReLU vaut 3 (en bas à gauche, d'où f) ; le centre vaut $1/3 \approx 0{,}33$. g) Sans ReLU, la plus grande valeur absolue est encore 3, et $-1/3 \approx -0{,}33$. h)
+
+$$-0{,}5 \cdot A^1 + A^2 = \begin{pmatrix} -0{,}5 & 1 & 2 \cr -1 & -0{,}5 & 1 \cr -1{,}5 & -1 & -0{,}5 \end{pmatrix}.$$
+
+Le maximum est en haut à droite ; une autre classe éclaire une autre région de la même couche. i) Les $\alpha_c$ ne lisent que les gradients : ils ne changent pas, et la somme pondérée, donc toute la carte, est multipliée par 10 (le ReLU garde les mêmes cases) ; la division par le maximum l'annule. Il en irait de même en multipliant les gradients par 10. j) Une case couvre $72 / 3 = 24$ pixels de l'image ; un demi-pixel de la couche en vaut 12. Dans ta copie : le canal 2 a un poids négatif, il « vote contre » la classe $k$ et éteint le coin en haut à droite. Pour ta `grad_cam`, `A` a la forme `(1, 2, 3, 3)` : une image, deux canaux, $3 \times 3$.
 **Erreurs fréquentes** : prendre la somme des gradients au lieu de leur moyenne (sans effet après normalisation, mais faux sans elle) ; multiplier gradients et activations case par case avant de moyenner ; appliquer le ReLU canal par canal avant la somme ; normaliser par la somme au lieu du maximum ; oublier le signe des poids.
-**Variante** : la carte normalisée de la classe $k'$ (après ReLU). Réponse : $\begin{pmatrix} 0 & 0{,}5 & 1 \cr 0 & 0 & 0{,}5 \cr 0 & 0 & 0 \end{pmatrix}$ : trois cases non nulles, le long du bord en haut à droite, là où la classe $k$ n'a rien.
+**Variante** : la carte normalisée de la classe $k'$ (après ReLU). Réponse :
+
+$$\begin{pmatrix} 0 & 0{,}5 & 1 \cr 0 & 0 & 0{,}5 \cr 0 & 0 & 0 \end{pmatrix}.$$
+
+Trois cases non nulles, le long du bord en haut à droite, là où la classe $k$ n'a rien.
 
 ### Ex B6.5 — Audit à la main : deux groupes, deux matrices de confusion, cinq indicateurs ✏️
 **Réponse** : a) **0,24** ; b) **0,182** ; c) **0,60** ; d) **0,125** ; e) **0,791** ; f) **0,28** ; g) **0,20** ; h) **0,39** ; i) **Faux** ; j) **Vrai** ; k) **24**.

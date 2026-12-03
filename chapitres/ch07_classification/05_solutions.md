@@ -209,7 +209,11 @@ Les réponses ci-dessous sont celles de `05_solutions.ipynb` (exécuté). La ré
 **Variante** : lance `DBSCAN(eps=0.2, min_samples=5)` sur les mêmes points : il trouve exactement les deux lunes (ARI de 1,0), en suivant les zones denses de proche en proche (7.18).
 
 ### Ex 7.13 — Distances au carré vectorisées : pairwise_sq_distances 🔨
-**Réponses** : l'exemple de la docstring donne $\begin{pmatrix} 1 & 4 & 25 \cr 1 & 2 & 13 \end{pmatrix}$ ; les 300 × 200 distances sont celles de la double boucle ; les 14 tests passent.
+**Réponses** : l'exemple de la docstring donne
+
+$$\begin{pmatrix} 1 & 4 & 25 \cr 1 & 2 & 13 \end{pmatrix}.$$
+
+Les 300 × 200 distances sont celles de la double boucle ; les 14 tests passent.
 **Démarche** : la référence utilise l'identité du rappel 7.R3 : les normes au carré des lignes de `A` (une colonne), celles de `B` (une ligne), un seul produit matriciel `A @ B.T`, et le broadcasting assemble le tout en une matrice $(n_a, n_b)$. `np.maximum(..., 0.0)` remplace les minuscules valeurs négatives : elles viennent de la soustraction de deux grands nombres presque égaux (deux points très proches, loin de l'origine). Une racine carrée de ces valeurs donnerait `nan`, qui contaminerait ensuite les moyennes. Lors de l'exécution du corrigé, la double boucle Python met plus de 100 ms, la référence quelques millisecondes ou moins : des dizaines, voire plus de cent fois plus vite selon la machine, et l'écart grandit avec la taille des données. Pour 10 000 points contre 10 000 en dimension 784, le broadcasting crée un tableau intermédiaire de $10^4 \times 10^4 \times 784 \approx 7{,}8 \times 10^{10}$ nombres, plus de 600 Go en `float64` : impossible. L'identité ne stocke que des tableaux de $10^8$ nombres (800 Mo) : le résultat, et le produit `A @ B.T`.
 **Erreurs fréquentes** : oublier la conversion en flottants (avec des entiers, les carrés peuvent déborder sans prévenir) ; écrire `A @ B` au lieu de `A @ B.T` ; ajouter les deux vecteurs de normes sans les mettre en colonne et en ligne (on obtient un vecteur, ou une erreur de forme) ; oublier le `np.maximum` ; lever la mauvaise erreur (une `AssertionError` au lieu d'une `ValueError`).
 **Variante** : compare la vitesse de ta fonction à celle de `scipy.spatial.distance.cdist(A, B, "sqeuclidean")`, puis fais grandir $n_a$ et $n_b$ : laquelle passe à l'échelle ? Et en `float32`, que deviennent les erreurs d'arrondi de l'identité ?

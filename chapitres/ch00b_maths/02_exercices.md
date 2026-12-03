@@ -468,16 +468,18 @@ $$\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 0 & -1 \cr 3 & 1 \end{pmatrix} \qquad \
 **Objectif :** calculer un déterminant et un inverse $2 \times 2$, et résoudre un système linéaire.
 **Prérequis :** Ex 0B.20 · fiche §101.4.4 · **Parcours :** M
 
-Soit $\mathbf{M} = \begin{pmatrix} 3 & 1 \cr 4 & 2 \end{pmatrix}$.
+Soit la matrice
+
+$$\mathbf{M} = \begin{pmatrix} 3 & 1 \cr 4 & 2 \end{pmatrix}.$$
 
 | | Question |
 |---|---|
 | a | Le déterminant de $\mathbf{M}$. |
 | b | $\mathbf{M}^{-1}$ ; vérifie que $\mathbf{M}\mathbf{M}^{-1} = \mathbf{I}$. |
 | c | La solution $(x, y)$ du système $3x + y = 5$, $4x + 2y = 6$. |
-| d | $\begin{pmatrix} 2 & 4 \cr 1 & 2 \end{pmatrix}$ est-elle inversible ? (`True` ou `False`) |
-| e | La valeur de $k$ pour laquelle $\begin{pmatrix} 1 & k \cr 2 & 6 \end{pmatrix}$ n'est pas inversible. |
-| f | L'inverse de $\begin{pmatrix} 2 & 0 \cr 0 & 5 \end{pmatrix}$. |
+| d | La matrice de lignes $(2, 4)$ et $(1, 2)$ est-elle inversible ? (`True` ou `False`) |
+| e | La valeur de $k$ pour laquelle la matrice de lignes $(1, k)$ et $(2, 6)$ n'est pas inversible. |
+| f | L'inverse de la matrice diagonale de lignes $(2, 0)$ et $(0, 5)$. |
 
 ### Ex 0B.22 — Dériver avec les règles : somme, produit, quotient, exp, ln ✏️ ★★ ⏱️ 25 min
 **Objectif :** dériver avec le tableau des dérivées usuelles et les règles du produit et du quotient.

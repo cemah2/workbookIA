@@ -243,7 +243,7 @@
   "$\\Vert\\mathbf{a} - \\mathbf{b}\\Vert^2 = \\Vert\\mathbf{a}\\Vert^2 + \\Vert\\mathbf{b}\\Vert^2 - 2 \\cdot \\mathbf{a} \\cdot \\mathbf{b}$",
   "$(\\mathbf{a} \\odot \\mathbf{b})_ i = a_i b_i$",
   "$(\\mathbf{A}\\mathbf{B})_ {ij} = \\sum_k A_{ik} B_{kj}$ ; formes $(m, n) \\times (n, p) \\to (m, p)$ ; $(\\mathbf{A}\\mathbf{B})^\\top = \\mathbf{B}^\\top \\mathbf{A}^\\top$",
-  "$\\begin{pmatrix} a & b \\cr c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\cr -c & a \\end{pmatrix}$ si $ad - bc \\neq 0$",
+  "la matrice de lignes $(a, b)$ et $(c, d)$ a pour inverse $\\frac{1}{ad - bc}$ fois la matrice de lignes $(d, -b)$ et $(-c, a)$, si $ad - bc \\neq 0$",
   "$f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$",
   "$(uv)' = u'v + uv'$ ; $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$ ; $(e^x)' = e^x$ ; $(\\ln x)' = \\frac{1}{x}$ ; $(x^n)' = n x^{n-1}$",
   "$(g \\circ f)'(x) = g'(f(x)) \\cdot f'(x)$, soit $\\frac{dz}{dx} = \\frac{dz}{dy} \\frac{dy}{dx}$",

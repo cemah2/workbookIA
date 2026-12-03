@@ -20,7 +20,11 @@
 
 ## 1. Une matrice est une transformation
 
-> ✋ **Arrête-toi — un quart de tour** — Sans calcul : où la matrice $\begin{pmatrix} 0 & -1 \cr 1 & 0 \end{pmatrix}$ envoie-t-elle $\mathbf e_1 = (1, 0)$ et $\mathbf e_2 = (0, 1)$, et que fait-elle au plan ?
+> ✋ **Arrête-toi — un quart de tour** — Sans calcul, regarde la matrice
+>
+> $$\begin{pmatrix} 0 & -1 \cr 1 & 0 \end{pmatrix}.$$
+>
+> Où envoie-t-elle $\mathbf e_1 = (1, 0)$ et $\mathbf e_2 = (0, 1)$, et que fait-elle au plan ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -51,7 +55,11 @@ Trois conséquences, que tu réutiliseras sans cesse.
 
 ## 2. Valeurs propres : les directions qui ne tournent pas
 
-> ✋ **Arrête-toi — dix fois la même matrice** — La matrice diagonale $\begin{pmatrix} 3 & 0 \cr 0 & 0{,}5 \end{pmatrix}$ est appliquée dix fois au vecteur $(1, 1)$. Que devient-il, à peu près ?
+> ✋ **Arrête-toi — dix fois la même matrice** — On applique dix fois au vecteur $(1, 1)$ la matrice diagonale
+>
+> $$\begin{pmatrix} 3 & 0 \cr 0 & 0{,}5 \end{pmatrix}.$$
+>
+> Que devient-il, à peu près ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -145,7 +153,11 @@ Tu as déjà croisé ces deux idées : une régression linéaire sur des feature
 
 ### 5.1 · La PCA (ch. 12)
 
-> ✋ **Arrête-toi — la part de la première composante** — Un nuage de points en 2D a pour matrice de covariance $\begin{pmatrix} 4 & 0 \cr 0 & 1 \end{pmatrix}$. Quelle part de la variance la première composante principale garde-t-elle ?
+> ✋ **Arrête-toi — la part de la première composante** — Un nuage de points en 2D a pour matrice de covariance
+>
+> $$\begin{pmatrix} 4 & 0 \cr 0 & 1 \end{pmatrix}.$$
+>
+> Quelle part de la variance la première composante principale garde-t-elle ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>

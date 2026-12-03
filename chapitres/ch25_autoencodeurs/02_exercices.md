@@ -307,7 +307,11 @@ Des données $\mathbf x_i$ du plan sont centrées, de matrice de covariance $\ma
 
 1. Cas **lié** : $\mathbf{a} = \mathbf{b} = \mathbf{w}$ avec $\lVert\mathbf{w}\rVert = 1$. Montre que $\hat{\mathbf{x}}$ est la projection orthogonale de $\mathbf{x}$ sur la droite de $\mathbf{w}$, puis que $L = \operatorname{tr}(\mathbf{C}) - \mathbf{w}^\top\mathbf{C}\mathbf{w}$ (Pythagore).
 2. Déduis-en que minimiser $L$ revient à maximiser $\mathbf{w}^\top\mathbf{C}\mathbf{w}$ sur le cercle unité, et que le maximum est atteint pour un vecteur propre de la plus grande valeur propre de $\mathbf{C}$ (écris $\mathbf{w}$ dans la base des vecteurs propres).
-3. Application : $\mathbf{C} = \begin{pmatrix} 5 & 2 \cr 2 & 2 \end{pmatrix}$. Calcule ses valeurs propres et un vecteur propre unitaire de la plus grande. Calcule $L$ pour ce $\mathbf{w}$, puis pour $\mathbf{w} = (1, 0)$.
+3. Application :
+
+   $$\mathbf{C} = \begin{pmatrix} 5 & 2 \cr 2 & 2 \end{pmatrix}.$$
+
+   Calcule ses valeurs propres et un vecteur propre unitaire de la plus grande. Calcule $L$ pour ce $\mathbf{w}$, puis pour $\mathbf{w} = (1, 0)$.
 4. Cas **non lié** : montre que, pour tout nombre $c \ne 0$, les paires $(\mathbf{a}, \mathbf{b})$ et $(c \cdot \mathbf{a}, \mathbf{b}/c)$ donnent les mêmes reconstructions. Qu'est-ce que l'autoencodeur ne peut donc pas déterminer ? Avec $d$ latents, quelle transformation du code joue le même rôle, et pourquoi dit-on qu'il retrouve le **sous-espace** de l'ACP mais pas ses axes ?
 5. Si les données ne sont pas centrées, que faut-il ajouter à l'autoencodeur pour retrouver le même résultat ? Puis : des points répartis sur un cercle de rayon 1 autour de l'origine. Que fait la meilleure ACP à une composante ? Pourquoi un autoencodeur non linéaire à un latent pourrait-il faire bien mieux (pense à l'angle) ?
 

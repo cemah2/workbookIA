@@ -159,7 +159,11 @@ On prend une couche de $C$ filtres et ses cartes de $H \times W$. Pour chaque **
 
 Rangés dans un tableau $C \times C$, ces nombres forment la **matrice de Gram** de la couche. Avec les cartes mises à plat en lignes ($F \in \mathbb{R}^{C \times HW}$), c'est un simple produit matriciel, que l'on normalise :
 $$G_{ij} = \frac{1}{CHW}\sum_{k=1}^{HW} F_{ik} \cdot F_{jk}, \qquad G = \frac{1}{CHW} \cdot F F^\top .$$
-Exemple : deux filtres, deux positions, $F = \begin{pmatrix} 3 & 1 \cr 0 & 2 \end{pmatrix}$. Alors $F F^\top = \begin{pmatrix} 10 & 2 \cr 2 & 4 \end{pmatrix}$ et, avec $CHW = 4$, $G = \begin{pmatrix} 2{,}5 & 0{,}5 \cr 0{,}5 & 1 \end{pmatrix}$ : les filtres 1 et 2 ne s'activent ensemble qu'à la seconde position, d'où un petit $G_{12}$.
+Exemple : deux filtres, deux positions, et $CHW = 4$ :
+
+$$F = \begin{pmatrix} 3 & 1 \cr 0 & 2 \end{pmatrix}, \qquad F F^\top = \begin{pmatrix} 10 & 2 \cr 2 & 4 \end{pmatrix}, \qquad G = \begin{pmatrix} 2{,}5 & 0{,}5 \cr 0{,}5 & 1 \end{pmatrix}.$$
+
+Les filtres 1 et 2 ne s'activent ensemble qu'à la seconde position, d'où un petit $G_{12}$.
 
 ![Trois cartes d'activation, les mêmes avec les positions mélangées, et leur matrice de Gram commune](figures/gram.png)
 

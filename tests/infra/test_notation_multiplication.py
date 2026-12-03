@@ -74,14 +74,20 @@ def test_notebook_markdown_cells(folder):
                      + "\n".join(bad[:5]))
 
 
-def test_inline_matrices_do_not_grow():
-    """An ``&`` in an inline formula is not rendered by GitHub; the ones left are listed, none may be added."""
-    count = 0
-    for path in MARKDOWN:
-        _, report = fix_markdown(path.read_text(encoding="utf-8"), path.name)
-        count += sum(1 for _, _, reason in report.ambiguous if reason.startswith("& in an inline formula"))
-    assert count <= INLINE_AMPERSANDS, (f"expected at most {INLINE_AMPERSANDS} inline formulas with & (a matrix "
-                                        f"goes on its own line, in $$…$$), found {count}")
+def test_no_matrix_in_an_inline_formula():
+    """GitHub does not render an inline formula with ``&`` (a matrix): it goes on its own line, in ``$$…$$``.
 
-
-INLINE_AMPERSANDS = 97  # V12: the inline matrices left (GitHub-only issue, to rewrite as display formulas)
+    In a table cell, where a formula cannot stand on its own line, write the rows: « la matrice de lignes (1, 2) et
+    (3, 4) ».
+    """
+    bad = []
+    texts = [(p, p.read_text(encoding="utf-8")) for p in MARKDOWN + sorted(ROOT.glob("*/*/flashcards*.csv"))]
+    for path in NOTEBOOKS:
+        nb = json.loads(path.read_text(encoding="utf-8"))
+        texts += [(path, "".join(c["source"])) for c in nb.get("cells", []) if c.get("cell_type") == "markdown"]
+    for path, text in texts:
+        _, report = fix_markdown(text, path.name)
+        bad += [f"{path.relative_to(ROOT)}: …{context}…" for _, context, reason in report.ambiguous
+                if reason.startswith("& in an inline formula")]
+    assert not bad, (f"expected no matrix (&) in an inline formula: put it on its own line in $$…$$, "
+                     f"{len(bad)} found\n" + "\n".join(bad[:8]))

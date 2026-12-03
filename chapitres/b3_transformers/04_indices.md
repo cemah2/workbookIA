@@ -354,7 +354,11 @@ Avec $d = 8$ : $\omega_0 = 1$, $\omega_1 = 0{,}1$, $\omega_2 = 0{,}01$, $\omega_
 </details>
 <details><summary>Indice 3</summary>
 
-a) La paire 2 a $\omega_2 = 0{,}01$, donc une période $2\pi / 0{,}01 \approx 628{,}3$, soit **628** positions. Pour b), calcule $\sin(25 \times 1)$ en radians. Pour c) et d), la paire 1 a l'angle $25 \times 0{,}1$. Pour e) et f), l'angle du décalage vaut $10 \times \omega_1$ ; multiplie la matrice $\begin{pmatrix} \cos & \sin \cr -\sin & \cos \end{pmatrix}$ de cet angle par le vecteur $(0{,}6 ;\ 0{,}8)$. Pour g), additionne $\cos(2 \cdot \omega_i)$ pour $i = 0$ à 3. Pour h), de quoi dépend $PE_p \cdot PE_{p'}$ ?
+a) La paire 2 a $\omega_2 = 0{,}01$, donc une période $2\pi / 0{,}01 \approx 628{,}3$, soit **628** positions. Pour b), calcule $\sin(25 \times 1)$ en radians. Pour c) et d), la paire 1 a l'angle $25 \times 0{,}1$. Pour e) et f), l'angle du décalage vaut $10 \times \omega_1$ ; multiplie par le vecteur $(0{,}6 ;\ 0{,}8)$ la matrice de cet angle,
+
+$$\begin{pmatrix} \cos & \sin \cr -\sin & \cos \end{pmatrix}.$$
+
+Pour g), additionne $\cos(2 \cdot \omega_i)$ pour $i = 0$ à 3. Pour h), de quoi dépend $PE_p \cdot PE_{p'}$ ?
 
 </details>
 

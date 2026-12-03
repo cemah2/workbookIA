@@ -171,7 +171,11 @@ Une seule ligne de code calcule toutes les sommes pondérées du batch :
 
 $$\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}, \qquad \mathbf{X} \in \mathbb{R}^{n \times n_{in}},\quad \mathbf{W} \in \mathbb{R}^{n_{in} \times n_{out}},\quad \mathbf{b} \in \mathbb{R}^{n_{out}},\quad \mathbf{Z} \in \mathbb{R}^{n \times n_{out}}.$$
 
-$Z_{ik} = \sum_j X_{ij} W_{jk} + b_k$ est la somme pondérée du neurone $k$ pour l'exemple $i$. Le produit $\mathbf{X}\mathbf{W}$ n'est possible que si le nombre de colonnes de $\mathbf{X}$ égale le nombre de lignes de $\mathbf{W}$ (0B) ; le vecteur $\mathbf{b}$, de forme $(n_{out},)$, est **ajouté à chaque ligne** par *broadcasting* (0A) : NumPy aligne les formes par la droite, $(n, n_{out})$ et $(n_{out},)$, et recopie $\mathbf{b}$ sur les $n$ lignes. Chaque ligne de $\mathbf{Z}$ ne dépend que de la ligne correspondante de $\mathbf{X}$ : calculer un batch ou ses exemples un par un donne le même résultat. *Mini-exemple :* deux exemples $(1, 0)$ et $(0, 2)$, deux neurones de poids $\mathbf{W} = \begin{pmatrix} 1 & -1 \cr 3 & 0{,}5 \end{pmatrix}$ et de biais $(0{,}5 ;\ 0)$ : la première ligne de $\mathbf{Z}$ vaut $(1 + 0{,}5 ;\ -1 + 0) = (1{,}5 ;\ -1)$, la seconde $(6 + 0{,}5 ;\ 1 + 0) = (6{,}5 ;\ 1)$.
+$Z_{ik} = \sum_j X_{ij} W_{jk} + b_k$ est la somme pondérée du neurone $k$ pour l'exemple $i$. Le produit $\mathbf{X}\mathbf{W}$ n'est possible que si le nombre de colonnes de $\mathbf{X}$ égale le nombre de lignes de $\mathbf{W}$ (0B) ; le vecteur $\mathbf{b}$, de forme $(n_{out},)$, est **ajouté à chaque ligne** par *broadcasting* (0A) : NumPy aligne les formes par la droite, $(n, n_{out})$ et $(n_{out},)$, et recopie $\mathbf{b}$ sur les $n$ lignes. Chaque ligne de $\mathbf{Z}$ ne dépend que de la ligne correspondante de $\mathbf{X}$ : calculer un batch ou ses exemples un par un donne le même résultat. *Mini-exemple :* deux exemples $(1, 0)$ et $(0, 2)$, deux neurones de biais $(0{,}5 ;\ 0)$ et de poids
+
+$$\mathbf{W} = \begin{pmatrix} 1 & -1 \cr 3 & 0{,}5 \end{pmatrix}.$$
+
+La première ligne de $\mathbf{Z}$ vaut $(1 + 0{,}5 ;\ -1 + 0) = (1{,}5 ;\ -1)$, la seconde $(6 + 0{,}5 ;\ 1 + 0) = (6{,}5 ;\ 1)$.
 
 ![La passe avant d'une couche dense : X de forme (n, n_in) multiplié par W de forme (n_in, n_out), plus le biais de forme (n_out,) recopié sur chaque ligne, donne Z de forme (n, n_out)](figures/passe_avant.png)
 

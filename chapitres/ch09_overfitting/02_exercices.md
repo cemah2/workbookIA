@@ -197,7 +197,11 @@ b) L'ordonnée à l'origine $b$.
 c) La somme des résidus.
 d) La somme des carrés des résidus.
 e) La prédiction en $x = 6$.
-f) Sous forme matricielle, avec une colonne de 1 dans $\mathbf{X}$ (première colonne : les 1, seconde : les $x_i$), la matrice $\mathbf{X}^\top\mathbf{X}$ vaut $\begin{pmatrix} n & \sum x_i \cr \sum x_i & \sum x_i^2 \end{pmatrix}$. Que vaut son déterminant ?
+f) Sous forme matricielle, avec une colonne de 1 dans $\mathbf{X}$ (première colonne : les 1, seconde : les $x_i$), la matrice $\mathbf{X}^\top\mathbf{X}$ vaut
+
+$$\begin{pmatrix} n & \sum x_i \cr \sum x_i & \sum x_i^2 \end{pmatrix}.$$
+
+Que vaut son déterminant ?
 4. (dans ta copie) Pourquoi ce déterminant serait-il nul si tous les $x_i$ étaient égaux ? Que devient alors le problème ?
 
 ### Ex 9.3 — Ridge en dimension 1 : w* = Σxy / (Σx² + λ) ∂ ★★ ⏱️ 20 min

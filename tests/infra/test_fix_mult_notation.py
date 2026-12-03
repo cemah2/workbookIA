@@ -15,6 +15,7 @@ from fix_mult_notation import fix_markdown, fix_math, fix_notebook_text, fix_pyt
 MULTIPLICATION = [
     (r"3\,800", r"3\,800", "thousands separator"),
     (r"1\,000\,000", r"1\,000\,000", "two thousands separators"),
+    (r"\eta \times 1\,001{,}6", r"\eta \times 1\,001{,}6", "thousands before a decimal comma"),
     (r"w\,x", r"w \cdot x", "two symbols"),
     (r"\eta\,(y-\hat{y})\,x", r"\eta \cdot (y-\hat{y}) \cdot x", "the perceptron's update"),
     (r"\log\,p", r"\log\,p", "after an operator-function"),

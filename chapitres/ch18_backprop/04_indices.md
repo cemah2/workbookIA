@@ -76,7 +76,7 @@ Le signe d'un produit dit si l'erreur monte ou baisse. Pour d), calcule d'abord 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Deux nombres de même signe ont un produit positif : l'erreur **monte**, réponse A. b) Quel signe doit avoir $\Delta a$ pour que $\delta \cdot \Delta a$ soit négatif ? c) De 7 à 7,5 ou de 700 à 700,5 : l'effet change-t-il ? d) $\Delta a = 1 \times 000{,}4 - 1\ 000$, puis $\delta \times \Delta a$. e) Relis le début du §18.4 : combien d'étapes ?
+a) Deux nombres de même signe ont un produit positif : l'erreur **monte**, réponse A. b) Quel signe doit avoir $\Delta a$ pour que $\delta \cdot \Delta a$ soit négatif ? c) De 7 à 7,5 ou de 700 à 700,5 : l'effet change-t-il ? d) $\Delta a = 1\ 000{,}4 - 1\ 000$, puis $\delta \times \Delta a$. e) Relis le début du §18.4 : combien d'étapes ?
 
 </details>
 

@@ -617,7 +617,11 @@ Trois propriétés à retenir :
 <details>
 <summary>Un exemple à la main, et en Python</summary>
 
-Avec $\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 3 & 4 \end{pmatrix}$ et $\mathbf{B} = \begin{pmatrix} 0 & 1 \cr 1 & 0 \end{pmatrix}$ :
+Avec les deux matrices
+
+$$\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 3 & 4 \end{pmatrix} \qquad \text{et} \qquad \mathbf{B} = \begin{pmatrix} 0 & 1 \cr 1 & 0 \end{pmatrix},$$
+
+les deux produits valent :
 
 $$\mathbf{A}\mathbf{B} = \begin{pmatrix} 1 \times 0 + 2 \times 1 & 1 \times 1 + 2 \times 0 \cr 3 \times 0 + 4 \times 1 & 3 \times 1 + 4 \times 0 \end{pmatrix} = \begin{pmatrix} 2 & 1 \cr 4 & 3 \end{pmatrix} \qquad \mathbf{B}\mathbf{A} = \begin{pmatrix} 3 & 4 \cr 1 & 2 \end{pmatrix}$$
 
@@ -647,14 +651,20 @@ L'**inverse** d'une matrice carrée $\mathbf{A}$, si elle existe, est la matrice
 
 $$\begin{pmatrix} a & b \cr c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \cr -c & a \end{pmatrix}$$
 
-Toutes les matrices ne sont pas inversibles : $\begin{pmatrix} 1 & 2 \cr 2 & 4 \end{pmatrix}$ a un déterminant nul (sa deuxième ligne est le double de la première).
+Toutes les matrices ne sont pas inversibles. Celle-ci a un déterminant nul, car sa deuxième ligne est le double de la première :
+
+$$\begin{pmatrix} 1 & 2 \cr 2 & 4 \end{pmatrix}.$$
 
 **En ML**, on résout des systèmes linéaires (les moindres carrés de la régression linéaire, ch. 9), mais en pratique on n'inverse presque jamais une matrice : `np.linalg.solve` est plus rapide et plus précis (0B.46, facultatif).
 
 <details>
 <summary>📚 Pour aller plus loin — l'inverse résout un système (≈ 3 min)</summary>
 
-$\mathbf{A} = \begin{pmatrix} 2 & 1 \cr 5 & 3 \end{pmatrix}$ a pour déterminant $2 \times 3 - 1 \times 5 = 1$, et $\mathbf{A}^{-1} = \begin{pmatrix} 3 & -1 \cr -5 & 2 \end{pmatrix}$. Le système $2x + y = 3$, $5x + 3y = 8$ s'écrit $\mathbf{A}\begin{pmatrix} x \cr y \end{pmatrix} = \begin{pmatrix} 3 \cr 8 \end{pmatrix}$, donc
+La matrice $\mathbf{A}$ ci-dessous a pour déterminant $2 \times 3 - 1 \times 5 = 1$, et pour inverse $\mathbf{A}^{-1}$ :
+
+$$\mathbf{A} = \begin{pmatrix} 2 & 1 \cr 5 & 3 \end{pmatrix}, \qquad \mathbf{A}^{-1} = \begin{pmatrix} 3 & -1 \cr -5 & 2 \end{pmatrix}.$$
+
+Le système $2x + y = 3$, $5x + 3y = 8$ s'écrit $\mathbf{A}\begin{pmatrix} x \cr y \end{pmatrix} = \begin{pmatrix} 3 \cr 8 \end{pmatrix}$, donc
 
 $$\begin{pmatrix} x \cr y \end{pmatrix} = \mathbf{A}^{-1}\begin{pmatrix} 3 \cr 8 \end{pmatrix} = \begin{pmatrix} 9 - 8 \cr -15 + 16 \end{pmatrix} = \begin{pmatrix} 1 \cr 1 \end{pmatrix}$$
 

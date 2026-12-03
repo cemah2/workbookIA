@@ -2278,8 +2278,14 @@ PART_B = Part("B", "Des filtres faits main, les convolutions 1D et 1 × 1, et un
 
 **Contrat**
 - `blur_19(x)` : un flou « boîte » 3 × 3 de **chaque** canal (la moyenne des 9 pixels de la fenêtre), en **un** appel à `F.conv2d` avec `groups=3` ; il rend un tenseur de la forme de `x` ;
-- `sobel_19(x)` : le gradient horizontal de la **luminance** $0{,}299 \cdot R + 0{,}587 \cdot G + 0{,}114 \cdot B$ (`LUMA_19`) par le noyau de Sobel $\begin{pmatrix} -1 & 0 & 1 \cr -2 & 0 & 2 \cr -1 & 0 & 1 \end{pmatrix}$, positif là où l'image s'éclaire vers la droite, en **un** appel à `F.conv2d` avec un poids de forme `(1, 3, 3, 3)` ; il rend `(N, 1, H, W)` ;
-- `sharpen_19(x)` : chaque canal passé par le noyau $\begin{pmatrix} 0 & -1 & 0 \cr -1 & 5 & -1 \cr 0 & -1 & 0 \end{pmatrix}$ (`groups=3`), puis ramené dans $[0, 1]$ ; il rend la forme de `x` ;
+- `sobel_19(x)` : le gradient horizontal de la **luminance** $0{,}299 \cdot R + 0{,}587 \cdot G + 0{,}114 \cdot B$ (`LUMA_19`) par le noyau de Sobel ci-dessous, positif là où l'image s'éclaire vers la droite, en **un** appel à `F.conv2d` avec un poids de forme `(1, 3, 3, 3)` ; il rend `(N, 1, H, W)` ;
+
+  $$\begin{pmatrix} -1 & 0 & 1 \cr -2 & 0 & 2 \cr -1 & 0 & 1 \end{pmatrix}$$
+
+- `sharpen_19(x)` : chaque canal passé par le noyau ci-dessous (`groups=3`), puis ramené dans $[0, 1]$ ; il rend la forme de `x` ;
+
+  $$\begin{pmatrix} 0 & -1 & 0 \cr -1 & 5 & -1 \cr 0 & -1 & 0 \end{pmatrix}$$
+
 - les trois gardent la taille de l'image en la complétant par **réplication** des bords (`F.pad(x, (1, 1, 1, 1), mode="replicate")`), pas par des zéros, et ne modifient pas `x`.
 
 La vérification contrôle les formes, une image uniforme (inchangée par le flou et la netteté, nulle pour Sobel), un bord vertical, et compare le flou à la moyenne des fenêtres et le Sobel à deux étapes (luminance, puis Sobel) ; puis elle affiche les trois résultats.

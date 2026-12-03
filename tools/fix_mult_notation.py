@@ -327,7 +327,7 @@ def _right(s: str, integral: bool) -> tuple[str, str]:
     c = s[0]
     if c.isdigit():
         m = re.match(r"\d+", s)
-        if len(m.group(0)) == 3 and not s[3:4].isdigit() and not s.startswith("{,}", 3) and not s[3:4] == ".":
+        if len(m.group(0)) == 3 and not s[3:4].isdigit():  # ``3\,800``, ``1\,001{,}6``
             return "thousands", m.group(0)
         return "number", m.group(0)
     if c.isalpha():

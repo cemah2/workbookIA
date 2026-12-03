@@ -300,7 +300,11 @@ La condition sur $b$ donne $\sum_i y_i = a\sum_i x_i + n \cdot b$. Dans la condi
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\frac{\partial L}{\partial b} = -2\sum_i (y_i - a \cdot x_i - b)$ ; l'annuler donne $\sum_i y_i - a\sum_i x_i - n \cdot b = 0$, et en divisant par $n$ : $b = \bar{y} - a \cdot \bar{x}$. 2. Même méthode pour $a$, avec les deux sommes nulles de l'indice 2. 3. La condition sur $b$ dit déjà quelque chose de la somme des résidus ; pour le point moyen, calcule $a \cdot \bar{x} + b$ avec l'expression de $b$. Application, sans arrondir : a) $\bar{x} = 2$ et $\bar{y} = 3{,}6$ ; écarts en $x$ : −2, −1, 0, 1, 2 ; en $y$ : −2,6 ; −0,6 ; −1,6 ; 1,4 ; 3,4. Multiplie-les deux à deux et additionne, puis divise par $\sum_i (x_i - \bar{x})^2$. b) $b = \bar{y} - a \cdot \bar{x}$, avec ton $a$. c) et d) Calcule les cinq prédictions $a \cdot x_i + b$ et les résidus, puis leur somme (compare-la à la démonstration 3) et la somme de leurs carrés. e) $a \times 6 + b$. f) $\det\begin{pmatrix} p & q \cr q & r \end{pmatrix} = pr - q^2$, avec $p = n$, $q = \sum_i x_i$ et $r = \sum_i x_i^2$. 4. Compare ce déterminant à $n \sum_i (x_i - \bar{x})^2$.
+1. $\frac{\partial L}{\partial b} = -2\sum_i (y_i - a \cdot x_i - b)$ ; l'annuler donne $\sum_i y_i - a\sum_i x_i - n \cdot b = 0$, et en divisant par $n$ : $b = \bar{y} - a \cdot \bar{x}$. 2. Même méthode pour $a$, avec les deux sommes nulles de l'indice 2. 3. La condition sur $b$ dit déjà quelque chose de la somme des résidus ; pour le point moyen, calcule $a \cdot \bar{x} + b$ avec l'expression de $b$. Application, sans arrondir : a) $\bar{x} = 2$ et $\bar{y} = 3{,}6$ ; écarts en $x$ : −2, −1, 0, 1, 2 ; en $y$ : −2,6 ; −0,6 ; −1,6 ; 1,4 ; 3,4. Multiplie-les deux à deux et additionne, puis divise par $\sum_i (x_i - \bar{x})^2$. b) $b = \bar{y} - a \cdot \bar{x}$, avec ton $a$. c) et d) Calcule les cinq prédictions $a \cdot x_i + b$ et les résidus, puis leur somme (compare-la à la démonstration 3) et la somme de leurs carrés. e) $a \times 6 + b$. f)
+
+$$\det\begin{pmatrix} p & q \cr q & r \end{pmatrix} = pr - q^2,$$
+
+où $p = n$, $q = \sum_i x_i$ et $r = \sum_i x_i^2$. 4. Compare ce déterminant à $n \sum_i (x_i - \bar{x})^2$.
 
 </details>
 

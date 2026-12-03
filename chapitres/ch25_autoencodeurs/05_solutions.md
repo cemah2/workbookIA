@@ -143,7 +143,11 @@ Valeurs : a) $\tfrac{1}{2}(4 + 1 - 1 - 0) = 2$. b) $\tfrac{1}{2}(e - 2) = 0{,}35
 4. $\hat{\mathbf{x}} = ((c \cdot \mathbf{a})^\top\mathbf{x})\thinspace(\mathbf{b}/c) = (\mathbf{a}^\top\mathbf{x})\mathbf{b}$ : même reconstruction. L'autoencodeur ne peut donc pas fixer l'échelle (ni le signe) de son code. Avec $d$ latents, n'importe quelle matrice inversible $\mathbf{M}$ appliquée au code ($\mathbf{z}' = \mathbf{M}\mathbf{z}$), compensée par $\mathbf{M}^{-1}$ dans le décodeur, donne la même sortie : seul le sous-espace engendré par le décodeur est déterminé, ses axes ne le sont pas (ni orthogonaux, ni rangés par variance).
 5. Il faut des biais : l'encodeur peut alors retirer la moyenne et le décodeur la rajouter (ou bien on centre les données avant). Pour des points sur le cercle unité, $\mathbf{C} = \tfrac{1}{2}\mathbf{I}$ : toutes les directions se valent, la meilleure ACP à une composante garde un diamètre et perd la moitié de la variance ($L = \tfrac{1}{2}$). Un autoencodeur non linéaire peut prendre pour code l'**angle** $\theta$ du point et décoder $(\cos\theta, \sin\theta)$ : une seule valeur suffit, avec une erreur nulle. C'est l'exemple le plus simple d'une variété courbe qu'aucune projection linéaire ne suit.
 **Erreurs fréquentes** : oublier $\lVert\mathbf{w}\rVert = 1$ (sinon $\mathbf{w}^\top\mathbf{C}\mathbf{w}$ grandit sans limite) ; prendre le vecteur propre de la plus petite valeur propre ; croire que l'autoencodeur non lié retrouve aussi les axes ; oublier le centrage.
-**Variante** : avec $\mathbf{C} = \begin{pmatrix} 3 & 1 \cr 1 & 3 \end{pmatrix}$, les valeurs propres sont **4** et **2**, $\mathbf{w} = (1, 1)/\sqrt{2}$, et l'erreur minimale vaut **2**.
+**Variante** : prends
+
+$$\mathbf{C} = \begin{pmatrix} 3 & 1 \cr 1 & 3 \end{pmatrix}.$$
+
+Ses valeurs propres sont **4** et **2**, $\mathbf{w} = (1, 1)/\sqrt{2}$, et l'erreur minimale vaut **2**.
 
 ### Ex 25.9 — Compression réelle : le décodeur n'est pas gratuit 🧮
 **Réponse** : environ 7 840 ko d'images brutes contre environ 866 ko de codes et de décodeur, un facteur de 9 environ ; l'autoencodeur devient rentable à partir de 94 images.

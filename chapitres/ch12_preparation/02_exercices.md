@@ -323,7 +323,11 @@ Dans ta copie : compare j) à la valeur absolue de la coordonnée de D sur $\mat
 Soit $\mathbf X_c$ des données centrées, de forme $(n, p)$, $\boldsymbol{\Sigma} = \frac{1}{n - 1} \cdot \mathbf X_c^\top \mathbf X_c$ leur matrice de covariance, et $\mathbf{u}$ un vecteur unitaire. On note $\mathbf{t} = \mathbf X_c\mathbf{u}$ les coordonnées des projections.
 
 1. Montre que la moyenne des $t_i$ est nulle, puis que leur variance (ddof = 1) vaut $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u}$. (Écris $\sum_i t_i^2 = \mathbf{t}^\top \mathbf{t}$.)
-2. En dimension 2, avec $\boldsymbol{\Sigma} = \begin{pmatrix} a & 0 \cr 0 & b \end{pmatrix}$, $a > b > 0$, et $\mathbf{u} = (u_1, u_2)$, $u_1^2 + u_2^2 = 1$ : montre que $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u} = b + (a - b) \cdot u_1^2$. Déduis-en la plus grande et la plus petite variance des projections, et les directions qui les atteignent.
+2. En dimension 2, prends
+
+   $$\boldsymbol{\Sigma} = \begin{pmatrix} a & 0 \cr 0 & b \end{pmatrix}, \qquad a > b > 0.$$
+
+   Pour $\mathbf{u} = (u_1, u_2)$ avec $u_1^2 + u_2^2 = 1$, montre que $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u} = b + (a - b) \cdot u_1^2$. Déduis-en la plus grande et la plus petite variance des projections, et les directions qui les atteignent.
 3. Que se passe-t-il si $a = b$ ? Pourquoi dit-on alors que les composantes principales ne sont pas uniques ?
 4. En dimension 3, avec $\boldsymbol{\Sigma} = \mathrm{diag}(a, b, c)$ et $a > b > c > 0$ : quelle est la première composante principale ? Parmi les directions unitaires orthogonales à la première, laquelle maximise la variance ? Justifie.
 5. Rotation : soit $\mathbf{R}$ une matrice $2 \times 2$ telle que $\mathbf{R}^\top \mathbf{R} = \mathbf{I}$ (une matrice orthogonale : une rotation, par exemple), et $\boldsymbol{\Sigma} = \mathbf{R}\ \mathrm{diag}(a, b) \cdot \mathbf{R}^\top$, avec $a > b > 0$. On pose $\mathbf{v} = \mathbf{R}^\top \mathbf{u}$. Montre que $\lVert \mathbf{v} \rVert = 1$ et que $\mathbf{u}^\top \boldsymbol{\Sigma}\mathbf{u} = \mathbf{v}^\top \mathrm{diag}(a, b) \cdot \mathbf{v}$. Déduis-en la direction $\mathbf{u}$ de variance maximale, et vérifie que c'est un vecteur propre de $\boldsymbol{\Sigma}$, de valeur propre $a$.

@@ -230,7 +230,9 @@ Les solutions complètes, exécutées, sont dans `05_solutions.ipynb` ; voici, p
 **Variante** : `nn.AvgPool2d(3, stride=2)(x4_14)` a la forme **(2, 3, 2, 2)**, et `nn.ZeroPad2d((1, 0, 2, 0))(x4_14)`, qui ajoute 1 colonne à gauche et 2 lignes en haut, la forme **(2, 3, 7, 6)**.
 
 ### Ex 20.15 — Autograd : retrouver les gradients du réseau minuscule du ch. 18 📦
-**Réponses** : a) $\begin{pmatrix} -2 & 0{,}25 \cr -4 & 0{,}5 \end{pmatrix}$ ; b) $\begin{pmatrix} 0{,}375 & -0{,}625 \cr -1{,}125 & 1{,}875 \end{pmatrix}$ ; c) la transposée de a), $\begin{pmatrix} -2 & -4 \cr 0{,}25 & 0{,}5 \end{pmatrix}$ ; d) **−4** ; e) **0,0531**.
+**Réponses** : d) **−4** ; e) **0,0531** ; a), b) et c) sont des matrices, c) étant la transposée de a) :
+
+$$\text{a)}\ \begin{pmatrix} -2 & 0{,}25 \cr -4 & 0{,}5 \end{pmatrix} \qquad \text{b)}\ \begin{pmatrix} 0{,}375 & -0{,}625 \cr -1{,}125 & 1{,}875 \end{pmatrix} \qquad \text{c)}\ \begin{pmatrix} -2 & -4 \cr 0{,}25 & 0{,}5 \end{pmatrix}$$
 **Démarche** : `tiny_loss_15` écrit la loss avec des opérations torch (`x @ w1 @ w2`, `** 2`, `.sum()`) ; la vérification appelle `backward()`, et les gradients sont ceux de 18.4 g et f, rangés comme les poids (ligne par ligne : XA, XB, puis YA, YB). c) `nn.Linear` range son poids en `(n_out, n_in)`, la transposée de `W1` : son gradient est la transposée de a). d) Deux `backward()` sans remise à zéro **additionnent** les gradients : $2 \times (-2) = -4$. e) Un pas de SGD, $w \leftarrow w - 0{,}1 \cdot g$, puis la loss recalculée : 0,0531, la valeur de 18.4 i.
 **Dans tes notes** : un gradient a toujours la forme de son paramètre. `optimizer.zero_grad()` se place avant `loss.backward()` (ou juste après `optimizer.step()`) ; sans lui, chaque pas utilise la somme de tous les gradients depuis le début.
 **Erreurs fréquentes** : `torch.tensor(W1_15)` sans `requires_grad=True` (pas de `.grad`) ; passer par NumPy ou `.item()` dans la loss (le graphe est coupé, `grad_fn` vaut `None`) ; copier `W1_15` dans `nn.Linear` sans la transposer ; appeler `backward()` deux fois sur la même loss (PyTorch refuse : le graphe a été libéré ; il faut recalculer la loss).
@@ -310,7 +312,11 @@ def step(self, value, params=None):
 **Variante** : avec des mini-batches de 100, une epoch en compte **10**, le dernier est complet (**100** images), et `drop_last=True` n'en jette aucun (**10**).
 
 ### Ex 20.20 — Zoo des couches : convolution, pooling, récurrente, utilitaires, bruit 📦
-**Réponses** : la convolution de l'image 5 × 4 rend `(1, 2, 5, 4)` (20 paramètres) ; le max pooling de `SMALL_20` vaut $\begin{pmatrix} 5 & 2 \cr 2 & 8 \end{pmatrix}$ et le pooling moyen $\begin{pmatrix} 3{,}25 & 1 \cr 1 & 4{,}75 \end{pmatrix}$ ; `Noise20` ajoute un bruit d'écart-type $\sigma$ en entraînement seulement ; `Zoo20` a 9 098 paramètres ; `nn.RNN` rend `(64, 28, 32)` et `(1, 64, 32)`.
+**Réponses** : la convolution de l'image 5 × 4 rend `(1, 2, 5, 4)` (20 paramètres) ; le max pooling et le pooling moyen de `SMALL_20` valent
+
+$$\begin{pmatrix} 5 & 2 \cr 2 & 8 \end{pmatrix} \qquad \text{et} \qquad \begin{pmatrix} 3{,}25 & 1 \cr 1 & 4{,}75 \end{pmatrix} ;$$
+
+ `Noise20` ajoute un bruit d'écart-type $\sigma$ en entraînement seulement ; `Zoo20` a 9 098 paramètres ; `nn.RNN` rend `(64, 28, 32)` et `(1, 64, 32)`.
 **Démarche** :
 ```python
 conv_20 = nn.Conv2d(1, 2, kernel_size=3, padding=1)

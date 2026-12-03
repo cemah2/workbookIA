@@ -87,10 +87,18 @@ a) **Faux** : `reshape` relit la mémoire dans l'ordre ; ses 1 024 premiers nomb
 **Réponses** : a) **3** ; b) **9** ; c) **0** ; d) **5** ; e) **−4** ; f) **« (1, 2) »** ; g) **−2** ; h) **−8** ; i) **−9** ; j) **Vrai**.
 **Démarche** : $\mathbf{K}$ ajoute la colonne de gauche du morceau, avec les poids $(1, 2, 1)$, et retire la colonne de droite avec les mêmes poids ; la colonne du milieu ne compte pas. a) $5 - 3 + 1$. b) Morceau des lignes 0 à 2 et colonnes 0 à 2 : gauche $(3, 2, 4)$, soit $3 + 4 + 4 = 11$ ; droite $(0, 1, 0)$, soit $2$ ; $11 - 2 = 9$. c) Lignes 1 à 3, colonnes 1 à 3 : gauche $(0, 1, 2)$ donne 4, droite $(2, 1, 0)$ donne 4 : 0. d) Lignes 2 à 4, colonnes 1 à 3 : gauche $(1, 2, 3)$ donne 8, droite $(1, 0, 2)$ donne 3 : 5. e) et f) La sortie complète est
 $$\mathbf{Y} = \begin{pmatrix} 9 & -3 & -2 \cr 8 & 0 & -4 \cr 1 & 5 & -2 \end{pmatrix},$$
-de minimum $-4$ en ligne 1, colonne 2. g) Avec le padding, la fenêtre de la position $(0, 0)$ est centrée sur $X_{0,0}$ : sa colonne de gauche est faite de zéros, sa colonne de droite vaut $(0, X_{0,1}, X_{1,1}) = (0, 1, 0)$, d'où $-2$. h) La fenêtre est centrée sur $X_{4,0}$ : colonne de gauche nulle, colonne de droite $(X_{3,1}, X_{4,1}, 0) = (2, 3, 0)$, d'où $-(2 + 2 \times 3) = -8$. i) Retourner $\mathbf{K}$ dans les deux directions donne $\begin{pmatrix} -1 & 0 & 1 \cr -2 & 0 & 2 \cr -1 & 0 & 1 \end{pmatrix} = -\mathbf{K}$ : $-9$. j) Le noyau retourné est $-\mathbf{K}$, donc la convolution vaut $-\mathbf{Y}$ partout.
+de minimum $-4$ en ligne 1, colonne 2. g) Avec le padding, la fenêtre de la position $(0, 0)$ est centrée sur $X_{0,0}$ : sa colonne de gauche est faite de zéros, sa colonne de droite vaut $(0, X_{0,1}, X_{1,1}) = (0, 1, 0)$, d'où $-2$. h) La fenêtre est centrée sur $X_{4,0}$ : colonne de gauche nulle, colonne de droite $(X_{3,1}, X_{4,1}, 0) = (2, 3, 0)$, d'où $-(2 + 2 \times 3) = -8$. i) Retourner $\mathbf{K}$ dans les deux directions donne
+
+$$\begin{pmatrix} -1 & 0 & 1 \cr -2 & 0 & 2 \cr -1 & 0 & 1 \end{pmatrix} = -\mathbf{K},$$
+
+d'où $-9$. j) Le noyau retourné est $-\mathbf{K}$, donc la convolution vaut $-\mathbf{Y}$ partout.
 **Dans ta copie** : $\mathbf{K}$ calcule « colonne de gauche moins colonne de droite » (avec plus de poids au centre) : de grandes valeurs positives pour un **bord vertical** clair à gauche et sombre à droite, de grandes valeurs négatives pour l'inverse. Dans $\mathbf{X}$, la première colonne $(3, 2, 4, 1, 0)$ est plus claire que la colonne 2 en haut, d'où $Y_{0,0} = 9$ et $Y_{1,0} = 8$ ; à droite, au milieu (lignes 1 à 3), la colonne 4 (avec le 3 de la ligne 2) est plus claire que la colonne 2, d'où $Y_{1,2} = -4$.
 **Erreurs fréquentes** : retourner le noyau (on obtient $-9$ en b)) ; oublier les 2 de la ligne du milieu ; prendre le morceau centré en $(i, j)$ au lieu de celui qui commence en $(i, j)$ ; inverser ligne et colonne dans f).
-**Variante** : le noyau transposé $\mathbf{K}^\top = \begin{pmatrix} 1 & 2 & 1 \cr 0 & 0 & 0 \cr -1 & -2 & -1 \end{pmatrix}$ cherche des bords **horizontaux** ; sans padding, il donne en $(0, 0)$ : $(3 + 2 + 0) - (4 + 2 + 0) =$ **−1**.
+**Variante** : le noyau transposé cherche des bords **horizontaux** :
+
+$$\mathbf{K}^\top = \begin{pmatrix} 1 & 2 & 1 \cr 0 & 0 & 0 \cr -1 & -2 & -1 \end{pmatrix}.$$
+
+Sans padding, il donne en $(0, 0)$ : $(3 + 2 + 0) - (4 + 2 + 0) =$ **−1**.
 
 ### Ex 21.3 — Tailles de sortie : padding, stride et la hiérarchie 600 → 300 → 100 ✏️
 **Réponses** : a) **300** ; b) **101** ; c) **0** ; d) **1** ; e) **8** ; f) **24** ; g) **2** ; h) **300** ; i) **14** ; j) **7**.
@@ -118,7 +126,11 @@ de minimum $-4$ en ligne 1, colonne 2. g) Avec le padding, la fenêtre de la pos
 **Démarche** : a) $(2 - 1) \times 2 + 3$. b) $s - 1$. c) $k - 1 - p = 2$. Les quatre tampons couvrent les carrés de coins $(0, 0)$, $(0, 2)$, $(2, 0)$ et $(2, 2)$. d) Seul le tampon de $x_{0,0}$ couvre $(0, 0)$ : $2 \times w_{0,0} = 2$. e) Seul celui de $x_{0,0}$ couvre $(1, 1)$ : $2 \times 3 = 6$. f) Deux tampons : $x_{0,0} \cdot w_{0,2} + x_{0,1} \cdot w_{0,0} = 4 - 1$. g) Les quatre : $x_{0,0} \cdot w_{2,2} + x_{0,1} \cdot w_{2,0} + x_{1,0} \cdot w_{0,2} + x_{1,1} \cdot w_{0,0} = -2 - 2 + 2 + 3$. h) Chaque tampon a pour somme $x_{i,j} \times 7$ (la somme de $\mathbf{w}$) : $5 \times 7$. La sortie complète est
 $$\mathbf{y} = \begin{pmatrix} 2 & 0 & 3 & 0 & -2 \cr -2 & 6 & 1 & -3 & 0 \cr 5 & 2 & 1 & -1 & 7 \cr -1 & 3 & -3 & 9 & 0 \cr 2 & 1 & 5 & 3 & -3 \end{pmatrix}.$$
 i) $5 - 2$. j) Le centre de la sortie 3 × 3 est la case $(2, 2)$ de $\mathbf{y}$.
-**Dans ta copie** : on étire $\mathbf{x}$ en $\begin{pmatrix} 2 & 0 & -1 \cr 0 & 0 & 0 \cr 1 & 0 & 3 \end{pmatrix}$, on ajoute 2 zéros de chaque côté (une grille 7 × 7), et l'on corrèle avec le noyau retourné $w'_ {u,v} = w_{2-u,\thinspace 2-v}$. Pour $y_{0,2}$, la fenêtre couvre les lignes 0 à 2 et les colonnes 2 à 4 de la grille ; seule sa dernière ligne touche $\mathbf{x}$ étiré, avec les valeurs $(2, 0, -1)$, face à $(w'_ {2,0}, w'_ {2,1}, w'_ {2,2}) = (w_{0,2}, w_{0,1}, w_{0,0}) = (2, 0, 1)$ : $4 + 0 - 1 = 3$. La case $(2, 2)$ est recouverte par **4** tampons, la case $(1, 1)$ par **1** seul (et $(0, 2)$ par 2) : comme $k = 3$ n'est pas un multiple de $s = 2$, le nombre de contributions alterne d'une case à l'autre, et une image générée avec ce noyau et ce stride risque des **artefacts en damier**.
+**Dans ta copie** : on étire $\mathbf{x}$ en
+
+$$\begin{pmatrix} 2 & 0 & -1 \cr 0 & 0 & 0 \cr 1 & 0 & 3 \end{pmatrix},$$
+
+puis on ajoute 2 zéros de chaque côté (une grille 7 × 7), et l'on corrèle avec le noyau retourné $w'_ {u,v} = w_{2-u,\thinspace 2-v}$. Pour $y_{0,2}$, la fenêtre couvre les lignes 0 à 2 et les colonnes 2 à 4 de la grille ; seule sa dernière ligne touche $\mathbf{x}$ étiré, avec les valeurs $(2, 0, -1)$, face à $(w'_ {2,0}, w'_ {2,1}, w'_ {2,2}) = (w_{0,2}, w_{0,1}, w_{0,0}) = (2, 0, 1)$ : $4 + 0 - 1 = 3$. La case $(2, 2)$ est recouverte par **4** tampons, la case $(1, 1)$ par **1** seul (et $(0, 2)$ par 2) : comme $k = 3$ n'est pas un multiple de $s = 2$, le nombre de contributions alterne d'une case à l'autre, et une image générée avec ce noyau et ce stride risque des **artefacts en damier**.
 **Erreurs fréquentes** : poser le tampon de $x_{i,j}$ en $(i, j)$ au lieu de $(s \cdot i, s \cdot j)$ ; oublier un tampon dans les cases de chevauchement ; corréler avec le noyau non retourné dans la seconde méthode ; retirer le padding d'un seul côté.
 **Variante** : avec un stride de 3 (égal au noyau), les tampons ne se recouvrent plus : la sortie fait **6** × 6, sa somme vaut toujours **35**, et $y_{0,2} = x_{0,0} \cdot w_{0,2} =$ **4**.
 

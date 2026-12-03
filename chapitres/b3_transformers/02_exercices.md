@@ -278,7 +278,13 @@ Hypothèses : $\mathbf{q} = (q_1, \dots, q_{d_k})$ et $\mathbf{k} = (k_1, \dots,
 
 On note $R_\varphi$ la matrice de rotation d'angle $\varphi$ de la fiche, et, pour RoPE en dimension 2 avec la fréquence $\theta$, $R_{m\theta}$ la rotation de la position $m$ : l'indice est toujours un **angle** ($R_{(n-m)\theta}$ tourne de $(n - m) \cdot \theta$ radians). Les vecteurs s'écrivent en colonne.
 
-> 🧮 **Rappel maths — produit scalaire et transposée d'un produit** — Pour deux vecteurs colonnes, $\langle \mathbf{a}, \mathbf{b} \rangle = \mathbf{a}^\top \mathbf{b}$. La transposée d'un produit inverse l'ordre : $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$, donc $(\mathbf{A}\mathbf{x})^\top = \mathbf{x}^\top \mathbf{A}^\top$. Exemple : $\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 0 & 1 \end{pmatrix}$, $\mathbf{x} = (1, 1)^\top$ : $\mathbf{A}\mathbf{x} = (3, 1)^\top$, et $\mathbf{x}^\top \mathbf{A}^\top = (1, 1) \begin{pmatrix} 1 & 0 \cr 2 & 1 \end{pmatrix} = (3, 1)$.
+> 🧮 **Rappel maths — produit scalaire et transposée d'un produit** — Pour deux vecteurs colonnes, $\langle \mathbf{a}, \mathbf{b} \rangle = \mathbf{a}^\top \mathbf{b}$. La transposée d'un produit inverse l'ordre : $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$, donc $(\mathbf{A}\mathbf{x})^\top = \mathbf{x}^\top \mathbf{A}^\top$. Exemple : avec $\mathbf{x} = (1, 1)^\top$ et
+>
+> $$\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 0 & 1 \end{pmatrix},$$
+>
+> on a $\mathbf{A}\mathbf{x} = (3, 1)^\top$, et
+>
+> $$\mathbf{x}^\top \mathbf{A}^\top = (1, 1) \begin{pmatrix} 1 & 0 \cr 2 & 1 \end{pmatrix} = (3, 1).$$
 
 Réponds dans ta copie.
 

@@ -658,7 +658,9 @@ a : $(3, 2) \times (2, 3)$ : les dimensions intérieures (2 et 2) sont égales, 
 
 <details><summary>Indice 1</summary>
 
-Pour $\begin{pmatrix} a & b \cr c & d \end{pmatrix}$ : $\det = ad - bc$, et, si $\det \neq 0$, l'inverse est $\frac{1}{\det}\begin{pmatrix} d & -b \cr -c & a \end{pmatrix}$ (on échange $a$ et $d$, on change le signe de $b$ et $c$).
+Pour une matrice $2 \times 2$, $\det = ad - bc$ et, si $\det \neq 0$, l'inverse s'obtient en échangeant $a$ et $d$ et en changeant le signe de $b$ et $c$ :
+
+$$\begin{pmatrix} a & b \cr c & d \end{pmatrix}^{-1} = \frac{1}{\det}\begin{pmatrix} d & -b \cr -c & a \end{pmatrix}.$$
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1263,7 +1265,13 @@ b et c : pense aux formes avec des matrices rectangulaires, $(m, n)$ et $(n, p)$
 </details>
 <details><summary>Indice 3</summary>
 
-Teste chaque règle à la main sur de petits exemples : un seul contre-exemple suffit à réfuter une règle. a : calcule $\mathbf{A}\mathbf{B}$ et $\mathbf{B}\mathbf{A}$ pour $\mathbf{A} = \begin{pmatrix} 1 & 1 \cr 0 & 1 \end{pmatrix}$ et $\mathbf{B} = \begin{pmatrix} 1 & 0 \cr 1 & 1 \end{pmatrix}$, puis compare. b et c : prends $\mathbf{A}$ de forme $(m, n)$ et $\mathbf{B}$ de forme $(n, p)$ ; écris la forme de $(\mathbf{A}\mathbf{B})^\top$, puis demande-toi si chaque membre de droite existe, et avec quelle forme. d : relis les propriétés du produit dans la fiche (101.4.3), et ce que 0B.30 faisait des parenthèses. e : écris l'élément $(i, j)$ de $\mathbf{A}(\mathbf{B} + \mathbf{C})$, $\sum_k A_{ik}(B_{kj} + C_{kj})$, et développe. f : écris le produit de $\begin{pmatrix} a & 0 \cr 0 & b \end{pmatrix}$ et $\begin{pmatrix} c & 0 \cr 0 & d \end{pmatrix}$ dans les deux ordres.
+Teste chaque règle à la main sur de petits exemples : un seul contre-exemple suffit à réfuter une règle. a : calcule $\mathbf{A}\mathbf{B}$ et $\mathbf{B}\mathbf{A}$, puis compare-les, pour
+
+$$\mathbf{A} = \begin{pmatrix} 1 & 1 \cr 0 & 1 \end{pmatrix} \qquad \text{et} \qquad \mathbf{B} = \begin{pmatrix} 1 & 0 \cr 1 & 1 \end{pmatrix}.$$
+
+b et c : prends $\mathbf{A}$ de forme $(m, n)$ et $\mathbf{B}$ de forme $(n, p)$ ; écris la forme de $(\mathbf{A}\mathbf{B})^\top$, puis demande-toi si chaque membre de droite existe, et avec quelle forme. d : relis les propriétés du produit dans la fiche (101.4.3), et ce que 0B.30 faisait des parenthèses. e : écris l'élément $(i, j)$ de $\mathbf{A}(\mathbf{B} + \mathbf{C})$, $\sum_k A_{ik}(B_{kj} + C_{kj})$, et développe. f : écris dans les deux ordres le produit de
+
+$$\begin{pmatrix} a & 0 \cr 0 & b \end{pmatrix} \qquad \text{et} \qquad \begin{pmatrix} c & 0 \cr 0 & d \end{pmatrix}.$$
 
 </details>
 

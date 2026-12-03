@@ -556,7 +556,15 @@ $$A^1 = \begin{pmatrix} 1 & 0 \cr 2 & 1 \end{pmatrix},\quad A^2 = \begin{pmatrix
 
 et des gradients tous égaux à 0,5 sur $A^1$ et sur $A^3$.
 
-Les poids sont les moyennes des gradients : $\alpha_1 = 0{,}5$, $\alpha_2 = -4/4 = -1$, $\alpha_3 = 0{,}5$. La somme $0{,}5 \cdot A^1 - A^2 + 0{,}5 \cdot A^3$ vaut $\begin{pmatrix} 1{,}5 & -2 \cr 0 & 1 \end{pmatrix}$ ; le ReLU met $-2$ à 0. Ta `grad_cam` (🔨 B6.18) divise ensuite chaque carte par sa plus grande valeur absolue : $\begin{pmatrix} 1 & 0 \cr 0 & 0{,}67 \end{pmatrix}$ ; une carte nulle reste nulle. Le canal 2 « vote contre » la classe : là où il s'active, la carte s'éteint.
+Les poids sont les moyennes des gradients : $\alpha_1 = 0{,}5$, $\alpha_2 = -4/4 = -1$, $\alpha_3 = 0{,}5$. La somme vaut
+
+$$0{,}5 \cdot A^1 - A^2 + 0{,}5 \cdot A^3 = \begin{pmatrix} 1{,}5 & -2 \cr 0 & 1 \end{pmatrix}.$$
+
+Le ReLU met $-2$ à 0. Ta `grad_cam` (🔨 B6.18) divise ensuite chaque carte par sa plus grande valeur absolue :
+
+$$\begin{pmatrix} 1 & 0 \cr 0 & 0{,}67 \end{pmatrix}.$$
+
+Une carte nulle reste nulle. Le canal 2 « vote contre » la classe : là où il s'active, la carte s'éteint.
 
 ![Les trois cartes de 2 × 2 avec leurs poids 0,5, −1 et 0,5, leur somme pondérée, la carte après ReLU et normalisation, puis agrandie en 8 × 8](figures/gradcam.png)
 

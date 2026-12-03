@@ -122,7 +122,7 @@ $n$ = nombre d'exemples, $r_i = y_i - \hat y_i$, « moyenne » = moyenne de la l
 | transposée | $(\mathbf{A}^\top)_ {ij} = A_{ji}$ ; forme $(m, n) \to (n, m)$ | `A.T` |
 | produit matriciel | $(\mathbf{A}\mathbf{B})_ {ij} = \sum_k A_{ik} B_{kj}$ ; formes $(m, n) \times (n, p) \to (m, p)$ ; coût $m \cdot n \cdot p$ multiplications | `A @ B` |
 | propriétés | $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$ ; $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$ ; en général $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$ ; $\mathbf{A}\mathbf{I} = \mathbf{I}\mathbf{A} = \mathbf{A}$ | `np.eye(n)` |
-| inverse $2 \times 2$ | $\begin{pmatrix} a & b \cr c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \cr -c & a \end{pmatrix}$ si $ad - bc \neq 0$ | `np.linalg.inv(M)` ; système : `np.linalg.solve(M, y)` |
+| inverse $2 \times 2$ | la matrice de lignes $(a, b)$ et $(c, d)$ a pour inverse $\frac{1}{ad - bc}$ fois la matrice de lignes $(d, -b)$ et $(-c, a)$, si $ad - bc \neq 0$ | `np.linalg.inv(M)` ; système : `np.linalg.solve(M, y)` |
 
 **Dérivées et gradient (101.5, 101.6)**
 

@@ -1762,8 +1762,8 @@ wb.record("12.22c", angle_22, decimals=2,
           mistakes={"c'est l'angle de l'axe principal du nuage brut : standardise d'abord": raw_angle_22,
                     "c'est l'angle de la direction de plus petite variance : np.linalg.eigh range les valeurs propres par ordre croissant": 135.0})''',
        note="Après une standardisation, les deux features ont la même variance : l'axe horizontal garde exactement "
-            "la moitié de la variance totale (a : 0,5). La matrice de covariance s'écrit alors "
-            "$\\begin{pmatrix} 1 & r \\cr r & 1 \\end{pmatrix}$ ($r$ la corrélation), dont les vecteurs propres sont "
+            "la moitié de la variance totale (a : 0,5). La matrice de covariance s'écrit alors, avec $r$ la "
+            "corrélation,\n\n$$\\begin{pmatrix} 1 & r \\cr r & 1 \\end{pmatrix}.$$\n\nSes vecteurs propres sont "
             "toujours $(1, 1)/\\sqrt{2}$ et $(1, -1)/\\sqrt{2}$, de valeurs propres $1 + r$ et $1 - r$ : l'axe "
             "principal est à 45° pour toute corrélation positive (c), à 135° pour une corrélation négative, et il "
             "garde la part $(1 + r)/2$ (b : environ 0,90, avec $r \\approx 0{,}80$). En dimension 2, une PCA de "

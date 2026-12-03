@@ -300,7 +300,7 @@ Moyenne : somme des 9 salaires divisée par 9. Médiane : la 5ᵉ valeur de la l
 </details>
 <details><summary>Indice 3</summary>
 
-a) La somme des neuf salaires vaut 31 700 €, donc la moyenne vaut $\frac{31\ 700}{9} \approx 3 \times 522{,}2$, soit 3 522 €. Pour les autres : b) et c) trie d'abord les neuf salaires ; la médiane est la 5ᵉ valeur de la liste triée, le mode la seule valeur qui y figure deux fois ; d) compare chaque salaire à la moyenne de a ; e) avec 30 000 € au lieu de 12 000 €, la somme augmente de 18 000 € : divise la nouvelle somme par 9 ; f) dans la liste triée, le salaire de la directrice change-t-il de place ?
+a) La somme des neuf salaires vaut 31 700 €, donc la moyenne vaut $\frac{31\ 700}{9} \approx 3\ 522{,}2$, soit 3 522 €. Pour les autres : b) et c) trie d'abord les neuf salaires ; la médiane est la 5ᵉ valeur de la liste triée, le mode la seule valeur qui y figure deux fois ; d) compare chaque salaire à la moyenne de a ; e) avec 30 000 € au lieu de 12 000 €, la somme augmente de 18 000 € : divise la nouvelle somme par 9 ; f) dans la liste triée, le salaire de la directrice change-t-il de place ?
 
 </details>
 

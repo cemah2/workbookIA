@@ -79,7 +79,9 @@ a) **5**. b) **7** : chaque convolution 3 × 3 de stride 1 ajoute 2 pixels au c�
 $$F F^\top = \begin{pmatrix} 6 & 3 & 12 \cr 3 & 11 & 6 \cr 12 & 6 & 24 \end{pmatrix}, \qquad G = \frac{1}{12} F F^\top = \begin{pmatrix} 0{,}5 & 0{,}25 & 1 \cr 0{,}25 & 0{,}917 & 0{,}5 \cr 1 & 0{,}5 & 2 \end{pmatrix}$$
 **Démarche** : a) $(1, 0, 2, 1) \cdot (0, 3, 1, 1) = 0 + 0 + 2 + 1$. b) $0 + 9 + 1 + 1$. c) $\frac{(1, 0, 2, 1) \cdot (2, 0, 4, 2)}{12} = \frac{12}{12}$. d) $\frac{11}{12}$. e) La somme des neuf coefficients de $G$ : $\frac{83}{12}$. f) $\frac{3}{\sqrt{6 \times 11}} = \frac{3}{8{,}124}$ (la normalisation se simplifie). g) Retourner chaque carte de gauche à droite permute les positions de la même façon pour les trois filtres. Dans ta copie : la similarité cosinus des filtres 1 et 3 vaut **1**, car la ligne 3 vaut exactement 2 fois la ligne 1 : les deux filtres s'allument aux mêmes endroits, dans les mêmes proportions. Les coefficients dépassent 10 parce que la matrice n'est pas normalisée : la somme porte sur les 64 cases de deux cartes de 8 × 8, et même des produits petits finissent par faire beaucoup.
 **Erreurs fréquentes** : normaliser par $HW = 4$ au lieu de $CHW = 12$ (ou ne pas normaliser) ; faire la somme d'une ligne au lieu de la somme de ses carrés pour un coefficient diagonal ; oublier, dans e), que chaque coefficient hors diagonale apparaît deux fois.
-**Variante** : avec deux filtres, $F = \begin{pmatrix} 2 & 0 & 1 & 1 \cr 1 & 1 & 0 & 2 \end{pmatrix}$, on trouve $F F^\top = \begin{pmatrix} 6 & 4 \cr 4 & 6 \end{pmatrix}$, $G = \begin{pmatrix} 0{,}75 & 0{,}5 \cr 0{,}5 & 0{,}75 \end{pmatrix}$ (division par 8), et une similarité cosinus de $\frac{4}{6} \approx 0{,}667$.
+**Variante** : avec deux filtres, on trouve (division par 8 pour $G$) une similarité cosinus de $\frac{4}{6} \approx 0{,}667$ :
+
+$$F = \begin{pmatrix} 2 & 0 & 1 & 1 \cr 1 & 1 & 0 & 2 \end{pmatrix}, \qquad F F^\top = \begin{pmatrix} 6 & 4 \cr 4 & 6 \end{pmatrix}, \qquad G = \begin{pmatrix} 0{,}75 & 0{,}5 \cr 0{,}5 & 0{,}75 \end{pmatrix}.$$
 
 ### Ex 28.3 — Mélanger les positions ne change pas la matrice de Gram ∂
 **Réponse** : la matrice de Gram ne voit que des sommes sur les positions ; elle est invariante par toute permutation des positions commune à tous les canaux (et même par toute transformation orthogonale de l'espace des positions), mais pas par une permutation d'un seul canal ; sa diagonale vaut $\frac{1}{C}(\mu_i^2 + \sigma_i^2)$.
@@ -87,7 +89,15 @@ $$F F^\top = \begin{pmatrix} 6 & 3 & 12 \cr 3 & 11 & 6 \cr 12 & 6 & 24 \end{pmat
 1. La colonne $k$ de $FP$ vaut $\sum_m F_{:, m} P_{mk}$ ; comme la colonne $k$ de $P$ a un seul 1, en ligne $\pi(k)$, c'est la colonne $\pi(k)$ de $F$ : $FP$ réordonne les colonnes de $F$, donc les positions. $(PP^\top)_ {ij} = \sum_k P_{ik} P_{jk}$ : pour $i = j$, la ligne $i$ a un seul 1, d'où 1 ; pour $i \ne j$, les 1 des lignes $i$ et $j$ sont dans des colonnes différentes (une colonne n'a qu'un 1), d'où 0. Donc $PP^\top = I$.
 2. $G(FP) = \frac{1}{CN} (FP)(FP)^\top = \frac{1}{CN} F P P^\top F^\top = \frac{1}{CN} F F^\top = G(F)$, avec $(AB)^\top = B^\top A^\top$.
 3. Oui : le calcul du point 2 n'utilise que $QQ^\top = I$. Mais une matrice orthogonale quelconque **mélange** les valeurs (une rotation de l'espace des positions) : les nouvelles « activations » peuvent devenir négatives, ce qu'aucune ReLU ne produit. La matrice de Gram ne fait pas la différence : elle ne voit que les produits scalaires entre lignes.
-4. $F = \begin{pmatrix} 1 & 0 \cr 1 & 0 \end{pmatrix}$ : les deux filtres s'allument à la première position, $F F^\top = \begin{pmatrix} 1 & 1 \cr 1 & 1 \end{pmatrix}$. En permutant le seul canal 2, $F' = \begin{pmatrix} 1 & 0 \cr 0 & 1 \end{pmatrix}$ et $F' F'^\top = I$ : le coefficient croisé passe de 1 à 0. Les co-activations dépendent de l'**alignement** des canaux, que la loss de style impose.
+4. Les deux filtres s'allument à la première position :
+
+   $$F = \begin{pmatrix} 1 & 0 \cr 1 & 0 \end{pmatrix}, \qquad F F^\top = \begin{pmatrix} 1 & 1 \cr 1 & 1 \end{pmatrix}.$$
+
+   En permutant le seul canal 2 :
+
+   $$F' = \begin{pmatrix} 1 & 0 \cr 0 & 1 \end{pmatrix}, \qquad F' F'^\top = I.$$
+
+   Le coefficient croisé passe de 1 à 0. Les co-activations dépendent de l'**alignement** des canaux, que la loss de style impose.
 5. $C \cdot G_{ii} = \frac{1}{N}\sum_k F_{ik}^2$, la moyenne des carrés, qui vaut $\mu_i^2 + \sigma_i^2$ (la variance est la moyenne des carrés moins le carré de la moyenne, ch. 2). La matrice $G$ seule ne donne pas $\mu_i$ : le canal constant $(1, 1)$ ($\mu = 1$, $\sigma = 0$) et le canal $(0, \sqrt{2})$ ($\mu = \sigma = \frac{\sqrt{2}}{2}$) ont la même moyenne des carrés, 1. (Une matrice de Gram « centrée », calculée après avoir retranché les moyennes, donnerait les covariances ; AdaIN aligne directement $\mu_i$ et $\sigma_i$, 🔬 28.25.)
 6. La loss de style impose des **statistiques d'ordre 2** des features : l'énergie de chaque filtre et leurs co-activations, moyennées sur toute l'image. Elle laisse libre la **disposition** : les touches de *La Nuit étoilée* peuvent se placer n'importe où, c'est la loss de contenu qui les organise selon la photo. Les tables à trois filtres, $T_{ijl} = \frac{1}{N}\sum_k F_{ik} F_{jk} F_{lk}$, sont des statistiques d'ordre 3, elles aussi invariantes par permutation des positions (même raisonnement : une somme sur $k$) ; elles captureraient des asymétries que l'ordre 2 ignore, pour un coût en $C^3$.
 **Erreurs fréquentes** : écrire $(FP)^\top = F^\top P^\top$ (l'ordre s'inverse) ; croire que la matrice de Gram est invariante par toute transformation des cartes (une permutation d'un seul canal la change) ; confondre $G_{ii}$ et la variance.
@@ -95,21 +105,39 @@ $$F F^\top = \begin{pmatrix} 6 & 3 & 12 \cr 3 & 11 & 6 \cr 12 & 6 & 24 \end{pmat
 
 ### Ex 28.4 — Losses de contenu, de style et de variation totale sur un mini-exemple ✏️
 **Réponse** : a) **5** ; b) **1,25** ; c) **0,5** ; d) **0,75** ; e) **14** ; f) **0,8764** ; g) **12**.
-**Démarche** : a) Écarts $(0, 2, -1, 0)$, carrés $0 + 4 + 1 + 0$. b) $5 / 4$. c) $F(\mathbf{x}) F(\mathbf{x})^\top = \begin{pmatrix} 2 & 2 \cr 2 & 4 \end{pmatrix}$, divisé par $CHW = 2 \times 2 = 4$ : $G(\mathbf{x}) = \begin{pmatrix} 0{,}5 & 0{,}5 \cr 0{,}5 & 1 \end{pmatrix}$. d) $G(\mathbf{s}) = \frac{1}{4}\begin{pmatrix} 4 & 0 \cr 0 & 4 \end{pmatrix} = I$ ; l'écart $\begin{pmatrix} -0{,}5 & 0{,}5 \cr 0{,}5 & 0 \end{pmatrix}$ a pour carré de norme $0{,}25 \times 3 = 0{,}75$. e) Écarts verticaux $(1, 0, 1)$ puis $(-1, 0, 2)$ : carrés $1 + 0 + 1 + 1 + 0 + 4 = 7$ ; horizontaux $(1, -1)$, $(0, 0)$, $(1, 2)$ : $1 + 1 + 0 + 0 + 1 + 4 = 7$ ; total 14 (avec des valeurs absolues, on trouverait 10 : l'écart de 2 fait la différence). f) $0{,}025 \times 5 + 0{,}75 + 10^{-4} \times 14 = 0{,}125 + 0{,}75 + 0{,}0014$. g) Sans la division par 4, l'écart est 4 fois plus grand, son carré 16 fois : $16 \times 0{,}75 = 12$. Dans ta copie : le **style** domine (0,75 sur 0,876, 86 %), alors même que l'écart de contenu (5) est bien plus grand que celui du style ; c'est le rôle de $\alpha$ et $\beta$. Pour une couche de 512 canaux de 28 × 28, $CHW = 401\ 408$ : oublier la normalisation multiplie la loss de style par $401\ 408^2 \approx 1{,}6 \times 10^{11}$, et le réglage $\alpha = 0{,}025$, $\beta = 1$ revient à ignorer complètement le contenu.
+**Démarche** : a) Écarts $(0, 2, -1, 0)$, carrés $0 + 4 + 1 + 0$. b) $5 / 4$. c) Le produit, puis sa division par $CHW = 2 \times 2 = 4$ :
+
+$$F(\mathbf{x}) F(\mathbf{x})^\top = \begin{pmatrix} 2 & 2 \cr 2 & 4 \end{pmatrix}, \qquad G(\mathbf{x}) = \begin{pmatrix} 0{,}5 & 0{,}5 \cr 0{,}5 & 1 \end{pmatrix}.$$
+
+d) La cible et l'écart :
+
+$$G(\mathbf{s}) = \frac{1}{4}\begin{pmatrix} 4 & 0 \cr 0 & 4 \end{pmatrix} = I, \qquad G(\mathbf{x}) - G(\mathbf{s}) = \begin{pmatrix} -0{,}5 & 0{,}5 \cr 0{,}5 & 0 \end{pmatrix}.$$
+
+Le carré de la norme de l'écart vaut $0{,}25 \times 3 = 0{,}75$. e) Écarts verticaux $(1, 0, 1)$ puis $(-1, 0, 2)$ : carrés $1 + 0 + 1 + 1 + 0 + 4 = 7$ ; horizontaux $(1, -1)$, $(0, 0)$, $(1, 2)$ : $1 + 1 + 0 + 0 + 1 + 4 = 7$ ; total 14 (avec des valeurs absolues, on trouverait 10 : l'écart de 2 fait la différence). f) $0{,}025 \times 5 + 0{,}75 + 10^{-4} \times 14 = 0{,}125 + 0{,}75 + 0{,}0014$. g) Sans la division par 4, l'écart est 4 fois plus grand, son carré 16 fois : $16 \times 0{,}75 = 12$. Dans ta copie : le **style** domine (0,75 sur 0,876, 86 %), alors même que l'écart de contenu (5) est bien plus grand que celui du style ; c'est le rôle de $\alpha$ et $\beta$. Pour une couche de 512 canaux de 28 × 28, $CHW = 401\ 408$ : oublier la normalisation multiplie la loss de style par $401\ 408^2 \approx 1{,}6 \times 10^{11}$, et le réglage $\alpha = 0{,}025$, $\beta = 1$ revient à ignorer complètement le contenu.
 **Erreurs fréquentes** : additionner les écarts sans les élever au carré ; oublier une direction dans la variation totale ; prendre la racine de la somme (la norme, au lieu de son carré) ; normaliser la matrice de Gram de la référence et pas celle de l'image générée.
-**Variante** : avec $F(\mathbf{x}) = (0, 1, 1, 1)$ pour le contenu, $L_c = 1 + 0 + 1 + 0 = 2$ (et `F.mse_loss` vaut 0,5) ; avec $F(\mathbf{x}) = \begin{pmatrix} 1 & 0 \cr 1 & 1 \end{pmatrix}$ pour le style, $G(\mathbf{x}) = \begin{pmatrix} 0{,}25 & 0{,}25 \cr 0{,}25 & 0{,}5 \end{pmatrix}$ et $L_s = 0{,}5625 + 2 \times 0{,}0625 + 0{,}25 = 0{,}9375$.
+**Variante** : avec $F(\mathbf{x}) = (0, 1, 1, 1)$ pour le contenu, $L_c = 1 + 0 + 1 + 0 = 2$ (et `F.mse_loss` vaut 0,5) ; pour le style :
+
+$$F(\mathbf{x}) = \begin{pmatrix} 1 & 0 \cr 1 & 1 \end{pmatrix}, \qquad G(\mathbf{x}) = \begin{pmatrix} 0{,}25 & 0{,}25 \cr 0{,}25 & 0{,}5 \end{pmatrix},$$
+
+d'où $L_s = 0{,}5625 + 2 \times 0{,}0625 + 0{,}25 = 0{,}9375$.
 
 ### Ex 28.5 — Le gradient de la loss de style ∂
-**Réponse** : $\frac{\partial}{\partial F} \lVert F F^\top - S \rVert_F^2 = 4 \cdot (F F^\top - S) \cdot F$ ; avec la normalisation, $\frac{\partial L_s}{\partial F} = \frac{4}{N'}\bigl(G(\mathbf{x}) - G(\mathbf{s})\bigr) F$ ; sur l'Ex 28.4, $\begin{pmatrix} -0{,}5 & 0{,}5 \cr 0{,}5 & 0{,}5 \end{pmatrix}$.
+**Réponse** : $\frac{\partial}{\partial F} \lVert F F^\top - S \rVert_F^2 = 4 \cdot (F F^\top - S) \cdot F$ ; avec la normalisation, $\frac{\partial L_s}{\partial F} = \frac{4}{N'}\bigl(G(\mathbf{x}) - G(\mathbf{s})\bigr) F$ ; sur l'Ex 28.4 :
+
+$$\begin{pmatrix} -0{,}5 & 0{,}5 \cr 0{,}5 & 0{,}5 \end{pmatrix}.$$
 **Démarche** :
 1. $\frac{\partial F_{ik}}{\partial F_{ab}} = \delta_{ia}\delta_{kb}$, donc $\frac{\partial}{\partial F_{ab}} \sum_k F_{ik} F_{jk} = \sum_k (\delta_{ia}\delta_{kb} F_{jk} + F_{ik}\delta_{ja}\delta_{kb}) = \delta_{ia} F_{jb} + \delta_{ja} F_{ib}$.
 2. $E = \sum_{i,j} D_{ij}^2$ donne $\frac{\partial E}{\partial F_{ab}} = \sum_{i,j} 2 D_{ij} \cdot (\delta_{ia} F_{jb} + \delta_{ja} F_{ib}) = 2 \sum_j D_{aj} F_{jb} + 2 \sum_i D_{ia} F_{ib} = 2(DF)_ {ab} + 2(D^\top F)_ {ab}$. $F F^\top$ est symétrique ; si $S$ l'est aussi, $D^\top = D$, et l'on obtient $4(DF)_ {ab}$. C'est le seul endroit où la symétrie de $S$ sert (une matrice de Gram cible l'est toujours).
 3. $L_s = \bigl\lVert \frac{1}{N'} F F^\top - G(\mathbf{s}) \bigr\rVert_F^2 = \frac{1}{N'^2} \bigl\lVert F F^\top - N' G(\mathbf{s}) \bigr\rVert_F^2$, donc $\frac{\partial L_s}{\partial F} = \frac{4}{N'^2}\bigl(F F^\top - N' G(\mathbf{s})\bigr) F = \frac{4}{N'}\bigl(G(\mathbf{x}) - G(\mathbf{s})\bigr) F$.
-4. $N' = 4$ : $\frac{4}{4} \begin{pmatrix} -0{,}5 & 0{,}5 \cr 0{,}5 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \cr 0 & 2 \end{pmatrix} = \begin{pmatrix} -0{,}5 & 0{,}5 \cr 0{,}5 & 0{,}5 \end{pmatrix}$ (autograd donne la même matrice).
+4. Avec $N' = 4$ (autograd donne la même matrice) :
+
+   $$\frac{4}{4} \begin{pmatrix} -0{,}5 & 0{,}5 \cr 0{,}5 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \cr 0 & 2 \end{pmatrix} = \begin{pmatrix} -0{,}5 & 0{,}5 \cr 0{,}5 & 0{,}5 \end{pmatrix}.$$
 5. Si $F = 0$, le gradient est nul : la loss de style ne peut rien faire naître d'une couche entièrement éteinte. Derrière une ReLU, une activation nulle vient d'une pré-activation négative ou nulle, où la dérivée de la ReLU vaut 0 : le gradient de ce neurone ne redescend pas vers les pixels. Une image uniforme donne des cartes constantes, et les détecteurs de bords et de textures, qui répondent à des variations, y restent éteints ou presque ; un bruit, ou la photo de contenu, allume dès le départ beaucoup de filtres, avec des valeurs variées. (La loss de contenu, elle, garde un gradient : l'argument porte sur le style.)
 6. Par la règle de la chaîne à travers le réseau gelé : $\frac{\partial L_s}{\partial \mathbf{x}} = \sum_\ell \bigl(\frac{\partial F^\ell}{\partial \mathbf{x}}\bigr)^\top \frac{\partial L_s}{\partial F^\ell}$, que la rétropropagation calcule couche par couche ; dans le notebook, c'est `loss.backward()` qui le fait, et le résultat arrive dans `x.grad`.
 **Erreurs fréquentes** : oublier l'un des deux termes de la dérivée du produit (on trouve $2DF$ au lieu de $4DF$) ; oublier le facteur $\frac{1}{N'}$ qui sort de la normalisation (le gradient est alors $N'$ fois trop grand) ; confondre $DF$ et $FD$ (les tailles ne collent pas : $D$ est $C \times C$, $F$ est $C \times N$).
-**Variante** : avec $F(\mathbf{x}) = \begin{pmatrix} 1 & 0 \cr 1 & 1 \end{pmatrix}$ et la même cible $G(\mathbf{s}) = I$, $D = \begin{pmatrix} -0{,}75 & 0{,}25 \cr 0{,}25 & -0{,}5 \end{pmatrix}$ et le gradient vaut $DF = \begin{pmatrix} -0{,}5 & 0{,}25 \cr -0{,}25 & -0{,}5 \end{pmatrix}$.
+**Variante** : avec la même cible $G(\mathbf{s}) = I$, l'écart $D$ et le gradient $DF$ valent
+
+$$F(\mathbf{x}) = \begin{pmatrix} 1 & 0 \cr 1 & 1 \end{pmatrix}, \qquad D = \begin{pmatrix} -0{,}75 & 0{,}25 \cr 0{,}25 & -0{,}5 \end{pmatrix}, \qquad DF = \begin{pmatrix} -0{,}5 & 0{,}25 \cr -0{,}25 & -0{,}5 \end{pmatrix}.$$
 
 ### Ex 28.6 — Combien coûte un transfert de style sur CPU ? 🧮
 **Réponse** : environ **4,6 minutes** pour 300 pas de VGG16 à 224 × 224, **24 minutes** à 512 × 512, **1 seconde** de calcul pur pour 150 pas de SqueezeNet à 128 × 128 ; les convolutions de VGG16 n'utilisent que **11 %** de ses poids.
@@ -243,7 +271,9 @@ Les solutions complètes, exécutées, sont dans `05_solutions.ipynb`. Les chiff
 **Réponse** : trois vérifications contre `np.einsum` et `np.diff`, et un gradient qui traverse `gram_matrix_18`.
 **Démarche** : `A.shape[-3:]` donne `C, H, W` avec ou sans axe de batch ; `flat @ flat.transpose(-1, -2)` multiplie les deux derniers axes, image par image ; la division par $CHW$ est celle de la fiche. La variation totale additionne les carrés des différences de tranches décalées d'un pixel.
 **Erreurs fréquentes** : `flat.T` sur un batch (la transposée inverse **tous** les axes) ; diviser par $HW$ ou par $C^2$ ; passer par NumPy (plus de gradient) ; oublier une direction dans la variation totale.
-**Variante** : `torch.einsum("...chw,...dhw->...cd", A, A) / (C * H * W)` donne la même matrice en une ligne ; pour $F = \begin{pmatrix} 2 & 0 & 1 & 1 \cr 1 & 1 & 0 & 2 \end{pmatrix}$ rangé en `(2, 2, 2)`, on trouve $\begin{pmatrix} 0{,}75 & 0{,}5 \cr 0{,}5 & 0{,}75 \end{pmatrix}$.
+**Variante** : `torch.einsum("...chw,...dhw->...cd", A, A) / (C * H * W)` donne la même matrice en une ligne ; pour la matrice $F$ ci-dessous, rangée en `(2, 2, 2)`, on trouve $G$ :
+
+$$F = \begin{pmatrix} 2 & 0 & 1 & 1 \cr 1 & 1 & 0 & 2 \end{pmatrix}, \qquad G = \begin{pmatrix} 0{,}75 & 0{,}5 \cr 0{,}5 & 0{,}75 \end{pmatrix}.$$
 
 ### Ex 28.19 — Prédire une reconstruction depuis le bruit : contenu profond seul, style seul 🔮
 **Réponse** : a) **C** (le rapport vaut 34 à 36 selon la graine) ; b) **Vrai** (corrélations de −0,01 à −0,04).

@@ -795,7 +795,11 @@ avec un **rang** $r$ petit (de 4 à 64) devant $d$ et $k$. Dans la passe avant, 
 <details>
 <summary>📚 Pour aller plus loin — le rang d'une matrice, la vérification en NumPy, rsLoRA (≈ 2 min)</summary>
 
-**Le rang.** Le **rang** d'une matrice est le nombre de directions **indépendantes** parmi ses colonnes : le plus grand nombre de colonnes que l'on peut choisir sans qu'aucune soit une combinaison des autres. Une colonne $\mathbf{u}$ multipliée par une ligne $\mathbf{v}^\top$ donne une matrice de **rang 1** : $\begin{pmatrix} 1 \cr 2 \cr 3 \end{pmatrix}\begin{pmatrix} 2 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 & 1 \cr 4 & 0 & 2 \cr 6 & 0 & 3 \end{pmatrix}$, 9 nombres, mais 6 suffisent à les écrire. Le produit $\mathbf{B}\mathbf{A}$ d'une matrice $d \times r$ par une matrice $r \times k$ est de rang **au plus** $r$ (∂ B4.6) et s'écrit avec $r(d + k)$ nombres au lieu de $dk$ : c'est une **factorisation** de rang faible. `np.linalg.matrix_rank` calcule un rang.
+**Le rang.** Le **rang** d'une matrice est le nombre de directions **indépendantes** parmi ses colonnes : le plus grand nombre de colonnes que l'on peut choisir sans qu'aucune soit une combinaison des autres. Une colonne $\mathbf{u}$ multipliée par une ligne $\mathbf{v}^\top$ donne une matrice de **rang 1** :
+
+$$\begin{pmatrix} 1 \cr 2 \cr 3 \end{pmatrix}\begin{pmatrix} 2 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 & 1 \cr 4 & 0 & 2 \cr 6 & 0 & 3 \end{pmatrix}.$$
+
+Cela fait 9 nombres, mais 6 suffisent à les écrire. Le produit $\mathbf{B}\mathbf{A}$ d'une matrice $d \times r$ par une matrice $r \times k$ est de rang **au plus** $r$ (∂ B4.6) et s'écrit avec $r(d + k)$ nombres au lieu de $dk$ : c'est une **factorisation** de rang faible. `np.linalg.matrix_rank` calcule un rang.
 
 **La branche et la matrice fusionnée** donnent la même sortie :
 

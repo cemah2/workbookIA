@@ -66,7 +66,7 @@
 ## ✏️ ∂ Papier-crayon
 
 ### Ex 2.1 — Moyenne, médiane et mode d'une liste de salaires ✏️
-a) $\frac{31\ 700}{9} \approx 3 \times 522{,}2$, soit **3 522 €** · b) **2 400 €** · c) **2 100 €** · d) **8** · e) $\frac{49\ 700}{9} \approx 5 \times 522{,}2$, soit **5 522 €** · f) **2 400 €**.
+a) $\frac{31\ 700}{9} \approx 3\ 522{,}2$, soit **3 522 €** · b) **2 400 €** · c) **2 100 €** · d) **8** · e) $\frac{49\ 700}{9} \approx 5\ 522{,}2$, soit **5 522 €** · f) **2 400 €**.
 **Pourquoi** : triés, les salaires sont 1 900 ; 2 100 ; 2 100 ; 2 300 ; **2 400** ; 2 600 ; 2 800 ; 3 500 ; 12 000. La médiane est la 5ᵉ valeur. Le salaire de la directrice pèse à lui seul 38 % de la somme : il tire la moyenne si haut que 8 salariés sur 9 gagnent moins que « le salaire moyen ». Quand il passe à 30 000 €, la somme augmente de 18 000 €, la moyenne de 2 000 €, mais la médiane ne bouge pas : 30 000 € reste la plus grande valeur, à la même place.
 g) Réponse modèle : « En général, on gagne autour de 2 400 € (la médiane) ; la plupart des salaires sont entre 2 100 et 2 800 €. » Donner la moyenne (3 522 €) serait trompeur : elle ne correspond au salaire de presque personne.
 **Erreurs fréquentes** : prendre la valeur du milieu de la liste **non triée** (2 800 €) ; diviser par 10 ; oublier de recalculer la moyenne en e.
@@ -88,7 +88,7 @@ f) Réponse modèle : une nageoire de 210 mm est à plus de 3 écarts-types au-d
 **Variante** : toujours avec la seule règle 68-95-99,7, quelle proportion des Adélie a une nageoire entre 183,5 et 203 mm ? (De $\mu - \sigma$ à $\mu$, la moitié de 68 %, soit 34 % ; de $\mu$ à $\mu + 2\sigma$, la moitié de 95 %, soit 47,5 % ; en tout 81,5 %, environ 123 des 151 Adélie.)
 
 ### Ex 2.4 — Variance : diviser par N ou par N − 1 ? ✏️
-a) **6** · b) **30** · c) $\frac{30}{5} =$ **6** · d) $\frac{30}{4} =$ **7,5** · e) $\sqrt{6} \approx$ **2,449** · f) $\sqrt{7{,}5} \approx$ **2,739** · g) $\frac{16 + 49 + 36 + 9 + 100}{5} =$ **42**, et $42 - 6^2 = 6$ : on retrouve c · h) **6** · i) $\sqrt{6} \times 1\ 000 \approx 2 \times 449{,}49$, soit **2 449,5** ms (pars de $\sqrt{6}$ : l'arrondi 2,449 de e donnerait 2 449,0).
+a) **6** · b) **30** · c) $\frac{30}{5} =$ **6** · d) $\frac{30}{4} =$ **7,5** · e) $\sqrt{6} \approx$ **2,449** · f) $\sqrt{7{,}5} \approx$ **2,739** · g) $\frac{16 + 49 + 36 + 9 + 100}{5} =$ **42**, et $42 - 6^2 = 6$ : on retrouve c · h) **6** · i) $\sqrt{6} \times 1\ 000 \approx 2\ 449{,}49$, soit **2 449,5** ms (pars de $\sqrt{6}$ : l'arrondi 2,449 de e donnerait 2 449,0).
 **Pourquoi** : les écarts à la moyenne sont −2, 1, 0, −3, 4 (leur somme vaut toujours 0, d'où le carré). Ajouter 100 à chaque valeur ajoute aussi 100 à la moyenne : les écarts, donc la variance, ne changent pas. Multiplier par 1 000 multiplie les écarts par 1 000, la variance par $1\ 000^2$ et l'écart-type par 1 000 : $\mathrm{Var}(aX + b) = a^2\ \mathrm{Var}(X)$ (0B).
 j) Réponse modèle : ddof = 1. On estime la dispersion de **tous** les chargements (la population) à partir de 5 mesures (un échantillon) ; les écarts sont mesurés autour de la moyenne de l'échantillon, trop proche de ces 5 valeurs, et diviser par $n$ sous-estime la variance. Avec seulement 5 mesures, l'écart entre les deux vaut 25 % ; avec 1 000 mesures, il serait négligeable.
 **Erreurs fréquentes** : oublier le carré (la somme des écarts vaut 0) ; confondre variance et écart-type ; en i, multiplier l'écart-type par $1\ 000^2$.

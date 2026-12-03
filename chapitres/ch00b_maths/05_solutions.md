@@ -459,31 +459,35 @@ C'est l'identité remarquable $(a - b)^2 = a^2 + b^2 - 2ab$, version vecteurs.
 |---|---|---|---|
 | a | forme de $\mathbf{A}\mathbf{B}$ | **(3, 3)** | $(3, 2) \times (2, 3)$ |
 | b | forme de $\mathbf{B}\mathbf{A}$ | **(2, 2)** | $(2, 3) \times (3, 2)$ |
-| c | $\mathbf{B}\mathbf{A}$ | $\begin{pmatrix} 2 & 3 \cr 13 & 7 \end{pmatrix}$ | voir le détail ci-dessous |
+| c | $\mathbf{B}\mathbf{A}$ | lignes $(2, 3)$ et $(13, 7)$ | voir le détail ci-dessous |
 | d | $(\mathbf{A}\mathbf{B})_ {11}$ | **4** | $(1, 2) \cdot (2, 1)$ |
 | e | $(\mathbf{A}\mathbf{B})_ {32}$ | **2** | ligne 3 de $\mathbf{A}$, colonne 2 de $\mathbf{B}$ : $(3, 1) \cdot (1, -1)$ |
 | f | $\mathbf{C}\mathbf{A}$ défini ? | **False** | $(2, 2) \times (3, 2)$ : $2 \neq 3$ |
-| g | $\mathbf{A}\mathbf{C}$ | $\begin{pmatrix} 5 & 1 \cr -2 & 0 \cr 5 & 3 \end{pmatrix}$ | $(1, 2) \cdot (1, 2) = 5$, $(1, 2) \cdot (1, 0) = 1$, etc. |
+| g | $\mathbf{A}\mathbf{C}$ | lignes $(5, 1)$, $(-2, 0)$ et $(5, 3)$ | $(1, 2) \cdot (1, 2) = 5$, $(1, 2) \cdot (1, 0) = 1$, etc. |
 | h | multiplications pour $\mathbf{A}\mathbf{B}$ | **18** | 9 éléments × 2 multiplications ($m \cdot n \cdot p = 3 \times 2 \times 3$) |
 
 **Détail de c** : $(2, 1, 0) \cdot (1, 0, 3) = 2$ ; $(2, 1, 0) \cdot (2, -1, 1) = 3$ ; $(1, -1, 4) \cdot (1, 0, 3) = 13$ ; $(1, -1, 4) \cdot (2, -1, 1) = 7$.
 **À retenir** : $\mathbf{A}\mathbf{B}$ est $3 \times 3$ et $\mathbf{B}\mathbf{A}$ est $2 \times 2$ : même quand les deux produits existent, ils n'ont pas la même forme. Le produit matriciel n'est **pas commutatif** (0B.44).
 **Erreurs fréquentes** : (3, 3) en b (garder les dimensions intérieures) ; −4 en e (lire la ligne 2 et la colonne 3 au lieu de la ligne 3 et la colonne 2) ; 9 en h (compter les éléments au lieu des multiplications).
-**Variante** : calcule $\mathbf{C}^2 = \mathbf{C}\mathbf{C}$. Existe-t-il $\mathbf{A}^2$ ? ($\mathbf{C}^2 = \begin{pmatrix} 3 & 1 \cr 2 & 2 \end{pmatrix}$ ; $\mathbf{A}^2$ n'existe pas, car $(3, 2) \times (3, 2)$ ne s'emboîte pas : seule une matrice carrée a un carré.)
+**Variante** : calcule $\mathbf{C}^2 = \mathbf{C}\mathbf{C}$. Existe-t-il $\mathbf{A}^2$ ? ($\mathbf{C}^2$ a pour lignes $(3, 1)$ et $(2, 2)$ ; $\mathbf{A}^2$ n'existe pas, car $(3, 2) \times (3, 2)$ ne s'emboîte pas : seule une matrice carrée a un carré.)
 
 ### Ex 0B.21 — Identité, inverse 2 × 2 et système de deux équations ✏️
 
 | | Question | Réponse | Pourquoi |
 |---|---|---|---|
 | a | $\det \mathbf{M}$ | **2** | $3 \times 2 - 1 \times 4$ |
-| b | $\mathbf{M}^{-1}$ | $\begin{pmatrix} 1 & -0{,}5 \cr -2 & 1{,}5 \end{pmatrix}$ | $\frac{1}{2}\begin{pmatrix} 2 & -1 \cr -4 & 3 \end{pmatrix}$ |
+| b | $\mathbf{M}^{-1}$ | lignes $(1 ;\ -0{,}5)$ et $(-2 ;\ 1{,}5)$ | $\frac{1}{2}$ fois la matrice de lignes $(2, -1)$ et $(-4, 3)$ |
 | c | solution | **(2 ; −1)** | $\mathbf{M}^{-1}\begin{pmatrix} 5 \cr 6 \end{pmatrix} = (5 - 3 ;\  -10 + 9)$ |
 | d | inversible ? | **False** | $\det = 4 - 4 = 0$ (la ligne 1 est le double de la ligne 2) |
 | e | $k$ | **3** | $\det = 6 - 2k = 0$ |
-| f | inverse de la diagonale | $\begin{pmatrix} 0{,}5 & 0 \cr 0 & 0{,}2 \end{pmatrix}$ | on inverse chaque élément diagonal |
+| f | inverse de la diagonale | lignes $(0{,}5 ;\ 0)$ et $(0 ;\ 0{,}2)$ | on inverse chaque élément diagonal |
 
-**Vérification de b** : $\mathbf{M}\mathbf{M}^{-1} = \begin{pmatrix} 3 - 2 & -1{,}5 + 1{,}5 \cr 4 - 4 & -2 + 3 \end{pmatrix} = \mathbf{I}$. **Vérification de c** : $3 \times 2 - 1 = 5$ et $4 \times 2 - 2 = 6$. ✔️
-**Erreurs fréquentes** : $\begin{pmatrix} 2 & -1 \cr -4 & 3 \end{pmatrix}$ en b (oublier de diviser par le déterminant) ; échanger les signes au lieu des éléments diagonaux.
+**Vérification de b** :
+
+$$\mathbf{M}\mathbf{M}^{-1} = \begin{pmatrix} 3 - 2 & -1{,}5 + 1{,}5 \cr 4 - 4 & -2 + 3 \end{pmatrix} = \mathbf{I}.$$
+
+**Vérification de c** : $3 \times 2 - 1 = 5$ et $4 \times 2 - 2 = 6$. ✔️
+**Erreurs fréquentes** : en b, la matrice de lignes $(2, -1)$ et $(-4, 3)$ (oublier de diviser par le déterminant) ; échanger les signes au lieu des éléments diagonaux.
 **En pratique** : en code, on ne calcule presque jamais l'inverse ; pour résoudre $\mathbf{M}\mathbf{x} = \mathbf{y}$, on appelle `np.linalg.solve(M, y)`, plus rapide et plus précis (0B.46).
 **Variante** : résous $3x + y = 1$, $4x + 2y = 0$ avec le même $\mathbf{M}^{-1}$. ($(1 ; -2)$, la première colonne de $\mathbf{M}^{-1}$ ; vérification : $3 - 2 = 1$ et $4 - 4 = 0$. Une fois $\mathbf{M}^{-1}$ calculée, chaque nouveau second membre ne coûte qu'un produit matrice-vecteur.)
 
@@ -687,7 +691,9 @@ Ce qui s'affiche :
 2. Un neurone : $z = \mathbf{w} \cdot \mathbf{x} + b$
 3. La sigmoïde : $\sigma(x) = \frac{1}{1 + e^{-x}}$
 4. Un pas de descente de gradient : $\mathbf{x} \leftarrow \mathbf{x} - \eta \cdot \nabla f(\mathbf{x})$
-5. La matrice de 0B.21 : $\mathbf{M} = \begin{pmatrix} 3 & 1 \cr 4 & 2 \end{pmatrix}$
+5. La matrice de 0B.21 :
+
+   $$\mathbf{M} = \begin{pmatrix} 3 & 1 \cr 4 & 2 \end{pmatrix}$$
 
 **Erreurs fréquentes** : `e^-x` (seul le `-` passe en exposant : écris `e^{-x}`) ; `\frac 1 1+e^{-x}` (sans accolades, seul le premier caractère est pris) ; une matrice sans `\\` entre les lignes ; un `$$` non refermé, qui transforme tout le reste du fichier en formule.
 **Astuce** : sur GitHub, une formule entre `$` qui commence ou finit par une espace (`$ x $`) ne s'affiche pas toujours ; colle les `$` à la formule.

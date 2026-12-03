@@ -123,7 +123,7 @@ Dans ta copie : le t corrigé, parce que les dix jeux d'entraînement partagent 
 
 **Réponse** : a) **4 724** ; b) **9 448** ; c) **19 461** ; d) **53 211** ; e) **9** jours ; f) **14** jours.
 
-**Démarche** : a) $\bar p = 0{,}86$ ; $1{,}959964\sqrt{2 \times 0{,}86 \times 0{,}14} \approx 0{,}96180$ ; $0{,}841621\sqrt{0{,}1275 + 0{,}1131} \approx 0{,}41282$ ; $(1{,}37462)^2/0{,}0004 \approx 4 \times 723{,}8$, arrondi à 4 724. b) Deux groupes : 9 448. c) Avec $p_2 = 0{,}86$ : $\bar p = 0{,}855$, numérateur $\approx 1{,}9460$, divisé par $0{,}0001$ : 19 460,1, arrondi à 19 461 : un écart deux fois plus petit, quatre fois plus d'exemples. d) $p_1 = 0{,}03$, $p_2 = 0{,}033$ : 53 210,3, arrondi à 53 211 par groupe. e) $2 \times 53\ 211/12\ 000 \approx 8{,}87$, soit 9 jours. f) Une semaine entière ne suffit pas ; deux : 14 jours.
+**Démarche** : a) $\bar p = 0{,}86$ ; $1{,}959964\sqrt{2 \times 0{,}86 \times 0{,}14} \approx 0{,}96180$ ; $0{,}841621\sqrt{0{,}1275 + 0{,}1131} \approx 0{,}41282$ ; $(1{,}37462)^2/0{,}0004 \approx 4\ 723{,}8$, arrondi à 4 724. b) Deux groupes : 9 448. c) Avec $p_2 = 0{,}86$ : $\bar p = 0{,}855$, numérateur $\approx 1{,}9460$, divisé par $0{,}0001$ : 19 460,1, arrondi à 19 461 : un écart deux fois plus petit, quatre fois plus d'exemples. d) $p_1 = 0{,}03$, $p_2 = 0{,}033$ : 53 210,3, arrondi à 53 211 par groupe. e) $2 \times 53\ 211/12\ 000 \approx 8{,}87$, soit 9 jours. f) Une semaine entière ne suffit pas ; deux : 14 jours.
 
 Dans ta copie : la loi en $1/\text{écart}^2$. Des semaines entières, parce que les jours de la semaine n'ont pas les mêmes visiteurs. La règle de pouce donne $16 \times 0{,}1275/0{,}0004 = 5\ 100$ pour a) : elle arrondit $(1{,}96 + 0{,}84)^2 \times 2 \approx 15{,}7$ à 16 et prend $p(1-p)$ en $p_1$ seulement.
 
@@ -381,7 +381,7 @@ return int(math.ceil(numerator ** 2 / gap ** 2 - 1e-9))
 
 après les refus (`p`, `p + gap`, `power`, `alpha` dans $]0, 1[$, `gap` non nul). `sample_size_for_gap(0.80, 0.02) = 6 039`, `(0.5, 0.05) = 1 565`.
 
-**Démarche** : la formule vient de la puissance du test z : on veut que $|\text{écart}|\sqrt n$ dépasse $z_{1-\alpha/2}$ fois l'écart-type sous $H_0$ (variance $2\bar p\bar q$) plus $z_{1-\beta}$ fois l'écart-type sous l'alternative (variance $p_1q_1 + p_2q_2$). Le $-10^{-9}$ évite qu'un $n$ exactement entier passe au suivant par une erreur d'arrondi ($4 \times 724{,}0000000001$). La vérification contrôle la définition (la puissance atteint la cible à $n$, pas à $n - 1$), une simulation, et statsmodels quand il est là (taille d'effet en arc sinus : quelques % d'écart).
+**Démarche** : la formule vient de la puissance du test z : on veut que $|\text{écart}|\sqrt n$ dépasse $z_{1-\alpha/2}$ fois l'écart-type sous $H_0$ (variance $2\bar p\bar q$) plus $z_{1-\beta}$ fois l'écart-type sous l'alternative (variance $p_1q_1 + p_2q_2$). Le $-10^{-9}$ évite qu'un $n$ exactement entier passe au suivant par une erreur d'arrondi ($4\ 724{,}0000000001$). La vérification contrôle la définition (la puissance atteint la cible à $n$, pas à $n - 1$), une simulation, et statsmodels quand il est là (taille d'effet en arc sinus : quelques % d'écart).
 
 **Erreurs fréquentes** : `round` au lieu de l'arrondi supérieur ; oublier la racine de $2\bar p\bar q$ ; prendre $z_{1-\alpha}$ (test unilatéral) ; accepter `power=80`.
 

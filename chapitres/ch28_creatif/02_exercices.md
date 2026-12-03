@@ -196,8 +196,12 @@ Réponds dans ta copie. On note $N = HW$ le nombre de positions et $G = \frac{1}
 Conventions de la fiche : $L_c = \lVert F(\mathbf{x}) - F(\mathbf{c}) \rVert^2$ (une somme de carrés), $L_s = \lVert G(\mathbf{x}) - G(\mathbf{s}) \rVert_F^2$ (une seule couche, Gram normalisée), $L_{TV}$ la somme des carrés des écarts entre pixels voisins, horizontalement et verticalement.
 
 - **Contenu** : une couche d'un seul canal de 2 × 2 ; mises à plat, $F(\mathbf{x}) = (1, 2, 0, 1)$ et $F(\mathbf{c}) = (1, 0, 1, 1)$.
-- **Style** : une couche de deux canaux à deux positions ; $F(\mathbf{x}) = \begin{pmatrix} 1 & 1 \cr 0 & 2 \end{pmatrix}$, $F(\mathbf{s}) = \begin{pmatrix} 2 & 0 \cr 0 & 2 \end{pmatrix}$.
-- **Variation totale** : une image d'un canal de 3 × 3, $\mathbf{x} = \begin{pmatrix} 0 & 1 & 0 \cr 1 & 1 & 1 \cr 0 & 1 & 3 \end{pmatrix}$.
+- **Style** : une couche de deux canaux à deux positions :
+
+  $$F(\mathbf{x}) = \begin{pmatrix} 1 & 1 \cr 0 & 2 \end{pmatrix}, \qquad F(\mathbf{s}) = \begin{pmatrix} 2 & 0 \cr 0 & 2 \end{pmatrix}.$$
+- **Variation totale** : une image d'un canal de 3 × 3 :
+
+  $$\mathbf{x} = \begin{pmatrix} 0 & 1 & 0 \cr 1 & 1 & 1 \cr 0 & 1 & 3 \end{pmatrix}.$$
 
 a) $L_c$.
 b) La valeur que rendrait `F.mse_loss(Fx, Fc)` de PyTorch (une **moyenne** des carrés).

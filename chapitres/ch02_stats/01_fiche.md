@@ -430,7 +430,11 @@ Des repères courants : $|r|$ en dessous de 0,3 environ, corrélation faible ; e
 
 ### Matrices de covariance et de corrélation
 
-> 🧮 **Rappel maths — la matrice de covariance** — Avec $p$ variables (les colonnes d'un tableau $\mathbf{X}$ de forme $(n, p)$, 0B), on range toutes les covariances deux à deux dans un tableau $p \times p$ : la case $(j, k)$ contient $\mathrm{Cov}(\text{colonne } j, \text{colonne } k)$. La **diagonale** contient les variances (la covariance d'une colonne avec elle-même), et le tableau est **symétrique** ($\mathrm{Cov}(x, y) = \mathrm{Cov}(y, x)$). La **matrice de corrélation** fait de même avec $r$ : des 1 sur la diagonale, des valeurs entre −1 et 1 ailleurs. Pour $\mathbf{X} = \begin{pmatrix} 1 & 2 \cr 2 & 4 \cr 3 & 6 \cr 4 & 8 \end{pmatrix}$ (la seconde colonne est le double de la première), la matrice de covariance (ddof = 0) vaut $\begin{pmatrix} 1{,}25 & 2{,}5 \cr 2{,}5 & 5 \end{pmatrix}$ et la matrice de corrélation n'a que des 1.
+> 🧮 **Rappel maths — la matrice de covariance** — Avec $p$ variables (les colonnes d'un tableau $\mathbf{X}$ de forme $(n, p)$, 0B), on range toutes les covariances deux à deux dans un tableau $p \times p$ : la case $(j, k)$ contient $\mathrm{Cov}(\text{colonne } j, \text{colonne } k)$. La **diagonale** contient les variances (la covariance d'une colonne avec elle-même), et le tableau est **symétrique** ($\mathrm{Cov}(x, y) = \mathrm{Cov}(y, x)$). La **matrice de corrélation** fait de même avec $r$ : des 1 sur la diagonale, des valeurs entre −1 et 1 ailleurs. Exemple, avec sa matrice de covariance (ddof = 0) :
+>
+> $$\mathbf{X} = \begin{pmatrix} 1 & 2 \cr 2 & 4 \cr 3 & 6 \cr 4 & 8 \end{pmatrix}, \qquad \text{covariance} = \begin{pmatrix} 1{,}25 & 2{,}5 \cr 2{,}5 & 5 \end{pmatrix}.$$
+>
+> La seconde colonne de $\mathbf{X}$ est le double de la première, et la matrice de corrélation n'a que des 1.
 
 En pratique : `df.cov(numeric_only=True)` et `df.corr(numeric_only=True)` en pandas, `np.cov(X, rowvar=False)` et `np.corrcoef(X, rowvar=False)` en NumPy (sans `rowvar=False`, NumPy considère que chaque **ligne** est une variable : piège classique). La matrice de corrélation d'un tableau de features repère d'un coup d'œil les colonnes redondantes (ch. 1, 1.4) ; la matrice de covariance est le point de départ de l'analyse en composantes principales (ch. 12). Tu les calculeras pour les manchots en 2.28.
 

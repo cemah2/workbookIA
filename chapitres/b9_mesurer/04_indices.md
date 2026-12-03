@@ -300,7 +300,7 @@ Calcule $\bar p = (p_1 + p_2)/2$, les deux racines, la somme pondérée par les 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\bar p = 0{,}86$ ; $1{,}96 \times \sqrt{2 \times 0{,}86 \times 0{,}14} \approx 0{,}9618$ ; $0{,}8416 \times \sqrt{0{,}85 \times 0{,}15 + 0{,}87 \times 0{,}13} \approx 0{,}4128$ ; $(0{,}9618 + 0{,}4128)^2/0{,}02^2 \approx 4 \times 723{,}8$, soit **4 724** par groupe. Pour b), deux groupes. Pour c), recommence avec $p_2 = 0{,}86$ (le dénominateur devient $0{,}01^2$). Pour d), recommence avec $p_1 = 0{,}03$ et $p_2 = 0{,}033$. Pour e), pose $2n/12\ 000$ et arrondis au-dessus. Pour f), le multiple de 7 au-dessus de e).
+a) $\bar p = 0{,}86$ ; $1{,}96 \times \sqrt{2 \times 0{,}86 \times 0{,}14} \approx 0{,}9618$ ; $0{,}8416 \times \sqrt{0{,}85 \times 0{,}15 + 0{,}87 \times 0{,}13} \approx 0{,}4128$ ; $(0{,}9618 + 0{,}4128)^2/0{,}02^2 \approx 4\ 723{,}8$, soit **4 724** par groupe. Pour b), deux groupes. Pour c), recommence avec $p_2 = 0{,}86$ (le dénominateur devient $0{,}01^2$). Pour d), recommence avec $p_1 = 0{,}03$ et $p_2 = 0{,}033$. Pour e), pose $2n/12\ 000$ et arrondis au-dessus. Pour f), le multiple de 7 au-dessus de e).
 
 </details>
 

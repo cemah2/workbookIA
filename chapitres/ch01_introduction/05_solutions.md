@@ -73,7 +73,7 @@
 ## 🔁 Rappels
 
 ### 1.R1 — 0B : distance entre deux manchots vus comme des vecteurs
-1. $\mathbf{p} - \mathbf{a} = (-0{,}4 ;\ 1{,}3 ;\ -5 ;\ -50)$, donc $\lVert \mathbf{p} - \mathbf{a} \rVert = \sqrt{0{,}16 + 1{,}69 + 25 + 2\ 500} = \sqrt{2 \times 526{,}85} \approx$ **50,3**. $\mathbf{p} - \mathbf{c} = (-13{,}6 ;\ -1{,}1 ;\ -16 ;\ 25)$, donc $\lVert \mathbf{p} - \mathbf{c} \rVert = \sqrt{184{,}96 + 1{,}21 + 256 + 625} = \sqrt{1 \times 067{,}17} \approx$ **32,7**.
+1. $\mathbf{p} - \mathbf{a} = (-0{,}4 ;\ 1{,}3 ;\ -5 ;\ -50)$, donc $\lVert \mathbf{p} - \mathbf{a} \rVert = \sqrt{0{,}16 + 1{,}69 + 25 + 2\ 500} = \sqrt{2\ 526{,}85} \approx$ **50,3**. $\mathbf{p} - \mathbf{c} = (-13{,}6 ;\ -1{,}1 ;\ -16 ;\ 25)$, donc $\lVert \mathbf{p} - \mathbf{c} \rVert = \sqrt{184{,}96 + 1{,}21 + 256 + 625} = \sqrt{1\ 067{,}17} \approx$ **32,7**.
 2. Le **Chinstrap** $\mathbf{c}$ est le plus proche de l'Adélie $\mathbf{p}$ ! Surprenant : $\mathbf{p}$ et $\mathbf{a}$ ont des becs et des nageoires presque identiques, mais 50 g d'écart de masse pèsent plus que 13,6 mm de bec et 16 mm de nageoire.
 3. Sans la masse : $\sqrt{26{,}85} \approx$ **5,2** pour $\mathbf{a}$, et $\sqrt{442{,}17} \approx$ **21,0** pour $\mathbf{c}$ : cette fois, l'Adélie $\mathbf{a}$ est de loin le plus proche.
 4. Une distance additionne des carrés : la feature qui a les plus grands nombres (la masse, en grammes) écrase les autres. Un algorithme de regroupement sur les mesures brutes regroupera surtout par masse (1.21). Il faut mettre les features à la même échelle (1.21, ch. 12).
@@ -97,7 +97,7 @@
 ## ✏️ Papier-crayon
 
 ### Ex 1.1 — Accuracy et erreurs à l'échelle d'un centre de tri ✏️
-a) $\frac{9\ 905}{10\ 000} =$ **0,9905** · b) $1 - 0{,}9905 = 0{,}0095$, soit **0,95 %** · c) $1\ 200\ 000 \times 0{,}0095 =$ **11 400** chiffres mal lus par jour · d) $0{,}9905^5 \approx 0{,}953394$, soit **0,9534** · e) $240\ 000 \times (1 - 0{,}953394) \approx 11 \times 185{,}4$, soit **11 185** codes faux par jour.
+a) $\frac{9\ 905}{10\ 000} =$ **0,9905** · b) $1 - 0{,}9905 = 0{,}0095$, soit **0,95 %** · c) $1\ 200\ 000 \times 0{,}0095 =$ **11 400** chiffres mal lus par jour · d) $0{,}9905^5 \approx 0{,}953394$, soit **0,9534** · e) $240\ 000 \times (1 - 0{,}953394) \approx 11\ 185{,}4$, soit **11 185** codes faux par jour.
 **Pourquoi** : en d, un code est juste si ses 5 chiffres le sont **tous** ; avec l'indépendance, on multiplie les 5 probabilités. En e, un code faux est l'événement contraire : $1 - 0{,}9905^5 \approx 4{,}7$ %.
 **Erreurs fréquentes** : en d, l'approximation $1 - 5 \times 0{,}0095 = 0{,}9525$ (on additionne les risques ; c'est proche, mais pas exact, car elle compte deux fois les codes avec deux erreurs) ; en e, arrondir d avant de multiplier (à 0,9534 on trouve 11 184, à 0,953 on trouve 11 280 : un arrondi à peine visible, multiplié par 240 000) ; ou compter les chiffres faux ($240\ 000 \times 5 \times 0{,}0095 = 11\ 400$) au lieu des codes faux.
 **À retenir** : 99 % d'accuracy « par chiffre » devient environ 95 % « par code », et plus de 11 000 lettres mal routées chaque jour. Une petite erreur, répétée à grande échelle, devient un vrai problème : c'est pourquoi les systèmes réels combinent plusieurs contrôles (le nom de la ville doit correspondre au code postal, par exemple).
