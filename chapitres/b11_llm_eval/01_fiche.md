@@ -118,6 +118,10 @@ Le F1 est le F1-score du ch. 3, appliqué aux mots au lieu des exemples. Une ré
 
 Elles comparent des **mots**, pas du **sens**. Prends la question « Qui a écrit la lettre ? », de référence « the governess ». Trois façons de tromper ces métriques reviennent sans cesse. Une **paraphrase juste** (« the woman who taught the children ») ne partage aucun mot avec la référence : F1 nul pour une réponse vraie. Une **réponse fausse qui reprend les mots** de la référence (« the mother of the governess ») en partage : F1 de 0,5 pour une réponse fausse. Et une **réponse noyée dans une phrase** (« As Watson notes, the letter was written by the governess herself. ») garde son exact match à 0 alors qu'elle est juste. Pour ce troisième cas, beaucoup d'équipes (et B4) utilisent aussi le **« contient la réponse »** : la référence normalisée apparaît-elle, en mots entiers, dans la réponse ? Il favorise les réponses longues : une réponse qui énumère cinq candidats contient souvent la bonne.
 
+![Les trois réponses à la question de la lettre, découpées en tokens après normalisation : la paraphrase juste a un F1 de 0, la réponse fausse un F1 de 0,5, la réponse juste noyée dans une phrase un F1 de 0,2 ; toutes ont un exact match de 0](figures/mots_pas_sens.png)
+
+*À regarder : les cases pleines, les seuls mots que la métrique voit. La réponse fausse obtient le meilleur F1 des trois, et « contient la réponse » lui dit oui.*
+
 ### ROUGE et similarité d'embeddings
 
 Pour une réponse libre (un résumé, une explication), on a longtemps utilisé **ROUGE** : ROUGE-1 compte les mots communs (c'est presque le F1 de tokens), **ROUGE-L** la **plus longue sous-séquence commune** (les mots communs dans le même ordre, pas forcément voisins). « the son of the duke » et « the duke of the son » ont les mêmes mots (ROUGE-1 = 1) mais pas le même ordre (ROUGE-L < 1). ROUGE reste une comparaison de surface.
@@ -259,6 +263,10 @@ Un RAG (B4) a deux étages : un **retrieval** qui choisit $k$ passages, un **gé
 ### Fidélité au contexte
 
 Une réponse est **fidèle** (*grounded*) quand les passages fournis la **justifient** : chaque affirmation se retrouve dans un passage. Une réponse peut être juste sans être fidèle (le modèle la savait par cœur, ou a deviné) ; elle peut être fidèle sans être juste (le passage était faux). Pour un assistant sur des documents internes, la fidélité compte autant que la justesse : c'est elle qui permet à l'utilisateur de **vérifier**. Mesures possibles, de la plus simple à la plus fine : la réponse cite un passage, et ce passage contient ses mots (la vérification de citation de B4) ; les mots nouveaux de la réponse (ceux qui ne viennent pas de la question) sont tous dans les passages ; un juge, ou un modèle d'inférence, décide si les passages impliquent la réponse.
+
+![Une grille deux par deux, juste ou fausse, fidèle ou non : juste et fidèle, ce qu'on veut ; fidèle mais fausse, le passage était faux ; juste sans être fidèle, le modèle la savait ou a deviné ; ni l'un ni l'autre, une hallucination](figures/juste_fidele.png)
+
+*À regarder : les deux cases jaunes. Ce sont celles qu'une seule note, « juste ou non », ne sait pas distinguer de leurs voisines.*
 
 ### Hallucinations : poser des questions sans réponse
 

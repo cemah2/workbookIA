@@ -382,6 +382,9 @@ def main() -> None:
     anki_power()
     anim_interval()
     anim_twenty()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of 209.5
+    schemas.draw("b9")
 
 
 if __name__ == "__main__":

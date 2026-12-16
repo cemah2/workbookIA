@@ -462,6 +462,9 @@ def main() -> int:
     fig_concentration()
     fig_anki_concentration()
     fig_beta()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of §4.2
+    schemas.draw("ch04")
     return 0
 
 

@@ -286,6 +286,7 @@ existe.
 
 ```bash
 python tools/chapters/figures_chXX.py            # écrit les figures et les GIF, affiche poids et durées
+python tools/chapters/schemas.py ch23 b10        # les seuls schémas en boîtes et flèches (hors ligne, quelques secondes)
 python tools/run_all_notebooks.py chapitres/chXX_*/05_solutions.ipynb --inplace   # grilles de repli enregistrées
 python -m pytest -q tests/infra/test_wb_anim.py tests/infra/test_wb_widgets.py tests/infra/test_repo_structure.py
 ```

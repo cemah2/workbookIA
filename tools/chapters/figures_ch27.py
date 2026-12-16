@@ -186,6 +186,9 @@ def main() -> int:
     import anim_ch27                      # V7: the two animations and the flashcard images (data/precomputed/ch27/)
     anim_ch27.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}: {', '.join(sorted(p.name for p in OUT.glob('*.png')))}")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of §27.6
+    schemas.draw("ch27")
     return 0
 
 

@@ -670,6 +670,10 @@ Le décodeur d'un **encodeur-décodeur** a **trois** sous-couches par bloc : aut
 | Usages | classification, extraction, embeddings, recherche | génération, chat, code, tout par le prompt | traduction, résumé, parole vers texte |
 | Exemples | BERT, RoBERTa, MiniLM, e5 | GPT-2, Llama, Qwen3, gpt-oss | T5, BART, Whisper |
 
+![Trois schémas de qui lit qui : dans l'encodeur, chaque position lit toutes les autres et retrouve un token masqué ; dans le décodeur, chaque position ne lit que sa gauche et prédit le token suivant ; dans l'encodeur-décodeur, le décodeur lit aussi la sortie de l'encodeur](figures/familles.png)
+
+*À regarder : le nombre de traits. Tout relié à gauche, un triangle au milieu ; à droite, la flèche verte est l'attention croisée. Phrases inventées.*
+
 ### Teacher forcing et décalage d'un token
 
 On donne au décodeur la séquence **vraie** en entrée, et l'on demande à chaque position le token **suivant** : c'est le **teacher forcing** (*forçage par l'enseignant*). Pour « chat » :

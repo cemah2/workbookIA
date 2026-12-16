@@ -215,6 +215,9 @@ def main() -> int:
     draw_anki()
     draw_length_gif()
     draw_batch_gif()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of 211.1 and 211.4
+    schemas.draw("b11")
     return 0
 
 

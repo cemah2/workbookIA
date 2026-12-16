@@ -176,6 +176,9 @@ def main() -> int:
     anim_ch20.main()
     for p in sorted(OUT.glob("*.png")):
         print(f"{p.relative_to(ROOT)}  {p.stat().st_size // 1024} ko")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of §20.2
+    schemas.draw("ch20")
     return 0
 
 

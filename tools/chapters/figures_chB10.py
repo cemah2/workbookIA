@@ -285,6 +285,9 @@ def main() -> int:
     draw_window()
     draw_anki()
     draw_gif()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of 210.2 and 210.7
+    schemas.draw("b10")
     return 0
 
 

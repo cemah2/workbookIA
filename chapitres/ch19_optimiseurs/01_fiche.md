@@ -205,6 +205,10 @@ Attention à la comparaison : une epoch de SGD sur 300 exemples, c'est 300 mises
 
 Le compromis : une mise à jour après un **mini-batch** de quelques dizaines à quelques centaines d'exemples. Avec 300 exemples et des mini-batches de 32, une epoch fait 10 mises à jour (la dernière sur 12 exemples) ; la courbe est presque lisse, et les calculs d'un mini-batch se font en parallèle. C'est la méthode de presque tous les entraînements, au point que « SGD » désigne d'habitude la descente **par mini-batches** (`torch.optim.SGD` ne sait même pas combien d'exemples ont servi au gradient qu'il reçoit).
 
+![Une epoch sur 300 exemples découpée de trois façons : par batch, un seul bloc et 1 mise à jour ; en descente stochastique, 300 mises à jour ; par mini-batches de 32, dix blocs dont le dernier de 12 exemples, donc 10 mises à jour](figures/strategies_mise_a_jour.png)
+
+*À regarder : chaque bloc se termine par une mise à jour. Les trois stratégies lisent les mêmes 300 exemples ; seul change le nombre de corrections qu'elles en tirent.*
+
 > 🔗 **Lien avec le ch. 18** — Ta boucle de 18.19 faisait de la descente stochastique (`batch_size=1`) et le corrigé du défi MNIST de 18.29 des mini-batches de 64. Le gradient moyen d'un mini-batch, $\mathbf A_{\text{prev}}^\top\boldsymbol{\Delta}$ ($\boldsymbol{\Delta}$ porte déjà le $\frac1n$), est celui de `mlp_backward` ; l'optimiseur reçoit ces gradients et ne change rien à leur calcul.
 
 ## 19.5 · Les variantes de la descente de gradient ⏩

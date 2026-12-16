@@ -237,6 +237,9 @@ def main() -> None:
     import anim_chB4                       # V7: the chunking animation and the flashcard images
     anim_chB4.main()
     print("figures written to", OUT.relative_to(ROOT))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of 204.1
+    schemas.draw("b4")
 
 
 if __name__ == "__main__":

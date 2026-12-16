@@ -271,6 +271,10 @@ L'article de Radford, Metz et Chintala (2016) a dégagé des règles qui rendent
 
 Ces règles servent de point de départ pour un modèle neuf ; un modèle déjà réglé se garde tel quel (🔬 27.21, facultatif, compare une architecture de 2016 à celle de Radford).
 
+![Un DCGAN pour des images de 32 × 32 : le générateur part de 100 nombres, passe par un tenseur 256 × 4 × 4 et double trois fois la taille par des convolutions transposées ; le discriminateur fait le chemin inverse par trois convolutions, jusqu'à un seul logit](figures/dcgan.png)
+
+*À regarder : les deux rangées se répondent, taille pour taille ; la batchnorm est partout sauf à la sortie de G et à l'entrée de D. Exemple dessiné pour la figure, nombres de canaux arbitraires.*
+
 > 🕰️ **Mise à jour (2026) — agrandir sans damier** — **En 2018 :** préférer les convolutions transposées au suréchantillonnage. · **Aujourd'hui :** une convolution transposée dont le noyau n'est pas un multiple du stride produit souvent des motifs en **damier** ; on agrandit plutôt par un suréchantillonnage (au plus proche voisin) suivi d'une convolution, comme ProGAN et StyleGAN ; un noyau multiple du stride ($k = 4$, $s = 2$) limite le défaut sans l'interdire. · **Faut-il quand même l'apprendre ?** Oui : la convolution transposée reste partout (décodeurs, U-Net), et savoir d'où vient le damier aide à le corriger. · *Source :* A. Odena, V. Dumoulin et C. Olah, *Distill*, 2016, [doi:10.23915/distill.00003](https://doi.org/10.23915/distill.00003).
 
 > 💼 **En entreprise** — Un GAN se règle à deux réseaux à la fois : chaque essai coûte deux fois plus, et une loss qui baisse ne dit rien de la qualité. On part d'une architecture publiée qui marche (le DCGAN du tutoriel PyTorch, StyleGAN2), on change une chose à la fois, et l'on suit à chaque epoch une **grille d'échantillons pour un bruit fixé** et une mesure (FID) sur un jeu de validation, en gardant un checkpoint complet (🛠️ 27.27).

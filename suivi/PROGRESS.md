@@ -1,6 +1,6 @@
 # PROGRESS : état de la génération du workbook
 
-*Tenu par Claude à chaque session (BIBLE §18). Dernière mise à jour : 2026-11-28, session 80 (passe pédagogique : audits, plan, vague V1 fondations).*
+*Tenu par Claude à chaque session (BIBLE §18). Dernière mise à jour : 2026-12-16, session 81 (treize schémas ajoutés aux fiches).*
 
 ## Prochaine étape
 
@@ -657,6 +657,32 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 81 (2026-12-16) : treize schémas dans les fiches ✅
+
+**Demande de l'apprenant** : ajouter des schémas (réseau de neurones ou autre) là où ils ont leur place, sans refaire ceux qui existent. **Constat** : 633 images déjà, mais 135 sections longues (450 mots ou plus) sans aucune ; treize d'entre elles se dessinent en boîtes et flèches. **Fait** : `tools/chapters/schemas.py` (un script, treize fonctions, style `wb.plot`, enregistrement par `wb.figures.save`), appelé par `main()` des dix `figures_chXX.py` concernés ; chaque image insérée dans sa fiche avec son texte alternatif et sa ligne « *À regarder :* ».
+
+| Fiche | Section | Fichier | Ce qu'il montre |
+|---|---|---|---|
+| ch. 4 | §4.2 | `frequentiste_bayesien.png` | 25 expériences simulées et leurs intervalles de confiance, face au posterior d'une seule expérience |
+| ch. 19 | §19.4 | `strategies_mise_a_jour.png` | une epoch de 300 exemples : 1, 300 ou 10 mises à jour |
+| ch. 20 | §20.2 | `pile_couches.png` | la pile de couches, entrées en bas, et ce que voit chaque étage |
+| ch. 23 | §23.6 | `mlp_reference.png` | le MLP de référence, la forme du tenseur entre deux couches, la softmax dans la loss |
+| ch. 23 | §23.9 | `checkpoint.png` | reprendre (un checkpoint à cinq entrées) ou utiliser (poids, code, prétraitement) |
+| ch. 27 | §27.6 | `dcgan.png` | un DCGAN en 32 × 32 : G agrandit, D réduit, taille pour taille |
+| B3 | 203.7 | `familles.png` | encodeur, décodeur, encodeur-décodeur : qui lit qui |
+| B4 | 204.1 | `trois_etapes.png` | pré-entraînement, SFT, alignement, et le modèle qui sort de chaque étape |
+| B9 | 209.5 | `ab_test.png` | le protocole d'un A/B test, du plan écrit à la décision |
+| B10 | 210.2 | `ordre_logique.png` | l'ordre d'écriture d'une requête face à son ordre d'exécution |
+| B10 | 210.7 | `index_scan_search.png` | SCAN de 27 lignes contre SEARCH par un arbre de 3 pages |
+| B11 | 211.1 | `mots_pas_sens.png` | les trois réponses de la fiche en tokens : EM, F1, « contient », et ce qu'en dit un lecteur |
+| B11 | 211.4 | `juste_fidele.png` | la grille juste / fidèle et ses quatre cas |
+
+**Règles tenues** : aucun schéma ne reprend une figure du livre ni les nombres d'un exercice (le DCGAN n'est pas celui de ✏️ 27.1, le MLP ne compte aucun paramètre, l'index a 27 clés et non les 50 millions de 🧮 B10.5, le F1 de tokens prend les réponses de la fiche et non celles de ✏️ B11.1) ; une image qui répondrait à un ✋ est placée après lui (23.6, 209.5, 210.7) ; les données inventées ou simulées sont annoncées dans la légende ; deux exécutions donnent les mêmes octets. Écartés : la courbe d'erreur selon le pas $h$ du ch. 5 (c'est 🔮 5.12 et 🔬 5.13), la montée de gradient du ch. 28 (déjà dessinée), et les fiches à moins de 60 mots du budget de 9 000 (B1, B2, B5, B6, B7, B8, 0A, 0B, 12, 15, 21, 24).
+
+**Vérifications** : `syllabus.py check` 0 problème ; `syllabus.py build` ne change aucune page générée (durées et index des notions identiques : la description du schéma de §23.6 évite les mots « logits » et « CrossEntropyLoss », qui déplaçaient la notion de 23.6.3 vers 23.6.2 dans `annexes/index_notions.md`) ; `export_flashcards.py --check` et `build_answers.py --check` OK ; `pytest -q` : 1 476 tests verts, dont les 500 des conventions de fiche, de la terminologie, de la notation et de la structure du dépôt ; 14 échecs déjà présents avant la session sur cette machine (pas de torchvision, torch 2.14 au lieu de 2.11, tests qui installent un paquet ou lisent un Dockerfile), sans rapport avec les fiches. Notebooks non réexécutés (aucun n'a changé).
+
+**Leçon** : le texte alternatif d'une image compte dans le budget de mots et dans l'index des notions ; on relance `syllabus.py build` et on compare `annexes/index_notions.md` après chaque image ajoutée.
 
 ## Session 80 (V12) : formules lisibles sur GitHub ✅
 

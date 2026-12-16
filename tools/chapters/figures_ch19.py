@@ -241,6 +241,9 @@ def main() -> int:
     fig_clipping()
     for p in sorted(OUT.glob("*.png")):
         print(f"{p.relative_to(ROOT)}  {p.stat().st_size // 1024} ko")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of §19.4
+    schemas.draw("ch19")
     return 0
 
 

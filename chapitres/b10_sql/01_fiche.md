@@ -163,6 +163,10 @@ ORDER BY prix_moyen DESC
 
 Une requête s'écrit `SELECT … FROM … WHERE …`, mais s'**exécute** dans un autre ordre : `FROM` (la table, et les jointures) → `WHERE` (les lignes) → `GROUP BY` (les groupes) → `HAVING` (les groupes gardés) → `SELECT` (les colonnes calculées) → `ORDER BY` → `LIMIT`. Tout découle de là : `WHERE` ne voit pas les agrégats, `HAVING` ne voit que les groupes déjà filtrés par `WHERE`, `ORDER BY` connaît les alias du `SELECT`. Chaque colonne du `SELECT` d'une requête groupée est soit une colonne du `GROUP BY`, soit un agrégat (SQLite tolère les autres, mais rend alors une valeur prise au hasard dans le groupe : ne t'y fie pas).
 
+![À gauche, la requête groupée comme on l'écrit, de SELECT à LIMIT ; à droite, l'ordre où elle s'exécute, de FROM à LIMIT ; les flèches se croisent, SELECT passe de la première ligne à la cinquième étape](figures/ordre_logique.png)
+
+*À regarder : la flèche orange. `SELECT` s'écrit en premier et s'exécute presque en dernier ; chaque clause ne voit que ce que les étapes d'avant ont produit.*
+
 ### Les NULL
 
 `NULL` ne veut pas dire zéro ni chaîne vide : il veut dire **inconnu**. SQL suit une logique à **trois valeurs** : vrai, faux et inconnu. Toute comparaison avec `NULL` est inconnue, `NULL = NULL` compris, et `WHERE` ne garde que les lignes où la condition est **vraie**. D'où trois règles :
@@ -419,6 +423,10 @@ CREATE INDEX idx_orders_customer ON orders (customer_id);
 > Environ 3 : $200^2 = 40\ 000$ ne suffit pas, $200^3 = 8\ 000\ 000$ suffit. La profondeur grandit comme $\log_f N$, d'où sa vitesse.
 >
 > </details>
+
+![La même recherche du client 42 dans une table inventée de 27 commandes : sans index, les 27 lignes sont lues ; avec un index, un arbre de clés triées à 3 clés par page, 3 pages sont lues, puis une seule ligne](figures/index_scan_search.png)
+
+*À regarder : les cases orange, ce que la base lit. L'index ne change pas la table : il en garde une copie triée, où l'on descend au lieu de tout parcourir. Table inventée.*
 
 Un index sur `(customer_id, ordered_at)` sert aussi à `WHERE customer_id = 42 AND ordered_at >= '2026-01-01'` (les deux colonnes, dans cet ordre) ; il ne sert **pas** à une condition qui enveloppe la colonne dans une fonction (`WHERE date(ordered_at) = …`, `substr(…)`), ni à un `LIKE '%…'` : la base devrait calculer la fonction sur chaque ligne. Chaque index a un prix : il prend de la place et ralentit chaque `INSERT` ou `UPDATE`, qui doit le tenir à jour. On en crée pour les colonnes souvent filtrées ou jointes, pas partout.
 

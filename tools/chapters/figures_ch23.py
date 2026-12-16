@@ -232,6 +232,9 @@ def main() -> int:
     import anim_ch23                      # V6 (session 80): the two animations and the flashcard images
     anim_ch23.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of §23.6 and §23.9
+    schemas.draw("ch23")
     return 0
 
 

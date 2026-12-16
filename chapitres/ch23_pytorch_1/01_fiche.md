@@ -361,6 +361,10 @@ Trois remarques : chaque `nn.Linear` demande sa taille d'**entrée** (`nn.LazyLi
 
 Une couche de $n_{in}$ entrées et $n_{out}$ neurones a $(n_{in} + 1) \cdot n_{out}$ paramètres : un poids par couple (entrée, neurone) et un biais par neurone (ch. 16) ; une ReLU, un `Flatten` ou un dropout n'en ont aucun. Le MLP de référence a ainsi plus de 600 000 paramètres, presque tous dans sa première couche (✏️ 23.3). L'entrée n'est pas une couche : on ne la compte pas.
 
+![Le MLP de référence lu de haut en bas avec la forme du tenseur entre deux couches : (N, 1, 28, 28), Flatten, (N, 784), Linear, ReLU, Linear, (N, 10) ; ces dix valeurs par image entrent avec les labels dans la loss, qui rend un seul nombre](figures/mlp_reference.png)
+
+*À regarder : les formes entre les couches, et la softmax, qui n'est pas dans le modèle mais dans la loss.*
+
 ### 23.6.3 · « Compiler » le modèle ⏩
 
 La loss dit ce que l'on cherche ; l'architecture et l'optimiseur ne sont que le « quoi » et le « comment ». En PyTorch, il n'y a rien à compiler : la loss et l'optimiseur sont deux **objets**, créés après le modèle, et l'accuracy se calcule dans la boucle.
@@ -496,6 +500,10 @@ Des pics brefs sur les courbes ont plusieurs causes possibles : un ordre malheur
 ## 23.9 · Sauvegarder et charger ⏩
 
 On sauvegarde pour deux usages différents : **reprendre** un entraînement interrompu, ou **utiliser** le modèle entraîné.
+
+![Deux fichiers pour deux usages : pour reprendre, un checkpoint à cinq entrées (modèle, optimiseur, epoch, deux générateurs aléatoires) ; pour utiliser, les poids seuls, rechargés dans un modèle reconstruit par le code, avec le prétraitement gardé à côté](figures/checkpoint.png)
+
+*À regarder : la carte de la section. À gauche, tout ce qui détermine la suite de l'entraînement ; à droite, les trois choses sans lesquelles un fichier de poids ne sert à rien.*
 
 ### 23.9.1 · Tout dans un fichier ⏩
 

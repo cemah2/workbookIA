@@ -95,6 +95,10 @@ Ce que la pile apporte, c'est une analyse **hiérarchique** : les premières cou
 
 Le vocabulaire du schéma : les entrées en bas, les sorties en haut (même quand on dessine le réseau de gauche à droite) ; une couche « plus haute » est plus proche de la sortie. Entre l'entrée et la sortie, les couches **cachées** (*hidden layers*) : on ne les voit pas « de l'extérieur », par les données ou par les prédictions.
 
+![Un réseau dessiné de bas en haut : l'entrée, des pixels, en bas ; trois couches cachées, qui voient des pixels, puis des groupes de pixels, puis des parties d'objets et des objets entiers ; la sortie, la prédiction, en haut](figures/pile_couches.png)
+
+*À regarder : chaque couche ne lit que la couche du dessous ; c'est ainsi que les motifs grandissent d'étage en étage. Le nombre de neurones par couche est arbitraire.*
+
 ### 20.2.1 · Les tenseurs ⏩
 
 Un **tenseur** (*tensor*) est une liste de nombres organisée selon un nombre quelconque de dimensions, avec la même longueur dans toutes les lignes d'une même dimension : un vecteur est un tenseur à une dimension, une matrice à deux, un « bloc » à trois. Un tenseur a un **nombre de dimensions** (*ndim*), une **taille** dans chacune, et l'ensemble des tailles forme sa **forme** (*shape*) ; son **nombre d'éléments** est le produit des tailles. Ne confonds pas avec le tenseur des physiciens : ici, « tenseur » n'est qu'un autre nom du tableau multidimensionnel.

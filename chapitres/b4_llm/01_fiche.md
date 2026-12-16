@@ -133,6 +133,10 @@ Le modèle ne « répond » pas, il **continue** le texte de la façon la plus p
 
 Un **modèle de chat** est un modèle instruct entraîné sur des **conversations** à rôles (système, utilisateur, assistant), marqués par des tokens spéciaux : son chat template (204.3). Le nom le dit souvent : `SmolLM2-135M` est le modèle de base, `SmolLM2-135M-Instruct` sa version instruct ; Qwen3 fait l'inverse, `Qwen3-0.6B-Base` étant le modèle de base (🧠 Q1).
 
+![Trois étapes en dents de scie : le pré-entraînement donne un modèle de base, le fine-tuning supervisé un modèle instruct, l'alignement un modèle qui préfère les réponses jugées meilleures](figures/trois_etapes.png)
+
+*À regarder : en haut, ce que chaque étape reçoit, de moins en moins de données ; en bas, le modèle qui en sort.*
+
 ### Les modèles du chapitre
 
 Tous sous licence Apache 2.0 ou MIT : `SmolLM2-135M-Instruct` (135 M de paramètres, la génération rapide sur CPU), `Qwen2.5-0.5B-Instruct` (494 M, le français, le RAG et les outils), `Qwen3-0.6B` (596 M, le mode « réflexion »), `distilgpt2` (82 M, LoRA rapide), et deux encodeurs de B2 pour la recherche dense, `all-MiniLM-L6-v2` (23 M) et `multilingual-e5-small` (118 M). Les « 0,5 B » d'un nom sont des arrondis : on lit le nombre exact par `model.num_parameters()`, comme en B1.

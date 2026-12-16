@@ -367,6 +367,9 @@ def main() -> int:
     import anim_chB3                       # V7: the four animations, the parameter treemap, the map, the cards
     anim_chB3.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import schemas                        # session 81: the box-and-arrow diagram(s) of 203.7
+    schemas.draw("b3")
     return 0
 
 

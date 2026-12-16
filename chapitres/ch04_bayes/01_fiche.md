@@ -101,6 +101,10 @@ Ces portraits déforment un peu les deux écoles. Voici les définitions qu'on u
 
 Selon l'école choisie, on ne pose pas les mêmes questions aux données. L'intervalle de confiance fréquentiste à 95 % est construit pour contenir la vraie valeur dans 95 % des expériences répétées ; l'intervalle de crédibilité bayésien contient la valeur avec une probabilité de 95 %, sachant les données observées (Compléments (3)). Pour les problèmes simples, les deux donnent souvent des résultats très proches ; ils divergent avec peu de données ou des modèles compliqués. Le ML utilise les deux : bootstrap et tests statistiques d'un côté, priors, inférence bayésienne et optimisation bayésienne de l'autre. L'article de VanderPlas (2014), que tu lis en 📄 4.11, présente tout cela avec du code Python.
 
+![À gauche, 25 expériences simulées de 50 lancers d'une pièce de biais 0,6 et leurs intervalles de confiance à 95 % : 23 contiennent le vrai biais, 2 le manquent ; à droite, pour la première expérience seule, 30 faces sur 50, la courbe de certitude sur le biais et son intervalle de 0,46 à 0,72](figures/frequentiste_bayesien.png)
+
+*À regarder : à gauche, le trait vertical ne bouge pas et ce sont les intervalles qui changent d'une expérience à l'autre ; à droite, il n'y a qu'une expérience, et c'est la certitude sur le biais qui s'étale. Données simulées.*
+
 ## 4.3 · Lancer des pièces
 
 Le fil rouge du chapitre est la pièce de monnaie : le modèle probabiliste le plus simple qui soit, avec un seul paramètre. Ce paramètre, le **biais** $\theta$, est la probabilité de tomber sur face. Une pièce **équilibrée** a un biais de 0,5 ; une pièce **truquée** (*rigged*) un biais différent : avec $\theta = 0{,}6$, on attend environ 60 % de faces. Chaque lancer suit une **loi de Bernoulli** de paramètre $\theta$ (ch. 2), et deux lancers d'une pièce de biais **connu** sont **indépendants** : $P(\text{face, face}) = \theta^2$.

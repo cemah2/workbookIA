@@ -382,6 +382,10 @@ Un modèle de recommandation peut augmenter les clics en proposant des contenus 
 >
 > </details>
 
+![Un A/B test de gauche à droite : le plan écrit avant de lancer, 40 utilisateurs répartis au hasard entre A et B, deux semaines entières, une seule analyse à la date fixée, puis la décision sur la métrique principale et les métriques de garde](figures/ab_test.png)
+
+*À regarder : le trait pointillé. Tout ce qui est à sa gauche se décide avant de voir un résultat ; la décision, à droite, pose deux questions et pas une.*
+
 ---
 
 ## 209.6 · Les pièges : le jeu qui a servi à choisir, le meilleur de vingt, la fuite, le benchmark, le p-hacking ⏩
