@@ -151,7 +151,10 @@ def italic(text: str) -> str:
 
 
 def block(name: str, meta: dict) -> list[str]:
-    return [f"![{meta['alt']}]({IMAGES}/{name}.png)", "", italic("À regarder : " + meta["caption"]), ""]
+    caption = meta["caption"]
+    if len(caption) > 1 and caption[0].isupper() and (caption[1].islower() or caption[1] in "'’"):
+        caption = caption[0].lower() + caption[1:]          # après « À regarder : », une minuscule
+    return [f"![{meta['alt']}]({IMAGES}/{name}.png)", "", italic("À regarder : " + caption), ""]
 
 
 def nav(current: str) -> str:

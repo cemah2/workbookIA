@@ -46,7 +46,7 @@ def c25_detour(d):
 @schema(C25, "goulot", "25.3", "Encodeur, goulot, décodeur : la loss compare l'entrée à sa reconstruction",
         "Une chaîne : l'entrée x passe dans l'encodeur f, qui rend un code z de moins de nombres, le goulot ; le décodeur g "
         "rend x chapeau. Une flèche de retour compare x et x chapeau : c'est la loss de reconstruction, erreur "
-        "quadratique ou cross-entropy binaire pixel par pixel. Aucune étiquette n'est nécessaire.",
+        "quadratique ou cross-entropy binaire pixel par pixel. Aucun label n'est nécessaire.",
         "Schéma de principe, sans tailles : compter les paramètres est l'exercice ✏️ 25.1.", 252)
 def c25_goulot(d):
     d.box(20, 70, 96, 70, "x", "l'entrée", color="gray", size=12)

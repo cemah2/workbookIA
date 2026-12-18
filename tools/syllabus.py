@@ -1653,7 +1653,10 @@ def render_readme_plan(chapters: dict, root: Path = ROOT) -> list[str]:
             ch = chapters.get(cid)
             if ch is None or is_cp(cid):
                 continue
-            cells.append(f"{status(ch, root)} [{cid} · {md_cell(ch['title'])}](chapitres/{ch['dir']}/01_fiche.md)")
+            images = (f" · [🖼️](chapitres/{ch['dir']}/07_fiche_schemas.md)"
+                      if (root / "chapitres" / ch["dir"] / "07_fiche_schemas.md").exists() else "")
+            cells.append(f"{status(ch, root)} [{cid} · {md_cell(ch['title'])}](chapitres/{ch['dir']}/01_fiche.md)"
+                         + images)
         cps = [chapters[c] for c in ids if c.startswith("CP") and c in chapters]
         cp_cells = []
         for cp in cps:
@@ -1661,16 +1664,20 @@ def render_readme_plan(chapters: dict, root: Path = ROOT) -> list[str]:
             after = ORDER_2026[ORDER_2026.index(cp["id"]) - 1]
             note = (f" *(dans l'[ordre 2026](docs/PARCOURS.md#ordre-2026) : après {after})*"
                     if after != ORDER[ORDER.index(cp["id"]) - 1] else "")
+            images = (f" · [🖼️]({mp['dir']}/SCHEMAS.md)"
+                      if mp.get("dir") and (root / mp["dir"] / "SCHEMAS.md").exists() else "")
             cp_cells.append(f"{status(cp, root)} [{cp['id']}]({cp['dir']}/README.md) · mini-projet "
-                            f"[{mp.get('id', '')} {md_cell(mp.get('title', ''))}]({mp.get('dir', '')}/){note}")
+                            f"[{mp.get('id', '')} {md_cell(mp.get('title', ''))}]({mp.get('dir', '')}/){images}{note}")
         lines.append(f"| **{part} · {PART_TITLES[part]}** | " + "<br>".join(cells) + " | "
                      + ("<br>".join(cp_cells) or "—") + " |")
     if "PF" in chapters:
         pf = chapters["PF"]
-        lines.append(f"| **Fin** | {status(pf, root)} [{md_cell(pf['title'])}]({pf['dir']}/) | — |")
+        images = f" · [🖼️]({pf['dir']}/SCHEMAS.md)" if (root / pf["dir"] / "SCHEMAS.md").exists() else ""
+        lines.append(f"| **Fin** | {status(pf, root)} [{md_cell(pf['title'])}]({pf['dir']}/){images} | — |")
     lines += ["", "✅ publié · 🛠️ en cours de génération · 📅 planifié. Les liens des chapitres mènent à leur fiche "
               "(`01_fiche.md`) ; le dossier contient aussi les exercices, le notebook, les indices, les solutions, "
-              "ta feuille de réponses et les flashcards. Le tableau suit l'ordre historique (celui du livre) ; l'ordre "
+              "ta feuille de réponses et les flashcards ; 🖼️ mène à la fiche de schémas du chapitre ou du projet, le "
+              "même contenu en images. Le tableau suit l'ordre historique (celui du livre) ; l'ordre "
               "conseillé, le même jusqu'à CP5, entrelace ensuite la partie VI et les bonus : voir « Quatre parcours » "
               "ci-dessous."]
     return lines

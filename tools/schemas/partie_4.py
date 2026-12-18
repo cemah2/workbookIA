@@ -23,7 +23,7 @@ C16, C17, C18, C19, C20 = ("ch16_feedforward", "ch17_activations", "ch18_backpro
 @schema(C16, "couches", "16.1", "Un réseau feed-forward : des couches, et l'information dans un seul sens",
         "Un réseau de quatre couches de neurones, de gauche à droite : la couche d'entrée, deux couches cachées, la "
         "couche de sortie. Chaque neurone d'une couche est relié à tous ceux de la suivante, aucun à ses voisins de "
-        "couche. Une flèche sous le réseau indique le sens unique, des entrées vers les sorties. Des étiquettes "
+        "couche. Une flèche sous le réseau indique le sens unique, des entrées vers les sorties. Des légendes "
         "rappellent que chaque couche transforme la représentation que lui donne la précédente.",
         "Schéma de principe ; un MLP se note par la liste de ses tailles, comme dans la fiche.", 266)
 def c16_couches(d):

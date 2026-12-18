@@ -104,7 +104,8 @@ def a_exceptions(d):
         "flèches mènent à deux objets fabriqués selon ce plan, chacun avec ses propres attributs. En bas, l'héritage : "
         "Centerer hérite de Transformer et récupère fit_transform sans l'écrire, comme tous les estimateurs de "
         "scikit-learn partagent fit et transform.",
-        "Les noms sont ceux de la fiche : un objet garde ses attributs, la classe garde le code commun.", 284)
+        "Les noms sont ceux de la fiche, le second objet est choisi pour l'image : un objet garde ses attributs, la "
+        "classe garde le code commun.", 284)
 def a_classe(d):
     d.box(30, 46, 250, 76, "class Penguin", "__init__(self, species, mass)\nune méthode : self.kg()", color="blue",
           mono=False)

@@ -219,12 +219,13 @@ def b7_exporter(d):
 
 
 @schema(B7, "conteneur", "207.9", "Un conteneur emballe le programme avec son environnement",
-        "Un Dockerfile, décrit par ses instructions dans l'ordre : FROM une image de base slim et datée, WORKDIR, COPY "
+        "Un Dockerfile, décrit par ses instructions dans l'ordre : FROM une image de base slim à une version précise, "
+        "WORKDIR, COPY "
         "des dépendances puis RUN pip install, COPY du code, ENV, EXPOSE et CMD. Une flèche mène à l'image, puis à un "
         "conteneur lancé, qui reçoit au démarrage ses variables d'environnement, comme le dossier du modèle.",
         "Schéma de principe de la §207.9.", 262)
 def b7_conteneur(d):
-    d.code(20, 42, ["FROM python:3.13-slim", "WORKDIR /app", "COPY requirements.txt .", "RUN pip install -r requirements.txt",
+    d.code(20, 42, ["FROM python:<version>-slim", "WORKDIR /app", "COPY requirements.txt .", "RUN pip install -r requirements.txt",
                     "COPY src/ src/", "ENV …", "EXPOSE 8000", "CMD [\"…\"]"], w=300, step=19, size=9.5)
     d.arrow(324, 116, 360, 116, head=8)
     d.box(364, 88, 140, 56, "l'image", "docker build", color="blue")

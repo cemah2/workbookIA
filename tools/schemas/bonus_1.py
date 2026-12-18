@@ -120,7 +120,7 @@ def b1_prototypes(d):
         "En haut, une chaîne : un str, une suite de points de code ; encode en UTF-8 donne un bytes, une suite d'octets ; "
         "decode refait le str. En bas, le caractère ê sous deux formes : NFC, un seul point de code, U+00EA ; NFD, la "
         "lettre e, U+0065, suivie de l'accent combinant U+0302. unicodedata.normalize passe de l'une à l'autre.",
-        "Schéma de principe, sans compte d'octets : il est dans ✏️ B2.1.", 262)
+        "Exemple choisi pour l'image (ê), sans compte d'octets : il est dans ✏️ B2.1.", 262)
 def b2_points_octets(d):
     d.box(30, 50, 200, 56, "str", "des points de code (len)", color="blue")
     d.box(490, 50, 200, 56, "bytes", "des octets (len)", color="orange")
