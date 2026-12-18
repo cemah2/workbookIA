@@ -37,7 +37,7 @@ from build_index import slug  # noqa: E402
 
 NAME, PROJECT_NAME, IMAGES = "07_fiche_schemas.md", "SCHEMAS.md", "schemas"
 SECTION = re.compile(r"^## (\d+(?:\.\d+)?) · (.+)$")
-FIGURE = re.compile(r"^!\[(?P<alt>[^\]]*)\]\((?P<src>figures/[^)\s]+)\)\s*$")
+FIGURE = re.compile(r"^!\[(?P<alt>[^\]]*)\]\((?P<src>(?:\.\./(?:\.\./annexes|[a-z0-9_]+)/)?figures/[^)\s]+)\)\s*$")
 
 # Les rubriques de la fiche de schémas d'un projet.
 HEADINGS = [("mission", "La mission"), ("protocole", "Le protocole"), ("idees", "Les idées clés"),
