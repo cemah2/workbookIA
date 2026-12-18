@@ -79,7 +79,15 @@ chapitres/<dossier>/figures/
     anim_<sujet>.png           ← la dernière image du GIF, écrite par wb.anim.gif, jamais à la main
     anim_<sujet>_pas.png       ← la planche « pas à pas » (8 images clés), écrite par wb.anim.gif, jamais à la main
 docs/visuels_demo/             ← les modèles : anim_descente_lr, anim_convolution, demo_widgets.ipynb
+chapitres/<dossier>/schemas/   ← les schémas de la fiche de schémas (tools/schemas/*.py)
+projets/<dossier>/schemas/     ← ceux de la fiche de schémas d'un projet (tools/schemas/projets.py)
 ```
+
+- **La fiche de schémas** (`07_fiche_schemas.md` d'un chapitre, `SCHEMAS.md` d'un projet) est **générée** par
+  `python tools/fiches_schemas.py` : les figures visibles de la fiche, plus les schémas déclarés avec `@schema(...)`
+  dans `tools/schemas/*.py` (kit `tools/schemakit.py`). Un nouveau schéma n'y donne jamais la réponse d'un exercice,
+  d'un ✋ ni l'issue d'un 🔮 ; on regarde chaque image avant de publier (`--check` signale les textes qui débordent
+  ou se chevauchent).
 
 - Le préfixe `anim_` est obligatoire ; le sujet est un mot ou deux en minuscules (`anim_noyau_glisse`,
   `anim_pas_lr`).

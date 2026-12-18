@@ -11,6 +11,8 @@
 | **Prérequis** | chapitres 12 à 15 ; de `mylearn` : `metrics.confusion_matrix`, `metrics.roc_auc` (ch. 3) et `stats.bootstrap_ci` (ch. 2), listées plus bas dans « Ta librairie » |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
 
+**En images** : la [fiche de schémas](SCHEMAS.md) montre la mission, le protocole, les idées clés, le déroulé et la grille, sans aucun résultat.
+
 ## Ce que tu auras à la fin
 
 ![L'audit du modèle retenu sur le jeu de test, au seuil 0,361 : par sexe à gauche, par tranche d'âge à droite, quatre barres par groupe (taux de revenus élevés, taux de sélection, rappel, taux de faux positifs)](solution/figures/audit_sous_groupes.png)

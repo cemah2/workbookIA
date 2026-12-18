@@ -11,6 +11,8 @@
 | **Évaluation** | sur 20, avec la grille [`GRILLE.md`](GRILLE.md) : auto-évaluation, puis correction par Claude (prompt P9) |
 | **Livrables** | ton dépôt `mon_travail/projet_final/`, poussé sur GitHub ; une soutenance de 10 minutes ([`SOUTENANCE.md`](SOUTENANCE.md)) |
 
+**En images** : la [fiche de schémas](SCHEMAS.md) montre la mission, le protocole, les idées clés, le déroulé et la grille, sans aucun résultat.
+
 **Par où commencer** : lis [Choisir ton dataset](#dataset) et [La règle du test scellé](#test-scelle), installe le kit dans ton dépôt ([Démarrer](#demarrer)), puis fais PF.1. **Ce que tu rends** : ton dépôt, avec le livrable de chaque étape (la ligne « Livrable » de chacune des [13 étapes](#etapes)), et ta soutenance. **Comment tu es noté** : [la grille](#grille), critère par critère, avec ses pénalités et ses seuils.
 
 **Sommaire** : [Le contexte](#contexte) · [Choisir ton dataset](#dataset) · [Le test scellé](#test-scelle) · [Le budget](#budget) · [Les jalons](#jalons) · [Démarrer](#demarrer) · [Le kit de départ](#kit) · [Les 13 étapes](#etapes) · [Le parcours rapide](#parcours-rapide) · [La grille](#grille) · [La correction](#correction) · [La soutenance](#soutenance) · [L'exemple de calibrage](#exemple)

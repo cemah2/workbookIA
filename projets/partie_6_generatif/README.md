@@ -10,6 +10,8 @@
 | **Prérequis** | chapitres 25 (VAE) et 27 (GAN, distance de Fréchet) ; la sauvegarde complète d'un entraînement (ch. 23) ; la data card (ch. 29) |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
 
+**En images** : la [fiche de schémas](SCHEMAS.md) montre la mission, le protocole, les idées clés, le déroulé et la grille, sans aucun résultat.
+
 ## Le contexte
 
 Juger un générateur est plus difficile que juger un classifieur : il n'y a pas de bonne réponse à comparer. Une loss qui baisse ne dit rien (celle d'un GAN oscille par construction), une belle grille d'images peut cacher un générateur qui ne sait faire que des pantalons, ou qui recopie ses images d'entraînement. Un recruteur qui ouvre ton dépôt cherche donc moins de jolies images qu'une **méthode** : des mesures choisies à l'avance, plusieurs graines, des contrôles de l'effondrement de mode et de la mémorisation, et un texte qui dit ce que les chiffres ne disent pas. Ce projet t'y entraîne sur deux générateurs que tu connais (ch. 25 et 27), assez petits pour tourner sur un CPU en mode rapide.

@@ -10,6 +10,8 @@
 | **Prérequis** | chapitres 21 à 24 ; le découpage stratifié (ch. 8 et 15) et la matrice de confusion (ch. 3) |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
 
+**En images** : la [fiche de schémas](SCHEMAS.md) montre la mission, le protocole, les idées clés, le déroulé et la grille, sans aucun résultat.
+
 ## Le contexte
 
 Un recruteur qui ouvre ton dépôt ne cherche pas le meilleur score sur CIFAR-10 (les publications dépassent 99 %) : il cherche quelqu'un qui sait mener un projet. Partir d'une baseline, ne changer qu'une chose à la fois, garder une trace de chaque essai, savoir pourquoi un modèle se trompe et livrer un modèle qu'un autre peut recharger sans le notebook. Ce projet t'y entraîne sur un problème classique, assez petit pour tourner sur un CPU en mode rapide, assez riche pour que les choix comptent : l'augmentation, la normalisation, l'architecture, le learning rate.

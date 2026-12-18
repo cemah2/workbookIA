@@ -1,6 +1,6 @@
 # PROGRESS : état de la génération du workbook
 
-*Tenu par Claude à chaque session (BIBLE §18). Dernière mise à jour : 2026-12-16, session 81 (treize schémas ajoutés aux fiches).*
+*Tenu par Claude à chaque session (BIBLE §18). Dernière mise à jour : 2026-12-18, session 82 (fiches de schémas des chapitres et des projets).*
 
 ## Prochaine étape
 
@@ -657,6 +657,18 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 82 (2026-12-18) : fiches de schémas ✅
+
+**Demande de l'utilisateur** : pour chaque chapitre, une fiche qui contient presque uniquement des schémas, pour illustrer toutes ses notions ; la même chose pour chaque mini-projet et le projet final.
+
+**Fait** : 42 fiches de schémas `chapitres/*/07_fiche_schemas.md` et 7 `projets/*/SCHEMAS.md`, générées par `tools/fiches_schemas.py`. Elles reprennent les figures **visibles** de chaque fiche (les figures repliées restent dans la fiche) et 218 schémas nouveaux (179 dans les chapitres, 39 dans les projets), déclarés dans `tools/schemas/` (`partie_0` à `partie_6`, `bonus_1`, `bonus_2`, `projets`) et dessinés par `tools/schemakit.py` dans les dossiers `schemas/`. Chaque section numérotée a au moins une image (`--sections` : vide). Chaque projet a ses cinq rubriques (mission, protocole, idées clés, déroulé, grille). Le plan du README mène aux fiches par 🖼️ (`syllabus.py`), chaque cahier des charges à son `SCHEMAS.md` (une ligne « En images ») ; les fiches (`01_fiche.md`) ne changent pas.
+
+**Règles tenues** : aucun schéma ne donne la réponse d'un exercice, d'un ✋ ni l'issue d'un 🔮 (chaque module de `tools/schemas/` liste en tête ce qu'il a écarté) ; les nombres viennent de la fiche ou du cahier des charges, sinon la légende annonce un exemple choisi ou inventé ; les fiches de projets ne montrent aucun résultat (« ? » devant les mesures) ; chaque image a été regardée.
+
+**Vérifications** : `fiches_schemas.py --check` à jour ; `tests/infra/test_fiches_schemas.py` (270 tests : fiches à jour, sections dans l'ordre de la fiche, nombres, projets) ; tests de terminologie, de conventions, de notation et de structure verts ; `syllabus.py check` 0 problème ; `build_answers.py --check` et `export_flashcards.py --check` à jour. Les 18 échecs restants de `tests/infra` existent sans ces changements (pas de torchvision ni de transformers, pas de réseau dans l'environnement de génération).
+
+**Leçon** : un test qui dessine des schémas change le style de matplotlib pour les tests suivants (`test_wb_anim` compare des images au pixel près) : le test des fiches de schémas rend le style par `matplotlib.rc_context()`.
 
 ## Session 81 (2026-12-16) : treize schémas dans les fiches ✅
 

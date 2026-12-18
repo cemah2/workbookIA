@@ -10,6 +10,8 @@
 | **Prérequis** | chapitres 1 à 6 : seize fonctions de `mylearn.stats`, `metrics`, `bayes`, `calculus` et `info`, listées plus bas dans « Ta librairie » (un module que tu n'as pas copié du tout est remplacé par celui de la référence, une fonction manquante d'un module copié ne l'est pas) |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
 
+**En images** : la [fiche de schémas](SCHEMAS.md) montre la mission, le protocole, les idées clés, le déroulé et la grille, sans aucun résultat.
+
 ## Ce que tu auras à la fin
 
 ![L'accuracy et la ROC-AUC du détecteur selon la longueur de l'extrait, de 5 à 200 caractères, avec leurs intervalles bootstrap à 95 % : à 5 caractères, 70 % d'accuracy ; à 50, plus de 95 % ; à 100, presque 100 %](solution/figures/accuracy_auc_longueur.png)

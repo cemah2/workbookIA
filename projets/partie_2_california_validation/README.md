@@ -10,6 +10,8 @@
 | **Prérequis** | chapitres 7 à 9 : `mylearn.cluster` (k-means, silhouette), `mylearn.model_selection` (folds, `clone`), `mylearn.linear` (moindres carrés, Ridge, Lasso), et `mylearn.stats` (ch. 2) pour le bootstrap : dix fonctions en tout, listées plus bas dans « Ta librairie » (un module que tu n'as pas copié du tout est remplacé par celui de la référence, une fonction manquante d'un module copié ne l'est pas) |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
 
+**En images** : la [fiche de schémas](SCHEMAS.md) montre la mission, le protocole, les idées clés, le déroulé et la grille, sans aucun résultat.
+
 ## Ce que tu auras à la fin
 
 ![À gauche, les 256 zones géographiques trouvées par k-means sur la latitude et la longitude des districts de Californie ; à droite, les résidus hors fold du modèle retenu, en rouge les districts surestimés, en bleu les sous-estimés, concentrés sur la côte](solution/figures/carte_zones_residus.png)
